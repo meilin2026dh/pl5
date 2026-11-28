@@ -62,6 +62,8 @@ on:
       - 'docs/research/experiments/quotient_order_statistic_theorem_v3841.mjs'
       - 'docs/research/experiments/quotient_top3_cost_audit_v3842.mjs'
       - 'docs/research/experiments/quotient_cache_break_even_v3843.mjs'
+      - 'docs/research/experiments/quotient_cache_selective_v3844.mjs'
+      - 'docs/research/QUOTIENT_CACHE_OVERHEAD_ENVELOPE_V3844.md'
       - 'docs/research/experiments/quotient_graph_count_v3812.py'
       - '.github/workflows/pl5-v3766-bitmap-performance.yml'
 permissions:
@@ -245,7 +247,7 @@ jobs:
           if report != expected:
               raise RuntimeError('V3.8.41 combination optimization ledger mismatch')
 
-      - name: V3.8.42-V3.8.43 combination optimization cache cost and break-even audits
+      - name: V3.8.42-V3.8.44 combination optimization cache cost and overhead audits
         shell: python
         run: |
           import json
@@ -324,3 +326,50 @@ jobs:
               assert z['allCacheNet'] == expected['oldChecks'] - expected['newChecks'] - z['h'] * expected['queries']
               assert z['oracleNet'] >= max(0, z['allCacheNet'])
           # Sensitivity is hypothetical; never gate on actual speed or memory.
+
+          # V3.8.44: one deterministic execution; no additional timing trials.
+          import itertools
+          script = 'docs/research/experiments/quotient_cache_selective_v3844.mjs'
+          print('Combination optimization audit: ' + script, flush=True)
+          report = json.loads(subprocess.check_output(['node', script], text=True))
+          print(json.dumps(report, sort_keys=True), flush=True)
+          assert report['classification'] == 'INTERNAL/AI_AUTHORED'
+          assert report['h'] == 0.5 and report['b'] == 0
+          assert report['orderedPairs'] == 25740
+          expected = {
+              'keys': 366, 'selected': 46, 'queries': 8190,
+              'selectedQueries': 5589, 'baseline': 16023, 'all': 5014,
+              'select': 10037, 'guaranteedNet2': 4731, 'actualNet2': 6383,
+              'prepassPairs': 12870, 'selectedLookups': 5856,
+          }
+          assert report['totals'] == expected
+          rows = report['rows']
+          assert [row['profile'] for row in rows] == profiles
+          assert all(sum(row[k] for row in rows) == v for k, v in expected.items())
+          assert [row['profile'] for row in rows if row['selected'] == 0] == [
+              'endpoint', 'nested_reverse_cost']
+          for row in rows:
+              assert row['queries'] == 630 and row['prepassPairs'] == 990
+              assert 0 <= row['selected'] <= row['keys']
+              assert 0 <= row['selectedQueries'] <= row['queries']
+              assert row['guaranteedNet2'] == row['selectedQueries'] - 2*row['selected']*row['M']
+              assert row['actualNet2'] == 2*(row['baseline']-row['select'])-row['selectedQueries']
+              assert 0 <= row['guaranteedNet2'] <= row['actualNet2']
+          # Whole-policy overhead envelope, frozen dispatch, no timing gate.
+          tests = 0
+          for x in rows + [report['totals']]:
+              Q,q,K,k,P = (x['queries'],x['selectedQueries'],x['keys'],
+                           x['selected'],x['prepassPairs'])
+              L = (x['guaranteedNet2']+q)/2
+              assert L.is_integer()
+              for h,b,s,d in itertools.product([0,.5,1,2],[0,1,12],[0,.125,.25],[0,.125,.25]):
+                  B = x['baseline']
+                  F = x['all']+h*Q+b*K
+                  S = x['select']+h*q+b*k+s*P+d*Q
+                  lower = L-h*q-b*k-s*P-d*Q
+                  actual = B-x['select']-h*q-b*k-s*P-d*Q
+                  delta = x['all']-x['select']+(Q-q)*h+(K-k)*b-s*P-d*Q
+                  assert lower <= actual and actual == B-S and delta == F-S
+                  tests += 1
+          assert tests == 1512
+          print('V3.8.44 overhead envelope assertions: ' + str(tests), flush=True)
