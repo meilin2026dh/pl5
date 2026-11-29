@@ -205,3 +205,10 @@
 - 两平台完整 JSON 输出一致：`{"classification":"INTERNAL/AI_AUTHORED","cases":4096,"subsetChecks":32768,"permutationChecks":65536,"coreChecks":6075,"edges":15,"fullDomain":{"base":100000,"retained":100,"subsets":4096,"transitions":24576,"equivalentSubsets":3969,"minimalCores":36,"chosenGenome":65,"chosenWork":101000,"originalWork":102000}}`。
 - 12条规则简化至2条且位图相同，静态对照保留100个身份，压缩率99.9%；标量检查代价102000→101000，不计离线搜索代价，不能推出端到端时间或内存优势。局部极小不等于全局最少、同数量异集合、空硬域及空交集负对照保留。仅限1..12条冻结布尔保留规则及1..100000身份，不主张历史回溯覆盖优势。
 - PR #11/#13/#34仍为草稿，Issue #12开放；main 核查为 `c0e38040ec5f389d6444e64b90e7adc42adfca62`，PR #11/#13冻结提交关联工作流成功数分别为 5/5、10/10。本轮仅归档执行证据，不修改模块、测试、CI配置、生产过滤规则或历史数据，不增加实验执行次数。INTERNAL/AI_AUTHORED；保留既有全部负结果。
+
+### V3.7.31 加权过滤执行顺序可复用模块（待独立 Node 与跨平台验收）
+
+- [源码](algorithms/weighted_filter_order_v3731.mjs)、[独立测试](algorithms/tests/test_weighted_filter_order_v3731.mjs)。复用 V3.7.31 Bellman 递推（blob c8b1ee23aecb015c3cfcc4eaa58bf37fe49bc27b）及已验收 V3.7.35 完整交集计数表；不重复生成位图或计数。固定所有规则，单规则对每个存活身份的标量代价为固定非负整数。逆 zeta 验证完整交集计数表可实现，拒绝仅低阶、非法或互相冲突的计数。后缀 Bellman 精确优化，按索引确定并列最优顺序。
+- JavaScript 核心实际执行：`{"classification":"INTERNAL/AI_AUTHORED","configurations":4096,"weightedCases":16384,"permutationChecks":98304,"greedyLosses":27,"firstGreedyLoss":{"masks":[3,2,1],"hard":7,"w":[1,2,3],"optimalCost":9,"greedyCost":10},"edgeChecks":15,"fullDomain":{"base":100000,"retained":100,"unitCost":101100,"weightedCost":103500,"fixedCost":108000,"greedyCost":103500,"validationUpdates":24576,"transitions":24576,"strictBreakEvenVsFixed":"12","strictBreakEvenVsGreedy":null}}`。4096组静态配置、4种冻结代价、独立逐身份逐排列参考；全域12规则静态对照复用已验收计数表，等权结果与原算法一致；保留贪心失败及不可实现计数负对照。
+- 复现：`node docs/research/algorithms/tests/test_weighted_filter_order_v3731.mjs`。前一归档提交 e540f48ec5aebf21904ca9dd63c91a4b9cde6ca1 专项及应用CI成功（46308281092、46308281154）。PR #11/#13 冻结提交CI分别5/5、10/10成功，PR #34 保持草稿，Issue #12 开放。
+- 完整计数表的建立成本未包含在 DP 计数中；单次验证与优化各有 n*2^(n-1) 次结构更新，贪心比较另计。仅当调用方提供同单位的全部增量离线代价，才给出严格回本复用次数；示例代价50000为显式内部假设，不是实测。保留 V3.8.49 低阶信息不足及 V3.8.48 全流程代价负结果。仅静态集合和结构代价验证，未确认实际时间、内存或历史回溯覆盖优势；不作为默认路径。INTERNAL/AI_AUTHORED。

@@ -12,6 +12,8 @@ on:
       - 'docs/research/algorithms/tests/test_minimal_conflicts_v3771.mjs'
       - 'docs/research/algorithms/exact_equivalent_pruning_v3735.mjs'
       - 'docs/research/algorithms/tests/test_exact_equivalent_pruning_v3735.mjs'
+      - 'docs/research/algorithms/weighted_filter_order_v3731.mjs'
+      - 'docs/research/algorithms/tests/test_weighted_filter_order_v3731.mjs'
       - 'docs/research/experiments/conflict_pruning_v3772.py'
       - 'docs/research/experiments/static_entropy_v3773.py'
       - 'docs/research/experiments/entropy_search_v3774.py'
@@ -529,3 +531,6 @@ jobs:
 
       - name: Reusable exact equivalent filtering combination pruning
         run: node docs/research/algorithms/tests/test_exact_equivalent_pruning_v3735.mjs
+
+      - name: Reusable weighted filtering order optimization
+        run: node docs/research/algorithms/tests/test_weighted_filter_order_v3731.mjs
