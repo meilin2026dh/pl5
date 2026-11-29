@@ -148,9 +148,21 @@
 - PR #11/#13 仍为草稿，冻结提交关联工作流分别 5/5、10/10 成功；PR #34 仍为草稿，Issue #12 开放。main 仍为 c0e38040ec5f389d6444e64b90e7adc42adfca62。
 - 本轮仅归档实际执行证据；未追加计时实验或改变过滤规则与历史数据。固定可行集合、非负安全整数代价、有界排除条件下保证最小代价多重集与有效见证；不保证并列ID全局顺序，不主张运行时间或内存优势，不改变 V3.8.48 全流程代价负结果。
 
-### V3.7.82 / V3.7.34 静态过滤规则交互可复用模块（待跨平台验收）
+### V3.7.82 / V3.7.34 静态过滤规则交互可复用模块（已完成限定契约跨平台验收）
 
 - [源码](algorithms/static_interactions_v3782.mjs)、[独立测试](algorithms/tests/test_static_interactions_v3782.mjs)。复用现有静态排除归因公式（V3.7.82）及两两交集口径（V3.7.34），不新增过滤规则。原始源码 blob 分别为 1b18956021ad75d0b07b9306b688e047c87b2bcc、ca6908a5179adbfeeb43a4f6daef43e32f14e6e4。
 - 每个被 r 条规则排除的身份向每条规则贡献 1/r；以整数公倍数累积、精确分数输出。只统计硬约束保留域；重叠、双向边际排除量、独占排除、重复规则及 Shapley 份额来自同一排除签名。避免为每个子集保存完整位图，不主张实际时间或内存优势。
-- 独立 JavaScript 核心检查：{"classification":"INTERNAL/AI_AUTHORED","cases":4096,"permutationChecks":24576,"pairChecks":12288,"edges":13,"fullDomain":{"retained":100,"excluded":99900,"multiplicity":[100,2700,24300,72900]},"duplicateRules":12}。4096 组穷举含硬约束变化，24576 排列参考检查及12288规则对比较；全域100000身份、12重复规则与非法输入。新增模块实际 Node 执行和双平台验收待本次 CI。复现：`node docs/research/algorithms/tests/test_static_interactions_v3782.mjs`。
+- 独立 JavaScript 核心检查：{"classification":"INTERNAL/AI_AUTHORED","cases":4096,"permutationChecks":24576,"pairChecks":12288,"edges":13,"fullDomain":{"retained":100,"excluded":99900,"multiplicity":[100,2700,24300,72900]},"duplicateRules":12}。4096 组穷举含硬约束变化，24576 排列参考检查及12288规则对比较；全域100000身份、12重复规则与非法输入。新增模块实际 Node 执行与双平台验收已通过，见下方证据。复现：`node docs/research/algorithms/tests/test_static_interactions_v3782.mjs`。
 - 限制：1..12 条冻结静态 KEEP 位图，1..100000身份；独占贡献为零不意味着多个规则可同时删除，静态份额不是历史回溯覆盖或运行效率证据。INTERNAL/AI_AUTHORED。V3.8.48 全流程代价负结果保留。
+
+### V3.7.82 静态过滤规则交互模块跨平台验收（2026-11-29 UTC）
+
+状态：**可复用研究模块验收通过（限定输入契约），未作为默认过滤路径验收。**
+
+- 测试提交：`46401c55c3c3f09205004ff72d9509112e8d801a`；模块 blob `aacc7b76279034ec304c1c72c54e426e3d4594cd`，测试 blob `4002603d9c310e6c8c60a7ee2e706fe67266d8d7`。
+- 复现：`node docs/research/algorithms/tests/test_static_interactions_v3782.mjs`。
+- [专项CI 46280296334](https://github.com/meilin2026dh/pl5/actions/runs/46280296334) 与 [应用CI 46280296316](https://github.com/meilin2026dh/pl5/actions/runs/46280296316) 均成功。专项运行元数据确认 head SHA 与测试提交一致；PR #34 两平台第27步实际执行成功。
+- [Windows job 141400701854](https://github.com/meilin2026dh/pl5/actions/runs/46280296334/job/141400701854)，实际报告时间 2026-11-29T15:52:01.1988512Z；[Ubuntu job 141400702019](https://github.com/meilin2026dh/pl5/actions/runs/46280296334/job/141400702019)，实际报告时间 2026-11-29T15:50:56.6872947Z。
+- 两平台实际输出一致：`{"classification":"INTERNAL/AI_AUTHORED","cases":4096,"permutationChecks":24576,"pairChecks":12288,"edges":13,"fullDomain":{"retained":100,"excluded":99900,"multiplicity":[100,2700,24300,72900]},"duplicateRules":12}`。三规则全域对照的压缩率为99.9%；重复规则及空硬域负对照保留。第26步既有模块回归亦通过。
+- PR #11、#13、#34 保持草稿，Issue #12 开放；核查 main 为 `c0e38040ec5f389d6444e64b90e7adc42adfca62`，PR #11 与 #13 冻结提交工作流分别5/5、10/10成功。
+- 本轮仅归档实际执行证据，不修改模块、测试、CI配置、生产过滤规则或历史数据，不新增实验执行次数。静态交互归因仅适用于1..12条冻结布尔保留规则、1..100000身份及可选硬约束域；不主张历史回溯覆盖、运行时间或内存优势，不由单条零独占贡献推出同时删除多条规则。INTERNAL/AI_AUTHORED；既有全流程代价负结果保留。
