@@ -64,6 +64,7 @@ on:
       - 'docs/research/experiments/quotient_cache_break_even_v3843.mjs'
       - 'docs/research/experiments/quotient_cache_selective_v3844.mjs'
       - 'docs/research/experiments/quotient_cache_incidence_v3845.mjs'
+      - 'docs/research/experiments/quotient_cache_dispatch_v3846.mjs'
       - 'docs/research/QUOTIENT_CACHE_OVERHEAD_ENVELOPE_V3844.md'
       - 'docs/research/experiments/quotient_graph_count_v3812.py'
       - '.github/workflows/pl5-v3766-bitmap-performance.yml'
@@ -248,7 +249,7 @@ jobs:
           if report != expected:
               raise RuntimeError('V3.8.41 combination optimization ledger mismatch')
 
-      - name: V3.8.42-V3.8.45 combination optimization cache cost and overhead audits
+      - name: V3.8.42-V3.8.46 combination optimization cache cost and overhead audits
         shell: python
         run: |
           import json
@@ -407,3 +408,46 @@ jobs:
                   assert row['groupUnionCalls'] == row['directUnionCalls']
                   assert row['groupVisits'] > row['directPairVisits']
           print('V3.8.45 frequency audit: 13 profiles, all 366 keys; negative controls retained', flush=True)
+
+          # V3.8.46: structural cost certificate; one deterministic invocation.
+          script = 'docs/research/experiments/quotient_cache_dispatch_v3846.mjs'
+          print('Combination optimization audit: ' + script, flush=True)
+          report = json.loads(subprocess.check_output(['node', script], text=True))
+          print(json.dumps(report, sort_keys=True), flush=True)
+          assert report['classification'] == 'INTERNAL/AI_AUTHORED'
+          rows = report['rows']
+          assert [x['profile'] for x in rows] == profiles
+          # Frozen structural counters, independently checked from the report.
+          expected = [
+              (1,1,10,1,1,1), (1,1,10,1,1,1), (1,1,10,1,1,1),
+              (45,0,1980,1035,630,630), (6,6,127,21,21,21),
+              (2,2,16,3,3,2), (1,1,10,1,1,1),
+              (20,13,610,210,203,189), (21,11,594,231,221,192),
+              (20,12,572,210,202,182), (45,0,1980,1035,630,630),
+              (45,0,1980,1035,630,630), (1,1,10,1,1,1),
+          ]
+          assert [tuple(x[k] for k in ('g','z','D','V','U','actualU')) for x in rows] == expected
+          models = [('unit',1,1), ('degree_heavy',1,4), ('union_heavy',4,1)]
+          summaries = []
+          for i,(name,u,d) in enumerate(models):
+              margins = []
+              for x in rows:
+                  g,z,D,V,U,A = (x[k] for k in ('g','z','D','V','U','actualU'))
+                  assert V == g*(g+1)//2 and U == min(630,g*(g-1)//2+z)
+                  assert 0 < A <= U
+                  pre = 45+90+g+11+1
+                  direct = 990+u*630
+                  lower = direct-pre-V-d*D-u*U
+                  actual = direct-pre-V-d*D-u*A
+                  select = lower > 0
+                  hybrid = actual if select else -pre
+                  assert lower <= actual and (not select or actual > 0)
+                  assert len(x['costs']) == len(models)
+                  assert x['costs'][i] == dict(model=name,select=select,lowerMargin=lower,actualMargin=actual,hybridMargin=hybrid,pre=pre)
+                  if g == 45:
+                      assert not select and hybrid < 0
+                  margins.append((select,actual,hybrid,lower))
+              summaries.append(dict(model=name,selected=sum(s for s,a,h,l in margins),actualPositive=sum(a>0 for s,a,h,l in margins),hybridMargin=sum(h for s,a,h,l in margins),minimumCertifiedMargin=min(l for s,a,h,l in margins if s)))
+          assert report['summaries'] == summaries
+          assert [(x['selected'],x['actualPositive'],x['hybridMargin'],x['minimumCertifiedMargin']) for x in summaries] == [(10,10,10840,406),(7,7,8391,917),(10,10,27967,1633)]
+          print('V3.8.46 structural cost audit: 13 profiles, 39 model cases; fallback overhead retained', flush=True)
