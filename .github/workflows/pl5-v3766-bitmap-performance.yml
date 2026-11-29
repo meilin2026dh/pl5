@@ -65,6 +65,7 @@ on:
       - 'docs/research/experiments/quotient_cache_selective_v3844.mjs'
       - 'docs/research/experiments/quotient_cache_incidence_v3845.mjs'
       - 'docs/research/experiments/quotient_cache_dispatch_v3846.mjs'
+      - 'docs/research/experiments/quotient_cache_reuse_v3847.mjs'
       - 'docs/research/QUOTIENT_CACHE_OVERHEAD_ENVELOPE_V3844.md'
       - 'docs/research/experiments/quotient_graph_count_v3812.py'
       - '.github/workflows/pl5-v3766-bitmap-performance.yml'
@@ -249,7 +250,7 @@ jobs:
           if report != expected:
               raise RuntimeError('V3.8.41 combination optimization ledger mismatch')
 
-      - name: V3.8.42-V3.8.46 combination optimization cache cost and overhead audits
+      - name: V3.8.42-V3.8.47 combination optimization cache cost and overhead audits
         shell: python
         run: |
           import json
@@ -451,3 +452,41 @@ jobs:
           assert report['summaries'] == summaries
           assert [(x['selected'],x['actualPositive'],x['hybridMargin'],x['minimumCertifiedMargin']) for x in summaries] == [(10,10,10840,406),(7,7,8391,917),(10,10,27967,1633)]
           print('V3.8.46 structural cost audit: 13 profiles, 39 model cases; fallback overhead retained', flush=True)
+
+          # V3.8.47: retained metadata veto, one deterministic invocation.
+          script = 'docs/research/experiments/quotient_cache_reuse_v3847.mjs'
+          print('Combination optimization audit: ' + script, flush=True)
+          reuse = json.loads(subprocess.check_output(['node', script], text=True))
+          print(json.dumps(reuse, sort_keys=True), flush=True)
+          assert reuse['classification'] == 'INTERNAL/AI_AUTHORED'
+          rr = reuse['rows']
+          assert [x['profile'] for x in rr] == profiles
+          assert len(rr) == len(rows) == 13
+          assert [x['retainedGroups'] for x in rr] == [1,1,1,45,6,2,1,17,19,16,4,45,1]
+          assert [x['retainedEdges'] for x in rr] == [4,4,4,45,16,5,4,31,29,27,4,45,4]
+          for x, old in zip(rr, rows):
+              k = x['retainedGroups']
+              assert 1 <= k <= x['fullGroups'] == old['g']
+              assert k <= x['retainedEdges'] <= 45
+              assert len(x['costs']) == len(models)
+              for i, (name,u,d) in enumerate(models):
+                  prev = old['costs'][i]
+                  direct = 990+u*630
+                  pairs = k*(k-1)//2
+                  bound = 45+90+k+11+1+pairs+k+2*d*pairs+u*min(630,pairs)
+                  assert bound <= direct-prev['lowerMargin']
+                  veto = bound >= direct
+                  assert not (veto and prev['select'])
+                  saved = prev['pre'] if veto else 0
+                  assert x['costs'][i] == dict(model=name,veto=veto,select=prev['select'],lowerCertificateCost=bound,direct=direct,saved=saved,oldHybridMargin=prev['hybridMargin'],newMarginBeforeGuard=prev['hybridMargin']+saved)
+          assert reuse['negativeControl'] == dict(sameRetainedMetadata=True,base={'[]':630},changed={'[]':602,'[0]':28})
+          expected_summary = [(2,10,384,10840,11224),(3,7,552,8391,8943),(2,10,384,27967,28351)]
+          for i, (name,u,d) in enumerate(models):
+              cases = [x['costs'][i] for x in rr]
+              s = reuse['summaries'][i]
+              counts = (sum(c['veto'] for c in cases),sum(c['select'] for c in cases),sum(c['saved'] for c in cases),sum(c['oldHybridMargin'] for c in cases),sum(c['newMarginBeforeGuard'] for c in cases))
+              assert counts == expected_summary[i]
+              assert tuple(s[k] for k in ('veto','selected','saved','oldMargin','newMarginBeforeGuard')) == counts
+              assert s['model'] == name and math.isclose(s['guardBreakEven'],counts[2]/13,rel_tol=1e-12)
+          assert sum(not c['select'] and not c['veto'] for x in rr for c in x['costs']) == 5
+          print('V3.8.47 metadata reuse audit: 39 model cases, 7 early vetoes, 5 remaining fallback cases; guard overhead retained', flush=True)
