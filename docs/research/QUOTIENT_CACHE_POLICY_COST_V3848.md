@@ -32,3 +32,13 @@ python docs/research/experiments/quotient_cache_policy_cost_v3848.py selective.j
 ```
 
 Previous archive workflow runs 46248746257 and 46248746266 completed successfully. New CI must verify the explicit V3.8.48 output marker on both platforms. No main, production filter, historical data, candidate-set compression or historical coverage changes.
+
+## Cross-platform execution evidence (2026-11-29)
+
+Tested head: `b7095cc293bd6e62e54c92ebe706ac23a2a45df7`; checked-out merge: `8690247` into `5b2e2da400ff063ea5000eec81bbb59ba0a9ee68`.
+
+- [Specialized CI](https://github.com/meilin2026dh/pl5/actions/runs/46253628390): [Ubuntu](https://github.com/meilin2026dh/pl5/actions/runs/46253628390/job/141317227252) and [Windows](https://github.com/meilin2026dh/pl5/actions/runs/46253628390/job/141317227486) completed successfully. Both actual job logs contain the Python runpy audit command and its executed output marker, not merely a successful workflow status. The 7,635-character complete V3.8.48 JSON reports match exactly after removing log timestamp prefixes and line endings.
+- [Application checks](https://github.com/meilin2026dh/pl5/actions/runs/46253628398) completed successfully, including test and build steps.
+- Independent arithmetic aggregation of the logged JSON: 13 profiles, 39 model cases. Doubled baseline/full totals 32046/18218 in each model; doubled selective totals 45335/49897/60221; positive selective-versus-baseline counts 7/6/7 and positive selective-versus-full counts 0/0/0. All negative cases retained.
+
+Reproduction commands above remain unchanged. No additional solver calls or timing trials were requested. The acceptance is of the conditional scalar cost ledger only (lambda=1, h=0.5, b=d=t=0); not an integrated solver, actual wall-clock improvement, or historical coverage result. Stop adding frequency-prepass mechanisms under this evidence; retain simpler comparison paths. INTERNAL/AI_AUTHORED. No main, production filter or historical data changes. This documentation-only archive commit has not itself been checked by CI.
