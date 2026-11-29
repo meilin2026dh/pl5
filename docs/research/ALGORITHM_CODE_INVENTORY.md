@@ -167,9 +167,21 @@
 - PR #11、#13、#34 保持草稿，Issue #12 开放；核查 main 为 `c0e38040ec5f389d6444e64b90e7adc42adfca62`，PR #11 与 #13 冻结提交工作流分别5/5、10/10成功。
 - 本轮仅归档实际执行证据，不修改模块、测试、CI配置、生产过滤规则或历史数据，不新增实验执行次数。静态交互归因仅适用于1..12条冻结布尔保留规则、1..100000身份及可选硬约束域；不主张历史回溯覆盖、运行时间或内存优势，不由单条零独占贡献推出同时删除多条规则。INTERNAL/AI_AUTHORED；既有全流程代价负结果保留。
 
-### V3.7.71 最小冲突核可复用模块（待双平台验收）
+### V3.7.71 最小冲突核可复用模块（限定契约跨平台验收通过）
 
 - [源码](algorithms/minimal_conflicts_v3771.mjs)、[独立测试](algorithms/tests/test_minimal_conflicts_v3771.mjs)，复用 [V3.7.71 原方法](experiments/minimal_conflict_v3771.py)（blob 82cf2ae0489a8a54b3cbeebe39fd039bd18fc535）。原冻结实验 [CI证据](https://github.com/meilin2026dh/pl5/actions/runs/45555844766) 保留：531441 个状态、199081 个冲突状态、668 个最小核；仅一阶至三阶核不能覆盖全部冲突。
 - 接口限定 1..12 条冻结布尔保留规则、1..100000 个身份、可选硬约束域。三进制位分别表示不约束、排除、保留；返回完整最小冲突核台账、单约束删除后的具体见证、各状态剩余数量与最短冲突核长度。空硬域的空核长度为0，与无冲突的 null 区分。
-- 独立 JavaScript 核心实际执行报告：`{"classification":"INTERNAL/AI_AUTHORED","cases":4096,"stateChecks":110592,"subsetChecks":512000,"coreChecks":11312,"witnessChecks":14352,"edges":13,"repeated":{"stateCount":531441,"emptyStates":523250,"cores":132},"fullDomain":{"base":100000,"retained":100},"emptyHardCore":0}`。三规则三身份的全部位图及硬域穷举，独立逐身份和逐子集参考检查；三规则两两兼容但三者冲突负对照、12重复规则、100000身份静态对照及空硬域边界。复现：`node docs/research/algorithms/tests/test_minimal_conflicts_v3771.mjs`。新增模块实际 Node 与双平台验收待 CI。
+- 独立 JavaScript 核心实际执行报告：`{"classification":"INTERNAL/AI_AUTHORED","cases":4096,"stateChecks":110592,"subsetChecks":512000,"coreChecks":11312,"witnessChecks":14352,"edges":13,"repeated":{"stateCount":531441,"emptyStates":523250,"cores":132},"fullDomain":{"base":100000,"retained":100},"emptyHardCore":0}`。三规则三身份的全部位图及硬域穷举，独立逐身份和逐子集参考检查；三规则两两兼容但三者冲突负对照、12重复规则、100000身份静态对照及空硬域边界。复现：`node docs/research/algorithms/tests/test_minimal_conflicts_v3771.mjs`。新增模块实际 Node 与双平台验收已通过，证据如下。
 - 仅静态集合验证，不能证明历史回溯覆盖或实际运行效率优势；离线指数级枚举，不改变既有过滤规则、不作为默认过滤路径。INTERNAL/AI_AUTHORED；未增加计时试验，保留既有全部负结果。前一归档提交 c26ddb254c4ca768d587514afe2852656b8f35c0 的应用和专项CI均成功。
+
+### V3.7.71 最小冲突核可复用模块跨平台验收（2026-11-29 UTC）
+
+状态：**可复用研究模块验收通过（限定输入契约），未作为默认过滤路径验收。**
+
+- 测试提交：`fffa3f39e776e56f83fabd1fd58e113016e2ee11`；模块 blob `3d6c052d13846a72881a9db389adc1b7346a1796`，独立测试 blob `b30e1dc16e14b41605b4d0ab032a8bf87aa10b37`。
+- 复现：`node docs/research/algorithms/tests/test_minimal_conflicts_v3771.mjs`。
+- [专项CI 46291530078](https://github.com/meilin2026dh/pl5/actions/runs/46291530078) 与 [应用CI 46291530087](https://github.com/meilin2026dh/pl5/actions/runs/46291530087) 均成功；核验专项运行 head SHA 与测试提交一致，两平台第28步实际命令执行成功，日志确认合并测试环境 311b184。
+- [Windows job 141435996261](https://github.com/meilin2026dh/pl5/actions/runs/46291530078/job/141435996261)，实际报告时间 2026-11-29T17:52:39.8546086Z；[Ubuntu job 141435996498](https://github.com/meilin2026dh/pl5/actions/runs/46291530078/job/141435996498)，实际报告时间 2026-11-29T17:50:13.4996144Z。
+- 两平台完整报告一致：`{"classification":"INTERNAL/AI_AUTHORED","cases":4096,"stateChecks":110592,"subsetChecks":512000,"coreChecks":11312,"witnessChecks":14352,"edges":13,"repeated":{"stateCount":531441,"emptyStates":523250,"cores":132},"fullDomain":{"base":100000,"retained":100},"emptyHardCore":0}`。
+- 硬域为空的空冲突核、三规则两两兼容但整体冲突、12重复规则对照均保留。静态全域对照保留100个身份，压缩率99.9%，不作为历史回溯覆盖证据。离线指数级枚举，不主张实际运行效率或内存优势。既有低阶冲突识别不充分及V3.8.48全流程代价负结果保留。
+- 本轮仅归档执行证据，不修改源码、测试、CI配置、生产过滤规则或历史数据，不增加实验执行次数。PR #11/#13/#34保持草稿，Issue #12开放，main维持 c0e38040ec5f389d6444e64b90e7adc42adfca62。INTERNAL/AI_AUTHORED。
