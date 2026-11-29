@@ -123,7 +123,7 @@
 
 ## 本轮补齐的可复用模块
 
-- V3.8.41 有界排除精确代价缓存：[源码](algorithms/bounded_exclusion_cache_v3841.mjs)、[独立测试](algorithms/tests/test_bounded_exclusion_cache_v3841.mjs)、[原验证程序](experiments/quotient_order_statistic_theorem_v3841.mjs)。原实验跨平台证据：[专项CI](https://github.com/meilin2026dh/pl5/actions/runs/46126909104)。本次模块重构独立 JavaScript 核心检查 14976 个残差查询、18 个紧致性案例、11 个边界检查通过；新增模块的 Node 执行及跨平台验收待本次 CI。接口限定固定可行集合、非负安全整数代价、最多 k 个不同排除ID、返回前 r 个最小代价见证；并列代价不保证全局唯一ID顺序。
+- V3.8.41 有界排除精确代价缓存：[源码](algorithms/bounded_exclusion_cache_v3841.mjs)、[独立测试](algorithms/tests/test_bounded_exclusion_cache_v3841.mjs)、[原验证程序](experiments/quotient_order_statistic_theorem_v3841.mjs)。原实验跨平台证据：[专项CI](https://github.com/meilin2026dh/pl5/actions/runs/46126909104)。本次模块重构独立 JavaScript 核心检查 14976 个残差查询、18 个紧致性案例、11 个边界检查通过；原始模块已被后续接口修复版本替代；最新模块验收证据见下方。接口限定固定可行集合、非负安全整数代价、最多 k 个不同排除ID、返回前 r 个最小代价见证；并列代价不保证全局唯一ID顺序。
 - 复现：`node docs/research/algorithms/tests/test_bounded_exclusion_cache_v3841.mjs`。
 - V3.8.48 选择性缓存完整代价负结果及 V3.8.42 缓存计时负结果保持原样，不因代码存在而标记为默认路径。
 
@@ -133,4 +133,17 @@
 
 ### V3.8.41 可复用模块接口回归
 
-独立 Linux Node v22.16.0 对 GitHub 原始模块及测试文件逐字节核对 blob 后执行，原 14976 个查询及 11 个边界检查通过；新增负对照发现稀疏资源数组、已支付资源数组可产生 NaN 代价，稀疏排除数组可绕过校验。修复后五个稀疏输入类别均拒绝，14976 查询、18 紧致性、16 边界检查全部通过。固定模型的稠密数组输入契约已显式校验。修复后源码 blob d2abedb0cef4db8757f4a196fa784db59a2b4825，测试 blob fa1196fc72618279dfbd541435f64f228de0cb21；跨平台验收待该修复提交实际执行证据。原有数学实验及负结果保持不变。
+独立 Linux Node v22.16.0 对 GitHub 原始模块及测试文件逐字节核对 blob 后执行，原 14976 个查询及 11 个边界检查通过；新增负对照发现稀疏资源数组、已支付资源数组可产生 NaN 代价，稀疏排除数组可绕过校验。修复后五个稀疏输入类别均拒绝，14976 查询、18 紧致性、16 边界检查全部通过。固定模型的稠密数组输入契约已显式校验。修复后源码 blob d2abedb0cef4db8757f4a196fa784db59a2b4825，测试 blob fa1196fc72618279dfbd541435f64f228de0cb21；该修复提交双平台实际执行通过，证据见下方。原有数学实验及负结果保持不变。
+
+### V3.8.41 可复用模块跨平台验收（2026-11-29）
+
+状态：**可复用研究模块验收通过（限定输入契约），未作为默认过滤路径验收。**
+
+- 测试提交：`9c1fa360c5efcba01c20f4b08d749f8933593689`；修复源码 blob `d2abedb0cef4db8757f4a196fa784db59a2b4825`，独立测试 blob `fa1196fc72618279dfbd541435f64f228de0cb21`。
+- 复现命令：`node docs/research/algorithms/tests/test_bounded_exclusion_cache_v3841.mjs`。
+- [专项CI 46270525832](https://github.com/meilin2026dh/pl5/actions/runs/46270525832) 与 [应用CI 46270525844](https://github.com/meilin2026dh/pl5/actions/runs/46270525844) 均成功。直接核查两平台第26步实际命令和输出，日志均确认修复提交对应合并测试环境 5eda5dc。
+- [Windows job 141370182131](https://github.com/meilin2026dh/pl5/actions/runs/46270525832/job/141370182131)，实际输出 2026-11-29 14:04:37 UTC；[Ubuntu job 141370182346](https://github.com/meilin2026dh/pl5/actions/runs/46270525832/job/141370182346)，实际输出 2026-11-29 14:05:43 UTC。
+- 两平台报告完全相同：`{"classification":"INTERNAL/AI_AUTHORED","states":1152,"queries":14976,"sharpness":18,"edgeChecks":16}`。
+- 前一版本 1af871fb50349fc97e44a1da6a07604548ad9b65 的应用与专项CI也成功，但接口缺陷由本次回归修复，前一版本不作为当前验收基准。
+- PR #11/#13 仍为草稿，冻结提交关联工作流分别 5/5、10/10 成功；PR #34 仍为草稿，Issue #12 开放。main 仍为 c0e38040ec5f389d6444e64b90e7adc42adfca62。
+- 本轮仅归档实际执行证据；未追加计时实验或改变过滤规则与历史数据。固定可行集合、非负安全整数代价、有界排除条件下保证最小代价多重集与有效见证；不保证并列ID全局顺序，不主张运行时间或内存优势，不改变 V3.8.48 全流程代价负结果。
