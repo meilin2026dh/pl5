@@ -147,3 +147,10 @@
 - 前一版本 1af871fb50349fc97e44a1da6a07604548ad9b65 的应用与专项CI也成功，但接口缺陷由本次回归修复，前一版本不作为当前验收基准。
 - PR #11/#13 仍为草稿，冻结提交关联工作流分别 5/5、10/10 成功；PR #34 仍为草稿，Issue #12 开放。main 仍为 c0e38040ec5f389d6444e64b90e7adc42adfca62。
 - 本轮仅归档实际执行证据；未追加计时实验或改变过滤规则与历史数据。固定可行集合、非负安全整数代价、有界排除条件下保证最小代价多重集与有效见证；不保证并列ID全局顺序，不主张运行时间或内存优势，不改变 V3.8.48 全流程代价负结果。
+
+### V3.7.82 / V3.7.34 静态过滤规则交互可复用模块（待跨平台验收）
+
+- [源码](algorithms/static_interactions_v3782.mjs)、[独立测试](algorithms/tests/test_static_interactions_v3782.mjs)。复用现有静态排除归因公式（V3.7.82）及两两交集口径（V3.7.34），不新增过滤规则。原始源码 blob 分别为 1b18956021ad75d0b07b9306b688e047c87b2bcc、ca6908a5179adbfeeb43a4f6daef43e32f14e6e4。
+- 每个被 r 条规则排除的身份向每条规则贡献 1/r；以整数公倍数累积、精确分数输出。只统计硬约束保留域；重叠、双向边际排除量、独占排除、重复规则及 Shapley 份额来自同一排除签名。避免为每个子集保存完整位图，不主张实际时间或内存优势。
+- 独立 JavaScript 核心检查：{"classification":"INTERNAL/AI_AUTHORED","cases":4096,"permutationChecks":24576,"pairChecks":12288,"edges":13,"fullDomain":{"retained":100,"excluded":99900,"multiplicity":[100,2700,24300,72900]},"duplicateRules":12}。4096 组穷举含硬约束变化，24576 排列参考检查及12288规则对比较；全域100000身份、12重复规则与非法输入。新增模块实际 Node 执行和双平台验收待本次 CI。复现：`node docs/research/algorithms/tests/test_static_interactions_v3782.mjs`。
+- 限制：1..12 条冻结静态 KEEP 位图，1..100000身份；独占贡献为零不意味着多个规则可同时删除，静态份额不是历史回溯覆盖或运行效率证据。INTERNAL/AI_AUTHORED。V3.8.48 全流程代价负结果保留。

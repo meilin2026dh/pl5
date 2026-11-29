@@ -62,6 +62,8 @@ on:
       - 'docs/research/experiments/quotient_order_statistic_theorem_v3841.mjs'
       - 'docs/research/algorithms/bounded_exclusion_cache_v3841.mjs'
       - 'docs/research/algorithms/tests/test_bounded_exclusion_cache_v3841.mjs'
+      - 'docs/research/algorithms/static_interactions_v3782.mjs'
+      - 'docs/research/algorithms/tests/test_static_interactions_v3782.mjs'
       - 'docs/research/experiments/quotient_top3_cost_audit_v3842.mjs'
       - 'docs/research/experiments/quotient_cache_break_even_v3843.mjs'
       - 'docs/research/experiments/quotient_cache_selective_v3844.mjs'
@@ -514,3 +516,6 @@ jobs:
 
       - name: Reusable bounded-exclusion combination optimization module
         run: node docs/research/algorithms/tests/test_bounded_exclusion_cache_v3841.mjs
+
+      - name: Reusable static filtering interaction audit
+        run: node docs/research/algorithms/tests/test_static_interactions_v3782.mjs
