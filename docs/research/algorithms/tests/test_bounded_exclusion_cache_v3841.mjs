@@ -38,7 +38,9 @@ function selfTest(build) {
   check(eq(C.query([1,1]),C.query([1])),"duplicate exclusions");edgeChecks++;
   const copy=C.query();copy[0].cost=-99;check(C.query()[0].cost>=0,"immutable result");edgeChecks++;
   for(const f of [()=>C.query([1,2]),()=>build([{id:1,direct:0,resources:[]},{id:1,direct:0,resources:[]}],[],[],1,1,1),()=>build(items,w,[], -1,1,1),()=>build(items,[-1],[],1,1,1),()=>build(items,w,[],1,0,0),()=>build(items,w,[40],1,1,1),()=>build([{id:0,direct:Number.MAX_SAFE_INTEGER,resources:[0]}],[1],[],2,0,1)]){throws(f);edgeChecks++;}
-  check(states===1152&&queries===14976&&sharpness===18&&edgeChecks===11,"test ledger");
+  // Array holes are not valid IDs or costs; Array.every alone skips them.
+  for(const f of [()=>build(Array(1),[],[],1,0,1),()=>build(items,Array(40),[],1,0,1),()=>build(items,w,Array(1),1,0,1),()=>build([{id:0,direct:0,resources:Array(1)}],w,[],1,0,1),()=>C.query(Array(1))]){throws(f);edgeChecks++;}
+  check(states===1152&&queries===14976&&sharpness===18&&edgeChecks===16,"test ledger");
   return {classification:"INTERNAL/AI_AUTHORED",states,queries,sharpness,edgeChecks};
 }
 console.log(JSON.stringify(selfTest(buildBoundedExclusionCache)));
