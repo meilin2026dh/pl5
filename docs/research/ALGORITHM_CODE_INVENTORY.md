@@ -1,0 +1,132 @@
+# PL5 过滤算法与组合优化代码台账
+
+基线：本次核查使用各草稿 PR 的冻结提交，仅统计 PR 变更中的源码文件，不是整个仓库的完整盘点；同一文件或多个实验不等于独立成熟算法。文件存在、实验验收、可复用模块验收、默认路径验收是四个不同状态。所有内部自制实验均按 INTERNAL/AI_AUTHORED 处理。
+
+## PR #11
+
+冻结提交：`b5687f5e848d1fab567fcd15d8b1eb51d9e3b651`；源码文件 14，变更文件 24。以下只确认清单存在，不逐项宣称验收或默认路径适用。
+
+- [ci/analyze_ai100_public_failures.py](https://github.com/meilin2026dh/pl5/blob/b5687f5e848d1fab567fcd15d8b1eb51d9e3b651/ci/analyze_ai100_public_failures.py)
+- [ci/fresh_env_replay.py](https://github.com/meilin2026dh/pl5/blob/b5687f5e848d1fab567fcd15d8b1eb51d9e3b651/ci/fresh_env_replay.py)
+- [ci/tests/test_ai100_public_failures.py](https://github.com/meilin2026dh/pl5/blob/b5687f5e848d1fab567fcd15d8b1eb51d9e3b651/ci/tests/test_ai100_public_failures.py)
+- [pl5-cumulative/research_backend/benchmark_equibudget_v3729.py](https://github.com/meilin2026dh/pl5/blob/b5687f5e848d1fab567fcd15d8b1eb51d9e3b651/pl5-cumulative/research_backend/benchmark_equibudget_v3729.py)
+- [pl5-cumulative/research_backend/research_blind_ledger_v3729.py](https://github.com/meilin2026dh/pl5/blob/b5687f5e848d1fab567fcd15d8b1eb51d9e3b651/pl5-cumulative/research_backend/research_blind_ledger_v3729.py)
+- [pl5-cumulative/research_backend/research_blind_protocol_v3729.py](https://github.com/meilin2026dh/pl5/blob/b5687f5e848d1fab567fcd15d8b1eb51d9e3b651/pl5-cumulative/research_backend/research_blind_protocol_v3729.py)
+- [pl5-cumulative/research_backend/research_equibudget_v3729.py](https://github.com/meilin2026dh/pl5/blob/b5687f5e848d1fab567fcd15d8b1eb51d9e3b651/pl5-cumulative/research_backend/research_equibudget_v3729.py)
+- [pl5-cumulative/research_backend/research_frozen_grammar_rank_v3729.py](https://github.com/meilin2026dh/pl5/blob/b5687f5e848d1fab567fcd15d8b1eb51d9e3b651/pl5-cumulative/research_backend/research_frozen_grammar_rank_v3729.py)
+- [pl5-cumulative/research_backend/research_panel_evidence_v3729.py](https://github.com/meilin2026dh/pl5/blob/b5687f5e848d1fab567fcd15d8b1eb51d9e3b651/pl5-cumulative/research_backend/research_panel_evidence_v3729.py)
+- [pl5-cumulative/research_backend/tests/test_blind_ledger_v3729.py](https://github.com/meilin2026dh/pl5/blob/b5687f5e848d1fab567fcd15d8b1eb51d9e3b651/pl5-cumulative/research_backend/tests/test_blind_ledger_v3729.py)
+- [pl5-cumulative/research_backend/tests/test_blind_protocol_v3729.py](https://github.com/meilin2026dh/pl5/blob/b5687f5e848d1fab567fcd15d8b1eb51d9e3b651/pl5-cumulative/research_backend/tests/test_blind_protocol_v3729.py)
+- [pl5-cumulative/research_backend/tests/test_equibudget_v3729.py](https://github.com/meilin2026dh/pl5/blob/b5687f5e848d1fab567fcd15d8b1eb51d9e3b651/pl5-cumulative/research_backend/tests/test_equibudget_v3729.py)
+- [pl5-cumulative/research_backend/tests/test_frozen_grammar_rank_v3729.py](https://github.com/meilin2026dh/pl5/blob/b5687f5e848d1fab567fcd15d8b1eb51d9e3b651/pl5-cumulative/research_backend/tests/test_frozen_grammar_rank_v3729.py)
+- [pl5-cumulative/research_backend/tests/test_panel_evidence_v3729.py](https://github.com/meilin2026dh/pl5/blob/b5687f5e848d1fab567fcd15d8b1eb51d9e3b651/pl5-cumulative/research_backend/tests/test_panel_evidence_v3729.py)
+
+## PR #13
+
+冻结提交：`53425be6a80533c219f097e023209776b3330f24`；源码文件 23，变更文件 46。以下只确认清单存在，不逐项宣称验收或默认路径适用。
+
+- [pl5-cumulative/research_backend/pailie5/affine_recurrence_filters_v3739.py](https://github.com/meilin2026dh/pl5/blob/53425be6a80533c219f097e023209776b3330f24/pl5-cumulative/research_backend/pailie5/affine_recurrence_filters_v3739.py)
+- [pl5-cumulative/research_backend/pailie5/constraint_portfolio_v3731.py](https://github.com/meilin2026dh/pl5/blob/53425be6a80533c219f097e023209776b3330f24/pl5-cumulative/research_backend/pailie5/constraint_portfolio_v3731.py)
+- [pl5-cumulative/research_backend/pailie5/digit_structure_v3737.py](https://github.com/meilin2026dh/pl5/blob/53425be6a80533c219f097e023209776b3330f24/pl5-cumulative/research_backend/pailie5/digit_structure_v3737.py)
+- [pl5-cumulative/research_backend/pailie5/dsc_portfolio_audit_v3738.py](https://github.com/meilin2026dh/pl5/blob/53425be6a80533c219f097e023209776b3330f24/pl5-cumulative/research_backend/pailie5/dsc_portfolio_audit_v3738.py)
+- [pl5-cumulative/research_backend/pailie5/filter_equivalent_pruning_v3735.py](https://github.com/meilin2026dh/pl5/blob/53425be6a80533c219f097e023209776b3330f24/pl5-cumulative/research_backend/pailie5/filter_equivalent_pruning_v3735.py)
+- [pl5-cumulative/research_backend/pailie5/filter_interactions_v3734.py](https://github.com/meilin2026dh/pl5/blob/53425be6a80533c219f097e023209776b3330f24/pl5-cumulative/research_backend/pailie5/filter_interactions_v3734.py)
+- [pl5-cumulative/research_backend/pailie5/filter_irredundant_pruning_v3736.py](https://github.com/meilin2026dh/pl5/blob/53425be6a80533c219f097e023209776b3330f24/pl5-cumulative/research_backend/pailie5/filter_irredundant_pruning_v3736.py)
+- [pl5-cumulative/research_backend/pailie5/filter_search_oracle_v3732.py](https://github.com/meilin2026dh/pl5/blob/53425be6a80533c219f097e023209776b3330f24/pl5-cumulative/research_backend/pailie5/filter_search_oracle_v3732.py)
+- [pl5-cumulative/research_backend/pailie5/filter_search_suite_v3733.py](https://github.com/meilin2026dh/pl5/blob/53425be6a80533c219f097e023209776b3330f24/pl5-cumulative/research_backend/pailie5/filter_search_suite_v3733.py)
+- [pl5-cumulative/research_backend/pailie5/legacy_filter_matrix_v3740.py](https://github.com/meilin2026dh/pl5/blob/53425be6a80533c219f097e023209776b3330f24/pl5-cumulative/research_backend/pailie5/legacy_filter_matrix_v3740.py)
+- [pl5-cumulative/research_backend/pailie5/legacy_method_census_v3740.py](https://github.com/meilin2026dh/pl5/blob/53425be6a80533c219f097e023209776b3330f24/pl5-cumulative/research_backend/pailie5/legacy_method_census_v3740.py)
+- [pl5-cumulative/research_backend/pailie5/prequential_portfolio_audit_v3730.py](https://github.com/meilin2026dh/pl5/blob/53425be6a80533c219f097e023209776b3330f24/pl5-cumulative/research_backend/pailie5/prequential_portfolio_audit_v3730.py)
+- [pl5-cumulative/research_backend/tests/test_affine_recurrence_filters_v3739.py](https://github.com/meilin2026dh/pl5/blob/53425be6a80533c219f097e023209776b3330f24/pl5-cumulative/research_backend/tests/test_affine_recurrence_filters_v3739.py)
+- [pl5-cumulative/research_backend/tests/test_constraint_portfolio_v3731.py](https://github.com/meilin2026dh/pl5/blob/53425be6a80533c219f097e023209776b3330f24/pl5-cumulative/research_backend/tests/test_constraint_portfolio_v3731.py)
+- [pl5-cumulative/research_backend/tests/test_digit_structure_v3737.py](https://github.com/meilin2026dh/pl5/blob/53425be6a80533c219f097e023209776b3330f24/pl5-cumulative/research_backend/tests/test_digit_structure_v3737.py)
+- [pl5-cumulative/research_backend/tests/test_dsc_portfolio_audit_v3738.py](https://github.com/meilin2026dh/pl5/blob/53425be6a80533c219f097e023209776b3330f24/pl5-cumulative/research_backend/tests/test_dsc_portfolio_audit_v3738.py)
+- [pl5-cumulative/research_backend/tests/test_filter_equivalent_pruning_v3735.py](https://github.com/meilin2026dh/pl5/blob/53425be6a80533c219f097e023209776b3330f24/pl5-cumulative/research_backend/tests/test_filter_equivalent_pruning_v3735.py)
+- [pl5-cumulative/research_backend/tests/test_filter_interactions_v3734.py](https://github.com/meilin2026dh/pl5/blob/53425be6a80533c219f097e023209776b3330f24/pl5-cumulative/research_backend/tests/test_filter_interactions_v3734.py)
+- [pl5-cumulative/research_backend/tests/test_filter_irredundant_pruning_v3736.py](https://github.com/meilin2026dh/pl5/blob/53425be6a80533c219f097e023209776b3330f24/pl5-cumulative/research_backend/tests/test_filter_irredundant_pruning_v3736.py)
+- [pl5-cumulative/research_backend/tests/test_filter_search_oracle_v3732.py](https://github.com/meilin2026dh/pl5/blob/53425be6a80533c219f097e023209776b3330f24/pl5-cumulative/research_backend/tests/test_filter_search_oracle_v3732.py)
+- [pl5-cumulative/research_backend/tests/test_filter_search_suite_v3733.py](https://github.com/meilin2026dh/pl5/blob/53425be6a80533c219f097e023209776b3330f24/pl5-cumulative/research_backend/tests/test_filter_search_suite_v3733.py)
+- [pl5-cumulative/research_backend/tests/test_legacy_filter_matrix_v3740.py](https://github.com/meilin2026dh/pl5/blob/53425be6a80533c219f097e023209776b3330f24/pl5-cumulative/research_backend/tests/test_legacy_filter_matrix_v3740.py)
+- [pl5-cumulative/research_backend/tests/test_prequential_portfolio_audit_v3730.py](https://github.com/meilin2026dh/pl5/blob/53425be6a80533c219f097e023209776b3330f24/pl5-cumulative/research_backend/tests/test_prequential_portfolio_audit_v3730.py)
+
+## PR #34
+
+冻结提交：`b6f9769f821fef1a403006087af915f03a064121`；源码文件 67，变更文件 127。以下只确认清单存在，不逐项宣称验收或默认路径适用。
+
+- [docs/research/experiments/adaptive_cache_v3769.py](https://github.com/meilin2026dh/pl5/blob/b6f9769f821fef1a403006087af915f03a064121/docs/research/experiments/adaptive_cache_v3769.py)
+- [docs/research/experiments/bitmap_output_cost_v3767.py](https://github.com/meilin2026dh/pl5/blob/b6f9769f821fef1a403006087af915f03a064121/docs/research/experiments/bitmap_output_cost_v3767.py)
+- [docs/research/experiments/bitmap_performance_v3766.py](https://github.com/meilin2026dh/pl5/blob/b6f9769f821fef1a403006087af915f03a064121/docs/research/experiments/bitmap_performance_v3766.py)
+- [docs/research/experiments/boolean_rank_v3801.py](https://github.com/meilin2026dh/pl5/blob/b6f9769f821fef1a403006087af915f03a064121/docs/research/experiments/boolean_rank_v3801.py)
+- [docs/research/experiments/byte_prefix_cache_v3770.py](https://github.com/meilin2026dh/pl5/blob/b6f9769f821fef1a403006087af915f03a064121/docs/research/experiments/byte_prefix_cache_v3770.py)
+- [docs/research/experiments/cached_shapley_v3781.py](https://github.com/meilin2026dh/pl5/blob/b6f9769f821fef1a403006087af915f03a064121/docs/research/experiments/cached_shapley_v3781.py)
+- [docs/research/experiments/closed_quotient_count_v3816.py](https://github.com/meilin2026dh/pl5/blob/b6f9769f821fef1a403006087af915f03a064121/docs/research/experiments/closed_quotient_count_v3816.py)
+- [docs/research/experiments/conditional_graph_v3805.py](https://github.com/meilin2026dh/pl5/blob/b6f9769f821fef1a403006087af915f03a064121/docs/research/experiments/conditional_graph_v3805.py)
+- [docs/research/experiments/conflict_pruning_v3772.py](https://github.com/meilin2026dh/pl5/blob/b6f9769f821fef1a403006087af915f03a064121/docs/research/experiments/conflict_pruning_v3772.py)
+- [docs/research/experiments/count_cost_v3817.py](https://github.com/meilin2026dh/pl5/blob/b6f9769f821fef1a403006087af915f03a064121/docs/research/experiments/count_cost_v3817.py)
+- [docs/research/experiments/curvature_rank_v3811.py](https://github.com/meilin2026dh/pl5/blob/b6f9769f821fef1a403006087af915f03a064121/docs/research/experiments/curvature_rank_v3811.py)
+- [docs/research/experiments/entropy_search_v3774.py](https://github.com/meilin2026dh/pl5/blob/b6f9769f821fef1a403006087af915f03a064121/docs/research/experiments/entropy_search_v3774.py)
+- [docs/research/experiments/graph_refinement_v3804.py](https://github.com/meilin2026dh/pl5/blob/b6f9769f821fef1a403006087af915f03a064121/docs/research/experiments/graph_refinement_v3804.py)
+- [docs/research/experiments/linear_quotient_v3802.py](https://github.com/meilin2026dh/pl5/blob/b6f9769f821fef1a403006087af915f03a064121/docs/research/experiments/linear_quotient_v3802.py)
+- [docs/research/experiments/local_return_refinement_v3807.py](https://github.com/meilin2026dh/pl5/blob/b6f9769f821fef1a403006087af915f03a064121/docs/research/experiments/local_return_refinement_v3807.py)
+- [docs/research/experiments/minimal_conflict_v3771.py](https://github.com/meilin2026dh/pl5/blob/b6f9769f821fef1a403006087af915f03a064121/docs/research/experiments/minimal_conflict_v3771.py)
+- [docs/research/experiments/moment_quotient_count_v3815.py](https://github.com/meilin2026dh/pl5/blob/b6f9769f821fef1a403006087af915f03a064121/docs/research/experiments/moment_quotient_count_v3815.py)
+- [docs/research/experiments/nonuniform_quotient_count_v3814.py](https://github.com/meilin2026dh/pl5/blob/b6f9769f821fef1a403006087af915f03a064121/docs/research/experiments/nonuniform_quotient_count_v3814.py)
+- [docs/research/experiments/order_information_boundary_v3849.mjs](https://github.com/meilin2026dh/pl5/blob/b6f9769f821fef1a403006087af915f03a064121/docs/research/experiments/order_information_boundary_v3849.mjs)
+- [docs/research/experiments/partial_cache_v3768.py](https://github.com/meilin2026dh/pl5/blob/b6f9769f821fef1a403006087af915f03a064121/docs/research/experiments/partial_cache_v3768.py)
+- [docs/research/experiments/partition_equivalence_v3803.py](https://github.com/meilin2026dh/pl5/blob/b6f9769f821fef1a403006087af915f03a064121/docs/research/experiments/partition_equivalence_v3803.py)
+- [docs/research/experiments/partition_moments_v3808.py](https://github.com/meilin2026dh/pl5/blob/b6f9769f821fef1a403006087af915f03a064121/docs/research/experiments/partition_moments_v3808.py)
+- [docs/research/experiments/projection_cost_v3776.py](https://github.com/meilin2026dh/pl5/blob/b6f9769f821fef1a403006087af915f03a064121/docs/research/experiments/projection_cost_v3776.py)
+- [docs/research/experiments/projection_tree_v3779.py](https://github.com/meilin2026dh/pl5/blob/b6f9769f821fef1a403006087af915f03a064121/docs/research/experiments/projection_tree_v3779.py)
+- [docs/research/experiments/projection_work_v3778.py](https://github.com/meilin2026dh/pl5/blob/b6f9769f821fef1a403006087af915f03a064121/docs/research/experiments/projection_work_v3778.py)
+- [docs/research/experiments/quotient_adaptive_order_v3825.mjs](https://github.com/meilin2026dh/pl5/blob/b6f9769f821fef1a403006087af915f03a064121/docs/research/experiments/quotient_adaptive_order_v3825.mjs)
+- [docs/research/experiments/quotient_cache_break_even_v3843.mjs](https://github.com/meilin2026dh/pl5/blob/b6f9769f821fef1a403006087af915f03a064121/docs/research/experiments/quotient_cache_break_even_v3843.mjs)
+- [docs/research/experiments/quotient_cache_dispatch_v3846.mjs](https://github.com/meilin2026dh/pl5/blob/b6f9769f821fef1a403006087af915f03a064121/docs/research/experiments/quotient_cache_dispatch_v3846.mjs)
+- [docs/research/experiments/quotient_cache_incidence_v3845.mjs](https://github.com/meilin2026dh/pl5/blob/b6f9769f821fef1a403006087af915f03a064121/docs/research/experiments/quotient_cache_incidence_v3845.mjs)
+- [docs/research/experiments/quotient_cache_policy_cost_v3848.py](https://github.com/meilin2026dh/pl5/blob/b6f9769f821fef1a403006087af915f03a064121/docs/research/experiments/quotient_cache_policy_cost_v3848.py)
+- [docs/research/experiments/quotient_cache_reuse_v3847.mjs](https://github.com/meilin2026dh/pl5/blob/b6f9769f821fef1a403006087af915f03a064121/docs/research/experiments/quotient_cache_reuse_v3847.mjs)
+- [docs/research/experiments/quotient_cache_selective_v3844.mjs](https://github.com/meilin2026dh/pl5/blob/b6f9769f821fef1a403006087af915f03a064121/docs/research/experiments/quotient_cache_selective_v3844.mjs)
+- [docs/research/experiments/quotient_cost_lower_bound_benchmark_v3835.mjs](https://github.com/meilin2026dh/pl5/blob/b6f9769f821fef1a403006087af915f03a064121/docs/research/experiments/quotient_cost_lower_bound_benchmark_v3835.mjs)
+- [docs/research/experiments/quotient_cost_lower_bound_v3834.mjs](https://github.com/meilin2026dh/pl5/blob/b6f9769f821fef1a403006087af915f03a064121/docs/research/experiments/quotient_cost_lower_bound_v3834.mjs)
+- [docs/research/experiments/quotient_cost_structural_gate_benchmark_v3837.mjs](https://github.com/meilin2026dh/pl5/blob/b6f9769f821fef1a403006087af915f03a064121/docs/research/experiments/quotient_cost_structural_gate_benchmark_v3837.mjs)
+- [docs/research/experiments/quotient_cost_structural_gate_v3836.mjs](https://github.com/meilin2026dh/pl5/blob/b6f9769f821fef1a403006087af915f03a064121/docs/research/experiments/quotient_cost_structural_gate_v3836.mjs)
+- [docs/research/experiments/quotient_disjoint_top3_audit_v3840.mjs](https://github.com/meilin2026dh/pl5/blob/b6f9769f821fef1a403006087af915f03a064121/docs/research/experiments/quotient_disjoint_top3_audit_v3840.mjs)
+- [docs/research/experiments/quotient_graph_count_v3812.py](https://github.com/meilin2026dh/pl5/blob/b6f9769f821fef1a403006087af915f03a064121/docs/research/experiments/quotient_graph_count_v3812.py)
+- [docs/research/experiments/quotient_graph_v3812.py](https://github.com/meilin2026dh/pl5/blob/b6f9769f821fef1a403006087af915f03a064121/docs/research/experiments/quotient_graph_v3812.py)
+- [docs/research/experiments/quotient_grouped_benchmark_v3824.js](https://github.com/meilin2026dh/pl5/blob/b6f9769f821fef1a403006087af915f03a064121/docs/research/experiments/quotient_grouped_benchmark_v3824.js)
+- [docs/research/experiments/quotient_grouped_order_v3823.js](https://github.com/meilin2026dh/pl5/blob/b6f9769f821fef1a403006087af915f03a064121/docs/research/experiments/quotient_grouped_order_v3823.js)
+- [docs/research/experiments/quotient_implication_v3818.py](https://github.com/meilin2026dh/pl5/blob/b6f9769f821fef1a403006087af915f03a064121/docs/research/experiments/quotient_implication_v3818.py)
+- [docs/research/experiments/quotient_minimal_portfolio_v3820.js](https://github.com/meilin2026dh/pl5/blob/b6f9769f821fef1a403006087af915f03a064121/docs/research/experiments/quotient_minimal_portfolio_v3820.js)
+- [docs/research/experiments/quotient_order_cost_v3822.js](https://github.com/meilin2026dh/pl5/blob/b6f9769f821fef1a403006087af915f03a064121/docs/research/experiments/quotient_order_cost_v3822.js)
+- [docs/research/experiments/quotient_order_statistic_theorem_v3841.mjs](https://github.com/meilin2026dh/pl5/blob/b6f9769f821fef1a403006087af915f03a064121/docs/research/experiments/quotient_order_statistic_theorem_v3841.mjs)
+- [docs/research/experiments/quotient_pair_symmetry_v3838.mjs](https://github.com/meilin2026dh/pl5/blob/b6f9769f821fef1a403006087af915f03a064121/docs/research/experiments/quotient_pair_symmetry_v3838.mjs)
+- [docs/research/experiments/quotient_portfolio_v3819.py](https://github.com/meilin2026dh/pl5/blob/b6f9769f821fef1a403006087af915f03a064121/docs/research/experiments/quotient_portfolio_v3819.py)
+- [docs/research/experiments/quotient_shared_cost_v3821.js](https://github.com/meilin2026dh/pl5/blob/b6f9769f821fef1a403006087af915f03a064121/docs/research/experiments/quotient_shared_cost_v3821.js)
+- [docs/research/experiments/quotient_subset_benchmark_v3827.js](https://github.com/meilin2026dh/pl5/blob/b6f9769f821fef1a403006087af915f03a064121/docs/research/experiments/quotient_subset_benchmark_v3827.js)
+- [docs/research/experiments/quotient_subset_dominance_v3826.js](https://github.com/meilin2026dh/pl5/blob/b6f9769f821fef1a403006087af915f03a064121/docs/research/experiments/quotient_subset_dominance_v3826.js)
+- [docs/research/experiments/quotient_subset_fallback_benchmark_v3832.mjs](https://github.com/meilin2026dh/pl5/blob/b6f9769f821fef1a403006087af915f03a064121/docs/research/experiments/quotient_subset_fallback_benchmark_v3832.mjs)
+- [docs/research/experiments/quotient_subset_index_benchmark_v3829.mjs](https://github.com/meilin2026dh/pl5/blob/b6f9769f821fef1a403006087af915f03a064121/docs/research/experiments/quotient_subset_index_benchmark_v3829.mjs)
+- [docs/research/experiments/quotient_subset_index_v3828.js](https://github.com/meilin2026dh/pl5/blob/b6f9769f821fef1a403006087af915f03a064121/docs/research/experiments/quotient_subset_index_v3828.js)
+- [docs/research/experiments/quotient_subset_integrated_v3833.mjs](https://github.com/meilin2026dh/pl5/blob/b6f9769f821fef1a403006087af915f03a064121/docs/research/experiments/quotient_subset_integrated_v3833.mjs)
+- [docs/research/experiments/quotient_subset_mask_v3830.mjs](https://github.com/meilin2026dh/pl5/blob/b6f9769f821fef1a403006087af915f03a064121/docs/research/experiments/quotient_subset_mask_v3830.mjs)
+- [docs/research/experiments/quotient_subset_sorted_fallback_v3831.mjs](https://github.com/meilin2026dh/pl5/blob/b6f9769f821fef1a403006087af915f03a064121/docs/research/experiments/quotient_subset_sorted_fallback_v3831.mjs)
+- [docs/research/experiments/quotient_top3_cost_audit_v3842.mjs](https://github.com/meilin2026dh/pl5/blob/b6f9769f821fef1a403006087af915f03a064121/docs/research/experiments/quotient_top3_cost_audit_v3842.mjs)
+- [docs/research/experiments/quotient_triangle_residual_cache_v3839.mjs](https://github.com/meilin2026dh/pl5/blob/b6f9769f821fef1a403006087af915f03a064121/docs/research/experiments/quotient_triangle_residual_cache_v3839.mjs)
+- [docs/research/experiments/reciprocal_redundancy_v3806.py](https://github.com/meilin2026dh/pl5/blob/b6f9769f821fef1a403006087af915f03a064121/docs/research/experiments/reciprocal_redundancy_v3806.py)
+- [docs/research/experiments/robust_projection_v3777.py](https://github.com/meilin2026dh/pl5/blob/b6f9769f821fef1a403006087af915f03a064121/docs/research/experiments/robust_projection_v3777.py)
+- [docs/research/experiments/shared_entropy_v3780.py](https://github.com/meilin2026dh/pl5/blob/b6f9769f821fef1a403006087af915f03a064121/docs/research/experiments/shared_entropy_v3780.py)
+- [docs/research/experiments/static_entropy_v3773.py](https://github.com/meilin2026dh/pl5/blob/b6f9769f821fef1a403006087af915f03a064121/docs/research/experiments/static_entropy_v3773.py)
+- [docs/research/experiments/static_exclusion_v3782.py](https://github.com/meilin2026dh/pl5/blob/b6f9769f821fef1a403006087af915f03a064121/docs/research/experiments/static_exclusion_v3782.py)
+- [docs/research/experiments/static_pareto_v3775.py](https://github.com/meilin2026dh/pl5/blob/b6f9769f821fef1a403006087af915f03a064121/docs/research/experiments/static_pareto_v3775.py)
+- [docs/research/experiments/stratified_comparator_v3810.py](https://github.com/meilin2026dh/pl5/blob/b6f9769f821fef1a403006087af915f03a064121/docs/research/experiments/stratified_comparator_v3810.py)
+- [docs/research/experiments/unified_static_audit_v3809.py](https://github.com/meilin2026dh/pl5/blob/b6f9769f821fef1a403006087af915f03a064121/docs/research/experiments/unified_static_audit_v3809.py)
+- [docs/research/experiments/uniform_quotient_count_v3813.py](https://github.com/meilin2026dh/pl5/blob/b6f9769f821fef1a403006087af915f03a064121/docs/research/experiments/uniform_quotient_count_v3813.py)
+
+## 本轮补齐的可复用模块
+
+- V3.8.41 有界排除精确代价缓存：[源码](algorithms/bounded_exclusion_cache_v3841.mjs)、[独立测试](algorithms/tests/test_bounded_exclusion_cache_v3841.mjs)、[原验证程序](experiments/quotient_order_statistic_theorem_v3841.mjs)。原实验跨平台证据：[专项CI](https://github.com/meilin2026dh/pl5/actions/runs/46126909104)。本次模块重构独立 JavaScript 核心检查 14976 个残差查询、18 个紧致性案例、11 个边界检查通过；新增模块的 Node 执行及跨平台验收待本次 CI。接口限定固定可行集合、非负安全整数代价、最多 k 个不同排除ID、返回前 r 个最小代价见证；并列代价不保证全局唯一ID顺序。
+- 复现：`node docs/research/algorithms/tests/test_bounded_exclusion_cache_v3841.mjs`。
+- V3.8.48 选择性缓存完整代价负结果及 V3.8.42 缓存计时负结果保持原样，不因代码存在而标记为默认路径。
+
+## 成熟算法交付规范
+
+每项成熟方法需绑定：稳定接口源码、独立参考检查、边界与负对照、复现命令、提交SHA、实际双平台执行证据、适用范围和限制。没有对应证据的项列为待核验；不重复造算法，不改变既有过滤规则或历史数据，不自动合并。
