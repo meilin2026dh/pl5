@@ -186,10 +186,22 @@
 - 硬域为空的空冲突核、三规则两两兼容但整体冲突、12重复规则对照均保留。静态全域对照保留100个身份，压缩率99.9%，不作为历史回溯覆盖证据。离线指数级枚举，不主张实际运行效率或内存优势。既有低阶冲突识别不充分及V3.8.48全流程代价负结果保留。
 - 本轮仅归档执行证据，不修改源码、测试、CI配置、生产过滤规则或历史数据，不增加实验执行次数。PR #11/#13/#34保持草稿，Issue #12开放，main维持 c0e38040ec5f389d6444e64b90e7adc42adfca62。INTERNAL/AI_AUTHORED。
 
-### V3.7.35 / V3.7.31 精确等价组合剪枝可复用模块（待独立 Node / 双平台验收）
+### V3.7.35 / V3.7.31 精确等价组合剪枝可复用模块（限定契约跨平台验收通过）
 
 - [源码](algorithms/exact_equivalent_pruning_v3735.mjs)、[独立测试](algorithms/tests/test_exact_equivalent_pruning_v3735.mjs)。复用 PR #13 冻结提交 53425be6a80533c219f097e023209776b3330f24 中 V3.7.35 等价剪枝（blob 073feaf174a8c4e04cda5d42fe42c89c9bb7fa57）及 V3.7.31 Bellman 递推（blob c8b1ee23aecb015c3cfcc4eaa58bf37fe49bc27b）；不新增过滤规则。
 - 保留全集合交集不变，按最少规则、最少标量检查、最小规则位编码依次优化。排除签名直方图经子集 zeta 变换得到所有子集的候选数量；任意规则子集保留集包含全集合交集，故与全集合的数量相等即身份集合相等。最终以 BigInt 位图重新核验。返回全部极小等价核、全局必需规则、最佳顺序及结构代价，不将局部极小误作全局最少。
 - JavaScript 核心实际执行：`{"classification":"INTERNAL/AI_AUTHORED","cases":4096,"subsetChecks":32768,"permutationChecks":65536,"coreChecks":6075,"edges":15,"fullDomain":{"base":100000,"retained":100,"subsets":4096,"transitions":24576,"equivalentSubsets":3969,"minimalCores":36,"chosenGenome":65,"chosenWork":101000,"originalWork":102000}}`。独立逐身份、逐子集及逐排列参考；全域重复规则对照、同数量异集合、局部极小与全局最少不同、空硬域、空交集及非法输入检查。全域对照保留100个身份，压缩率99.9%，由12条规则简化为2条且位图相同；仅静态内部对照。
-- 复现：`node docs/research/algorithms/tests/test_exact_equivalent_pruning_v3735.mjs`。新增模块独立 Node 及双平台CI待核验。上轮归档提交 e998d537ce60d7b5f778bf81e3066798449edbf2 应用及专项CI已成功（46296462259、46296461948）。不增加既有CI时限或计时重复。
+- 复现：`node docs/research/algorithms/tests/test_exact_equivalent_pruning_v3735.mjs`。新增模块实际 Node 执行及双平台CI已核验，见下方。上轮归档提交 e998d537ce60d7b5f778bf81e3066798449edbf2 应用及专项CI已成功（46296462259、46296461948）。不增加既有CI时限或计时重复。
 - 限定输入：1..12条冻结静态保留规则、1..100000身份、可选硬域。空规则子集可为最优，空交集不修复；只做等价简化，不是新增压缩目标优化。指数级离线枚举、标量检查结构代价不等同于实际运行时间；无历史回溯覆盖或内存优势证据，不作为默认路径。INTERNAL/AI_AUTHORED，保留全部既有负结果。
+
+### V3.7.35 / V3.7.31 精确等价组合剪枝跨平台验收（2026-11-29 UTC）
+
+状态：**可复用研究模块验收通过（限定输入契约），未作为默认过滤路径验收。**
+
+- 测试提交：`a55724da9b69726a73cf47cfd98fc73ab1ce1bc3`；模块 blob `e8a9f58a620d7c58d6654e77f9a40a9e1e026d8e`，独立测试 blob `b157d040585bff9d71342c6df7ccb08dab2edff1`。
+- 复现：`node docs/research/algorithms/tests/test_exact_equivalent_pruning_v3735.mjs`。
+- [专项CI 46302453458](https://github.com/meilin2026dh/pl5/actions/runs/46302453458) 与 [应用CI 46302453488](https://github.com/meilin2026dh/pl5/actions/runs/46302453488) 均成功；专项两个平台第29步执行成功，日志确认合并测试环境 6caf069 包含冻结测试提交。
+- [Windows job 141470206689](https://github.com/meilin2026dh/pl5/actions/runs/46302453458/job/141470206689)，实际报告 2026-11-29T19:47:40.8627354Z；[Ubuntu job 141470206958](https://github.com/meilin2026dh/pl5/actions/runs/46302453458/job/141470206958)，实际报告 2026-11-29T19:47:31.1425543Z。
+- 两平台完整 JSON 输出一致：`{"classification":"INTERNAL/AI_AUTHORED","cases":4096,"subsetChecks":32768,"permutationChecks":65536,"coreChecks":6075,"edges":15,"fullDomain":{"base":100000,"retained":100,"subsets":4096,"transitions":24576,"equivalentSubsets":3969,"minimalCores":36,"chosenGenome":65,"chosenWork":101000,"originalWork":102000}}`。
+- 12条规则简化至2条且位图相同，静态对照保留100个身份，压缩率99.9%；标量检查代价102000→101000，不计离线搜索代价，不能推出端到端时间或内存优势。局部极小不等于全局最少、同数量异集合、空硬域及空交集负对照保留。仅限1..12条冻结布尔保留规则及1..100000身份，不主张历史回溯覆盖优势。
+- PR #11/#13/#34仍为草稿，Issue #12开放；main 核查为 `c0e38040ec5f389d6444e64b90e7adc42adfca62`，PR #11/#13冻结提交关联工作流成功数分别为 5/5、10/10。本轮仅归档执行证据，不修改模块、测试、CI配置、生产过滤规则或历史数据，不增加实验执行次数。INTERNAL/AI_AUTHORED；保留既有全部负结果。
