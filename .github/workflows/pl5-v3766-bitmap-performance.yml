@@ -8,6 +8,8 @@ on:
       - 'docs/research/experiments/adaptive_cache_v3769.py'
       - 'docs/research/experiments/byte_prefix_cache_v3770.py'
       - 'docs/research/experiments/minimal_conflict_v3771.py'
+      - 'docs/research/algorithms/minimal_conflicts_v3771.mjs'
+      - 'docs/research/algorithms/tests/test_minimal_conflicts_v3771.mjs'
       - 'docs/research/experiments/conflict_pruning_v3772.py'
       - 'docs/research/experiments/static_entropy_v3773.py'
       - 'docs/research/experiments/entropy_search_v3774.py'
@@ -519,3 +521,6 @@ jobs:
 
       - name: Reusable static filtering interaction audit
         run: node docs/research/algorithms/tests/test_static_interactions_v3782.mjs
+
+      - name: Reusable minimal filtering conflict core audit
+        run: node docs/research/algorithms/tests/test_minimal_conflicts_v3771.mjs
