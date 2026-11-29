@@ -67,6 +67,7 @@ on:
       - 'docs/research/experiments/quotient_cache_dispatch_v3846.mjs'
       - 'docs/research/experiments/quotient_cache_reuse_v3847.mjs'
       - 'docs/research/experiments/quotient_cache_policy_cost_v3848.py'
+      - 'docs/research/experiments/order_information_boundary_v3849.mjs'
       - 'docs/research/QUOTIENT_CACHE_OVERHEAD_ENVELOPE_V3844.md'
       - 'docs/research/experiments/quotient_graph_count_v3812.py'
       - '.github/workflows/pl5-v3766-bitmap-performance.yml'
@@ -499,3 +500,12 @@ jobs:
           print(json.dumps(policy, sort_keys=True), flush=True)
           assert len(policy['rows']) == 13 and len(policy['summaries']) == 3
           print('V3.8.48 policy cost audit: 39 model cases; all negative results retained', flush=True)
+
+          # V3.8.49: bounded symbolic order-information audit; no timing trials.
+          import subprocess
+          boundary = json.loads(subprocess.check_output(['node', 'docs/research/experiments/order_information_boundary_v3849.mjs'], text=True))
+          assert boundary['classification'] == 'INTERNAL/AI_AUTHORED'
+          assert boundary['totalOrderChecks'] == 714
+          assert [(x['m'], x['optimalCost'], x['otherCost'], x['orderChecks']) for x in boundary['results']] == [(3,9,10,18),(4,18,19,96),(5,35,36,600)]
+          print(json.dumps(boundary, sort_keys=True), flush=True)
+          print('V3.8.49 order information boundary: 714 exact checks', flush=True)
