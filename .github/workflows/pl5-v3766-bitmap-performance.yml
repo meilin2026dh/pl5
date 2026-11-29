@@ -63,6 +63,7 @@ on:
       - 'docs/research/experiments/quotient_top3_cost_audit_v3842.mjs'
       - 'docs/research/experiments/quotient_cache_break_even_v3843.mjs'
       - 'docs/research/experiments/quotient_cache_selective_v3844.mjs'
+      - 'docs/research/experiments/quotient_cache_incidence_v3845.mjs'
       - 'docs/research/QUOTIENT_CACHE_OVERHEAD_ENVELOPE_V3844.md'
       - 'docs/research/experiments/quotient_graph_count_v3812.py'
       - '.github/workflows/pl5-v3766-bitmap-performance.yml'
@@ -247,7 +248,7 @@ jobs:
           if report != expected:
               raise RuntimeError('V3.8.41 combination optimization ledger mismatch')
 
-      - name: V3.8.42-V3.8.44 combination optimization cache cost and overhead audits
+      - name: V3.8.42-V3.8.45 combination optimization cache cost and overhead audits
         shell: python
         run: |
           import json
@@ -373,3 +374,36 @@ jobs:
                   tests += 1
           assert tests == 1512
           print('V3.8.44 overhead envelope assertions: ' + str(tests), flush=True)
+
+          # V3.8.45: exact frequency equivalence; one deterministic invocation.
+          script = 'docs/research/experiments/quotient_cache_incidence_v3845.mjs'
+          print('Combination optimization audit: ' + script, flush=True)
+          report = json.loads(subprocess.check_output(['node', script], text=True))
+          print(json.dumps(report, sort_keys=True), flush=True)
+          assert report['classification'] == 'INTERNAL/AI_AUTHORED'
+          expected = {
+              'keys': 366, 'queries': 8190, 'groups': 209,
+              'edgeReads': 585, 'degreeUpdates': 1170,
+              'directPairVisits': 12870, 'groupVisits': 3785,
+              'degreeProbes': 7909, 'directUnionCalls': 8190,
+              'groupUnionCalls': 2481,
+          }
+          assert report['totals'] == expected
+          rows = report['rows']
+          assert [row['profile'] for row in rows] == profiles
+          assert all(sum(row[k] for row in rows) == v for k, v in expected.items())
+          for row in rows:
+              g = row['groups']
+              assert 1 <= g <= 45
+              assert row['edgeReads'] == 45 and row['degreeUpdates'] == 90
+              assert row['queries'] == row['directUnionCalls'] == 630
+              assert row['directPairVisits'] == 990
+              assert row['groupVisits'] == g*(g+1)//2
+              assert 1 <= row['keys'] <= row['groupUnionCalls'] <= row['directUnionCalls']
+          assert [row['profile'] for row in rows if row['groups'] == 45] == [
+              'endpoint', 'nested_unique', 'nested_reverse_cost']
+          for row in rows:
+              if row['groups'] == 45:
+                  assert row['groupUnionCalls'] == row['directUnionCalls']
+                  assert row['groupVisits'] > row['directPairVisits']
+          print('V3.8.45 frequency audit: 13 profiles, all 366 keys; negative controls retained', flush=True)
