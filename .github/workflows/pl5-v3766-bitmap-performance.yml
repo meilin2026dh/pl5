@@ -66,6 +66,7 @@ on:
       - 'docs/research/experiments/quotient_cache_incidence_v3845.mjs'
       - 'docs/research/experiments/quotient_cache_dispatch_v3846.mjs'
       - 'docs/research/experiments/quotient_cache_reuse_v3847.mjs'
+      - 'docs/research/experiments/quotient_cache_policy_cost_v3848.py'
       - 'docs/research/QUOTIENT_CACHE_OVERHEAD_ENVELOPE_V3844.md'
       - 'docs/research/experiments/quotient_graph_count_v3812.py'
       - '.github/workflows/pl5-v3766-bitmap-performance.yml'
@@ -376,6 +377,7 @@ jobs:
                   tests += 1
           assert tests == 1512
           print('V3.8.44 overhead envelope assertions: ' + str(tests), flush=True)
+          selective_report = report
 
           # V3.8.45: exact frequency equivalence; one deterministic invocation.
           script = 'docs/research/experiments/quotient_cache_incidence_v3845.mjs'
@@ -490,3 +492,10 @@ jobs:
               assert s['model'] == name and math.isclose(s['guardBreakEven'],counts[2]/13,rel_tol=1e-12)
           assert sum(not c['select'] and not c['veto'] for x in rr for c in x['costs']) == 5
           print('V3.8.47 metadata reuse audit: 39 model cases, 7 early vetoes, 5 remaining fallback cases; guard overhead retained', flush=True)
+
+          # V3.8.48: compose the already executed reports; no extra solver invocation.
+          import runpy
+          policy = runpy.run_path('docs/research/experiments/quotient_cache_policy_cost_v3848.py')['audit'](selective_report, reuse)
+          print(json.dumps(policy, sort_keys=True), flush=True)
+          assert len(policy['rows']) == 13 and len(policy['summaries']) == 3
+          print('V3.8.48 policy cost audit: 39 model cases; all negative results retained', flush=True)
