@@ -1,5 +1,6 @@
 /** V4.1 static legacy registry bridge; INTERNAL/AI_AUTHORED. */
 import fs from 'node:fs';
+import {auditHankelRankTwo,frozenHankelRank} from './hankel_rank_v4022.mjs';
 import {uniqueCyclicMatching,auditUniqueCyclicMatching,frozenCyclicMatching} from './cyclic_matching_v4021.mjs';
 import {modularQuadratic,auditModularQuadratic,frozenModularQuadratic} from './modular_quadratic_v4020.mjs';
 import {boundedReplacement,testBoundedReplacement,frozenBoundedLocal} from './bounded_replacement_v4019.mjs';
@@ -104,3 +105,9 @@ const local008=auditUniqueCyclicMatching([...base006,target006,target007],compil
 if(JSON.stringify(local008)!==JSON.stringify(frozenCyclicMatching))throw Error('candidate 008 local evidence drift');
 const combined008=auditUniqueCyclicMatching([...baseline.map(x=>({...x,id:'reference:'+x.id})),...legacy.map(x=>({...x,id:'legacy:'+x.id})),...candidateRules,candidate004,candidate005,target006,target007],compilePredicate,createRegistry,boundedReplacement);
 console.log(JSON.stringify({classification:'INTERNAL/AI_AUTHORED',local008,combined008}));
+
+const target008={id:'V410_008',mask:compilePredicate(uniqueCyclicMatching)};
+const local009=auditHankelRankTwo([...base006,target006,target007,target008],compilePredicate,createRegistry,boundedReplacement);
+if(JSON.stringify(local009)!==JSON.stringify(frozenHankelRank))throw Error('candidate 009 local evidence drift');
+const combined009=auditHankelRankTwo([...baseline.map(x=>({...x,id:'reference:'+x.id})),...legacy.map(x=>({...x,id:'legacy:'+x.id})),...candidateRules,candidate004,candidate005,target006,target007,target008],compilePredicate,createRegistry,boundedReplacement);
+console.log(JSON.stringify({classification:'INTERNAL/AI_AUTHORED',local009,combined009}));
