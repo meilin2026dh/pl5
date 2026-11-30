@@ -1,5 +1,6 @@
 /** V4.1 static legacy registry bridge; INTERNAL/AI_AUTHORED. */
 import fs from 'node:fs';
+import {auditQuadrilateral,frozenQuadrilateral} from './quadrilateral_interior_v4018.mjs';
 import {affinePlane,auditAffinePlane,frozenAffinePlane} from './affine_plane_v4017.mjs';
 import {nonseparableOrder,auditNonseparable,frozenNonseparable} from './nonseparable_order_v4016.mjs';
 import {auditJoint,toyAudit,frozenLocal} from './joint_expressivity_v4015.mjs';
@@ -74,3 +75,9 @@ const local005=auditAffinePlane([...baseline,...candidateRules,candidate004],com
 if(JSON.stringify(local005)!==JSON.stringify(frozenAffinePlane))throw Error('candidate 005 local evidence drift');
 const combined005=auditAffinePlane([...baseline.map(x=>({...x,id:'reference:'+x.id})),...legacy.map(x=>({...x,id:'legacy:'+x.id})),...candidateRules,candidate004],compilePredicate,createRegistry);
 console.log(JSON.stringify({classification:'INTERNAL/AI_AUTHORED',local005,combined005}));
+
+const candidate005={id:'V410_005',mask:compilePredicate(affinePlane)};
+const local006=auditQuadrilateral([...baseline,...candidateRules,candidate004,candidate005],compilePredicate,createRegistry);
+if(JSON.stringify(local006)!==JSON.stringify(frozenQuadrilateral))throw Error('candidate 006 local evidence drift');
+const combined006=auditQuadrilateral([...baseline.map(x=>({...x,id:'reference:'+x.id})),...legacy.map(x=>({...x,id:'legacy:'+x.id})),...candidateRules,candidate004,candidate005],compilePredicate,createRegistry);
+console.log(JSON.stringify({classification:'INTERNAL/AI_AUTHORED',local006,combined006}));
