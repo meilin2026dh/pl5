@@ -1,0 +1,48 @@
+/** V4.1 static legacy registry bridge; INTERNAL/AI_AUTHORED. */
+import fs from 'node:fs';
+import crypto from 'node:crypto';
+import {spawnSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
+import {createRegistry,crossingPartition,additiveCollision,compilePredicate} from './static_rule_registry_v4012.mjs';
+function reconcile(reference,legacy,createRegistry,domain){
+ const check=(ok,msg)=>{if(!ok)throw Error(msg)};
+ const registry=createRegistry(domain),rows=[],legacyRows=[],aliases=[],complements=[],crossConflicts=[];
+ for(const [group,items] of [["reference",reference],["legacy",legacy]]){
+  for(const item of items){
+   const id=group+":"+item.id;
+   const row=registry.register(id,item.mask);rows.push({...row,group});
+   if(group==="legacy")legacyRows.push(row);
+  }
+ }
+ const distinct=[];
+ for(const row of rows){
+  for(const match of row.matches){
+   (match.relation==="equal"?aliases:complements).push([match.id,row.id]);
+  }
+  if(!row.matches.some(x=>x.relation==="equal"))distinct.push(row.id);
+ }
+ for(const l of legacyRows)for(const q of rows.filter(x=>x.group==="reference"))if(registry.pair(l.id,q.id).disjoint)crossConflicts.push([q.id,l.id]);
+ const referenceMatches=reference.map(({id})=>{const full="reference:"+id;return {id,aliases:aliases.filter(p=>p[0]===full&&p[1].startsWith("legacy:")).map(p=>p[1]),complements:complements.filter(p=>p[0]===full&&p[1].startsWith("legacy:")).map(p=>p[1])}});
+ check(rows.length===reference.length+legacy.length,"row census");
+ return {referenceCount:reference.length,legacyCount:legacy.length,uniqueExactMasks:distinct.length,constantMasks:rows.filter(x=>x.degenerate).map(x=>x.id),aliases,complements,crossConflicts,referenceMatches};
+}
+function toyTests(reconcile,createRegistry){
+ const r=[{id:"A",mask:Uint8Array.of(15)},{id:"B",mask:Uint8Array.of(240)}],l=[{id:"A",mask:Uint8Array.of(15)},{id:"C",mask:Uint8Array.of(0)},{id:"D",mask:Uint8Array.of(255)},{id:"E",mask:Uint8Array.of(3)}];
+ const x=reconcile(r,l,createRegistry,8);
+ if(x.uniqueExactMasks!==5||x.aliases.length!==1||x.complements.length!==3||x.crossConflicts.length!==4||x.constantMasks.length!==2||x.referenceMatches[0].aliases[0]!=="legacy:A"||x.referenceMatches[1].complements[0]!=="legacy:A")throw Error("toy");
+ let rejected=false;try{reconcile(r,[l[0],l[0]],createRegistry,8)}catch{rejected=true}if(!rejected)throw Error("duplicate id");
+ return 2;
+}
+const toyChecks=toyTests(reconcile,createRegistry);
+const source=fs.readFileSync(new URL('./static_replay.mjs',import.meta.url),'utf8').replace(/\r\n/g,'\n');
+const bytes=Buffer.from(source);
+if(crypto.createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex')!=='2cd85ab88478a73181034d1dea733ffc85110653')throw Error('reference source drift');
+const R=new Function(source.slice(source.indexOf('function frozenRules()'),source.indexOf('function plan(R)'))+';return frozenRules()')();
+const reference=R.names.map((id,i)=>({id,mask:R.packed[i]}));
+reference.push({id:'V410_001',mask:compilePredicate(crossingPartition)},{id:'V410_002',mask:compilePredicate(additiveCollision)});
+const p=spawnSync('python',[fileURLToPath(new URL('./export_legacy_static_v4013.py',import.meta.url))],{encoding:'utf8',maxBuffer:4*1024*1024});
+if(p.error||p.status!==0)throw Error('legacy static adapter failed: '+String(p.error??p.stderr).slice(0,1000));
+const rows=JSON.parse(p.stdout);
+if(!Array.isArray(rows)||rows.length!==58)throw Error('legacy census');
+const legacy=rows.map(x=>{if(typeof x.id!=='string'||!x.id||!/^[0-9a-f]{25000}$/.test(x.hex))throw Error('invalid mask transport');const mask=Buffer.from(x.hex,'hex');if(crypto.createHash('sha256').update(mask).digest('hex')!==x.sha256)throw Error('transport fingerprint');const toy=createRegistry(100000);if(toy.register('x',mask).K!==x.K)throw Error('transport count');return {id:x.id,mask}});
+console.log(JSON.stringify({classification:'INTERNAL/AI_AUTHORED',domain:100000,toyChecks,transportChecks:legacy.length,...reconcile(reference,legacy,createRegistry,100000)}));
