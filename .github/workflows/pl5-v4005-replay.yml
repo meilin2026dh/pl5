@@ -23,3 +23,5 @@ jobs:
         run: node docs/research/replays/v4004/test_static_replay_v4005.mjs
       - name: Independent implementation of frozen equal-size controls
         run: node docs/research/replays/v4004/test_independent_controls_v4006.mjs
+      - name: Independent static plan optimality certificate
+        run: node docs/research/replays/v4004/test_static_plan_certificate_v4007.mjs
