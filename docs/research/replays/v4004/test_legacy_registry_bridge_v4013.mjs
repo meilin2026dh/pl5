@@ -1,6 +1,7 @@
 /** V4.1 static legacy registry bridge; INTERNAL/AI_AUTHORED. */
 import fs from 'node:fs';
-import {auditModularQuadratic,frozenModularQuadratic} from './modular_quadratic_v4020.mjs';
+import {uniqueCyclicMatching,auditUniqueCyclicMatching,frozenCyclicMatching} from './cyclic_matching_v4021.mjs';
+import {modularQuadratic,auditModularQuadratic,frozenModularQuadratic} from './modular_quadratic_v4020.mjs';
 import {boundedReplacement,testBoundedReplacement,frozenBoundedLocal} from './bounded_replacement_v4019.mjs';
 import {quadrilateralInterior,auditQuadrilateral,frozenQuadrilateral} from './quadrilateral_interior_v4018.mjs';
 import {affinePlane,auditAffinePlane,frozenAffinePlane} from './affine_plane_v4017.mjs';
@@ -97,3 +98,9 @@ const local007=auditModularQuadratic([...base006,target006],compilePredicate,cre
 if(JSON.stringify(local007)!==JSON.stringify(frozenModularQuadratic))throw Error('candidate 007 local evidence drift');
 const combined007=auditModularQuadratic([...baseline.map(x=>({...x,id:'reference:'+x.id})),...legacy.map(x=>({...x,id:'legacy:'+x.id})),...candidateRules,candidate004,candidate005,target006],compilePredicate,createRegistry,boundedReplacement);
 console.log(JSON.stringify({classification:'INTERNAL/AI_AUTHORED',local007,combined007}));
+
+const target007={id:'V410_007',mask:compilePredicate(modularQuadratic)};
+const local008=auditUniqueCyclicMatching([...base006,target006,target007],compilePredicate,createRegistry,boundedReplacement);
+if(JSON.stringify(local008)!==JSON.stringify(frozenCyclicMatching))throw Error('candidate 008 local evidence drift');
+const combined008=auditUniqueCyclicMatching([...baseline.map(x=>({...x,id:'reference:'+x.id})),...legacy.map(x=>({...x,id:'legacy:'+x.id})),...candidateRules,candidate004,candidate005,target006,target007],compilePredicate,createRegistry,boundedReplacement);
+console.log(JSON.stringify({classification:'INTERNAL/AI_AUTHORED',local008,combined008}));
