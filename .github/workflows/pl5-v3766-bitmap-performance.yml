@@ -85,6 +85,8 @@ on:
       - 'docs/research/algorithms/tests/test_static_contribution_certificate_v4001.mjs'
       - 'docs/research/algorithms/static_distinction_tail_v4002.mjs'
       - 'docs/research/algorithms/tests/test_static_distinction_tail_v4002.mjs'
+      - 'docs/research/algorithms/frozen_family_audit_v4003.mjs'
+      - 'docs/research/algorithms/tests/test_frozen_family_audit_v4003.mjs'
       - '.github/workflows/pl5-v3766-bitmap-performance.yml'
 permissions:
   contents: read
@@ -548,3 +550,6 @@ jobs:
 
       - name: V4 bounded static distinction tail certificate
         run: node docs/research/algorithms/tests/test_static_distinction_tail_v4002.mjs
+
+      - name: V4 frozen filtering evidence family audit
+        run: node docs/research/algorithms/tests/test_frozen_family_audit_v4003.mjs

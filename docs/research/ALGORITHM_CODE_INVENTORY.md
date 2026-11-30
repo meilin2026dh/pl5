@@ -258,3 +258,8 @@
 - 782组配置、23954个独立枚举子集、1815项尾部检查与1815项离散校准检查（两类计数分别记录）、279组退化分布、9项非法输入均通过。保留同均值异分布等负对照。
 - 仅限1..32个抽象身份的固定规模静态集合模型；不主张100000域可扩展性、历史回溯覆盖、实际运行效率或未冻结检验族的统计有效性。后续多重试验控制与冻结检验族仍需单独接口验收。INTERNAL/AI_AUTHORED。
 - PR #11/#13/#34仍为草稿，Issue #12开放；PR #11所见main基准为 c0e38040ec5f389d6444e64b90e7adc42adfca62。本轮只归档已完成执行证据，不修改算法、测试、CI配置、生产过滤规则或历史数据，不增加实验执行次数。当前七个可复用模块已完成限定契约跨平台验收。
+
+### V4.0.03 冻结过滤规则检验族与多重试验控制（待跨平台验收）
+
+- [数学与接口协议](FROZEN_FILTER_EVIDENCE_FAMILY_V4003.md)、[源码](algorithms/frozen_family_audit_v4003.mjs)、[独立测试](algorithms/tests/test_frozen_family_audit_v4003.mjs)。复用 V4.0.02 精确尾部计数。完整冻结清单、绑定标识、未解决项阻断、BigInt 精确 Holm 与 Bonferroni 校正；不新增过滤规则。
+- JavaScript 核心实际执行：{"classification":"INTERNAL/AI_AUTHORED","familyChecks":70,"tailChecks":210,"adjustedChecks":210,"partialNullChecks":70,"holmAny":28,"bonfAny":28,"partialNullAny":28,"invalid":17,"boundedFamily":64,"stepDown":{"holm":2,"bonferroni":1},"unresolvedBlocked":true}。复现：`node docs/research/algorithms/tests/test_frozen_family_audit_v4003.mjs`。独立 Node 和双平台 CI 待验收。固定静态比较模型、每项1..32身份、每族1..64项。外部标识不证明时间顺序或数据内容，须另行核验冻结及边际有效性。INTERNAL/AI_AUTHORED，不主张历史回溯覆盖、全域扩展性或运行效率优势。
