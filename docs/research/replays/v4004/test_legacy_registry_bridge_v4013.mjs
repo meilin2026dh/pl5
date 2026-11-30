@@ -1,5 +1,6 @@
 /** V4.1 static legacy registry bridge; INTERNAL/AI_AUTHORED. */
 import fs from 'node:fs';
+import {auditNonseparable,frozenNonseparable} from './nonseparable_order_v4016.mjs';
 import {auditJoint,toyAudit,frozenLocal} from './joint_expressivity_v4015.mjs';
 import {winding} from './winding_rule_v4014.mjs';
 import {auditWinding,frozenReferenceEvidence} from './winding_rule_v4014.mjs';
@@ -61,3 +62,8 @@ const jointLocal=auditJoint(baseline,candidateRules,100000);
 if(JSON.stringify(jointLocal)!==JSON.stringify(frozenLocal)||toyJointChecks!==4096)throw Error('joint frozen evidence mismatch');
 const jointCombined=auditJoint([...baseline.map(x=>({...x,id:'reference:'+x.id})),...legacy.map(x=>({...x,id:'legacy:'+x.id}))],candidateRules,100000);
 console.log(JSON.stringify({classification:'INTERNAL/AI_AUTHORED',toyJointChecks,jointLocal,jointCombined}));
+
+const local004=auditNonseparable([...baseline,...candidateRules],compilePredicate,createRegistry);
+if(JSON.stringify(local004)!==JSON.stringify(frozenNonseparable))throw Error('candidate 004 local evidence drift');
+const combined004=auditNonseparable([...baseline.map(x=>({...x,id:'reference:'+x.id})),...legacy.map(x=>({...x,id:'legacy:'+x.id})),...candidateRules],compilePredicate,createRegistry);
+console.log(JSON.stringify({classification:'INTERNAL/AI_AUTHORED',local004,combined004}));
