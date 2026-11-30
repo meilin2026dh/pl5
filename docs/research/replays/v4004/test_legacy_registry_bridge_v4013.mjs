@@ -1,7 +1,7 @@
 /** V4.1 static legacy registry bridge; INTERNAL/AI_AUTHORED. */
 import fs from 'node:fs';
 import {boundedReplacement,testBoundedReplacement,frozenBoundedLocal} from './bounded_replacement_v4019.mjs';
-import {auditQuadrilateral,frozenQuadrilateral} from './quadrilateral_interior_v4018.mjs';
+import {quadrilateralInterior,auditQuadrilateral,frozenQuadrilateral} from './quadrilateral_interior_v4018.mjs';
 import {affinePlane,auditAffinePlane,frozenAffinePlane} from './affine_plane_v4017.mjs';
 import {nonseparableOrder,auditNonseparable,frozenNonseparable} from './nonseparable_order_v4016.mjs';
 import {auditJoint,toyAudit,frozenLocal} from './joint_expressivity_v4015.mjs';
