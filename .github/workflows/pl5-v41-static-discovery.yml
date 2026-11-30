@@ -1,0 +1,24 @@
+name: PL5 V4.1 static rule discovery
+on:
+  pull_request:
+    paths:
+      - 'docs/research/replays/v4004/test_crossing_partition_v4010.mjs'
+      - 'docs/research/replays/v4004/static_replay.mjs'
+      - '.github/workflows/pl5-v41-static-discovery.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Crossing equality partition full-domain audit
+        run: node docs/research/replays/v4004/test_crossing_partition_v4010.mjs
