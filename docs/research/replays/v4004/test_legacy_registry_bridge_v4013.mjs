@@ -1,5 +1,7 @@
 /** V4.1 static legacy registry bridge; INTERNAL/AI_AUTHORED. */
 import fs from 'node:fs';
+import {auditJoint,toyAudit,frozenLocal} from './joint_expressivity_v4015.mjs';
+import {winding} from './winding_rule_v4014.mjs';
 import {auditWinding,frozenReferenceEvidence} from './winding_rule_v4014.mjs';
 import crypto from 'node:crypto';
 import {spawnSync} from 'node:child_process';
@@ -51,3 +53,11 @@ const windingReference=auditWinding(reference,compilePredicate,createRegistry);
 if(JSON.stringify(windingReference)!==JSON.stringify(frozenReferenceEvidence))throw Error('winding reference evidence drift');
 const windingCombined=auditWinding([...reference.map(x=>({...x,id:'reference:'+x.id})),...legacy.map(x=>({...x,id:'legacy:'+x.id}))],compilePredicate,createRegistry);
 console.log(JSON.stringify({referenceEvidence:windingReference,combinedEvidence:windingCombined}));
+
+const candidateRules=[...reference.slice(12),{id:'V410_003',mask:compilePredicate(winding)}];
+const baseline=reference.slice(0,12);
+const toyJointChecks=toyAudit(auditJoint);
+const jointLocal=auditJoint(baseline,candidateRules,100000);
+if(JSON.stringify(jointLocal)!==JSON.stringify(frozenLocal)||toyJointChecks!==4096)throw Error('joint frozen evidence mismatch');
+const jointCombined=auditJoint([...baseline.map(x=>({...x,id:'reference:'+x.id})),...legacy.map(x=>({...x,id:'legacy:'+x.id}))],candidateRules,100000);
+console.log(JSON.stringify({classification:'INTERNAL/AI_AUTHORED',toyJointChecks,jointLocal,jointCombined}));
