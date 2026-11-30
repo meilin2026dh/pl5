@@ -1,5 +1,6 @@
 /** V4.1 static legacy registry bridge; INTERNAL/AI_AUTHORED. */
 import fs from 'node:fs';
+import {auditWinding,frozenReferenceEvidence} from './winding_rule_v4014.mjs';
 import crypto from 'node:crypto';
 import {spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
@@ -46,3 +47,7 @@ const rows=JSON.parse(p.stdout);
 if(!Array.isArray(rows)||rows.length!==58)throw Error('legacy census');
 const legacy=rows.map(x=>{if(typeof x.id!=='string'||!x.id||!/^[0-9a-f]{25000}$/.test(x.hex))throw Error('invalid mask transport');const mask=Buffer.from(x.hex,'hex');if(crypto.createHash('sha256').update(mask).digest('hex')!==x.sha256)throw Error('transport fingerprint');const toy=createRegistry(100000);if(toy.register('x',mask).K!==x.K)throw Error('transport count');return {id:x.id,mask}});
 console.log(JSON.stringify({classification:'INTERNAL/AI_AUTHORED',domain:100000,toyChecks,transportChecks:legacy.length,...reconcile(reference,legacy,createRegistry,100000)}));
+const windingReference=auditWinding(reference,compilePredicate,createRegistry);
+if(JSON.stringify(windingReference)!==JSON.stringify(frozenReferenceEvidence))throw Error('winding reference evidence drift');
+const windingCombined=auditWinding([...reference.map(x=>({...x,id:'reference:'+x.id})),...legacy.map(x=>({...x,id:'legacy:'+x.id}))],compilePredicate,createRegistry);
+console.log(JSON.stringify({referenceEvidence:windingReference,combinedEvidence:windingCombined}));

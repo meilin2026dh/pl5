@@ -9,6 +9,7 @@ on:
       - 'docs/research/replays/v4004/test_static_rule_registry_v4012.mjs'
       - 'docs/research/replays/v4004/export_legacy_static_v4013.py'
       - 'docs/research/replays/v4004/test_legacy_registry_bridge_v4013.mjs'
+      - 'docs/research/replays/v4004/winding_rule_v4014.mjs'
       - 'pl5-cumulative/research_backend/pailie5/**'
       - '.github/workflows/pl5-v41-static-discovery.yml'
 permissions:
