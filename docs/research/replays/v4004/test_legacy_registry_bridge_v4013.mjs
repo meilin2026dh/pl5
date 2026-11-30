@@ -1,5 +1,6 @@
 /** V4.1 static legacy registry bridge; INTERNAL/AI_AUTHORED. */
 import fs from 'node:fs';
+import {auditModularQuadratic,frozenModularQuadratic} from './modular_quadratic_v4020.mjs';
 import {boundedReplacement,testBoundedReplacement,frozenBoundedLocal} from './bounded_replacement_v4019.mjs';
 import {quadrilateralInterior,auditQuadrilateral,frozenQuadrilateral} from './quadrilateral_interior_v4018.mjs';
 import {affinePlane,auditAffinePlane,frozenAffinePlane} from './affine_plane_v4017.mjs';
@@ -91,3 +92,8 @@ if(boundedCases!==4096||JSON.stringify(boundedLocal)!==JSON.stringify(frozenBoun
 const boundedCombined=boundedReplacement([...baseline.map(x=>({...x,id:'reference:'+x.id})),...legacy.map(x=>({...x,id:'legacy:'+x.id})),...candidateRules,candidate004,candidate005],target006,100000);
 if(boundedCombined.two.loss<combined006.minErrors)throw Error('unrestricted lower bound');
 console.log(JSON.stringify({classification:'INTERNAL/AI_AUTHORED',boundedCases,boundedLocal,boundedCombined,unrestrictedMinimum:combined006.minErrors}));
+
+const local007=auditModularQuadratic([...base006,target006],compilePredicate,createRegistry,boundedReplacement);
+if(JSON.stringify(local007)!==JSON.stringify(frozenModularQuadratic))throw Error('candidate 007 local evidence drift');
+const combined007=auditModularQuadratic([...baseline.map(x=>({...x,id:'reference:'+x.id})),...legacy.map(x=>({...x,id:'legacy:'+x.id})),...candidateRules,candidate004,candidate005,target006],compilePredicate,createRegistry,boundedReplacement);
+console.log(JSON.stringify({classification:'INTERNAL/AI_AUTHORED',local007,combined007}));
