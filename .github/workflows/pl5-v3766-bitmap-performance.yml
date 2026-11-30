@@ -80,6 +80,7 @@ on:
       - 'docs/research/experiments/order_information_boundary_v3849.mjs'
       - 'docs/research/QUOTIENT_CACHE_OVERHEAD_ENVELOPE_V3844.md'
       - 'docs/research/experiments/quotient_graph_count_v3812.py'
+      - 'docs/research/experiments/search_metric_ties_audit_v3733.mjs'
       - '.github/workflows/pl5-v3766-bitmap-performance.yml'
 permissions:
   contents: read
@@ -534,3 +535,6 @@ jobs:
 
       - name: Reusable weighted filtering order optimization
         run: node docs/research/algorithms/tests/test_weighted_filter_order_v3731.mjs
+
+      - name: Static combination search metric ties audit
+        run: node docs/research/experiments/search_metric_ties_audit_v3733.mjs
