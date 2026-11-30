@@ -246,3 +246,15 @@
 
 - [数学与证据协议](STATIC_DISTINCTION_EVIDENCE_V4002.md)、[源码](algorithms/static_distinction_tail_v4002.mjs)、[独立测试](algorithms/tests/test_static_distinction_tail_v4002.mjs)。复用 V3.8.8 冻结规模比较器，从矩扩展至精确整数分布与包含并列的上尾计数。限定1..32抽象身份、固定分区及规模；不替代 V3.8.10 分层条件模型。
 - JavaScript 核心实际执行：{"classification":"INTERNAL/AI_AUTHORED","cases":782,"subsets":23954,"tails":1815,"calibrations":1815,"degenerate":279,"edges":9,"large":{"total":601080390,"tail":165636900},"equalMeanDifferentTails":{"a":18,"b":8,"total":20}}。复现：`node docs/research/algorithms/tests/test_static_distinction_tail_v4002.mjs`。独立 Node 与跨平台CI待验收。INTERNAL/AI_AUTHORED；不主张历史回溯覆盖或全域尾部证据、运行效率优势；不修改默认路径。既有负结果保留。
+
+### V4.0.02 固定规模静态分辨量精确尾部证书跨平台验收（2026-11-30 UTC）
+
+状态：**可复用研究模块验收通过（限定输入契约），未作为默认过滤路径验收。**
+
+- 测试提交：`53ab5d336c5e6b2c78050066e647ef91ca2e80a2`；模块 blob `95054eebc3fd3078d443bdf030dd45dd7259dc12`，独立测试 blob `27687fff6b48b1c9e4b4b77ed47cce0b42995c33`。
+- 复现：`node docs/research/algorithms/tests/test_static_distinction_tail_v4002.mjs`。
+- [专项CI](https://github.com/meilin2026dh/pl5/actions/runs/46348291819)、[应用CI](https://github.com/meilin2026dh/pl5/actions/runs/46348291813) 均成功。直接核查两平台第33步实际 Node 命令与输出：[Ubuntu job 141615685654](https://github.com/meilin2026dh/pl5/actions/runs/46348291819/job/141615685654) 2026-11-30T03:42:36.3765350Z；[Windows job 141615685944](https://github.com/meilin2026dh/pl5/actions/runs/46348291819/job/141615685944) 2026-11-30T03:43:43.8093179Z。
+- 两平台完整实际报告一致：`{"classification":"INTERNAL/AI_AUTHORED","cases":782,"subsets":23954,"tails":1815,"calibrations":1815,"degenerate":279,"edges":9,"large":{"total":601080390,"tail":165636900},"equalMeanDifferentTails":{"a":18,"b":8,"total":20}}`。
+- 782组配置、23954个独立枚举子集、1815项尾部检查与1815项离散校准检查（两类计数分别记录）、279组退化分布、9项非法输入均通过。保留同均值异分布等负对照。
+- 仅限1..32个抽象身份的固定规模静态集合模型；不主张100000域可扩展性、历史回溯覆盖、实际运行效率或未冻结检验族的统计有效性。后续多重试验控制与冻结检验族仍需单独接口验收。INTERNAL/AI_AUTHORED。
+- PR #11/#13/#34仍为草稿，Issue #12开放；PR #11所见main基准为 c0e38040ec5f389d6444e64b90e7adc42adfca62。本轮只归档已完成执行证据，不修改算法、测试、CI配置、生产过滤规则或历史数据，不增加实验执行次数。当前七个可复用模块已完成限定契约跨平台验收。
