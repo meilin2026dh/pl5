@@ -1,5 +1,6 @@
 /** V4.1 static legacy registry bridge; INTERNAL/AI_AUTHORED. */
 import fs from 'node:fs';
+import {boundedReplacement,testBoundedReplacement,frozenBoundedLocal} from './bounded_replacement_v4019.mjs';
 import {auditQuadrilateral,frozenQuadrilateral} from './quadrilateral_interior_v4018.mjs';
 import {affinePlane,auditAffinePlane,frozenAffinePlane} from './affine_plane_v4017.mjs';
 import {nonseparableOrder,auditNonseparable,frozenNonseparable} from './nonseparable_order_v4016.mjs';
@@ -81,3 +82,12 @@ const local006=auditQuadrilateral([...baseline,...candidateRules,candidate004,ca
 if(JSON.stringify(local006)!==JSON.stringify(frozenQuadrilateral))throw Error('candidate 006 local evidence drift');
 const combined006=auditQuadrilateral([...baseline.map(x=>({...x,id:'reference:'+x.id})),...legacy.map(x=>({...x,id:'legacy:'+x.id})),...candidateRules,candidate004,candidate005],compilePredicate,createRegistry);
 console.log(JSON.stringify({classification:'INTERNAL/AI_AUTHORED',local006,combined006}));
+
+const target006={id:'V410_006',mask:compilePredicate(quadrilateralInterior)};
+const base006=[...baseline,...candidateRules,candidate004,candidate005];
+const boundedCases=testBoundedReplacement(boundedReplacement);
+const boundedLocal=boundedReplacement(base006,target006,100000);
+if(boundedCases!==4096||JSON.stringify(boundedLocal)!==JSON.stringify(frozenBoundedLocal))throw Error('bounded replacement local evidence drift');
+const boundedCombined=boundedReplacement([...baseline.map(x=>({...x,id:'reference:'+x.id})),...legacy.map(x=>({...x,id:'legacy:'+x.id})),...candidateRules,candidate004,candidate005],target006,100000);
+if(boundedCombined.two.loss<combined006.minErrors)throw Error('unrestricted lower bound');
+console.log(JSON.stringify({classification:'INTERNAL/AI_AUTHORED',boundedCases,boundedLocal,boundedCombined,unrestrictedMinimum:combined006.minErrors}));
