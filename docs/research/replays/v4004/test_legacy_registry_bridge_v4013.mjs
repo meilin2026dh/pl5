@@ -1,5 +1,6 @@
 /** V4.1 static legacy registry bridge; INTERNAL/AI_AUTHORED. */
 import fs from 'node:fs';
+import {auditOrder,testOrder,frozenOrder} from './triple_order_v4024.mjs';
 import {auditTripleComplementarity,testTripleComplementarity,frozenTripleComplementarity} from './triple_complementarity_v4023.mjs';
 import {hankelRankTwo,auditHankelRankTwo,frozenHankelRank} from './hankel_rank_v4022.mjs';
 import {uniqueCyclicMatching,auditUniqueCyclicMatching,frozenCyclicMatching} from './cyclic_matching_v4021.mjs';
@@ -119,3 +120,8 @@ const tripleToy=testTripleComplementarity(auditTripleComplementarity);
 const tripleEvidence=auditTripleComplementarity(tripleRules,100000);
 if(tripleToy!==4096||JSON.stringify(tripleEvidence)!==JSON.stringify(frozenTripleComplementarity))throw Error('triple complementarity evidence drift');
 console.log(JSON.stringify({tripleToy,tripleEvidence}));
+
+const orderToy=testOrder(auditOrder);
+const orderEvidence=auditOrder(tripleRules,100000);
+if(orderToy!==4096||JSON.stringify(orderEvidence)!==JSON.stringify(frozenOrder))throw Error('order cost evidence drift');
+console.log(JSON.stringify({orderToy,orderEvidence}));
