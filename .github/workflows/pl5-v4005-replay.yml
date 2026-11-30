@@ -21,3 +21,5 @@ jobs:
           node-version: '22'
       - name: Frozen replay exact ledger acceptance
         run: node docs/research/replays/v4004/test_static_replay_v4005.mjs
+      - name: Independent implementation of frozen equal-size controls
+        run: node docs/research/replays/v4004/test_independent_controls_v4006.mjs
