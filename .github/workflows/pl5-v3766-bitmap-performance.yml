@@ -81,6 +81,8 @@ on:
       - 'docs/research/QUOTIENT_CACHE_OVERHEAD_ENVELOPE_V3844.md'
       - 'docs/research/experiments/quotient_graph_count_v3812.py'
       - 'docs/research/experiments/search_metric_ties_audit_v3733.mjs'
+      - 'docs/research/algorithms/static_contribution_certificate_v4001.mjs'
+      - 'docs/research/algorithms/tests/test_static_contribution_certificate_v4001.mjs'
       - '.github/workflows/pl5-v3766-bitmap-performance.yml'
 permissions:
   contents: read
@@ -538,3 +540,6 @@ jobs:
 
       - name: Static combination search metric ties audit
         run: node docs/research/experiments/search_metric_ties_audit_v3733.mjs
+
+      - name: V4 static independent contribution certificate
+        run: node docs/research/algorithms/tests/test_static_contribution_certificate_v4001.mjs

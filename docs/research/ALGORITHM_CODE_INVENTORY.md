@@ -225,3 +225,8 @@
 - 全域静态对照保留100个身份，压缩率99.9%；固定顺序代价108000，贪心与精确最优均为103500。相对固定顺序结构代价减少4.17%；相对贪心无额外收益。50000为显式假设的全部增量离线代价，同单位下至少复用12次才严格净收益；相对贪心无有限回本次数。27个贪心失效场景、不可实现计数及既有低阶信息与全流程代价负结果保留。
 - 限定1..12条固定规则、完整可实现交集计数表、非负安全整数且恒定的单身份代价；不适用于共享资源代价或自适应规则。未实测端到端时间、内存或历史回溯覆盖优势，不改变默认过滤路径。完整计数表建设成本不在DP结构计数中。
 - PR #11/#13/#34保持草稿，Issue #12开放；main 为 `c0e38040ec5f389d6444e64b90e7adc42adfca62`，PR #11/#13冻结提交关联CI分别5/5、10/10成功。本轮仅归档实际执行证据，不修改源码、测试、CI配置、生产过滤规则或历史数据，不增加实验执行次数。INTERNAL/AI_AUTHORED；五个可复用研究模块已完成限定契约跨平台验收。
+
+### V4.0 静态独立贡献双轴证书（待跨平台验收）
+
+- [研究架构](PL5_V4_RESEARCH_ARCHITECTURE.md)、[源码](algorithms/static_contribution_certificate_v4001.mjs)、[独立测试](algorithms/tests/test_static_contribution_certificate_v4001.mjs)。复用 V3.8.3 与 V3.8.9。结构细化与边际排除分别核验，显式标记残余空间清空；不新增过滤规则。
+- JavaScript 核心检查：{"classification":"INTERNAL/AI_AUTHORED","configurations":4096,"pairChecks":3072,"witnessChecks":360,"types":[3123,613,252,108],"edges":8,"negativeControls":3}。复现：`node docs/research/algorithms/tests/test_static_contribution_certificate_v4001.mjs`。独立 Node 及双平台 CI 待验收。仅固定布尔位图及静态集合证书；不主张统计独立性、历史回溯覆盖或实际运行效率优势。INTERNAL/AI_AUTHORED。
