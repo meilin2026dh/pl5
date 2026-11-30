@@ -241,3 +241,8 @@
 - 两平台完整输出一致：`{"classification":"INTERNAL/AI_AUTHORED","configurations":4096,"pairChecks":3072,"witnessChecks":360,"types":[3123,613,252,108],"edges":8,"negativeControls":3}`。
 - 复现：`node docs/research/algorithms/tests/test_static_contribution_certificate_v4001.mjs`。固定布尔保留位图、0..12条基线规则及1..100000身份；结构细化与边际排除是不同指标，保留四类对照、同排除量异细化、空域和残余空间清空反例。当前实际穷举验证为小域输入，不将100000身份上限视为已执行的全域测试；不主张统计独立性、历史回溯覆盖或实际运行效率优势。
 - main 核查为 `c0e38040ec5f389d6444e64b90e7adc42adfca62`；PR #11/#13 冻结提交关联CI分别5/5、10/10成功，PR #11/#13/#34保持草稿，Issue #12开放。六个可复用研究模块均已完成各自限定契约跨平台检查。本轮仅归档执行证据，不新增实验执行次数或改变源码、CI配置、生产过滤规则及历史数据。保留 V3.8.48 全流程代价负结果、V3.8.49 低阶信息不足、组合搜索指标并列最优口径限制及全部既有负结果。INTERNAL/AI_AUTHORED。
+
+### V4.0.02 固定规模静态分辨量精确尾部证书（待跨平台验收）
+
+- [数学与证据协议](STATIC_DISTINCTION_EVIDENCE_V4002.md)、[源码](algorithms/static_distinction_tail_v4002.mjs)、[独立测试](algorithms/tests/test_static_distinction_tail_v4002.mjs)。复用 V3.8.8 冻结规模比较器，从矩扩展至精确整数分布与包含并列的上尾计数。限定1..32抽象身份、固定分区及规模；不替代 V3.8.10 分层条件模型。
+- JavaScript 核心实际执行：{"classification":"INTERNAL/AI_AUTHORED","cases":782,"subsets":23954,"tails":1815,"calibrations":1815,"degenerate":279,"edges":9,"large":{"total":601080390,"tail":165636900},"equalMeanDifferentTails":{"a":18,"b":8,"total":20}}。复现：`node docs/research/algorithms/tests/test_static_distinction_tail_v4002.mjs`。独立 Node 与跨平台CI待验收。INTERNAL/AI_AUTHORED；不主张历史回溯覆盖或全域尾部证据、运行效率优势；不修改默认路径。既有负结果保留。
