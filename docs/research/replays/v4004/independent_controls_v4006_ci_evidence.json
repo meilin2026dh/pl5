@@ -1,0 +1,166 @@
+{
+  "schema": "pl5-v4006-cross-platform-evidence-1",
+  "classification": "INTERNAL/AI_AUTHORED",
+  "tested_commit": "dc4c7b70916e9eccd68f36be703f1d4e280bd885",
+  "command": "node docs/research/replays/v4004/test_independent_controls_v4006.mjs",
+  "verified_date": "2026-11-30",
+  "workflow": {
+    "id": 46361767585,
+    "conclusion": "success",
+    "jobs": [
+      {
+        "id": 141658297719,
+        "platform": "windows-latest",
+        "step": "Independent implementation of frozen equal-size controls",
+        "conclusion": "success",
+        "output": {
+          "classification": "INTERNAL/AI_AUTHORED",
+          "rows": 3486,
+          "transitionChecks": 38,
+          "toyChecks": 300,
+          "boundaryChecks": 1,
+          "mainMembershipChecks": 10458,
+          "repeatedControlQueries": 111552,
+          "mainCounts": [
+            256,
+            34,
+            2
+          ],
+          "repeatCounts": [
+            8,
+            6,
+            4,
+            5,
+            2,
+            10,
+            5,
+            2,
+            2,
+            4,
+            2,
+            4,
+            2,
+            5,
+            6,
+            3,
+            4,
+            4,
+            3,
+            4,
+            0,
+            1,
+            4,
+            9,
+            2,
+            0,
+            5,
+            4,
+            5,
+            8,
+            5,
+            2
+          ],
+          "mainStats": {
+            "raw": 26818067,
+            "rejected": 269
+          },
+          "repeatStats": {
+            "raw": 11161030,
+            "rejected": 160
+          },
+          "duplicateSamples": 5670,
+          "mutationRejections": 4,
+          "allArchivedControlsEqual": true
+        }
+      },
+      {
+        "id": 141658298068,
+        "platform": "ubuntu-latest",
+        "step": "Independent implementation of frozen equal-size controls",
+        "conclusion": "success",
+        "output": {
+          "classification": "INTERNAL/AI_AUTHORED",
+          "rows": 3486,
+          "transitionChecks": 38,
+          "toyChecks": 300,
+          "boundaryChecks": 1,
+          "mainMembershipChecks": 10458,
+          "repeatedControlQueries": 111552,
+          "mainCounts": [
+            256,
+            34,
+            2
+          ],
+          "repeatCounts": [
+            8,
+            6,
+            4,
+            5,
+            2,
+            10,
+            5,
+            2,
+            2,
+            4,
+            2,
+            4,
+            2,
+            5,
+            6,
+            3,
+            4,
+            4,
+            3,
+            4,
+            0,
+            1,
+            4,
+            9,
+            2,
+            0,
+            5,
+            4,
+            5,
+            8,
+            5,
+            2
+          ],
+          "mainStats": {
+            "raw": 26818067,
+            "rejected": 269
+          },
+          "repeatStats": {
+            "raw": 11161030,
+            "rejected": 160
+          },
+          "duplicateSamples": 5670,
+          "mutationRejections": 4,
+          "allArchivedControlsEqual": true
+        }
+      }
+    ]
+  },
+  "other_workflows": [
+    {
+      "id": 46361767593,
+      "conclusion": "success"
+    },
+    {
+      "id": 46361767601,
+      "conclusion": "success"
+    }
+  ],
+  "identical_parsed_outputs": true,
+  "limitations": [
+    "Only the tested commit and frozen filtering protocol are accepted.",
+    "The 32 repeated controls are compared with archived totals only, not per-period membership.",
+    "Implementations share the mathematical protocol and seeds; no independent statistical calibration or additional historical coverage evidence.",
+    "No new trials, rule changes, historical data changes, or timing claims."
+  ],
+  "repository_state": {
+    "main": "c0e38040ec5f389d6444e64b90e7adc42adfca62",
+    "draft_pr11": "b5687f5e848d1fab567fcd15d8b1eb51d9e3b651",
+    "draft_pr13": "53425be6a80533c219f097e023209776b3330f24",
+    "issue12": "open"
+  }
+}
