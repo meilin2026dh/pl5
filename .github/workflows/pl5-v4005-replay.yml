@@ -27,3 +27,5 @@ jobs:
         run: node docs/research/replays/v4004/test_static_plan_certificate_v4007.mjs
       - name: Independent frozen rule generator audit
         run: node docs/research/replays/v4004/test_rule_generator_v4008.mjs
+      - name: Exact weighted filter plan stability certificate
+        run: node docs/research/replays/v4004/test_weighted_stability_v4009.mjs
