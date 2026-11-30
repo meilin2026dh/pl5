@@ -1,5 +1,6 @@
 /** V4.1 static legacy registry bridge; INTERNAL/AI_AUTHORED. */
 import fs from 'node:fs';
+import {auditQuartic,frozenQuartic} from './quartic_factorization_v4025.mjs';
 import {auditOrder,testOrder,frozenOrder} from './triple_order_v4024.mjs';
 import {auditTripleComplementarity,testTripleComplementarity,frozenTripleComplementarity} from './triple_complementarity_v4023.mjs';
 import {hankelRankTwo,auditHankelRankTwo,frozenHankelRank} from './hankel_rank_v4022.mjs';
@@ -125,3 +126,8 @@ const orderToy=testOrder(auditOrder);
 const orderEvidence=auditOrder(tripleRules,100000);
 if(orderToy!==4096||JSON.stringify(orderEvidence)!==JSON.stringify(frozenOrder))throw Error('order cost evidence drift');
 console.log(JSON.stringify({orderToy,orderEvidence}));
+
+const local010=auditQuartic([...base006,target006,target007,target008,target009],compilePredicate,createRegistry,boundedReplacement);
+if(JSON.stringify(local010)!==JSON.stringify(frozenQuartic))throw Error('candidate 010 local evidence drift');
+const combined010=auditQuartic([...baseline.map(x=>({...x,id:'reference:'+x.id})),...legacy.map(x=>({...x,id:'legacy:'+x.id})),...candidateRules,candidate004,candidate005,target006,target007,target008,target009],compilePredicate,createRegistry,boundedReplacement);
+console.log(JSON.stringify({classification:'INTERNAL/AI_AUTHORED',local010,combined010}));
