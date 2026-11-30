@@ -230,3 +230,14 @@
 
 - [研究架构](PL5_V4_RESEARCH_ARCHITECTURE.md)、[源码](algorithms/static_contribution_certificate_v4001.mjs)、[独立测试](algorithms/tests/test_static_contribution_certificate_v4001.mjs)。复用 V3.8.3 与 V3.8.9。结构细化与边际排除分别核验，显式标记残余空间清空；不新增过滤规则。
 - JavaScript 核心检查：{"classification":"INTERNAL/AI_AUTHORED","configurations":4096,"pairChecks":3072,"witnessChecks":360,"types":[3123,613,252,108],"edges":8,"negativeControls":3}。复现：`node docs/research/algorithms/tests/test_static_contribution_certificate_v4001.mjs`。独立 Node 及双平台 CI 待验收。仅固定布尔位图及静态集合证书；不主张统计独立性、历史回溯覆盖或实际运行效率优势。INTERNAL/AI_AUTHORED。
+
+### V4.0 静态独立贡献双轴证书跨平台验收（2026-11-30 UTC）
+
+状态：**可复用研究模块通过限定输入契约验收，未作为默认过滤路径验收。**
+
+- 测试提交 `fa7e2ae37f64bb05a590e799ce305dbfa9aad37b`，源码 blob `a2c128a476d70b81969e469ac538f81078bfa05d`，测试 blob `a981347e494b44c6b97546b77d9de3be96be1029`。
+- [专项CI 46341367392](https://github.com/meilin2026dh/pl5/actions/runs/46341367392) 与 [应用CI 46341367401](https://github.com/meilin2026dh/pl5/actions/runs/46341367401) 均成功。直接核查两平台第32步实际执行日志，合并测试环境 7cac559 包含冻结测试提交。第31步组合搜索指标审计亦实际执行成功，指标接口修复仍待单独完成。
+- [Ubuntu job 141593563588](https://github.com/meilin2026dh/pl5/actions/runs/46341367392/job/141593563588)，实际输出 2026-11-30T02:34:34.9824183Z；[Windows job 141593563961](https://github.com/meilin2026dh/pl5/actions/runs/46341367392/job/141593563961)，实际输出 2026-11-30T02:36:20.0889787Z。
+- 两平台完整输出一致：`{"classification":"INTERNAL/AI_AUTHORED","configurations":4096,"pairChecks":3072,"witnessChecks":360,"types":[3123,613,252,108],"edges":8,"negativeControls":3}`。
+- 复现：`node docs/research/algorithms/tests/test_static_contribution_certificate_v4001.mjs`。固定布尔保留位图、0..12条基线规则及1..100000身份；结构细化与边际排除是不同指标，保留四类对照、同排除量异细化、空域和残余空间清空反例。当前实际穷举验证为小域输入，不将100000身份上限视为已执行的全域测试；不主张统计独立性、历史回溯覆盖或实际运行效率优势。
+- main 核查为 `c0e38040ec5f389d6444e64b90e7adc42adfca62`；PR #11/#13 冻结提交关联CI分别5/5、10/10成功，PR #11/#13/#34保持草稿，Issue #12开放。六个可复用研究模块均已完成各自限定契约跨平台检查。本轮仅归档执行证据，不新增实验执行次数或改变源码、CI配置、生产过滤规则及历史数据。保留 V3.8.48 全流程代价负结果、V3.8.49 低阶信息不足、组合搜索指标并列最优口径限制及全部既有负结果。INTERNAL/AI_AUTHORED。
