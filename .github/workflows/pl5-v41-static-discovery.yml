@@ -5,6 +5,8 @@ on:
       - 'docs/research/replays/v4004/test_crossing_partition_v4010.mjs'
       - 'docs/research/replays/v4004/test_additive_collision_v4011.mjs'
       - 'docs/research/replays/v4004/static_replay.mjs'
+      - 'docs/research/replays/v4004/static_rule_registry_v4012.mjs'
+      - 'docs/research/replays/v4004/test_static_rule_registry_v4012.mjs'
       - '.github/workflows/pl5-v41-static-discovery.yml'
 permissions:
   contents: read
@@ -25,3 +27,5 @@ jobs:
         run: node docs/research/replays/v4004/test_crossing_partition_v4010.mjs
       - name: Additive collision support full-domain audit
         run: node docs/research/replays/v4004/test_additive_collision_v4011.mjs
+      - name: Static rule registry exact semantic identity
+        run: node docs/research/replays/v4004/test_static_rule_registry_v4012.mjs
