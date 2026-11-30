@@ -21,6 +21,8 @@ on:
       - 'docs/research/replays/v4004/triple_complementarity_v4023.mjs'
       - 'docs/research/replays/v4004/triple_order_v4024.mjs'
       - 'docs/research/replays/v4004/quartic_factorization_v4025.mjs'
+      - 'docs/research/replays/v4004/quartic_asset_v4026.mjs'
+      - 'docs/research/replays/v4004/test_quartic_asset_v4026.mjs'
       - 'pl5-cumulative/research_backend/pailie5/**'
       - '.github/workflows/pl5-v41-static-discovery.yml'
 permissions:
@@ -44,6 +46,8 @@ jobs:
         run: node docs/research/replays/v4004/test_additive_collision_v4011.mjs
       - name: Static rule registry exact semantic identity
         run: node docs/research/replays/v4004/test_static_rule_registry_v4012.mjs
+      - name: Quartic filter compact asset parity
+        run: node docs/research/replays/v4004/test_quartic_asset_v4026.mjs
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
