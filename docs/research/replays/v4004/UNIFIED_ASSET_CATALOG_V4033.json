@@ -1,0 +1,745 @@
+{
+  "classification": "INTERNAL/AI_AUTHORED",
+  "sourceHead": "cc4565d9bbcf1a71d8bca85577616566297c6b7c",
+  "declaredModuleCount": 103,
+  "modules": [
+    {
+      "name": "basic_filters",
+      "role": "candidate_filters",
+      "staticAdapter": true,
+      "contextualAdapter": false,
+      "status": "STATIC_ADAPTER"
+    },
+    {
+      "name": "basic_filter_catalog_v3716",
+      "role": "candidate_filters",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "ADAPTER_NOT_YET_UNIFIED"
+    },
+    {
+      "name": "pattern_rules",
+      "role": "candidate_filters",
+      "staticAdapter": true,
+      "contextualAdapter": true,
+      "status": "STATIC_ADAPTER"
+    },
+    {
+      "name": "multispace",
+      "role": "candidate_filters",
+      "staticAdapter": false,
+      "contextualAdapter": true,
+      "status": "CONTEXTUAL_ADAPTER"
+    },
+    {
+      "name": "nine_spaces_v24",
+      "role": "candidate_filters",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "ADAPTER_NOT_YET_UNIFIED"
+    },
+    {
+      "name": "space_mapping",
+      "role": "candidate_filters",
+      "staticAdapter": true,
+      "contextualAdapter": false,
+      "status": "STATIC_ADAPTER"
+    },
+    {
+      "name": "digit_structure_v3737",
+      "role": "candidate_filters",
+      "staticAdapter": true,
+      "contextualAdapter": false,
+      "status": "STATIC_ADAPTER"
+    },
+    {
+      "name": "affine_recurrence_filters_v3739",
+      "role": "candidate_filters",
+      "staticAdapter": true,
+      "contextualAdapter": false,
+      "status": "STATIC_ADAPTER"
+    },
+    {
+      "name": "nca_v36",
+      "role": "candidate_filters",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "EXTERNAL_CONTEXT_REQUIRED"
+    },
+    {
+      "name": "sculpting",
+      "role": "candidate_filters",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "ADAPTER_NOT_YET_UNIFIED"
+    },
+    {
+      "name": "probability_ranker",
+      "role": "candidate_filters",
+      "staticAdapter": false,
+      "contextualAdapter": true,
+      "status": "CONTEXTUAL_ADAPTER"
+    },
+    {
+      "name": "engine",
+      "role": "candidate_filters",
+      "staticAdapter": false,
+      "contextualAdapter": true,
+      "status": "CONTEXTUAL_ADAPTER"
+    },
+    {
+      "name": "ga_cs_optimizer_v3715",
+      "role": "combination_optimizers",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "OPTIMIZER_CONTRACT"
+    },
+    {
+      "name": "constraint_portfolio_v3731",
+      "role": "combination_optimizers",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "OPTIMIZER_CONTRACT"
+    },
+    {
+      "name": "filter_equivalent_pruning_v3735",
+      "role": "combination_optimizers",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "OPTIMIZER_CONTRACT"
+    },
+    {
+      "name": "filter_irredundant_pruning_v3736",
+      "role": "combination_optimizers",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "OPTIMIZER_CONTRACT"
+    },
+    {
+      "name": "filter_interactions_v3734",
+      "role": "combination_optimizers",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "OPTIMIZER_CONTRACT"
+    },
+    {
+      "name": "filter_search_oracle_v3732",
+      "role": "combination_optimizers",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "OPTIMIZER_CONTRACT"
+    },
+    {
+      "name": "filter_search_suite_v3733",
+      "role": "combination_optimizers",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "OPTIMIZER_CONTRACT"
+    },
+    {
+      "name": "dsc_portfolio_audit_v3738",
+      "role": "combination_optimizers",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "OPTIMIZER_CONTRACT"
+    },
+    {
+      "name": "weighted_filter_order_v3746",
+      "role": "combination_optimizers",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "OPTIMIZER_CONTRACT"
+    },
+    {
+      "name": "prequential_portfolio_audit_v3730",
+      "role": "combination_optimizers",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "OPTIMIZER_CONTRACT"
+    },
+    {
+      "name": "high_throughput_v3714",
+      "role": "combination_optimizers",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "OPTIMIZER_CONTRACT"
+    },
+    {
+      "name": "ablation_search_v373",
+      "role": "combination_optimizers",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "OPTIMIZER_CONTRACT"
+    },
+    {
+      "name": "ablation_benchmark_v373",
+      "role": "combination_optimizers",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "OPTIMIZER_CONTRACT"
+    },
+    {
+      "name": "ablation_statistics_v373",
+      "role": "combination_optimizers",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "OPTIMIZER_CONTRACT"
+    },
+    {
+      "name": "codebook_v3713",
+      "role": "combination_optimizers",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "OPTIMIZER_CONTRACT"
+    },
+    {
+      "name": "covering_arrays_v3713",
+      "role": "combination_optimizers",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "OPTIMIZER_CONTRACT"
+    },
+    {
+      "name": "dynamic_budget_v3713",
+      "role": "combination_optimizers",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "OPTIMIZER_CONTRACT"
+    },
+    {
+      "name": "conformal_audit_v3713",
+      "role": "combination_optimizers",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "OPTIMIZER_CONTRACT"
+    },
+    {
+      "name": "adaptive_primitives_v379",
+      "role": "mathematical_operator_research",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "OPERATOR_RESEARCH_CONTRACT"
+    },
+    {
+      "name": "adaptive_study_v379",
+      "role": "mathematical_operator_research",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "OPERATOR_RESEARCH_CONTRACT"
+    },
+    {
+      "name": "autolift_v28",
+      "role": "mathematical_operator_research",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "OPERATOR_RESEARCH_CONTRACT"
+    },
+    {
+      "name": "bcse_v27",
+      "role": "mathematical_operator_research",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "OPERATOR_RESEARCH_CONTRACT"
+    },
+    {
+      "name": "category_hypotheses_v32",
+      "role": "mathematical_operator_research",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "OPERATOR_RESEARCH_CONTRACT"
+    },
+    {
+      "name": "coupled_primitives_v378",
+      "role": "mathematical_operator_research",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "OPERATOR_RESEARCH_CONTRACT"
+    },
+    {
+      "name": "coupled_study_v378",
+      "role": "mathematical_operator_research",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "OPERATOR_RESEARCH_CONTRACT"
+    },
+    {
+      "name": "cross_task_v3711",
+      "role": "mathematical_operator_research",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "OPERATOR_RESEARCH_CONTRACT"
+    },
+    {
+      "name": "generated_primitives_v3710",
+      "role": "mathematical_operator_research",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "OPERATOR_RESEARCH_CONTRACT"
+    },
+    {
+      "name": "generated_study_v3710",
+      "role": "mathematical_operator_research",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "OPERATOR_RESEARCH_CONTRACT"
+    },
+    {
+      "name": "gate_induction_v3726",
+      "role": "mathematical_operator_research",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "OPERATOR_RESEARCH_CONTRACT"
+    },
+    {
+      "name": "grammar_discovery_v3724",
+      "role": "mathematical_operator_research",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "OPERATOR_RESEARCH_CONTRACT"
+    },
+    {
+      "name": "highdim_v26",
+      "role": "mathematical_operator_research",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "OPERATOR_RESEARCH_CONTRACT"
+    },
+    {
+      "name": "language_evolution_v3722",
+      "role": "mathematical_operator_research",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "OPERATOR_RESEARCH_CONTRACT"
+    },
+    {
+      "name": "latent_primitives_v377",
+      "role": "mathematical_operator_research",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "OPERATOR_RESEARCH_CONTRACT"
+    },
+    {
+      "name": "math_discovery_v3720",
+      "role": "mathematical_operator_research",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "OPERATOR_RESEARCH_CONTRACT"
+    },
+    {
+      "name": "math_language_v37",
+      "role": "mathematical_operator_research",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "OPERATOR_RESEARCH_CONTRACT"
+    },
+    {
+      "name": "meta_operator_v3721",
+      "role": "mathematical_operator_research",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "OPERATOR_RESEARCH_CONTRACT"
+    },
+    {
+      "name": "open_grammar_v3725",
+      "role": "mathematical_operator_research",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "OPERATOR_RESEARCH_CONTRACT"
+    },
+    {
+      "name": "operator_evolution_v371",
+      "role": "mathematical_operator_research",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "OPERATOR_RESEARCH_CONTRACT"
+    },
+    {
+      "name": "operator_metalearning_v33",
+      "role": "mathematical_operator_research",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "OPERATOR_RESEARCH_CONTRACT"
+    },
+    {
+      "name": "primitive_categories_v31",
+      "role": "mathematical_operator_research",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "OPERATOR_RESEARCH_CONTRACT"
+    },
+    {
+      "name": "primitive_invention_v29",
+      "role": "mathematical_operator_research",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "OPERATOR_RESEARCH_CONTRACT"
+    },
+    {
+      "name": "primitive_study_v377",
+      "role": "mathematical_operator_research",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "OPERATOR_RESEARCH_CONTRACT"
+    },
+    {
+      "name": "representation_v25",
+      "role": "mathematical_operator_research",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "OPERATOR_RESEARCH_CONTRACT"
+    },
+    {
+      "name": "representation_registry_v25",
+      "role": "mathematical_operator_research",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "OPERATOR_RESEARCH_CONTRACT"
+    },
+    {
+      "name": "structure_ast_v372",
+      "role": "mathematical_operator_research",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "OPERATOR_RESEARCH_CONTRACT"
+    },
+    {
+      "name": "structure_evidence_v372",
+      "role": "mathematical_operator_research",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "OPERATOR_RESEARCH_CONTRACT"
+    },
+    {
+      "name": "structure_search_v372",
+      "role": "mathematical_operator_research",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "OPERATOR_RESEARCH_CONTRACT"
+    },
+    {
+      "name": "symbolic_operators_v30",
+      "role": "mathematical_operator_research",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "OPERATOR_RESEARCH_CONTRACT"
+    },
+    {
+      "name": "transfer_evolution_v34",
+      "role": "mathematical_operator_research",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "OPERATOR_RESEARCH_CONTRACT"
+    },
+    {
+      "name": "transfer_language_v3723",
+      "role": "mathematical_operator_research",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "OPERATOR_RESEARCH_CONTRACT"
+    },
+    {
+      "name": "transfer_study_v3711",
+      "role": "mathematical_operator_research",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "OPERATOR_RESEARCH_CONTRACT"
+    },
+    {
+      "name": "template_study_v3712",
+      "role": "mathematical_operator_research",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "OPERATOR_RESEARCH_CONTRACT"
+    },
+    {
+      "name": "template_transfer_v3712",
+      "role": "mathematical_operator_research",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "OPERATOR_RESEARCH_CONTRACT"
+    },
+    {
+      "name": "shift_windows_v3712",
+      "role": "mathematical_operator_research",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "OPERATOR_RESEARCH_CONTRACT"
+    },
+    {
+      "name": "backtest",
+      "role": "historical_evaluation_and_evidence",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "EVIDENCE_CONTRACT"
+    },
+    {
+      "name": "filter_validation_v35",
+      "role": "historical_evaluation_and_evidence",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "EVIDENCE_CONTRACT"
+    },
+    {
+      "name": "forward_sculpt_v152",
+      "role": "historical_evaluation_and_evidence",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "EVIDENCE_CONTRACT"
+    },
+    {
+      "name": "official_dataset_v3719",
+      "role": "historical_evaluation_and_evidence",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "EVIDENCE_CONTRACT"
+    },
+    {
+      "name": "prospective_validation_v3719",
+      "role": "historical_evaluation_and_evidence",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "EVIDENCE_CONTRACT"
+    },
+    {
+      "name": "research_validation_v3719",
+      "role": "historical_evaluation_and_evidence",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "EVIDENCE_CONTRACT"
+    },
+    {
+      "name": "timestamp_evidence_v3719",
+      "role": "historical_evaluation_and_evidence",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "EVIDENCE_CONTRACT"
+    },
+    {
+      "name": "mapping_robustness",
+      "role": "historical_evaluation_and_evidence",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "EVIDENCE_CONTRACT"
+    },
+    {
+      "name": "research_agent",
+      "role": "historical_evaluation_and_evidence",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "EVIDENCE_CONTRACT"
+    },
+    {
+      "name": "autonomous_v374",
+      "role": "historical_evaluation_and_evidence",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "EVIDENCE_CONTRACT"
+    },
+    {
+      "name": "scientific_methods_v376",
+      "role": "historical_evaluation_and_evidence",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "EVIDENCE_CONTRACT"
+    },
+    {
+      "name": "scientific_questions_v375",
+      "role": "historical_evaluation_and_evidence",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "EVIDENCE_CONTRACT"
+    },
+    {
+      "name": "scientific_runtime_v375",
+      "role": "historical_evaluation_and_evidence",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "EVIDENCE_CONTRACT"
+    },
+    {
+      "name": "scientific_runtime_v376",
+      "role": "historical_evaluation_and_evidence",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "EVIDENCE_CONTRACT"
+    },
+    {
+      "name": "evolution_v15",
+      "role": "historical_evaluation_and_evidence",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "EVIDENCE_CONTRACT"
+    },
+    {
+      "name": "discovery",
+      "role": "historical_evaluation_and_evidence",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "EVIDENCE_CONTRACT"
+    },
+    {
+      "name": "filter_fair_ledger_v3742",
+      "role": "historical_evaluation_and_evidence",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "EVIDENCE_CONTRACT"
+    },
+    {
+      "name": "filter_fair_cli_v3742",
+      "role": "historical_evaluation_and_evidence",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "EVIDENCE_CONTRACT"
+    },
+    {
+      "name": "filter_fair_longitudinal_v3743",
+      "role": "historical_evaluation_and_evidence",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "EVIDENCE_CONTRACT"
+    },
+    {
+      "name": "filter_conflict_certificates_v3744",
+      "role": "historical_evaluation_and_evidence",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "EVIDENCE_CONTRACT"
+    },
+    {
+      "name": "filter_compatible_repairs_v3745",
+      "role": "historical_evaluation_and_evidence",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "EVIDENCE_CONTRACT"
+    },
+    {
+      "name": "__init__",
+      "role": "infrastructure",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "INFRASTRUCTURE_CONTRACT"
+    },
+    {
+      "name": "agents",
+      "role": "infrastructure",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "INFRASTRUCTURE_CONTRACT"
+    },
+    {
+      "name": "algorithm_registry_v14",
+      "role": "infrastructure",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "INFRASTRUCTURE_CONTRACT"
+    },
+    {
+      "name": "ability_lab_v19",
+      "role": "infrastructure",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "INFRASTRUCTURE_CONTRACT"
+    },
+    {
+      "name": "capability_network",
+      "role": "infrastructure",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "INFRASTRUCTURE_CONTRACT"
+    },
+    {
+      "name": "data",
+      "role": "infrastructure",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "INFRASTRUCTURE_CONTRACT"
+    },
+    {
+      "name": "github_rule_parity",
+      "role": "infrastructure",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "INFRASTRUCTURE_CONTRACT"
+    },
+    {
+      "name": "hdse_registry_v26",
+      "role": "infrastructure",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "INFRASTRUCTURE_CONTRACT"
+    },
+    {
+      "name": "integration_bridge",
+      "role": "infrastructure",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "INFRASTRUCTURE_CONTRACT"
+    },
+    {
+      "name": "knowledge",
+      "role": "infrastructure",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "INFRASTRUCTURE_CONTRACT"
+    },
+    {
+      "name": "number_validation",
+      "role": "infrastructure",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "INFRASTRUCTURE_CONTRACT"
+    },
+    {
+      "name": "parameter_hub_v34",
+      "role": "infrastructure",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "INFRASTRUCTURE_CONTRACT"
+    },
+    {
+      "name": "sources",
+      "role": "infrastructure",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "INFRASTRUCTURE_CONTRACT"
+    },
+    {
+      "name": "value_center_v16",
+      "role": "infrastructure",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "INFRASTRUCTURE_CONTRACT"
+    },
+    {
+      "name": "legacy_method_census_v3740",
+      "role": "infrastructure",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "INFRASTRUCTURE_CONTRACT"
+    },
+    {
+      "name": "legacy_filter_matrix_v3740",
+      "role": "infrastructure",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "INFRASTRUCTURE_CONTRACT"
+    }
+  ],
+  "knownStaticConfigurations": 82,
+  "contextualConfigurations": {
+    "pattern": 6,
+    "fixedBudget": 6,
+    "fixture": "repository-owned synthetic development fixture",
+    "executionStatus": "SEPARATE_EXISTING_MATRIX_NOT_RERUN_IN_STATIC_EXPERIMENT"
+  },
+  "additionalScopes": [
+    {
+      "scope": "application TypeScript parameterized rules",
+      "status": "INVENTORY_EXTENSION_REQUIRED"
+    },
+    {
+      "scope": "historical parameter variants and other research branches",
+      "status": "INVENTORY_EXTENSION_REQUIRED"
+    }
+  ]
+}

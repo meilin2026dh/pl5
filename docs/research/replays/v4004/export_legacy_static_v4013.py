@@ -22,7 +22,12 @@ def main():
             raise RuntimeError("legacy mask evidence mismatch")
         out.append({"id": name, "K": mask.bit_count(), "sha256": m._mask_sha256(mask), "hex": mask.to_bytes(12500, "little").hex()})
     # Captured by the Node parent process, not printed to Actions logs.
-    print(json.dumps(out, separators=(",", ":")))
+    if sys.argv[1:] == ["--inventory"]:
+        print(json.dumps({"masks": out, "inventory": m.inventory()}, separators=(",", ":")))
+    elif not sys.argv[1:]:
+        print(json.dumps(out, separators=(",", ":")))
+    else:
+        raise ValueError("unsupported option")
 
 
 if __name__ == "__main__":

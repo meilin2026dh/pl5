@@ -1,5 +1,6 @@
 /** V4.1 static legacy registry bridge; INTERNAL/AI_AUTHORED. */
 import fs from 'node:fs';
+import {aggregateLibrary,testAggregate} from './unified_asset_audit_v4033.mjs';
 import {auditSearch,frozenSearch} from './triple_budget_search_v4028.mjs';
 import {auditBalancedCycle,frozenBalancedCycle} from './balanced_cycle_spectrum_v4027.mjs';
 import {quarticDistinctQuadratics,auditQuartic,frozenQuartic} from './quartic_factorization_v4025.mjs';
@@ -55,9 +56,9 @@ if(crypto.createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).dig
 const R=new Function(source.slice(source.indexOf('function frozenRules()'),source.indexOf('function plan(R)'))+';return frozenRules()')();
 const reference=R.names.map((id,i)=>({id,mask:R.packed[i]}));
 reference.push({id:'V410_001',mask:compilePredicate(crossingPartition)},{id:'V410_002',mask:compilePredicate(additiveCollision)});
-const p=spawnSync('python',[fileURLToPath(new URL('./export_legacy_static_v4013.py',import.meta.url))],{encoding:'utf8',maxBuffer:4*1024*1024});
+const p=spawnSync('python',[fileURLToPath(new URL('./export_legacy_static_v4013.py',import.meta.url)),'--inventory'],{encoding:'utf8',maxBuffer:4*1024*1024});
 if(p.error||p.status!==0)throw Error('legacy static adapter failed: '+String(p.error??p.stderr).slice(0,1000));
-const rows=JSON.parse(p.stdout);
+const packet=JSON.parse(p.stdout),rows=packet.masks;
 if(!Array.isArray(rows)||rows.length!==58)throw Error('legacy census');
 const legacy=rows.map(x=>{if(typeof x.id!=='string'||!x.id||!/^[0-9a-f]{25000}$/.test(x.hex))throw Error('invalid mask transport');const mask=Buffer.from(x.hex,'hex');if(crypto.createHash('sha256').update(mask).digest('hex')!==x.sha256)throw Error('transport fingerprint');const toy=createRegistry(100000);if(toy.register('x',mask).K!==x.K)throw Error('transport count');return {id:x.id,mask}});
 console.log(JSON.stringify({classification:'INTERNAL/AI_AUTHORED',domain:100000,toyChecks,transportChecks:legacy.length,...reconcile(reference,legacy,createRegistry,100000)}));
@@ -273,3 +274,12 @@ const conditionalNoveltyChecks=testConditionalNovelty();
 const conditional012=conditionalNovelty(cycle23Combined,cycle23Verified.mask,100000);
 if(conditionalNoveltyChecks!==4096||conditional012.targetMinErrors!==cycle23Expanded.minErrors||conditional012.qualified!==cycle23Expanded.nonemptyAtMost100.length||conditional012.qualifying.some(r=>!cycle23Expanded.nonemptyAtMost100.some(p=>p.id===r.id&&p.K===r.both&&p.targetMarginal===r.onlyReference&&p.referenceMarginal===r.onlyTarget)))throw Error("conditional cross-audit");
 console.log(JSON.stringify({classification:"INTERNAL/AI_AUTHORED",conditionalNoveltyChecks,conditional012}));
+
+const catalog=JSON.parse(fs.readFileSync(new URL('./UNIFIED_ASSET_CATALOG_V4033.json',import.meta.url),'utf8'));
+const actualModules=packet.inventory.source_rows;
+if(actualModules.length!==catalog.declaredModuleCount||actualModules.some(x=>!catalog.modules.some(y=>y.name===x.name&&y.role===x.role)))throw Error('module census drift');
+const allStatic=[...cycle23Combined,cycle23Target].map(x=>({...x,family:x.id.startsWith('legacy:legacy.')?(x.id.includes('__')?'mapped_static':'basic_static'):x.id.startsWith('legacy:dsc.')?'dsc_structure':x.id.startsWith('legacy:modular_recurrence.')?'affine_recurrence':x.id.startsWith('reference:')?'frozen_math':'research_candidate'}));
+if(allStatic.length!==82||allStatic.filter(x=>x.family==='research_candidate').length!==12||allStatic.filter(x=>x.family==='frozen_math').length!==12)throw Error('static scope');
+const unified=aggregateLibrary(allStatic,100000),unifiedToy=testAggregate();
+if(unifiedToy!==4097||unified.finalK!==0||unified.pairCounts.pairs!==3321)throw Error('aggregate static contract');
+console.log(JSON.stringify({classification:'INTERNAL/AI_AUTHORED',unifiedToy,unified,sourceModules:actualModules.length,contextualConfigurations:catalog.contextualConfigurations,additionalScopes:catalog.additionalScopes}));
