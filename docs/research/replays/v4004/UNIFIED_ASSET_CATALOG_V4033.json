@@ -73,7 +73,8 @@
       "role": "candidate_filters",
       "staticAdapter": false,
       "contextualAdapter": false,
-      "status": "ADAPTER_NOT_YET_UNIFIED"
+      "status": "HARD_EXECUTION_ADAPTER_CI_PENDING",
+      "remainingScope": "hard conjunction execution, order and reversible controls integrated; contextual generation and other execution paths remain separate"
     },
     {
       "name": "probability_ranker",
@@ -747,5 +748,11 @@
   "staticScope": {
     "baseConfigurations": 82,
     "nineSpacePredefined": 5
+  },
+  "reversibleHardExecution": {
+    "configurations": 87,
+    "scope": "existing hard-filter engine only",
+    "test": "reversible_hard_audit_v4035",
+    "status": "CI_PENDING"
   }
 }

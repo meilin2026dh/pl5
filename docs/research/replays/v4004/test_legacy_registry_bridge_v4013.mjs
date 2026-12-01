@@ -1,5 +1,6 @@
 /** V4.1 static legacy registry bridge; INTERNAL/AI_AUTHORED. */
 import fs from 'node:fs';
+import {hardAudit,testHardAudit} from './reversible_hard_audit_v4035.mjs';
 import {aggregateLibrary,testAggregate} from './unified_asset_audit_v4033.mjs';
 import {auditSearch,frozenSearch} from './triple_budget_search_v4028.mjs';
 import {auditBalancedCycle,frozenBalancedCycle} from './balanced_cycle_spectrum_v4027.mjs';
@@ -313,3 +314,22 @@ if(nineChecks!==500000||nineJoint!==51540)throw Error("nine-space independent ce
 const expandedUnified=aggregateLibrary([...allStatic,...nineMasks],100000);
 if(expandedUnified.namedConfigurations!==87||expandedUnified.pairCounts.pairs!==3741||expandedUnified.finalK!==0||expandedUnified.families.find(x=>x.family==="nine_space_predefined").intersectionK!==nineJoint||catalog.knownStaticConfigurations!==87)throw Error("extended inventory scope");
 console.log(JSON.stringify({classification:"INTERNAL/AI_AUTHORED",nineChecks,nineJoint,expandedUnified}));
+
+/** Reuse the original reversible execution engine, not a new rule or ranking path. */
+const hardRules=[...allStatic,...nineMasks];
+const digest=b=>crypto.createHash("sha256").update(b).digest("hex");
+function hardSummary(rules){
+ const result=hardAudit(rules,100000),cuts=Buffer.alloc(200000);
+ for(let n=0;n<100000;n++)cuts.writeUInt16LE(result.cuts[n],n*2);
+ return {K:result.K,keepSha256:digest(result.kept),cutsSha256:digest(cuts),stages:result.stages};
+}
+const hardSubset=hardRules.filter(r=>r.family==="nine_space_predefined");
+const hardExpected={forward:hardSummary(hardRules),reverse:hardSummary([...hardRules].reverse()),subset:hardSummary(hardSubset),disabled:hardSummary(hardSubset.slice(1)),undoRedo:true};
+const hardToy=testHardAudit();
+const hardInput=JSON.stringify(hardRules.map(r=>({id:r.id,family:r.family,hex:Buffer.from(r.mask).toString("hex"),sha256:digest(r.mask)})));
+const hardRun=spawnSync("python",[fileURLToPath(new URL("./audit_reversible_hard_v4035.py",import.meta.url))],{input:hardInput,encoding:"utf8",maxBuffer:1024*1024,timeout:30000});
+if(hardRun.error||hardRun.status!==0)throw Error("reversible hard adapter failed: "+String(hardRun.error??hardRun.stderr).slice(0,1000));
+const hardActual=JSON.parse(hardRun.stdout);
+if(hardToy!==4096||JSON.stringify(hardActual)!==JSON.stringify(hardExpected))throw Error("reversible hard parity");
+if(hardActual.forward.K!==expandedUnified.finalK||hardActual.subset.K!==nineJoint||hardActual.disabled.K-hardActual.subset.K!==hardActual.subset.stages[0].unique_recoverable||hardActual.forward.keepSha256!==hardActual.reverse.keepSha256)throw Error("reversible aggregate invariant");
+console.log(JSON.stringify({classification:"INTERNAL/AI_AUTHORED",hardToy,hardActual}));
