@@ -206,3 +206,70 @@ const cycle23Bounded=boundedReplacement(cycle23Combined,cycle23Target,100000);
 if(cycle23Local.length!==23||cycle23Combined.length!==81||cycle23Bounded.two.loss<cycle23Expanded.minErrors||cycle23Expanded.minErrors>cycle23Evidence.minErrors)throw Error("cycle evidence bounds");
 const {mask:cycle23Mask,...cycle23Counts}=cycle23Verified;
 console.log(JSON.stringify({classification:"INTERNAL/AI_AUTHORED",candidate:"V410_012",rule:"permutation cycle type (2,3)",...cycle23Counts,maskSha256:crypto.createHash("sha256").update(cycle23Mask).digest("hex"),cycle23Evidence,cycle23Expanded,cycle23Bounded}));
+
+
+/** V4.1 conditional novelty certificate for candidate 012. INTERNAL/AI_AUTHORED.
+ * A Boolean expression of the existing masks is constant on each existing signature atom.
+ * Intersecting the target with reference j retains only atoms with bit j=1;
+ * hence the exact minimum member disagreement is the sum of minority counts on those atoms.
+ * Positive loss certifies a new output even under unrestricted old Boolean expressions.
+ * Zero loss is a negative result for this criterion, not a bounded expression cost result.
+ * Fixed qualification: both strict marginal exclusions, nonempty K<=100. No historical data.
+ * Origin: PROJECT_ORIGIN_CALIBRATION_20261201.md; no mathematical originality claim.
+ */
+function conditionalNovelty(ref, target, domain, cap=100){
+ const bit=(m,n)=>(m[n>>3]>>(n&7))&1;
+ if(!Number.isInteger(domain)||domain<1||!Number.isInteger(cap)||cap<1||!ref.length||new Set(ref.map(r=>r.id)).size!==ref.length||[target,...ref.map(r=>r.mask)].some(m=>m.length!==Math.ceil(domain/8)))throw Error("conditional novelty input");
+ const groups=new Map(),counts=ref.map(()=>({both:0,onlyTarget:0,onlyReference:0}));
+ for(let n=0;n<domain;n++){
+  const t=bit(target,n),sig=ref.map(r=>bit(r.mask,n)).join("");
+  let g=groups.get(sig);if(!g){g={count:[0,0],witness:[null,null]};groups.set(sig,g)}
+  g.count[t]++;if(g.witness[t]===null)g.witness[t]=n;
+  for(let i=0;i<ref.length;i++){const b=sig[i]==="1",c=counts[i];if(t&&b)c.both++;else if(t)c.onlyTarget++;else if(b)c.onlyReference++}
+ }
+ let targetMinErrors=0;
+ const rows=ref.map((r,i)=>({id:r.id,...counts[i],minErrors:0,splitAtoms:0,witness:null}));
+ for(const [sig,g] of groups){
+  const loss=Math.min(...g.count);if(!loss)continue;targetMinErrors+=loss;
+  for(let i=0;i<rows.length;i++)if(sig[i]==="1"){
+   const r=rows[i];r.minErrors+=loss;r.splitAtoms++;
+   if(r.witness===null)r.witness={excluded:g.witness[0],included:g.witness[1]};
+  }
+ }
+ for(const r of rows){
+  if(r.minErrors>Math.min(r.both,r.onlyReference)||r.minErrors>targetMinErrors||Boolean(r.witness)!==Boolean(r.minErrors))throw Error("conditional novelty bound");
+  if(r.witness){const {included,excluded}=r.witness;if(!bit(target,included)||bit(target,excluded)||!ref.every(q=>bit(q.mask,included)===bit(q.mask,excluded)))throw Error("conditional novelty witness");}
+ }
+ const qualifying=rows.filter(r=>r.both>0&&r.both<=cap&&r.onlyTarget>0&&r.onlyReference>0);
+ return {domain,referenceCount:ref.length,targetMinErrors,qualified:qualifying.length,strictNew:qualifying.filter(r=>r.minErrors>0).length,exactlyExpressible:qualifying.filter(r=>r.minErrors===0).length,qualifying};
+}
+function testConditionalNovelty(){
+ let checks=0;
+ for(let a=0;a<16;a++)for(let b=0;b<16;b++)for(let t=0;t<16;t++){
+  const ref=[{id:"a",mask:Uint8Array.of(a)},{id:"b",mask:Uint8Array.of(b)}];
+  const out=conditionalNovelty(ref,Uint8Array.of(t),4,4);
+  for(let i=0;i<2;i++){
+   const mask=i===0?a:b,both=t&mask;
+   const eligible=both!==0&&(t&(~mask))!==0&&(mask&(~t))!==0;
+   const row=out.qualifying.find(r=>r.id===ref[i].id);
+   if(Boolean(row)!==eligible)throw Error("toy eligibility");
+   if(!eligible)continue;
+   let best=5;
+   for(let f=0;f<16;f++){
+    let error=0;
+    for(let n=0;n<4;n++){
+     const signature=((a>>n)&1)+2*((b>>n)&1);
+     error+=((f>>signature)&1)!==((both>>n)&1)?1:0;
+    }
+    best=Math.min(best,error);
+   }
+   if(row.minErrors!==best)throw Error("toy exhaustive truth-table mismatch");
+  }
+  checks++;
+ }
+ return checks;
+}
+const conditionalNoveltyChecks=testConditionalNovelty();
+const conditional012=conditionalNovelty(cycle23Combined,cycle23Verified.mask,100000);
+if(conditionalNoveltyChecks!==4096||conditional012.targetMinErrors!==cycle23Expanded.minErrors||conditional012.qualified!==cycle23Expanded.nonemptyAtMost100.length||conditional012.qualifying.some(r=>!cycle23Expanded.nonemptyAtMost100.some(p=>p.id===r.id&&p.K===r.both&&p.targetMarginal===r.onlyReference&&p.referenceMarginal===r.onlyTarget)))throw Error("conditional cross-audit");
+console.log(JSON.stringify({classification:"INTERNAL/AI_AUTHORED",conditionalNoveltyChecks,conditional012}));
