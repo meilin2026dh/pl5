@@ -1,6 +1,7 @@
 /** V4.1 static legacy registry bridge; INTERNAL/AI_AUTHORED. */
 import fs from 'node:fs';
-import {auditQuartic,frozenQuartic} from './quartic_factorization_v4025.mjs';
+import {auditBalancedCycle,frozenBalancedCycle} from './balanced_cycle_spectrum_v4027.mjs';
+import {quarticDistinctQuadratics,auditQuartic,frozenQuartic} from './quartic_factorization_v4025.mjs';
 import {auditOrder,testOrder,frozenOrder} from './triple_order_v4024.mjs';
 import {auditTripleComplementarity,testTripleComplementarity,frozenTripleComplementarity} from './triple_complementarity_v4023.mjs';
 import {hankelRankTwo,auditHankelRankTwo,frozenHankelRank} from './hankel_rank_v4022.mjs';
@@ -131,3 +132,9 @@ const local010=auditQuartic([...base006,target006,target007,target008,target009]
 if(JSON.stringify(local010)!==JSON.stringify(frozenQuartic))throw Error('candidate 010 local evidence drift');
 const combined010=auditQuartic([...baseline.map(x=>({...x,id:'reference:'+x.id})),...legacy.map(x=>({...x,id:'legacy:'+x.id})),...candidateRules,candidate004,candidate005,target006,target007,target008,target009],compilePredicate,createRegistry,boundedReplacement);
 console.log(JSON.stringify({classification:'INTERNAL/AI_AUTHORED',local010,combined010}));
+
+const target010={id:'V410_010',mask:compilePredicate(quarticDistinctQuadratics)};
+const local011=auditBalancedCycle([...base006,target006,target007,target008,target009,target010],compilePredicate,createRegistry,boundedReplacement);
+if(JSON.stringify(local011)!==JSON.stringify(frozenBalancedCycle))throw Error('candidate 011 local evidence drift');
+const combined011=auditBalancedCycle([...baseline.map(x=>({...x,id:'reference:'+x.id})),...legacy.map(x=>({...x,id:'legacy:'+x.id})),...candidateRules,candidate004,candidate005,target006,target007,target008,target009,target010],compilePredicate,createRegistry,boundedReplacement);
+console.log(JSON.stringify({classification:'INTERNAL/AI_AUTHORED',local011,combined011}));
