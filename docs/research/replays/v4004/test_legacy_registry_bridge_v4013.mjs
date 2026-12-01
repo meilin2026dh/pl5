@@ -624,3 +624,83 @@ if(digest(assetRegistry.get(prefixTreeAsset.id))!==prefixTreeAsset.maskSha256)th
 let prefixDuplicateRejected=false;try{assetRegistry.register(prefixTreeAsset.id,prefixAssetMask)}catch{prefixDuplicateRejected=true}
 if(!prefixDuplicateRejected)throw Error("prefix duplicate registration");
 console.log(JSON.stringify({classification:"INTERNAL/AI_AUTHORED",assetId:prefixTreeAsset.id,version:prefixTreeAsset.version,prefixAssetTest,maskSha256:prefixTreeAsset.maskSha256,baselineConfigurations:87,priorResearchConfigurations:88,registeredResearchConfigurations:89,deltaPairs:88,priorFingerprintsUnchanged:true,prefixDuplicateRejected,scope:"research-only; no default execution or scoring change"}));
+
+/** V4.1 candidate 017: primitive lower Newton-polygon chain.
+ * INTERNAL/AI_AUTHORED. On the five integer points (i,d_i), keep iff
+ * the lower convex hull has exactly three maximal edges and each edge
+ * is lattice-primitive, gcd(horizontal span, absolute rise)=1.
+ * Fixed geometry before reference-mask evaluation. No parameter search.
+ * Independent oracle enumerates maximal supporting contact intervals;
+ * horizontal spans necessarily partition four as 1+1+2.
+ * Hypothesis: positive conditional Boolean loss on a strict nonempty
+ * intersection of size <=100 with a reference among all 89 research masks.
+ * Reflection and in-domain integer affine shears preserve the predicate.
+ * No historical inputs, scoring change or automatic promotion.
+ * Origin: PROJECT_ORIGIN_CALIBRATION_20261201.md; earliest full original gap.
+ */
+function primitiveNewtonChain(d){
+ const hull=[];
+ const cross=(a,b,c)=>(b-a)*(d[c]-d[a])-(c-a)*(d[b]-d[a]);
+ for(let i=0;i<5;i++){
+  while(hull.length>=2&&cross(hull.at(-2),hull.at(-1),i)<=0)hull.pop();
+  hull.push(i);
+ }
+ if(hull.length!==4)return false;
+ const gcd=(a,b)=>b===0?a:gcd(b,a%b);
+ for(let j=1;j<hull.length;j++){
+  const a=hull[j-1],b=hull[j];
+  if(gcd(b-a,Math.abs(d[b]-d[a]))!==1)return false;
+ }
+ return true;
+}
+function verifyPrimitiveNewtonChain(){
+ // Independent supporting-line enumeration: maximal contact interval for each line.
+ function oracle(d){
+  const edges=[];
+  for(let a=0;a<5;a++)for(let b=a+1;b<5;b++){
+   let support=true,first=5,last=-1;
+   for(let k=0;k<5;k++){
+    const s=(b-a)*(d[k]-d[a])-(d[b]-d[a])*(k-a);
+    if(s<0){support=false;break}
+    if(s===0){first=Math.min(first,k);last=Math.max(last,k)}
+   }
+   if(support&&first===a&&last===b)edges.push([a,b]);
+  }
+  // Four horizontal steps partitioned into three positive edge lengths imply {1,1,2}.
+  return edges.length===3&&edges.every(([a,b])=>b-a===1||(b-a===2&&Math.abs(d[b]-d[a])%2===1));
+ }
+ const mask=new Uint8Array(12500);
+ let K=0,memberChecks=0,reflectionChecks=0,affineChecks=0;
+ if(!primitiveNewtonChain([4,2,9,1,4])||primitiveNewtonChain([0,0,0,0,0])||
+    primitiveNewtonChain([4,2,9,2,4])||primitiveNewtonChain([3,1,0,1,4]))throw Error("Newton control");
+ for(let n=0;n<100000;n++){
+  const d=String(n).padStart(5,"0").split("").map(Number),keep=primitiveNewtonChain(d);
+  if(keep!==oracle(d))throw Error("Newton supporting-line oracle");
+  memberChecks++;
+  if(keep!==primitiveNewtonChain([...d].reverse()))throw Error("Newton reflection");
+  reflectionChecks++;
+  for(const [a,b] of [[1,0],[-1,0],[0,1],[0,-1]]){
+   const q=d.map((x,i)=>x+a+b*i);
+   if(q.every(x=>x>=0&&x<=9)){
+    if(keep!==primitiveNewtonChain(q))throw Error("Newton affine shear");
+    affineChecks++;
+   }
+  }
+  if(keep){mask[n>>3]|=1<<(n&7);K++}
+ }
+ if(K===0||K===100000)throw Error("Newton census");
+ return {mask,K,memberChecks,reflectionChecks,affineChecks,controls:4};
+}
+const newtonVerified=verifyPrimitiveNewtonChain();
+if(newtonVerified.K!==12272||newtonVerified.memberChecks!==100000||
+ newtonVerified.reflectionChecks!==100000||newtonVerified.affineChecks!==178578||newtonVerified.controls!==4)throw Error("Newton frozen census");
+if(research89.length!==89||new Set(research89.map(r=>r.id)).size!==89||research89.some(r=>r.id==="V410_017"))throw Error("candidate 017 reference scope");
+const newtonExpanded=cycle23Audit(research89,newtonVerified);
+const newtonConditional=conditionalNovelty(research89,newtonVerified.mask,100000);
+const newtonReplacement=boundedReplacement(research89,{id:"V410_017",mask:newtonVerified.mask},100000);
+if(newtonConditional.targetMinErrors!==newtonExpanded.minErrors||
+ newtonConditional.qualified!==newtonExpanded.nonemptyAtMost100.length||
+ newtonReplacement.pairs!==3916||newtonReplacement.two.loss<newtonExpanded.minErrors||
+ newtonConditional.qualifying.some(r=>!newtonExpanded.nonemptyAtMost100.some(p=>p.id===r.id&&p.K===r.both&&p.targetMarginal===r.onlyReference&&p.referenceMarginal===r.onlyTarget)))throw Error("Newton expanded cross-audit");
+const {mask:newtonMask,...newtonCounts}=newtonVerified;
+console.log(JSON.stringify({classification:"INTERNAL/AI_AUTHORED",candidate:"V410_017",rule:"primitive lower Newton-polygon chain",...newtonCounts,maskSha256:digest(newtonMask),newtonExpanded,newtonConditional:{...newtonConditional,qualifying:newtonConditional.qualifying.map(({witness,...row})=>row)},newtonReplacement,decision:"research-only pending full inventory and cross-platform review"}));
