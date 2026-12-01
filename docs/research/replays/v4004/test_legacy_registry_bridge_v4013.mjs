@@ -350,3 +350,58 @@ console.log(JSON.stringify({classification:'INTERNAL/AI_AUTHORED',overlapToy,ove
 const familyToy=testFamilyContribution(familyContribution),familyActual=familyContribution(hardRules,100000);
 if(familyToy!==4097||familyActual.distinctNonconstant!==83||familyActual.varianceNumerator!==overlapActual.varianceNumerator||familyActual.rows.reduce((s,r)=>s+r.uniqueMasks,0)!==83)throw Error('family attribution cross-audit');
 console.log(JSON.stringify({classification:'INTERNAL/AI_AUTHORED',familyToy,familyActual}));
+
+/** V4.1 candidate 013, INTERNAL/AI_AUTHORED; frozen functional-graph depth motif.
+ * One directed 3-cycle with the other two vertices forming a length-two tail.
+ * Hypothesis: extends permutation cycle structure to non-bijective maps and
+ * may yield a strict, nonempty capped intersection not expressible by the 87 existing masks.
+ * No threshold search, historical inputs, production edits or automatic promotion.
+ * Independent constructive oracle: C(5,3)*2*2*3*2^5 = 3840.
+ * Origin: PROJECT_ORIGIN_CALIBRATION_20261201.md; original full record gap retained.
+ */
+function graphDepthMotif(d){
+ const p=d.map((v,i)=>(i+v)%5);
+ const cycles=new Set(), depths=[];
+ for(let i=0;i<5;i++){
+  const route=[];let j=i;
+  while(!route.includes(j)){route.push(j);j=p[j]}
+  const k=route.indexOf(j);
+  const cycle=route.slice(k).sort((a,b)=>a-b);
+  if(cycle.length!==3)return false;
+  cycles.add(cycle.join(","));
+  depths.push(k);
+ }
+ return cycles.size===1&&depths.filter(k=>k===0).length===3&&depths.filter(k=>k===1).length===1&&depths.filter(k=>k===2).length===1;
+}
+function verifyGraphDepthMotif(){
+ const expected=new Set();
+ for(let a=0;a<5;a++)for(let b=a+1;b<5;b++)for(let c=b+1;c<5;c++){
+  const remaining=[0,1,2,3,4].filter(i=>i!==a&&i!==b&&i!==c);
+  for(const cycle of [[a,b,c],[a,c,b]])for(const [near,far] of [remaining,[remaining[1],remaining[0]]])for(const root of cycle){
+   const p=[];for(let i=0;i<3;i++)p[cycle[i]]=cycle[(i+1)%3];
+   p[near]=root;p[far]=near;
+   expected.add(p.map((v,i)=>(v-i+5)%5).join(""));
+  }
+ }
+ if(expected.size!==120)throw Error("graph constructive census");
+ const mask=new Uint8Array(12500);let K=0,memberChecks=0,rotationChecks=0,liftChecks=0;
+ for(let n=0;n<100000;n++){
+  const d=String(n).padStart(5,"0").split("").map(Number),keep=graphDepthMotif(d);
+  if(keep!==expected.has(d.map(x=>x%5).join("")))throw Error("graph constructive parity");memberChecks++;
+  if(keep!==graphDepthMotif([...d.slice(1),d[0]]))throw Error("graph rotation parity");rotationChecks++;
+  if(keep!==graphDepthMotif(d.map(x=>(x+5)%10)))throw Error("graph lift parity");liftChecks++;
+  if(keep){mask[n>>3]|=1<<(n&7);K++}
+ }
+ if(K!==3840)throw Error("graph census");
+ return {mask,K,memberChecks,rotationChecks,liftChecks,residueCount:expected.size};
+}
+const graphDepthVerified=verifyGraphDepthMotif();
+const graphDepthExpanded=cycle23Audit(hardRules,graphDepthVerified);
+const graphDepthConditional=conditionalNovelty(hardRules,graphDepthVerified.mask,100000);
+const graphDepthReplacement=boundedReplacement(hardRules,{id:"V410_013",mask:graphDepthVerified.mask},100000);
+if(hardRules.length!==87||graphDepthConditional.targetMinErrors!==graphDepthExpanded.minErrors||
+ graphDepthConditional.qualified!==graphDepthExpanded.nonemptyAtMost100.length||
+ graphDepthReplacement.two.loss<graphDepthExpanded.minErrors||
+ graphDepthConditional.qualifying.some(r=>!graphDepthExpanded.nonemptyAtMost100.some(p=>p.id===r.id&&p.K===r.both&&p.targetMarginal===r.onlyReference&&p.referenceMarginal===r.onlyTarget)))throw Error("graph expanded cross-audit");
+const {mask:graphDepthMask,...graphDepthCounts}=graphDepthVerified;
+console.log(JSON.stringify({classification:"INTERNAL/AI_AUTHORED",candidate:"V410_013",rule:"functional graph 3-cycle and depth-two tail",...graphDepthCounts,maskSha256:digest(graphDepthMask),graphDepthExpanded,graphDepthConditional:{...graphDepthConditional,qualifying:graphDepthConditional.qualifying.map(({witness,...row})=>row)},graphDepthReplacement,decision:"research-only pending full-domain evidence and cross-platform review"}));
