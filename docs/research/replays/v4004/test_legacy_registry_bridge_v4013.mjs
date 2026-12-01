@@ -479,3 +479,64 @@ if(digest(assetRegistry.get(centralMatrixAsset.id))!==centralMatrixAsset.maskSha
 let duplicateRejected=false;try{assetRegistry.register(centralMatrixAsset.id,assetMask)}catch{duplicateRejected=true}
 if(!duplicateRejected)throw Error("duplicate registration");
 console.log(JSON.stringify({classification:"INTERNAL/AI_AUTHORED",assetId:centralMatrixAsset.id,version:centralMatrixAsset.version,assetTest,maskSha256:centralMatrixAsset.maskSha256,baselineConfigurations:87,registeredResearchConfigurations:88,deltaPairs:87,baselineFingerprintsUnchanged:true,duplicateRejected,scope:"research-only; no default execution or scoring change"}));
+
+/** V4.1 candidate 015: binary matroid circuit, INTERNAL/AI_AUTHORED.
+ * Interpret the five decimal digits as four-bit vectors over F2.
+ * Keep iff their rank is 4 and their XOR is zero: a minimal dependent 5-set.
+ * Fixed definition, no threshold selection, no historical inputs.
+ * Hypothesis: a binary linear dependence structure contributes at least one
+ * strict two-rule intersection of size 1..100 with positive conditional
+ * Boolean loss against all 88 registered research configurations.
+ * Independent oracle: enumerate four increasing nonzero digits, derive the
+ * fifth by XOR, require it to be larger and <=9; each support has 5! orders.
+ * The complement argument proves no proper nonempty dependent subset.
+ * Origin: PROJECT_ORIGIN_CALIBRATION_20261201.md; earliest full original gap.
+ */
+function binaryCircuit(d){
+ const pivots=[0,0,0,0];let rank=0,total=0;
+ for(const x of d){
+  total^=x;let v=x;
+  for(let k=3;k>=0;k--)if(v&(1<<k)){
+   if(pivots[k])v^=pivots[k];else{pivots[k]=v;rank++;break}
+  }
+ }
+ return rank===4&&total===0;
+}
+function verifyBinaryCircuit(){
+ // Independent construction: distinct nonzero digits, XOR-zero five-set.
+ // A proper zero-XOR subset would have itself or its complement of size <=2,
+ // impossible with distinct nonzero vectors. Thus each such set is a circuit.
+ const supports=new Set();
+ for(let a=1;a<=9;a++)for(let b=a+1;b<=9;b++)for(let c=b+1;c<=9;c++)for(let d=c+1;d<=9;d++){
+  const e=a^b^c^d;
+  if(e>d&&e<=9)supports.add([a,b,c,d,e].join(""));
+ }
+ const mask=new Uint8Array(12500);let K=0,memberChecks=0,swapChecks=0;
+ for(let n=0;n<100000;n++){
+  const d=String(n).padStart(5,"0").split("").map(Number),keep=binaryCircuit(d);
+  if(keep!==supports.has([...d].sort((a,b)=>a-b).join("")))throw Error("binary circuit oracle");
+  memberChecks++;
+  for(let i=0;i<4;i++){
+   const q=d.slice();[q[i],q[i+1]]=[q[i+1],q[i]];
+   if(keep!==binaryCircuit(q))throw Error("binary circuit permutation");
+   swapChecks++;
+  }
+  if(keep){mask[n>>3]|=1<<(n&7);K++}
+ }
+ if(K!==supports.size*120||K===0||K===100000)throw Error("binary circuit census");
+ return {mask,K,supportCount:supports.size,memberChecks,swapChecks};
+}
+const binaryCircuitVerified=verifyBinaryCircuit();
+if(binaryCircuitVerified.K!==480||binaryCircuitVerified.supportCount!==4||
+ binaryCircuitVerified.memberChecks!==100000||binaryCircuitVerified.swapChecks!==400000)throw Error("binary circuit frozen census");
+const research88=[...hardRules,{id:centralMatrixAsset.id,mask:assetMask,family:centralMatrixAsset.family}];
+if(research88.length!==88||research88.some(r=>r.id==="V410_015")||new Set(research88.map(r=>r.id)).size!==88)throw Error("candidate 015 reference scope");
+const binaryCircuitExpanded=cycle23Audit(research88,binaryCircuitVerified);
+const binaryCircuitConditional=conditionalNovelty(research88,binaryCircuitVerified.mask,100000);
+const binaryCircuitReplacement=boundedReplacement(research88,{id:"V410_015",mask:binaryCircuitVerified.mask},100000);
+if(binaryCircuitConditional.targetMinErrors!==binaryCircuitExpanded.minErrors||
+ binaryCircuitConditional.qualified!==binaryCircuitExpanded.nonemptyAtMost100.length||
+ binaryCircuitReplacement.pairs!==3828||binaryCircuitReplacement.two.loss<binaryCircuitExpanded.minErrors||
+ binaryCircuitConditional.qualifying.some(r=>!binaryCircuitExpanded.nonemptyAtMost100.some(p=>p.id===r.id&&p.K===r.both&&p.targetMarginal===r.onlyReference&&p.referenceMarginal===r.onlyTarget)))throw Error("binary circuit expanded cross-audit");
+const {mask:binaryCircuitMask,...binaryCircuitCounts}=binaryCircuitVerified;
+console.log(JSON.stringify({classification:"INTERNAL/AI_AUTHORED",candidate:"V410_015",rule:"binary matroid five-element circuit",...binaryCircuitCounts,maskSha256:digest(binaryCircuitMask),binaryCircuitExpanded,binaryCircuitConditional:{...binaryCircuitConditional,qualifying:binaryCircuitConditional.qualifying.map(({witness,...row})=>row)},binaryCircuitReplacement,decision:"research-only pending full inventory and cross-platform review"}));
