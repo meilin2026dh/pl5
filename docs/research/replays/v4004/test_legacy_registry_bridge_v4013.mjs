@@ -405,3 +405,53 @@ if(hardRules.length!==87||graphDepthConditional.targetMinErrors!==graphDepthExpa
  graphDepthConditional.qualifying.some(r=>!graphDepthExpanded.nonemptyAtMost100.some(p=>p.id===r.id&&p.K===r.both&&p.targetMarginal===r.onlyReference&&p.referenceMarginal===r.onlyTarget)))throw Error("graph expanded cross-audit");
 const {mask:graphDepthMask,...graphDepthCounts}=graphDepthVerified;
 console.log(JSON.stringify({classification:"INTERNAL/AI_AUTHORED",candidate:"V410_013",rule:"functional graph 3-cycle and depth-two tail",...graphDepthCounts,maskSha256:digest(graphDepthMask),graphDepthExpanded,graphDepthConditional:{...graphDepthConditional,qualifying:graphDepthConditional.qualifying.map(({witness,...row})=>row)},graphDepthReplacement,decision:"research-only pending full-domain evidence and cross-platform review"}));
+
+/** V4.1 candidate 014; INTERNAL/AI_AUTHORED; frozen noncommutative matrix-word rule.
+ * A(x)=[[x,-1],[1,0]] over F5. Keep iff A(d0)...A(d4)=-I.
+ * Hypothesis: a central group word yields a strict capped intersection with
+ * positive conditional Boolean loss against the 87 frozen configurations.
+ * Fixed modulus, length and central element before full inventory evaluation.
+ * Independent oracle: A(a)A(b)A(c)=-[A(d)A(e)]^{-1};
+ * d=ab-1,e=bc-1; abc-c-a=1, -b=1-de (mod 5).
+ * Centrality implies rotation invariance; conjugate transpose implies reversal.
+ * No historical inputs, parameter search, score changes or automatic promotion.
+ * Origin: PROJECT_ORIGIN_CALIBRATION_20261201.md; earliest full record gap retained.
+ */
+function centralWord(d){
+ let a=1,b=0,c=0,e=1;
+ const mod=x=>(x%5+5)%5;
+ for(const x of d){[a,b,c,e]=[mod(a*x+b),mod(-a),mod(c*x+e),mod(-c)]}
+ return a===4&&b===0&&c===0&&e===4;
+}
+function verifyCentralWord(){
+ const mod=x=>(x%5+5)%5;
+ const residues=new Set();
+ // Match explicit first-three product to negative inverse of last-two product.
+ for(let a=0;a<5;a++)for(let b=0;b<5;b++)for(let c=0;c<5;c++){
+  const d=mod(a*b-1),e=mod(b*c-1);
+  if(mod(a*b*c-c-a)===1&&mod(-b)===mod(1-d*e))residues.add([a,b,c,d,e].join(""));
+ }
+ const mask=new Uint8Array(12500);let K=0,memberChecks=0,rotationChecks=0,liftChecks=0,reverseChecks=0;
+ for(let n=0;n<100000;n++){
+  const d=String(n).padStart(5,"0").split("").map(Number),keep=centralWord(d);
+  if(keep!==residues.has(d.map(x=>x%5).join("")))throw Error("central word oracle");memberChecks++;
+  if(keep!==centralWord([...d.slice(1),d[0]]))throw Error("central word rotation");rotationChecks++;
+  // Each one-coordinate residue lift must preserve membership.
+  for(let i=0;i<5;i++){const q=d.slice();q[i]=(q[i]+5)%10;if(keep!==centralWord(q))throw Error("central word lift");liftChecks++}
+  if(keep!==centralWord([...d].reverse()))throw Error("central word reversal");reverseChecks++;
+  if(keep){mask[n>>3]|=1<<(n&7);K++}
+ }
+ if(K!==residues.size*32||K===0||K===100000)throw Error("central word census");
+ return {mask,K,residueCount:residues.size,memberChecks,rotationChecks,liftChecks,reverseChecks};
+}
+const centralVerified=verifyCentralWord();
+if(centralVerified.K!==832||centralVerified.residueCount!==26||centralVerified.memberChecks!==100000||centralVerified.rotationChecks!==100000||centralVerified.liftChecks!==500000||centralVerified.reverseChecks!==100000)throw Error("central word frozen census");
+const centralExpanded=cycle23Audit(hardRules,centralVerified);
+const centralConditional=conditionalNovelty(hardRules,centralVerified.mask,100000);
+const centralReplacement=boundedReplacement(hardRules,{id:"V410_014",mask:centralVerified.mask},100000);
+if(hardRules.length!==87||centralConditional.targetMinErrors!==centralExpanded.minErrors||
+ centralConditional.qualified!==centralExpanded.nonemptyAtMost100.length||
+ centralReplacement.two.loss<centralExpanded.minErrors||
+ centralConditional.qualifying.some(r=>!centralExpanded.nonemptyAtMost100.some(p=>p.id===r.id&&p.K===r.both&&p.targetMarginal===r.onlyReference&&p.referenceMarginal===r.onlyTarget)))throw Error("central word cross-audit");
+const {mask:centralMask,...centralCounts}=centralVerified;
+console.log(JSON.stringify({classification:"INTERNAL/AI_AUTHORED",candidate:"V410_014",rule:"SL2(F5) central matrix word",...centralCounts,maskSha256:digest(centralMask),centralExpanded,centralConditional:{...centralConditional,qualifying:centralConditional.qualifying.map(({witness,...row})=>row)},centralReplacement,decision:"research-only pending full inventory and cross-platform review"}));
