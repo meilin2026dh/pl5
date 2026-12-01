@@ -540,3 +540,58 @@ if(binaryCircuitConditional.targetMinErrors!==binaryCircuitExpanded.minErrors||
  binaryCircuitConditional.qualifying.some(r=>!binaryCircuitExpanded.nonemptyAtMost100.some(p=>p.id===r.id&&p.K===r.both&&p.targetMarginal===r.onlyReference&&p.referenceMarginal===r.onlyTarget)))throw Error("binary circuit expanded cross-audit");
 const {mask:binaryCircuitMask,...binaryCircuitCounts}=binaryCircuitVerified;
 console.log(JSON.stringify({classification:"INTERNAL/AI_AUTHORED",candidate:"V410_015",rule:"binary matroid five-element circuit",...binaryCircuitCounts,maskSha256:digest(binaryCircuitMask),binaryCircuitExpanded,binaryCircuitConditional:{...binaryCircuitConditional,qualifying:binaryCircuitConditional.qualifying.map(({witness,...row})=>row)},binaryCircuitReplacement,decision:"research-only pending full inventory and cross-platform review"}));
+
+/** V4.1 candidate 016: ordered full binary prefix-tree depth structure.
+ * INTERNAL/AI_AUTHORED. Map digit x to leaf depth 1+(x mod 5).
+ * Keep iff the ordered depths describe the left-to-right leaves of a full
+ * binary tree. Sequential dyadic interval alignment and exact coverage
+ * provide the direct rule; recursive Catalan grammar is the independent oracle.
+ * Fixed definition and modulus before inventory evaluation; no tuning.
+ * Hypothesis: ordered dyadic structure yields a strict intersection of
+ * size 1..100 with positive conditional Boolean loss against all 88 research masks.
+ * Negative control: Kraft equality without dyadic alignment is insufficient.
+ * No historical inputs or automatic registration; preserve negative results.
+ * Origin: PROJECT_ORIGIN_CALIBRATION_20261201.md; earliest full original gap.
+ */
+function orderedPrefixTree(d){
+ let cursor=0;
+ for(const x of d){
+  const depth=x%5+1,width=1<<(5-depth);
+  if(cursor%width!==0||cursor+width>32)return false;
+  cursor+=width;
+ }
+ return cursor===32;
+}
+function verifyOrderedPrefixTree(){
+ function words(n){
+  if(n===1)return [[0]];
+  const out=[];
+  for(let k=1;k<n;k++)for(const left of words(k))for(const right of words(n-k))out.push([...left,...right].map(x=>x+1));
+  return out;
+ }
+ const shapes=words(5),oracle=new Set(shapes.map(x=>x.map(v=>v-1).join("")));
+ if(shapes.length!==14||oracle.size!==14||shapes.some(x=>x.some(v=>v<1||v>4)))throw Error("prefix tree grammar census");
+ const mask=new Uint8Array(12500);let K=0,memberChecks=0,reverseChecks=0,liftChecks=0;
+ for(let n=0;n<100000;n++){
+  const d=String(n).padStart(5,"0").split("").map(Number),keep=orderedPrefixTree(d);
+  if(keep!==oracle.has(d.map(x=>x%5).join("")))throw Error("prefix tree grammar parity");memberChecks++;
+  if(keep!==orderedPrefixTree([...d].reverse()))throw Error("prefix tree reflection");reverseChecks++;
+  for(let i=0;i<5;i++){const q=d.slice();q[i]=(q[i]+5)%10;if(keep!==orderedPrefixTree(q))throw Error("prefix tree lift");liftChecks++}
+  if(keep){mask[n>>3]|=1<<(n&7);K++}
+ }
+ if(K!==14*32||memberChecks!==100000||reverseChecks!==100000||liftChecks!==500000)throw Error("prefix tree full domain census");
+ // Initial negative-control fixture had incorrect Kraft mass; corrected before commit.
+ const bad=[2,1,1,1,2],good=[2,2,1,1,1];
+ if(bad.reduce((s,x)=>s+(1<<(4-x)),0)!==32||orderedPrefixTree(bad)||!orderedPrefixTree(good))throw Error("ordered Kraft negative control");
+ return {mask,K,shapeCount:oracle.size,memberChecks,reverseChecks,liftChecks,negativeControls:1};
+}
+const prefixTreeVerified=verifyOrderedPrefixTree();
+const prefixTreeExpanded=cycle23Audit(research88,prefixTreeVerified);
+const prefixTreeConditional=conditionalNovelty(research88,prefixTreeVerified.mask,100000);
+const prefixTreeReplacement=boundedReplacement(research88,{id:"V410_016",mask:prefixTreeVerified.mask},100000);
+if(research88.length!==88||prefixTreeConditional.targetMinErrors!==prefixTreeExpanded.minErrors||
+ prefixTreeConditional.qualified!==prefixTreeExpanded.nonemptyAtMost100.length||
+ prefixTreeReplacement.pairs!==3828||prefixTreeReplacement.two.loss<prefixTreeExpanded.minErrors||
+ prefixTreeConditional.qualifying.some(r=>!prefixTreeExpanded.nonemptyAtMost100.some(p=>p.id===r.id&&p.K===r.both&&p.targetMarginal===r.onlyReference&&p.referenceMarginal===r.onlyTarget)))throw Error("prefix tree expanded cross-audit");
+const {mask:prefixTreeMask,...prefixTreeCounts}=prefixTreeVerified;
+console.log(JSON.stringify({classification:"INTERNAL/AI_AUTHORED",candidate:"V410_016",rule:"ordered complete binary prefix-tree leaf depths",...prefixTreeCounts,maskSha256:digest(prefixTreeMask),prefixTreeExpanded,prefixTreeConditional:{...prefixTreeConditional,qualifying:prefixTreeConditional.qualifying.map(({witness,...row})=>row)},prefixTreeReplacement,decision:"research-only pending full inventory and cross-platform review"}));
