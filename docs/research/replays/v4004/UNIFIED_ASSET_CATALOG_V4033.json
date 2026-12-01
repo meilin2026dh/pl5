@@ -728,7 +728,7 @@
       "status": "INFRASTRUCTURE_CONTRACT"
     }
   ],
-  "knownStaticConfigurations": 87,
+  "knownStaticConfigurations": 88,
   "contextualConfigurations": {
     "pattern": 6,
     "fixedBudget": 6,
@@ -747,12 +747,32 @@
   ],
   "staticScope": {
     "baseConfigurations": 82,
-    "nineSpacePredefined": 5
+    "nineSpacePredefined": 5,
+    "researchAssetExtensions": 1
   },
   "reversibleHardExecution": {
     "configurations": 87,
     "scope": "existing hard-filter engine only",
     "test": "reversible_hard_audit_v4035",
     "status": "CI_PENDING"
-  }
+  },
+  "frozenBaselineConfigurations": 87,
+  "researchAssetExtensions": [
+    {
+      "id": "V410_014",
+      "version": "1.0.0",
+      "classification": "INTERNAL/AI_AUTHORED",
+      "family": "research_candidate",
+      "scope": "RESEARCH_ONLY",
+      "domain": 100000,
+      "encoding": "little-endian-bit-index",
+      "definition": "SL2(F5): A(d0)A(d1)A(d2)A(d3)A(d4)=-I; A(x)=[[x,-1],[1,0]]",
+      "K": 832,
+      "maskSha256": "17199c182a3a62a6e7a1c2ed7a318cfff42ac9e6f02c055cb5a6c32fcc1a6374",
+      "decisionCommit": "47060b1a52304864db9e2d80367acc10cdd916af",
+      "module": "central_matrix_word_asset_v4041.mjs",
+      "acceptance": "REGISTERED_RESEARCH_CI_PENDING",
+      "executionScope": "opt-in only; frozen 87-configuration execution and score baseline unchanged"
+    }
+  ]
 }

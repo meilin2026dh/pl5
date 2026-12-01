@@ -1,5 +1,6 @@
 /** V4.1 static legacy registry bridge; INTERNAL/AI_AUTHORED. */
 import fs from 'node:fs';
+import {centralMatrixAsset,centralMatrixKeep,compileCentralMatrixMask,testCentralMatrixAsset} from './central_matrix_word_asset_v4041.mjs';
 import {familyContribution,testFamilyContribution} from './family_contribution_v4038.mjs';
 import {overlapAudit,testOverlap} from './score_overlap_v4037.mjs';
 import {structuralScoreAudit,testStructuralScore} from './structural_score_v4036.mjs';
@@ -315,7 +316,7 @@ for(let n=0;n<100000;n++){
 }
 if(nineChecks!==500000||nineJoint!==51540)throw Error("nine-space independent census");
 const expandedUnified=aggregateLibrary([...allStatic,...nineMasks],100000);
-if(expandedUnified.namedConfigurations!==87||expandedUnified.pairCounts.pairs!==3741||expandedUnified.finalK!==0||expandedUnified.families.find(x=>x.family==="nine_space_predefined").intersectionK!==nineJoint||catalog.knownStaticConfigurations!==87)throw Error("extended inventory scope");
+if(expandedUnified.namedConfigurations!==87||expandedUnified.pairCounts.pairs!==3741||expandedUnified.finalK!==0||expandedUnified.families.find(x=>x.family==="nine_space_predefined").intersectionK!==nineJoint||catalog.frozenBaselineConfigurations!==87)throw Error("extended inventory scope");
 console.log(JSON.stringify({classification:"INTERNAL/AI_AUTHORED",nineChecks,nineJoint,expandedUnified}));
 
 /** Reuse the original reversible execution engine, not a new rule or ranking path. */
@@ -455,3 +456,26 @@ if(hardRules.length!==87||centralConditional.targetMinErrors!==centralExpanded.m
  centralConditional.qualifying.some(r=>!centralExpanded.nonemptyAtMost100.some(p=>p.id===r.id&&p.K===r.both&&p.targetMarginal===r.onlyReference&&p.referenceMarginal===r.onlyTarget)))throw Error("central word cross-audit");
 const {mask:centralMask,...centralCounts}=centralVerified;
 console.log(JSON.stringify({classification:"INTERNAL/AI_AUTHORED",candidate:"V410_014",rule:"SL2(F5) central matrix word",...centralCounts,maskSha256:digest(centralMask),centralExpanded,centralConditional:{...centralConditional,qualifying:centralConditional.qualifying.map(({witness,...row})=>row)},centralReplacement,decision:"research-only pending full inventory and cross-platform review"}));
+
+/** V4.1 incremental research asset registration; frozen 87-rule baseline is not changed. */
+const assetTest=testCentralMatrixAsset(centralMatrixKeep,compileCentralMatrixMask);
+const assetMask=compileCentralMatrixMask();
+const assetManifest=catalog.researchAssetExtensions;
+if(catalog.knownStaticConfigurations!==88||catalog.staticScope.researchAssetExtensions!==1||!Array.isArray(assetManifest)||assetManifest.length!==1||Object.entries(centralMatrixAsset).some(([k,v])=>assetManifest[0][k]!==v)||assetManifest[0].module!=="central_matrix_word_asset_v4041.mjs"||assetManifest[0].acceptance!=="REGISTERED_RESEARCH_CI_PENDING")throw Error("asset manifest drift");
+if(assetTest.checks!==100000||assetTest.rejected!==9||assetTest.K!==centralMatrixAsset.K||digest(assetMask)!==centralMatrixAsset.maskSha256||!assetMask.every((v,i)=>v===centralVerified.mask[i]))throw Error("asset frozen parity");
+const frozenBefore=hardRules.map(r=>({id:r.id,sha:digest(r.mask)}));
+const assetRegistry=createRegistry(100000);
+for(const r of hardRules)assetRegistry.register(r.id,r.mask);
+const assetRow=assetRegistry.register(centralMatrixAsset.id,assetMask);
+if(assetRow.K!==832||assetRow.degenerate||assetRow.matches.length)throw Error("asset registry novelty drift");
+const deltaPairs=hardRules.map(r=>assetRegistry.pair(centralMatrixAsset.id,r.id));
+for(let i=0;i<deltaPairs.length;i++){
+ const x=deltaPairs[i],y=centralExpanded.pairs[i];
+ if(hardRules[i].id!==y.id||x.both!==y.both||x.onlyA!==y.onlyTarget||x.onlyB!==y.onlyReference||x.neither!==y.neither)throw Error("incremental pair parity");
+}
+if(hardRules.length!==87||scoreActual.namedRules!==87||deltaPairs.length!==87||frozenBefore.some((r,i)=>r.id!==hardRules[i].id||r.sha!==digest(hardRules[i].mask)||r.sha!==digest(assetRegistry.get(r.id))))throw Error("baseline changed");
+const copy=assetRegistry.get(centralMatrixAsset.id);copy[0]^=255;
+if(digest(assetRegistry.get(centralMatrixAsset.id))!==centralMatrixAsset.maskSha256)throw Error("registry aliasing");
+let duplicateRejected=false;try{assetRegistry.register(centralMatrixAsset.id,assetMask)}catch{duplicateRejected=true}
+if(!duplicateRejected)throw Error("duplicate registration");
+console.log(JSON.stringify({classification:"INTERNAL/AI_AUTHORED",assetId:centralMatrixAsset.id,version:centralMatrixAsset.version,assetTest,maskSha256:centralMatrixAsset.maskSha256,baselineConfigurations:87,registeredResearchConfigurations:88,deltaPairs:87,baselineFingerprintsUnchanged:true,duplicateRejected,scope:"research-only; no default execution or scoring change"}));
