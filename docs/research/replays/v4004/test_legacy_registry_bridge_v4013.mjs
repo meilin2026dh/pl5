@@ -1,5 +1,6 @@
 /** V4.1 static legacy registry bridge; INTERNAL/AI_AUTHORED. */
 import fs from 'node:fs';
+import {structuralScoreAudit,testStructuralScore} from './structural_score_v4036.mjs';
 import {hardAudit,testHardAudit} from './reversible_hard_audit_v4035.mjs';
 import {aggregateLibrary,testAggregate} from './unified_asset_audit_v4033.mjs';
 import {auditSearch,frozenSearch} from './triple_budget_search_v4028.mjs';
@@ -333,3 +334,9 @@ const hardActual=JSON.parse(hardRun.stdout);
 if(hardToy!==4096||JSON.stringify(hardActual)!==JSON.stringify(hardExpected))throw Error("reversible hard parity");
 if(hardActual.forward.K!==expandedUnified.finalK||hardActual.subset.K!==nineJoint||hardActual.disabled.K-hardActual.subset.K!==hardActual.subset.stages[0].unique_recoverable||hardActual.forward.keepSha256!==hardActual.reverse.keepSha256)throw Error("reversible aggregate invariant");
 console.log(JSON.stringify({classification:"INTERNAL/AI_AUTHORED",hardToy,hardActual}));
+
+const scoreToy=testStructuralScore(structuralScoreAudit);
+const scoreActual=structuralScoreAudit(hardRules,100000);
+const scoreReverse=structuralScoreAudit([...hardRules].reverse(),100000);
+if(scoreToy!==4099||scoreActual.namedRules!==87||scoreActual.distinctNonconstant!==83||scoreActual.eligible!==100000||scoreActual.scoreSum!==scoreReverse.scoreSum||JSON.stringify(scoreActual.strata)!==JSON.stringify(scoreReverse.strata))throw Error('structural score aggregate');
+console.log(JSON.stringify({classification:'INTERNAL/AI_AUTHORED',scoreToy,scoreActual}));
