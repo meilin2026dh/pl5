@@ -1,5 +1,6 @@
 /** V4.1 static legacy registry bridge; INTERNAL/AI_AUTHORED. */
 import fs from 'node:fs';
+import {familyContribution,testFamilyContribution} from './family_contribution_v4038.mjs';
 import {overlapAudit,testOverlap} from './score_overlap_v4037.mjs';
 import {structuralScoreAudit,testStructuralScore} from './structural_score_v4036.mjs';
 import {hardAudit,testHardAudit} from './reversible_hard_audit_v4035.mjs';
@@ -345,3 +346,7 @@ console.log(JSON.stringify({classification:'INTERNAL/AI_AUTHORED',scoreToy,score
 const overlapToy=testOverlap(overlapAudit),overlapActual=overlapAudit(hardRules,100000);
 if(overlapToy!==4098||overlapActual.nonconstantUnique!==83||overlapActual.scoreSum!==scoreActual.scoreSum||overlapActual.scoreSquareSum!==scoreActual.strata.reduce((s,x)=>s+x.count*x.score*x.score,0))throw Error('score overlap cross-audit');
 console.log(JSON.stringify({classification:'INTERNAL/AI_AUTHORED',overlapToy,overlapActual}));
+
+const familyToy=testFamilyContribution(familyContribution),familyActual=familyContribution(hardRules,100000);
+if(familyToy!==4097||familyActual.distinctNonconstant!==83||familyActual.varianceNumerator!==overlapActual.varianceNumerator||familyActual.rows.reduce((s,r)=>s+r.uniqueMasks,0)!==83)throw Error('family attribution cross-audit');
+console.log(JSON.stringify({classification:'INTERNAL/AI_AUTHORED',familyToy,familyActual}));
