@@ -15,7 +15,8 @@
       "role": "candidate_filters",
       "staticAdapter": false,
       "contextualAdapter": false,
-      "status": "ADAPTER_NOT_YET_UNIFIED"
+      "status": "EXECUTION_CACHE_NOT_AN_ADDITIONAL_RULE_DEFINITION",
+      "remainingScope": "optional parity and performance adapter"
     },
     {
       "name": "pattern_rules",
@@ -34,9 +35,10 @@
     {
       "name": "nine_spaces_v24",
       "role": "candidate_filters",
-      "staticAdapter": false,
+      "staticAdapter": true,
       "contextualAdapter": false,
-      "status": "ADAPTER_NOT_YET_UNIFIED"
+      "status": "STATIC_ADAPTER_PREDEFINED_ONLY",
+      "remainingScope": "history-conditioned metrics and temporal configurations not integrated here"
     },
     {
       "name": "space_mapping",
@@ -725,7 +727,7 @@
       "status": "INFRASTRUCTURE_CONTRACT"
     }
   ],
-  "knownStaticConfigurations": 82,
+  "knownStaticConfigurations": 87,
   "contextualConfigurations": {
     "pattern": 6,
     "fixedBudget": 6,
@@ -741,5 +743,9 @@
       "scope": "historical parameter variants and other research branches",
       "status": "INVENTORY_EXTENSION_REQUIRED"
     }
-  ]
+  ],
+  "staticScope": {
+    "baseConfigurations": 82,
+    "nineSpacePredefined": 5
+  }
 }

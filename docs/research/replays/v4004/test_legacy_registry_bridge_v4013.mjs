@@ -283,3 +283,33 @@ if(allStatic.length!==82||allStatic.filter(x=>x.family==='research_candidate').l
 const unified=aggregateLibrary(allStatic,100000),unifiedToy=testAggregate();
 if(unifiedToy!==4097||unified.finalK!==0||unified.pairCounts.pairs!==3321)throw Error('aggregate static contract');
 console.log(JSON.stringify({classification:'INTERNAL/AI_AUTHORED',unifiedToy,unified,sourceModules:actualModules.length,contextualConfigurations:catalog.contextualConfigurations,additionalScopes:catalog.additionalScopes}));
+
+/** V4.1 integrate the pre-existing nine-space static configurations. INTERNAL/AI_AUTHORED. */
+function nineOracle(d){
+ const odd=d.reduce((s,x)=>s+(x%2),0),sum=d.reduce((s,x)=>s+x,0),span=Math.max(...d)-Math.min(...d);
+ return [
+ !d.slice(1).some((x,i)=>Math.abs(x-d[i])>=7),
+ !d.every(x=>x%3===d[0]%3),
+ d.some(x=>x%3===0),
+ odd!==0&&odd!==5,
+ !((sum%10===0||sum%10===5)&&span<=2)
+ ];
+}
+const nineIds=["step_ge7","all_012_same","zero_road_absent","all_odd_or_even","sum_tail_and_low_span"],nineExpected=[62948,98490,92224,93750,99590],nineRows=packet.nineStatic;
+if(!Array.isArray(nineRows)||nineRows.length!==5)throw Error("nine-space census");
+const nineMasks=nineRows.map((x,i)=>{
+ if(x.id!=="nine."+nineIds[i]||!/^[0-9a-f]{25000}$/.test(x.hex))throw Error("nine-space transport");
+ const mask=Buffer.from(x.hex,"hex");
+ if(crypto.createHash("sha256").update(mask).digest("hex")!==x.sha256||x.K!==nineExpected[i])throw Error("nine-space count or fingerprint");
+ return {id:x.id,family:"nine_space_predefined",mask};
+});
+let nineChecks=0,nineJoint=0;
+for(let n=0;n<100000;n++){
+ const expected=nineOracle(String(n).padStart(5,"0").split("").map(Number));
+ for(let i=0;i<5;i++){if(Boolean(nineMasks[i].mask[n>>3]&(1<<(n&7)))!==expected[i])throw Error("nine-space member parity");nineChecks++;}
+ nineJoint+=Number(expected.every(Boolean));
+}
+if(nineChecks!==500000||nineJoint!==51540)throw Error("nine-space independent census");
+const expandedUnified=aggregateLibrary([...allStatic,...nineMasks],100000);
+if(expandedUnified.namedConfigurations!==87||expandedUnified.pairCounts.pairs!==3741||expandedUnified.finalK!==0||expandedUnified.families.find(x=>x.family==="nine_space_predefined").intersectionK!==nineJoint||catalog.knownStaticConfigurations!==87)throw Error("extended inventory scope");
+console.log(JSON.stringify({classification:"INTERNAL/AI_AUTHORED",nineChecks,nineJoint,expandedUnified}));
