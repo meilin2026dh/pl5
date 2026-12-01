@@ -728,7 +728,7 @@
       "status": "INFRASTRUCTURE_CONTRACT"
     }
   ],
-  "knownStaticConfigurations": 88,
+  "knownStaticConfigurations": 89,
   "contextualConfigurations": {
     "pattern": 6,
     "fixedBudget": 6,
@@ -748,7 +748,7 @@
   "staticScope": {
     "baseConfigurations": 82,
     "nineSpacePredefined": 5,
-    "researchAssetExtensions": 1
+    "researchAssetExtensions": 2
   },
   "reversibleHardExecution": {
     "configurations": 87,
@@ -771,6 +771,22 @@
       "maskSha256": "17199c182a3a62a6e7a1c2ed7a318cfff42ac9e6f02c055cb5a6c32fcc1a6374",
       "decisionCommit": "47060b1a52304864db9e2d80367acc10cdd916af",
       "module": "central_matrix_word_asset_v4041.mjs",
+      "acceptance": "REGISTERED_RESEARCH_CI_PENDING",
+      "executionScope": "opt-in only; frozen 87-configuration execution and score baseline unchanged"
+    },
+    {
+      "id": "V410_016",
+      "version": "1.0.0",
+      "classification": "INTERNAL/AI_AUTHORED",
+      "family": "research_candidate",
+      "scope": "RESEARCH_ONLY",
+      "domain": 100000,
+      "encoding": "little-endian-bit-index",
+      "definition": "Ordered dyadic leaf intervals: depth=1+(digit mod 5); sequential aligned intervals exactly cover [0,32)",
+      "K": 448,
+      "maskSha256": "9f963f42e65bca2ab0e128efbc0e805aeaa7a3255451b89a0669f3fb1ef925d2",
+      "decisionCommit": "9bc2edac905e92c7da1354a0f7b4ebefda310b0d",
+      "module": "ordered_prefix_tree_asset_v4046.mjs",
       "acceptance": "REGISTERED_RESEARCH_CI_PENDING",
       "executionScope": "opt-in only; frozen 87-configuration execution and score baseline unchanged"
     }

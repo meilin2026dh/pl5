@@ -1,3 +1,4 @@
+import {prefixTreeAsset,prefixTreeKeep,compilePrefixTreeMask,testPrefixTreeAsset} from './ordered_prefix_tree_asset_v4046.mjs';
 /** V4.1 static legacy registry bridge; INTERNAL/AI_AUTHORED. */
 import fs from 'node:fs';
 import {centralMatrixAsset,centralMatrixKeep,compileCentralMatrixMask,testCentralMatrixAsset} from './central_matrix_word_asset_v4041.mjs';
@@ -461,7 +462,7 @@ console.log(JSON.stringify({classification:"INTERNAL/AI_AUTHORED",candidate:"V41
 const assetTest=testCentralMatrixAsset(centralMatrixKeep,compileCentralMatrixMask);
 const assetMask=compileCentralMatrixMask();
 const assetManifest=catalog.researchAssetExtensions;
-if(catalog.knownStaticConfigurations!==88||catalog.staticScope.researchAssetExtensions!==1||!Array.isArray(assetManifest)||assetManifest.length!==1||Object.entries(centralMatrixAsset).some(([k,v])=>assetManifest[0][k]!==v)||assetManifest[0].module!=="central_matrix_word_asset_v4041.mjs"||assetManifest[0].acceptance!=="REGISTERED_RESEARCH_CI_PENDING")throw Error("asset manifest drift");
+if(catalog.knownStaticConfigurations!==89||catalog.staticScope.researchAssetExtensions!==2||!Array.isArray(assetManifest)||assetManifest.length!==2||Object.entries(centralMatrixAsset).some(([k,v])=>assetManifest[0][k]!==v)||assetManifest[0].module!=="central_matrix_word_asset_v4041.mjs"||assetManifest[0].acceptance!=="REGISTERED_RESEARCH_CI_PENDING")throw Error("asset manifest drift");
 if(assetTest.checks!==100000||assetTest.rejected!==9||assetTest.K!==centralMatrixAsset.K||digest(assetMask)!==centralMatrixAsset.maskSha256||!assetMask.every((v,i)=>v===centralVerified.mask[i]))throw Error("asset frozen parity");
 const frozenBefore=hardRules.map(r=>({id:r.id,sha:digest(r.mask)}));
 const assetRegistry=createRegistry(100000);
@@ -595,3 +596,31 @@ if(research88.length!==88||prefixTreeConditional.targetMinErrors!==prefixTreeExp
  prefixTreeConditional.qualifying.some(r=>!prefixTreeExpanded.nonemptyAtMost100.some(p=>p.id===r.id&&p.K===r.both&&p.targetMarginal===r.onlyReference&&p.referenceMarginal===r.onlyTarget)))throw Error("prefix tree expanded cross-audit");
 const {mask:prefixTreeMask,...prefixTreeCounts}=prefixTreeVerified;
 console.log(JSON.stringify({classification:"INTERNAL/AI_AUTHORED",candidate:"V410_016",rule:"ordered complete binary prefix-tree leaf depths",...prefixTreeCounts,maskSha256:digest(prefixTreeMask),prefixTreeExpanded,prefixTreeConditional:{...prefixTreeConditional,qualifying:prefixTreeConditional.qualifying.map(({witness,...row})=>row)},prefixTreeReplacement,decision:"research-only pending full inventory and cross-platform review"}));
+
+/** Incremental research asset 016: preserve all 88 predecessor masks and the default 87 baseline. */
+const prefixAssetTest=testPrefixTreeAsset(prefixTreeKeep,compilePrefixTreeMask);
+const prefixAssetMask=compilePrefixTreeMask();
+const prefixEntry=assetManifest[1];
+if(Object.entries(prefixTreeAsset).some(([k,v])=>prefixEntry[k]!==v)||prefixEntry.module!=="ordered_prefix_tree_asset_v4046.mjs"||
+ prefixEntry.acceptance!=="REGISTERED_RESEARCH_CI_PENDING"||new Set(assetManifest.map(x=>x.id)).size!==2)throw Error("prefix asset manifest drift");
+if(prefixAssetTest.checks!==100000||prefixAssetTest.rejected!==9||prefixAssetTest.shapeCount!==14||
+ prefixAssetTest.K!==prefixTreeAsset.K||digest(prefixAssetMask)!==prefixTreeAsset.maskSha256||
+ !prefixAssetMask.every((v,i)=>v===prefixTreeVerified.mask[i]))throw Error("prefix asset frozen parity");
+const prefixBefore=research88.map(r=>({id:r.id,sha:digest(r.mask)}));
+if(prefixBefore.some((r,i)=>r.id!==research88[i].id||r.sha!==digest(assetRegistry.get(r.id))))throw Error("prior registration drift");
+const prefixRow=assetRegistry.register(prefixTreeAsset.id,prefixAssetMask);
+if(prefixRow.K!==448||prefixRow.degenerate||prefixRow.matches.length)throw Error("prefix asset registry novelty drift");
+const prefixPairs=research88.map(r=>assetRegistry.pair(prefixTreeAsset.id,r.id));
+for(let i=0;i<prefixPairs.length;i++){
+ const x=prefixPairs[i],y=prefixTreeExpanded.pairs[i];
+ if(research88[i].id!==y.id||x.both!==y.both||x.onlyA!==y.onlyTarget||x.onlyB!==y.onlyReference||x.neither!==y.neither)throw Error("prefix incremental pair parity");
+}
+const research89=[...research88,{id:prefixTreeAsset.id,mask:prefixAssetMask,family:prefixTreeAsset.family}];
+if(research89.length!==89||new Set(research89.map(r=>r.id)).size!==89||prefixPairs.length!==88||
+ prefixBefore.some((r,i)=>r.id!==research89[i].id||r.sha!==digest(research89[i].mask)||r.sha!==digest(assetRegistry.get(r.id)))||
+ hardRules.length!==87||scoreActual.namedRules!==87)throw Error("prefix baseline changed");
+const prefixCopy=assetRegistry.get(prefixTreeAsset.id);prefixCopy[0]^=255;
+if(digest(assetRegistry.get(prefixTreeAsset.id))!==prefixTreeAsset.maskSha256)throw Error("prefix registry aliasing");
+let prefixDuplicateRejected=false;try{assetRegistry.register(prefixTreeAsset.id,prefixAssetMask)}catch{prefixDuplicateRejected=true}
+if(!prefixDuplicateRejected)throw Error("prefix duplicate registration");
+console.log(JSON.stringify({classification:"INTERNAL/AI_AUTHORED",assetId:prefixTreeAsset.id,version:prefixTreeAsset.version,prefixAssetTest,maskSha256:prefixTreeAsset.maskSha256,baselineConfigurations:87,priorResearchConfigurations:88,registeredResearchConfigurations:89,deltaPairs:88,priorFingerprintsUnchanged:true,prefixDuplicateRejected,scope:"research-only; no default execution or scoring change"}));
