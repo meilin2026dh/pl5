@@ -704,3 +704,62 @@ if(newtonConditional.targetMinErrors!==newtonExpanded.minErrors||
  newtonConditional.qualifying.some(r=>!newtonExpanded.nonemptyAtMost100.some(p=>p.id===r.id&&p.K===r.both&&p.targetMarginal===r.onlyReference&&p.referenceMarginal===r.onlyTarget)))throw Error("Newton expanded cross-audit");
 const {mask:newtonMask,...newtonCounts}=newtonVerified;
 console.log(JSON.stringify({classification:"INTERNAL/AI_AUTHORED",candidate:"V410_017",rule:"primitive lower Newton-polygon chain",...newtonCounts,maskSha256:digest(newtonMask),newtonExpanded,newtonConditional:{...newtonConditional,qualifying:newtonConditional.qualifying.map(({witness,...row})=>row)},newtonReplacement,decision:"research-only pending full inventory and cross-platform review"}));
+
+/** V4.1 candidate 018: ordered edge-coded five-vertex simple cycle.
+ * INTERNAL/AI_AUTHORED. Lexicographically label the ten undirected edges of
+ * K5 by digits 0..9. Keep iff the five edges, in the given cyclic order,
+ * traverse a simple closed cycle visiting every vertex exactly once.
+ * Fixed labeling and condition before reference-mask evaluation.
+ * Direct rule uses incident-vertex bit intersections; independent oracle
+ * generates ordered vertex permutations, ranks each unordered pair.
+ * Hypothesis: at least one strict two-rule intersection 1..100 has positive
+ * conditional Boolean loss against all 89 registered research configurations.
+ * No parameter sweep, historical inputs, default change or promotion.
+ * MCAR requirement IDs PL5-R1/R2; see MCAR2_PL5_CHARTER_STATE_20261202.md.
+ */
+function orderedEdgeCycle(d){
+ const edge=[3,5,9,17,6,10,18,12,20,24];
+ let vertices=0;
+ for(let i=0;i<5;i++){
+  const v=edge[d[i]]&edge[d[(i+1)%5]];
+  if(!v||(v&(v-1))||(vertices&v))return false;
+  vertices|=v;
+ }
+ return vertices===31;
+}
+function verifyOrderedEdgeCycle(){
+ const words=new Set();
+ function build(p,remaining){
+  if(!remaining.length){
+   const word=p.map((a,i)=>{const b=p[(i+1)%5],u=Math.min(a,b),v=Math.max(a,b);return u*(9-u)/2+v-u-1}).join("");
+   words.add(word);return;
+  }
+  for(const v of remaining)build([...p,v],remaining.filter(w=>w!==v));
+ }
+ build([],[0,1,2,3,4]);
+ if(words.size!==120)throw Error("edge cycle oracle census");
+ const mask=new Uint8Array(12500);
+ let K=0,memberChecks=0,rotationChecks=0,reverseChecks=0;
+ const controls=[[0,4,7,9,3],[0,4,7,9,2],[0,1,2,3,0],[0,0,0,0,0]];
+ if(!orderedEdgeCycle(controls[0])||controls.slice(1).some(orderedEdgeCycle))throw Error("edge cycle controls");
+ for(let n=0;n<100000;n++){
+  const s=String(n).padStart(5,"0"),d=s.split("").map(Number),keep=orderedEdgeCycle(d);
+  if(keep!==words.has(s))throw Error("edge cycle oracle");memberChecks++;
+  if(keep!==orderedEdgeCycle([...d.slice(1),d[0]]))throw Error("edge cycle rotation");rotationChecks++;
+  if(keep!==orderedEdgeCycle([...d].reverse()))throw Error("edge cycle reversal");reverseChecks++;
+  if(keep){mask[n>>3]|=1<<(n&7);K++}
+ }
+ if(K!==120||memberChecks!==100000||rotationChecks!==100000||reverseChecks!==100000)throw Error("edge cycle frozen census");
+ return {mask,K,memberChecks,rotationChecks,reverseChecks,controls:controls.length};
+}
+const edgeCycleVerified=verifyOrderedEdgeCycle();
+if(research89.length!==89||new Set(research89.map(r=>r.id)).size!==89||research89.some(r=>r.id==="V410_018"))throw Error("candidate 018 reference scope");
+const edgeCycleExpanded=cycle23Audit(research89,edgeCycleVerified);
+const edgeCycleConditional=conditionalNovelty(research89,edgeCycleVerified.mask,100000);
+const edgeCycleReplacement=boundedReplacement(research89,{id:"V410_018",mask:edgeCycleVerified.mask},100000);
+if(edgeCycleConditional.targetMinErrors!==edgeCycleExpanded.minErrors||
+ edgeCycleConditional.qualified!==edgeCycleExpanded.nonemptyAtMost100.length||
+ edgeCycleReplacement.pairs!==3916||edgeCycleReplacement.two.loss<edgeCycleExpanded.minErrors||
+ edgeCycleConditional.qualifying.some(r=>!edgeCycleExpanded.nonemptyAtMost100.some(p=>p.id===r.id&&p.K===r.both&&p.targetMarginal===r.onlyReference&&p.referenceMarginal===r.onlyTarget)))throw Error("edge cycle expanded cross-audit");
+const {mask:edgeCycleMask,...edgeCycleCounts}=edgeCycleVerified;
+console.log(JSON.stringify({classification:"INTERNAL/AI_AUTHORED",candidate:"V410_018",rule:"ordered edge-coded simple five-vertex cycle",...edgeCycleCounts,maskSha256:digest(edgeCycleMask),edgeCycleExpanded,edgeCycleConditional:{...edgeCycleConditional,qualifying:edgeCycleConditional.qualifying.map(({witness,...row})=>row)},edgeCycleReplacement,decision:"research-only pending full inventory and cross-platform review"}));
