@@ -1,5 +1,6 @@
 /** V4.1 static legacy registry bridge; INTERNAL/AI_AUTHORED. */
 import fs from 'node:fs';
+import {auditSearch,frozenSearch} from './triple_budget_search_v4028.mjs';
 import {auditBalancedCycle,frozenBalancedCycle} from './balanced_cycle_spectrum_v4027.mjs';
 import {quarticDistinctQuadratics,auditQuartic,frozenQuartic} from './quartic_factorization_v4025.mjs';
 import {auditOrder,testOrder,frozenOrder} from './triple_order_v4024.mjs';
@@ -138,3 +139,7 @@ const local011=auditBalancedCycle([...base006,target006,target007,target008,targ
 if(JSON.stringify(local011)!==JSON.stringify(frozenBalancedCycle))throw Error('candidate 011 local evidence drift');
 const combined011=auditBalancedCycle([...baseline.map(x=>({...x,id:'reference:'+x.id})),...legacy.map(x=>({...x,id:'legacy:'+x.id})),...candidateRules,candidate004,candidate005,target006,target007,target008,target009,target010],compilePredicate,createRegistry,boundedReplacement);
 console.log(JSON.stringify({classification:'INTERNAL/AI_AUTHORED',local011,combined011}));
+
+const searchEvidence=auditSearch(tripleRules,100000);
+if(JSON.stringify(searchEvidence)!==JSON.stringify(frozenSearch))throw Error('triple budget search evidence drift');
+console.log(JSON.stringify({searchEvidence}));
