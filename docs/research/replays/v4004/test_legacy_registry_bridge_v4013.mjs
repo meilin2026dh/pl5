@@ -1,5 +1,6 @@
 /** V4.1 static legacy registry bridge; INTERNAL/AI_AUTHORED. */
 import fs from 'node:fs';
+import {overlapAudit,testOverlap} from './score_overlap_v4037.mjs';
 import {structuralScoreAudit,testStructuralScore} from './structural_score_v4036.mjs';
 import {hardAudit,testHardAudit} from './reversible_hard_audit_v4035.mjs';
 import {aggregateLibrary,testAggregate} from './unified_asset_audit_v4033.mjs';
@@ -340,3 +341,7 @@ const scoreActual=structuralScoreAudit(hardRules,100000);
 const scoreReverse=structuralScoreAudit([...hardRules].reverse(),100000);
 if(scoreToy!==4099||scoreActual.namedRules!==87||scoreActual.distinctNonconstant!==83||scoreActual.eligible!==100000||scoreActual.scoreSum!==scoreReverse.scoreSum||JSON.stringify(scoreActual.strata)!==JSON.stringify(scoreReverse.strata))throw Error('structural score aggregate');
 console.log(JSON.stringify({classification:'INTERNAL/AI_AUTHORED',scoreToy,scoreActual}));
+
+const overlapToy=testOverlap(overlapAudit),overlapActual=overlapAudit(hardRules,100000);
+if(overlapToy!==4098||overlapActual.nonconstantUnique!==83||overlapActual.scoreSum!==scoreActual.scoreSum||overlapActual.scoreSquareSum!==scoreActual.strata.reduce((s,x)=>s+x.count*x.score*x.score,0))throw Error('score overlap cross-audit');
+console.log(JSON.stringify({classification:'INTERNAL/AI_AUTHORED',overlapToy,overlapActual}));
