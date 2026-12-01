@@ -143,3 +143,66 @@ console.log(JSON.stringify({classification:'INTERNAL/AI_AUTHORED',local011,combi
 const searchEvidence=auditSearch(tripleRules,100000);
 if(JSON.stringify(searchEvidence)!==JSON.stringify(frozenSearch))throw Error('triple budget search evidence drift');
 console.log(JSON.stringify({searchEvidence}));
+
+/** V4.1 candidate 012: permutation cycle structure, INTERNAL/AI_AUTHORED.
+ * Hypothesis: cycle type (2,3) of i+d[i] mod 5 adds useful static structure.
+ * Fixed before expanded reference evaluation; weak or redundant results remain research-only.
+ * Origin: PROJECT_ORIGIN_CALIBRATION_20261201.md; no historical inputs or production edits.
+ */
+function cycleType23(d){
+ const p=d.map((v,i)=>(i+v)%5);
+ if(new Set(p).size!==5)return false;
+ let seen=0;const lengths=[];
+ for(let i=0;i<5;i++){if(seen&(1<<i))continue;let j=i,k=0;do{seen|=1<<j;k++;j=p[j]}while(j!==i);lengths.push(k)}
+ return lengths.length===2&&lengths.includes(2)&&lengths.includes(3);
+}
+
+function verifyCycleType23(){
+ // Construct independent oracle by choosing the two-cycle and orienting the remaining three-cycle.
+ const residueWords=new Set();
+ for(let a=0;a<5;a++)for(let b=a+1;b<5;b++){
+  const [c,d,e]=[0,1,2,3,4].filter(i=>i!==a&&i!==b);
+  for(const order of [[c,d,e],[c,e,d]]){
+   const p=[];p[a]=b;p[b]=a;for(let i=0;i<3;i++)p[order[i]]=order[(i+1)%3];
+   residueWords.add(p.map((v,i)=>(v-i+5)%5).join(""));
+  }
+ }
+ if(residueWords.size!==20)throw Error("cycle oracle census");
+ const mask=new Uint8Array(12500);let K=0,rotationChecks=0,liftChecks=0;
+ for(let n=0;n<100000;n++){
+  const d=String(n).padStart(5,"0").split("").map(Number),f=cycleType23(d);
+  if(f!==residueWords.has(d.map(x=>x%5).join("")))throw Error("cycle construction oracle");
+  if(f!==cycleType23([...d.slice(1),d[0]]))throw Error("cycle rotation");rotationChecks++;
+  if(f!==cycleType23(d.map(x=>(x+5)%10)))throw Error("residue lift");liftChecks++;
+  if(f){mask[n>>3]|=1<<(n&7);K++}
+ }
+ if(K!==20*32)throw Error("cycle lift census");
+ return {mask,K,residueCount:residueWords.size,memberChecks:100000,rotationChecks,liftChecks};
+}
+
+function cycle23Audit(ref,verified){
+ const {mask,K}=verified,groups=new Map(),pairs=ref.map(x=>({id:x.id,both:0,onlyTarget:0,onlyReference:0,neither:0}));
+ for(let n=0;n<100000;n++){
+  const t=(mask[n>>3]>>(n&7))&1;let signature="";
+  for(let i=0;i<ref.length;i++){
+   const b=(ref[i].mask[n>>3]>>(n&7))&1;signature+=b;
+   const p=pairs[i];if(t&&b)p.both++;else if(t)p.onlyTarget++;else if(b)p.onlyReference++;else p.neither++;
+  }
+  if(!groups.has(signature))groups.set(signature,[0,0]);groups.get(signature)[t]++;
+ }
+ let minErrors=0,splitAtoms=0,total=0;for(const [a,b] of groups.values()){minErrors+=Math.min(a,b);splitAtoms+=Number(a>0&&b>0);total+=a+b}
+ if(total!==100000||pairs.some(p=>p.both+p.onlyTarget!==K||p.both+p.onlyTarget+p.onlyReference+p.neither!==100000))throw Error("cycle audit conservation");
+ return {referenceCount:ref.length,atoms:groups.size,splitAtoms,minErrors,aliases:pairs.filter(p=>p.onlyTarget+p.onlyReference===0).map(p=>p.id),complements:pairs.filter(p=>p.both+p.neither===0).map(p=>p.id),conflicts:pairs.filter(p=>p.both===0).map(p=>p.id),nonemptyAtMost100:pairs.filter(p=>p.both>0&&p.both<=100&&p.onlyTarget>0&&p.onlyReference>0).map(p=>({id:p.id,K:p.both,targetMarginal:p.onlyReference,referenceMarginal:p.onlyTarget})),pairs};
+}
+const cycle23Verified=verifyCycleType23();
+const cycle23Toy=cycle23Audit([{id:"same",mask:cycle23Verified.mask},{id:"opposite",mask:Uint8Array.from(cycle23Verified.mask,b=>255-b)}],cycle23Verified);
+if(cycle23Toy.aliases.join()!=="same"||cycle23Toy.complements.join()!=="opposite"||cycle23Toy.conflicts.join()!=="opposite"||cycle23Toy.minErrors!==0||cycle23Toy.splitAtoms!==0)throw Error("cycle audit toy");
+const target011={id:"V410_011",mask:compilePredicate((d)=>new Set(d).size>=3&&d.reduce((s,x,i)=>s+x*(d[(i+1)%5]-d[(i+2)%5]),0)===0)};
+const cycle23Local=[...base006,target006,target007,target008,target009,target010,target011];
+const cycle23Combined=[...baseline.map(x=>({...x,id:"reference:"+x.id})),...legacy.map(x=>({...x,id:"legacy:"+x.id})),...candidateRules,candidate004,candidate005,target006,target007,target008,target009,target010,target011];
+const cycle23Evidence=cycle23Audit(cycle23Local,cycle23Verified),cycle23Expanded=cycle23Audit(cycle23Combined,cycle23Verified);
+const cycle23Target={id:"V410_012",mask:cycle23Verified.mask};
+const cycle23Bounded=boundedReplacement(cycle23Combined,cycle23Target,100000);
+if(cycle23Local.length!==23||cycle23Combined.length!==81||cycle23Bounded.two.loss<cycle23Expanded.minErrors||cycle23Expanded.minErrors>cycle23Evidence.minErrors)throw Error("cycle evidence bounds");
+const {mask:cycle23Mask,...cycle23Counts}=cycle23Verified;
+console.log(JSON.stringify({classification:"INTERNAL/AI_AUTHORED",candidate:"V410_012",rule:"permutation cycle type (2,3)",...cycle23Counts,maskSha256:crypto.createHash("sha256").update(cycle23Mask).digest("hex"),cycle23Evidence,cycle23Expanded,cycle23Bounded}));
