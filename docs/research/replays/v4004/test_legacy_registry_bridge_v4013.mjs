@@ -1,3 +1,4 @@
+import {edgeCycleAsset,edgeCycleKeep,compileEdgeCycleMask,testEdgeCycleAsset} from './ordered_edge_cycle_asset_v4048.mjs';
 import {prefixTreeAsset,prefixTreeKeep,compilePrefixTreeMask,testPrefixTreeAsset} from './ordered_prefix_tree_asset_v4046.mjs';
 /** V4.1 static legacy registry bridge; INTERNAL/AI_AUTHORED. */
 import fs from 'node:fs';
@@ -462,7 +463,7 @@ console.log(JSON.stringify({classification:"INTERNAL/AI_AUTHORED",candidate:"V41
 const assetTest=testCentralMatrixAsset(centralMatrixKeep,compileCentralMatrixMask);
 const assetMask=compileCentralMatrixMask();
 const assetManifest=catalog.researchAssetExtensions;
-if(catalog.knownStaticConfigurations!==89||catalog.staticScope.researchAssetExtensions!==2||!Array.isArray(assetManifest)||assetManifest.length!==2||Object.entries(centralMatrixAsset).some(([k,v])=>assetManifest[0][k]!==v)||assetManifest[0].module!=="central_matrix_word_asset_v4041.mjs"||assetManifest[0].acceptance!=="REGISTERED_RESEARCH_CI_PENDING")throw Error("asset manifest drift");
+if(catalog.knownStaticConfigurations!==90||catalog.staticScope.researchAssetExtensions!==3||!Array.isArray(assetManifest)||assetManifest.length!==3||Object.entries(centralMatrixAsset).some(([k,v])=>assetManifest[0][k]!==v)||assetManifest[0].module!=="central_matrix_word_asset_v4041.mjs"||assetManifest[0].acceptance!=="REGISTERED_RESEARCH_CI_PENDING")throw Error("asset manifest drift");
 if(assetTest.checks!==100000||assetTest.rejected!==9||assetTest.K!==centralMatrixAsset.K||digest(assetMask)!==centralMatrixAsset.maskSha256||!assetMask.every((v,i)=>v===centralVerified.mask[i]))throw Error("asset frozen parity");
 const frozenBefore=hardRules.map(r=>({id:r.id,sha:digest(r.mask)}));
 const assetRegistry=createRegistry(100000);
@@ -602,7 +603,7 @@ const prefixAssetTest=testPrefixTreeAsset(prefixTreeKeep,compilePrefixTreeMask);
 const prefixAssetMask=compilePrefixTreeMask();
 const prefixEntry=assetManifest[1];
 if(Object.entries(prefixTreeAsset).some(([k,v])=>prefixEntry[k]!==v)||prefixEntry.module!=="ordered_prefix_tree_asset_v4046.mjs"||
- prefixEntry.acceptance!=="REGISTERED_RESEARCH_CI_PENDING"||new Set(assetManifest.map(x=>x.id)).size!==2)throw Error("prefix asset manifest drift");
+ prefixEntry.acceptance!=="REGISTERED_RESEARCH_CI_PENDING"||new Set(assetManifest.map(x=>x.id)).size!==3)throw Error("prefix asset manifest drift");
 if(prefixAssetTest.checks!==100000||prefixAssetTest.rejected!==9||prefixAssetTest.shapeCount!==14||
  prefixAssetTest.K!==prefixTreeAsset.K||digest(prefixAssetMask)!==prefixTreeAsset.maskSha256||
  !prefixAssetMask.every((v,i)=>v===prefixTreeVerified.mask[i]))throw Error("prefix asset frozen parity");
@@ -763,3 +764,32 @@ if(edgeCycleConditional.targetMinErrors!==edgeCycleExpanded.minErrors||
  edgeCycleConditional.qualifying.some(r=>!edgeCycleExpanded.nonemptyAtMost100.some(p=>p.id===r.id&&p.K===r.both&&p.targetMarginal===r.onlyReference&&p.referenceMarginal===r.onlyTarget)))throw Error("edge cycle expanded cross-audit");
 const {mask:edgeCycleMask,...edgeCycleCounts}=edgeCycleVerified;
 console.log(JSON.stringify({classification:"INTERNAL/AI_AUTHORED",candidate:"V410_018",rule:"ordered edge-coded simple five-vertex cycle",...edgeCycleCounts,maskSha256:digest(edgeCycleMask),edgeCycleExpanded,edgeCycleConditional:{...edgeCycleConditional,qualifying:edgeCycleConditional.qualifying.map(({witness,...row})=>row)},edgeCycleReplacement,decision:"research-only pending full inventory and cross-platform review"}));
+
+/** Incremental research asset 018: preserve all 89 predecessor masks and default 87. */
+const edgeAssetTest=testEdgeCycleAsset(edgeCycleKeep,compileEdgeCycleMask);
+const edgeAssetMask=compileEdgeCycleMask();
+const edgeEntry=assetManifest[2];
+if(Object.entries(edgeCycleAsset).some(([k,v])=>edgeEntry[k]!==v)||edgeEntry.module!=="ordered_edge_cycle_asset_v4048.mjs"||
+ edgeEntry.acceptance!=="REGISTERED_RESEARCH_CI_PENDING"||new Set(assetManifest.map(x=>x.id)).size!==3)throw Error("edge asset manifest drift");
+if(edgeAssetTest.checks!==100000||edgeAssetTest.rejected!==9||edgeAssetTest.oracleWords!==120||
+ edgeAssetTest.controls!==4||edgeAssetTest.K!==edgeCycleAsset.K||digest(edgeAssetMask)!==edgeCycleAsset.maskSha256||
+ !edgeAssetMask.every((v,i)=>v===edgeCycleVerified.mask[i]))throw Error("edge asset frozen parity");
+const edgeBefore=research89.map(r=>({id:r.id,sha:digest(r.mask)}));
+if(edgeBefore.some((r,i)=>r.id!==research89[i].id||r.sha!==digest(assetRegistry.get(r.id))))throw Error("prior edge registration drift");
+const edgeRow=assetRegistry.register(edgeCycleAsset.id,edgeAssetMask);
+if(edgeRow.K!==120||edgeRow.degenerate||edgeRow.matches.length)throw Error("edge asset registry novelty drift");
+const edgePairs=research89.map(r=>assetRegistry.pair(edgeCycleAsset.id,r.id));
+for(let i=0;i<edgePairs.length;i++){
+ const x=edgePairs[i],y=edgeCycleExpanded.pairs[i];
+ if(research89[i].id!==y.id||x.both!==y.both||x.onlyA!==y.onlyTarget||x.onlyB!==y.onlyReference||x.neither!==y.neither||
+ x.both+x.onlyA+x.onlyB+x.neither!==100000)throw Error("edge incremental pair parity");
+}
+const research90=[...research89,{id:edgeCycleAsset.id,mask:edgeAssetMask,family:edgeCycleAsset.family}];
+if(research90.length!==90||new Set(research90.map(r=>r.id)).size!==90||edgePairs.length!==89||
+ edgeBefore.some((r,i)=>r.id!==research90[i].id||r.sha!==digest(research90[i].mask)||r.sha!==digest(assetRegistry.get(r.id)))||
+ hardRules.length!==87||scoreActual.namedRules!==87)throw Error("edge baseline changed");
+const edgeCopy=assetRegistry.get(edgeCycleAsset.id);edgeCopy[0]^=255;
+if(digest(assetRegistry.get(edgeCycleAsset.id))!==edgeCycleAsset.maskSha256)throw Error("edge registry aliasing");
+let edgeDuplicateRejected=false;try{assetRegistry.register(edgeCycleAsset.id,edgeAssetMask)}catch{edgeDuplicateRejected=true}
+if(!edgeDuplicateRejected)throw Error("edge duplicate registration");
+console.log(JSON.stringify({classification:"INTERNAL/AI_AUTHORED",assetId:edgeCycleAsset.id,version:edgeCycleAsset.version,edgeAssetTest,maskSha256:edgeCycleAsset.maskSha256,baselineConfigurations:87,priorResearchConfigurations:89,registeredResearchConfigurations:90,deltaPairs:89,priorFingerprintsUnchanged:true,edgeDuplicateRejected,scope:"research-only; no default execution or scoring change"}));

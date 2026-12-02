@@ -728,7 +728,7 @@
       "status": "INFRASTRUCTURE_CONTRACT"
     }
   ],
-  "knownStaticConfigurations": 89,
+  "knownStaticConfigurations": 90,
   "contextualConfigurations": {
     "pattern": 6,
     "fixedBudget": 6,
@@ -748,7 +748,7 @@
   "staticScope": {
     "baseConfigurations": 82,
     "nineSpacePredefined": 5,
-    "researchAssetExtensions": 2
+    "researchAssetExtensions": 3
   },
   "reversibleHardExecution": {
     "configurations": 87,
@@ -787,6 +787,22 @@
       "maskSha256": "9f963f42e65bca2ab0e128efbc0e805aeaa7a3255451b89a0669f3fb1ef925d2",
       "decisionCommit": "9bc2edac905e92c7da1354a0f7b4ebefda310b0d",
       "module": "ordered_prefix_tree_asset_v4046.mjs",
+      "acceptance": "REGISTERED_RESEARCH_CI_PENDING",
+      "executionScope": "opt-in only; frozen 87-configuration execution and score baseline unchanged"
+    },
+    {
+      "id": "V410_018",
+      "version": "1.0.0",
+      "classification": "INTERNAL/AI_AUTHORED",
+      "family": "research_candidate",
+      "scope": "RESEARCH_ONLY",
+      "domain": 100000,
+      "encoding": "little-endian-bit-index",
+      "definition": "Lexicographic K5 edge labels 0..9; five edges in cyclic order traverse a simple closed cycle visiting all five vertices",
+      "K": 120,
+      "maskSha256": "f7b202204b152446d4a98c894dce6a38b57a6c382932d03c7b297a286424576f",
+      "decisionCommit": "6770a3fb078ebb4011aabce9c51c5f885073354a",
+      "module": "ordered_edge_cycle_asset_v4048.mjs",
       "acceptance": "REGISTERED_RESEARCH_CI_PENDING",
       "executionScope": "opt-in only; frozen 87-configuration execution and score baseline unchanged"
     }
