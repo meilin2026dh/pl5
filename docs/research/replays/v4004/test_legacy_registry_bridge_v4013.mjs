@@ -867,3 +867,77 @@ if(degree019Conditional.targetMinErrors!==degree019Expanded.minErrors||
  degree019Conditional.qualifying.some(r=>!degree019Expanded.nonemptyAtMost100.some(p=>p.id===r.id&&p.K===r.both&&p.targetMarginal===r.onlyReference&&p.referenceMarginal===r.onlyTarget)))throw Error("degree expanded cross-audit");
 const {mask:degree019Mask,...degree019Counts}=degree019Verified;
 console.log(JSON.stringify({classification:"INTERNAL/AI_AUTHORED",candidate:"V410_019",rule:"unique labelled degree-vector realization",...degree019Counts,maskSha256:digest(degree019Mask),degree019Expanded,degree019Conditional:{...degree019Conditional,qualifying:degree019Conditional.qualifying.map(({witness,...row})=>row)},degree019Replacement,decision:"research-only pending full inventory and cross-platform review"}));
+
+
+/** V4.1 candidate 020: symmetric numerical semigroup with multiplicity six.
+ * INTERNAL/AI_AUTHORED; MCAR 2.0 PL5-R1/R2.
+ * Fixed five positive Kunz coordinates x_i (1..9), i=1..5.
+ * Apéry representatives w_i=6*x_i+i, w_0=0. Require closure of
+ * the represented residue tails and Frobenius number F=2*g-1,
+ * g=sum(x_i). Classical finite-domain structure, no new theorem (N0).
+ * Independent oracle generates reachable integers from 6 and the five
+ * representatives, compares membership of each residue tail and then
+ * checks complementary membership of n and F-n directly.
+ * Unlike the polynomial factorization, dyadic prefix tree, graph
+ * degree-vector and lattice geometry filters, this uses additive monoids.
+ * Semantic independence is not assumed.
+ * Frozen hypothesis: at least one strict two-rule intersection of size
+ * 1..100 with the 90 registered research configurations has positive
+ * conditional minimum Boolean loss. Reject promotion on failure or
+ * inconsistent cross-platform evidence. One candidate, no parameter
+ * sweep, no historical inputs, unchanged existing CI budget and defaults.
+ * Origin: PROJECT_ORIGIN_CALIBRATION_20261201.md and MCAR2 charter;
+ * earliest complete original remains unavailable; previous 019 rejected.
+ */
+function symmetricSemigroup020(d){
+ if(d.length!==5||d.some(x=>!Number.isInteger(x)||x<1||x>9))return false;
+ const w=[0,...d.map((x,i)=>6*x+i+1)];
+ for(let i=1;i<=5;i++)for(let j=1;j<=5;j++)if(w[i]+w[j]<w[(i+j)%6])return false;
+ return Math.max(...w)-6===2*d.reduce((s,x)=>s+x,0)-1;
+}
+function verifySymmetricSemigroup020(){
+ function oracle(d){
+  if(d.some(x=>x===0))return false;
+  const generators=[6,...d.map((x,i)=>6*x+i+1)];
+  const max=Math.max(...generators),reachable=new Uint8Array(max+1);
+  reachable[0]=1;
+  for(let n=0;n<=max;n++)if(reachable[n])for(const a of generators)if(n+a<=max)reachable[n+a]=1;
+  // All larger integers are in the proposed residue tails and the generated monoid.
+  for(let n=0;n<=max;n++){
+   const r=n%6,expected=r===0||Math.floor(n/6)>=d[r-1];
+   if(Boolean(reachable[n])!==expected)return false;
+  }
+  let f=max;
+  while(reachable[f])f--;
+  for(let n=0;n<=f;n++)if(reachable[n]+reachable[f-n]!==1)return false;
+  return true;
+ }
+ const controls=[["12345",true],["97531",true],["11111",false],["00000",false],["91111",false]];
+ for(const [s,expected] of controls){
+  const d=s.split("").map(Number);
+  if(symmetricSemigroup020(d)!==expected||oracle(d)!==expected)throw Error("semigroup controls");
+ }
+ const mask=new Uint8Array(12500);
+ let K=0,memberChecks=0,positiveCoordinates=0;
+ for(let n=0;n<100000;n++){
+  const d=String(n).padStart(5,"0").split("").map(Number),keep=symmetricSemigroup020(d);
+  if(keep!==oracle(d))throw Error("semigroup independent reachability oracle");
+  memberChecks++;
+  if(d.every(x=>x>0))positiveCoordinates++;
+  if(keep){mask[n>>3]|=1<<(n&7);K++}
+ }
+ if(memberChecks!==100000||positiveCoordinates!==59049||K===0||K===100000)throw Error("semigroup full domain census");
+ return {mask,K,memberChecks,positiveCoordinates,controls:controls.length};
+}
+
+const semigroup020Verified=verifySymmetricSemigroup020();
+if(semigroup020Verified.K!==286||research90.length!==90||new Set(research90.map(r=>r.id)).size!==90||research90.some(r=>r.id==="V410_020"))throw Error("candidate 020 reference scope or census");
+const semigroup020Expanded=cycle23Audit(research90,semigroup020Verified);
+const semigroup020Conditional=conditionalNovelty(research90,semigroup020Verified.mask,100000);
+const semigroup020Replacement=boundedReplacement(research90,{id:"V410_020",mask:semigroup020Verified.mask},100000);
+if(semigroup020Conditional.targetMinErrors!==semigroup020Expanded.minErrors||
+ semigroup020Conditional.qualified!==semigroup020Expanded.nonemptyAtMost100.length||
+ semigroup020Replacement.pairs!==4005||semigroup020Replacement.two.loss<semigroup020Expanded.minErrors||
+ semigroup020Conditional.qualifying.some(r=>!semigroup020Expanded.nonemptyAtMost100.some(p=>p.id===r.id&&p.K===r.both&&p.targetMarginal===r.onlyReference&&p.referenceMarginal===r.onlyTarget)))throw Error("semigroup expanded cross-audit");
+const {mask:semigroup020Mask,...semigroup020Counts}=semigroup020Verified;
+console.log(JSON.stringify({classification:"INTERNAL/AI_AUTHORED",candidate:"V410_020",rule:"symmetric numerical semigroup multiplicity six",...semigroup020Counts,maskSha256:digest(semigroup020Mask),semigroup020Expanded,semigroup020Conditional:{...semigroup020Conditional,qualifying:semigroup020Conditional.qualifying.map(({witness,...row})=>row)},semigroup020Replacement,decision:"research-only pending full inventory and cross-platform review"}));
