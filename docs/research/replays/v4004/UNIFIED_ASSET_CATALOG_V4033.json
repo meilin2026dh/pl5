@@ -728,7 +728,7 @@
       "status": "INFRASTRUCTURE_CONTRACT"
     }
   ],
-  "knownStaticConfigurations": 90,
+  "knownStaticConfigurations": 91,
   "contextualConfigurations": {
     "pattern": 6,
     "fixedBudget": 6,
@@ -748,7 +748,7 @@
   "staticScope": {
     "baseConfigurations": 82,
     "nineSpacePredefined": 5,
-    "researchAssetExtensions": 3
+    "researchAssetExtensions": 4
   },
   "reversibleHardExecution": {
     "configurations": 87,
@@ -803,6 +803,22 @@
       "maskSha256": "f7b202204b152446d4a98c894dce6a38b57a6c382932d03c7b297a286424576f",
       "decisionCommit": "6770a3fb078ebb4011aabce9c51c5f885073354a",
       "module": "ordered_edge_cycle_asset_v4048.mjs",
+      "acceptance": "REGISTERED_RESEARCH_CI_PENDING",
+      "executionScope": "opt-in only; frozen 87-configuration execution and score baseline unchanged"
+    },
+    {
+      "id": "V410_020",
+      "version": "1.0.0",
+      "classification": "INTERNAL/AI_AUTHORED",
+      "family": "research_candidate",
+      "scope": "RESEARCH_ONLY",
+      "domain": 100000,
+      "encoding": "little-endian-bit-index",
+      "definition": "Five positive Kunz coordinates for multiplicity six; additive closure of residue tails and Frobenius number equal to twice genus minus one",
+      "K": 286,
+      "maskSha256": "3f0cad193f1b91a970db382359f886ff6a8b9fa5c1eb581ee53c7abb8d311661",
+      "decisionCommit": "54742f01b46efc03ef65ebcfd2564bddcbb3866d",
+      "module": "symmetric_semigroup_asset_v4050.mjs",
       "acceptance": "REGISTERED_RESEARCH_CI_PENDING",
       "executionScope": "opt-in only; frozen 87-configuration execution and score baseline unchanged"
     }

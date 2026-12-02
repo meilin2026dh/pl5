@@ -1,3 +1,4 @@
+import {semigroupAsset,semigroupKeep,compileSemigroupMask,testSemigroupAsset} from './symmetric_semigroup_asset_v4050.mjs';
 import {edgeCycleAsset,edgeCycleKeep,compileEdgeCycleMask,testEdgeCycleAsset} from './ordered_edge_cycle_asset_v4048.mjs';
 import {prefixTreeAsset,prefixTreeKeep,compilePrefixTreeMask,testPrefixTreeAsset} from './ordered_prefix_tree_asset_v4046.mjs';
 /** V4.1 static legacy registry bridge; INTERNAL/AI_AUTHORED. */
@@ -463,7 +464,7 @@ console.log(JSON.stringify({classification:"INTERNAL/AI_AUTHORED",candidate:"V41
 const assetTest=testCentralMatrixAsset(centralMatrixKeep,compileCentralMatrixMask);
 const assetMask=compileCentralMatrixMask();
 const assetManifest=catalog.researchAssetExtensions;
-if(catalog.knownStaticConfigurations!==90||catalog.staticScope.researchAssetExtensions!==3||!Array.isArray(assetManifest)||assetManifest.length!==3||Object.entries(centralMatrixAsset).some(([k,v])=>assetManifest[0][k]!==v)||assetManifest[0].module!=="central_matrix_word_asset_v4041.mjs"||assetManifest[0].acceptance!=="REGISTERED_RESEARCH_CI_PENDING")throw Error("asset manifest drift");
+if(catalog.knownStaticConfigurations!==91||catalog.staticScope.researchAssetExtensions!==4||!Array.isArray(assetManifest)||assetManifest.length!==4||Object.entries(centralMatrixAsset).some(([k,v])=>assetManifest[0][k]!==v)||assetManifest[0].module!=="central_matrix_word_asset_v4041.mjs"||assetManifest[0].acceptance!=="REGISTERED_RESEARCH_CI_PENDING")throw Error("asset manifest drift");
 if(assetTest.checks!==100000||assetTest.rejected!==9||assetTest.K!==centralMatrixAsset.K||digest(assetMask)!==centralMatrixAsset.maskSha256||!assetMask.every((v,i)=>v===centralVerified.mask[i]))throw Error("asset frozen parity");
 const frozenBefore=hardRules.map(r=>({id:r.id,sha:digest(r.mask)}));
 const assetRegistry=createRegistry(100000);
@@ -603,7 +604,7 @@ const prefixAssetTest=testPrefixTreeAsset(prefixTreeKeep,compilePrefixTreeMask);
 const prefixAssetMask=compilePrefixTreeMask();
 const prefixEntry=assetManifest[1];
 if(Object.entries(prefixTreeAsset).some(([k,v])=>prefixEntry[k]!==v)||prefixEntry.module!=="ordered_prefix_tree_asset_v4046.mjs"||
- prefixEntry.acceptance!=="REGISTERED_RESEARCH_CI_PENDING"||new Set(assetManifest.map(x=>x.id)).size!==3)throw Error("prefix asset manifest drift");
+ prefixEntry.acceptance!=="REGISTERED_RESEARCH_CI_PENDING"||new Set(assetManifest.map(x=>x.id)).size!==4)throw Error("prefix asset manifest drift");
 if(prefixAssetTest.checks!==100000||prefixAssetTest.rejected!==9||prefixAssetTest.shapeCount!==14||
  prefixAssetTest.K!==prefixTreeAsset.K||digest(prefixAssetMask)!==prefixTreeAsset.maskSha256||
  !prefixAssetMask.every((v,i)=>v===prefixTreeVerified.mask[i]))throw Error("prefix asset frozen parity");
@@ -770,7 +771,7 @@ const edgeAssetTest=testEdgeCycleAsset(edgeCycleKeep,compileEdgeCycleMask);
 const edgeAssetMask=compileEdgeCycleMask();
 const edgeEntry=assetManifest[2];
 if(Object.entries(edgeCycleAsset).some(([k,v])=>edgeEntry[k]!==v)||edgeEntry.module!=="ordered_edge_cycle_asset_v4048.mjs"||
- edgeEntry.acceptance!=="REGISTERED_RESEARCH_CI_PENDING"||new Set(assetManifest.map(x=>x.id)).size!==3)throw Error("edge asset manifest drift");
+ edgeEntry.acceptance!=="REGISTERED_RESEARCH_CI_PENDING"||new Set(assetManifest.map(x=>x.id)).size!==4)throw Error("edge asset manifest drift");
 if(edgeAssetTest.checks!==100000||edgeAssetTest.rejected!==9||edgeAssetTest.oracleWords!==120||
  edgeAssetTest.controls!==4||edgeAssetTest.K!==edgeCycleAsset.K||digest(edgeAssetMask)!==edgeCycleAsset.maskSha256||
  !edgeAssetMask.every((v,i)=>v===edgeCycleVerified.mask[i]))throw Error("edge asset frozen parity");
@@ -941,3 +942,32 @@ if(semigroup020Conditional.targetMinErrors!==semigroup020Expanded.minErrors||
  semigroup020Conditional.qualifying.some(r=>!semigroup020Expanded.nonemptyAtMost100.some(p=>p.id===r.id&&p.K===r.both&&p.targetMarginal===r.onlyReference&&p.referenceMarginal===r.onlyTarget)))throw Error("semigroup expanded cross-audit");
 const {mask:semigroup020Mask,...semigroup020Counts}=semigroup020Verified;
 console.log(JSON.stringify({classification:"INTERNAL/AI_AUTHORED",candidate:"V410_020",rule:"symmetric numerical semigroup multiplicity six",...semigroup020Counts,maskSha256:digest(semigroup020Mask),semigroup020Expanded,semigroup020Conditional:{...semigroup020Conditional,qualifying:semigroup020Conditional.qualifying.map(({witness,...row})=>row)},semigroup020Replacement,decision:"research-only pending full inventory and cross-platform review"}));
+
+/** Incremental research asset 020: preserve all 90 predecessor masks and default 87. */
+const semigroupAssetTest=testSemigroupAsset(semigroupKeep,compileSemigroupMask);
+const semigroupAssetMask=compileSemigroupMask();
+const semigroupEntry=assetManifest[3];
+if(Object.entries(semigroupAsset).some(([k,v])=>semigroupEntry[k]!==v)||semigroupEntry.module!=="symmetric_semigroup_asset_v4050.mjs"||
+ semigroupEntry.acceptance!=="REGISTERED_RESEARCH_CI_PENDING"||new Set(assetManifest.map(x=>x.id)).size!==4)throw Error("semigroup asset manifest drift");
+if(semigroupAssetTest.checks!==100000||semigroupAssetTest.rejected!==9||semigroupAssetTest.positiveCoordinates!==59049||
+ semigroupAssetTest.controls!==5||semigroupAssetTest.K!==semigroupAsset.K||digest(semigroupAssetMask)!==semigroupAsset.maskSha256||
+ !semigroupAssetMask.every((v,i)=>v===semigroup020Verified.mask[i]))throw Error("semigroup asset frozen parity");
+const semigroupBefore=research90.map(r=>({id:r.id,sha:digest(r.mask)}));
+if(semigroupBefore.some((r,i)=>r.id!==research90[i].id||r.sha!==digest(assetRegistry.get(r.id))))throw Error("prior semigroup registration drift");
+const semigroupRow=assetRegistry.register(semigroupAsset.id,semigroupAssetMask);
+if(semigroupRow.K!==286||semigroupRow.degenerate||semigroupRow.matches.length)throw Error("semigroup registry novelty drift");
+const semigroupPairs=research90.map(r=>assetRegistry.pair(semigroupAsset.id,r.id));
+for(let i=0;i<semigroupPairs.length;i++){
+ const x=semigroupPairs[i],y=semigroup020Expanded.pairs[i];
+ if(research90[i].id!==y.id||x.both!==y.both||x.onlyA!==y.onlyTarget||x.onlyB!==y.onlyReference||x.neither!==y.neither||
+ x.both+x.onlyA+x.onlyB+x.neither!==100000)throw Error("semigroup incremental pair parity");
+}
+const research91=[...research90,{id:semigroupAsset.id,mask:semigroupAssetMask,family:semigroupAsset.family}];
+if(research91.length!==91||new Set(research91.map(r=>r.id)).size!==91||semigroupPairs.length!==90||
+ semigroupBefore.some((r,i)=>r.id!==research91[i].id||r.sha!==digest(research91[i].mask)||r.sha!==digest(assetRegistry.get(r.id)))||
+ hardRules.length!==87||scoreActual.namedRules!==87)throw Error("semigroup baseline changed");
+const semigroupCopy=assetRegistry.get(semigroupAsset.id);semigroupCopy[0]^=255;
+if(digest(assetRegistry.get(semigroupAsset.id))!==semigroupAsset.maskSha256)throw Error("semigroup registry aliasing");
+let semigroupDuplicateRejected=false;try{assetRegistry.register(semigroupAsset.id,semigroupAssetMask)}catch{semigroupDuplicateRejected=true}
+if(!semigroupDuplicateRejected)throw Error("semigroup duplicate registration");
+console.log(JSON.stringify({classification:"INTERNAL/AI_AUTHORED",assetId:semigroupAsset.id,version:semigroupAsset.version,semigroupAssetTest,maskSha256:semigroupAsset.maskSha256,baselineConfigurations:87,priorResearchConfigurations:90,registeredResearchConfigurations:91,deltaPairs:90,priorFingerprintsUnchanged:true,semigroupDuplicateRejected,scope:"research-only; no default execution or scoring change"}));
