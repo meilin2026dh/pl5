@@ -793,3 +793,77 @@ if(digest(assetRegistry.get(edgeCycleAsset.id))!==edgeCycleAsset.maskSha256)thro
 let edgeDuplicateRejected=false;try{assetRegistry.register(edgeCycleAsset.id,edgeAssetMask)}catch{edgeDuplicateRejected=true}
 if(!edgeDuplicateRejected)throw Error("edge duplicate registration");
 console.log(JSON.stringify({classification:"INTERNAL/AI_AUTHORED",assetId:edgeCycleAsset.id,version:edgeCycleAsset.version,edgeAssetTest,maskSha256:edgeCycleAsset.maskSha256,baselineConfigurations:87,priorResearchConfigurations:89,registeredResearchConfigurations:90,deltaPairs:89,priorFingerprintsUnchanged:true,edgeDuplicateRejected,scope:"research-only; no default execution or scoring change"}));
+
+/** V4.1 candidate 019: unique labelled degree-vector realization.
+ * INTERNAL/AI_AUTHORED; MCAR 2.0 PL5-R1/R2.
+ * Frozen rule: interpret digits as degrees of five labelled vertices.
+ * Keep iff repeated deletion of a zero-degree or universal vertex
+ * reduces the degree list to empty (subtract one after universal deletion).
+ * Independent oracle counts realizations by enumerating every simple
+ * undirected labelled graph on five vertices (2^10 edge subsets).
+ * This is a finite-domain application of classical threshold-graph
+ * structure, not a new theorem or an originality claim (N0).
+ * Unlike 018 edge traversal and 013 functional graph depth, this is
+ * a degree-vector feasibility/uniqueness predicate invariant under
+ * vertex relabelling. Semantic distinctness is NOT assumed.
+ * Hypothesis: a strict intersection with one of 90 existing masks,
+ * 1<=K<=100, has positive conditional minimum Boolean disagreement.
+ * Failure: no such intersection, any independent membership mismatch,
+ * or inconsistent cross-platform evidence. No tuning or automatic promotion.
+ * Fixed scope: 100000 words, 1024 graph subsets, one candidate,
+ * existing CI budget, no historical inputs, scoring or default changes.
+ */
+function uniqueDegree019(d){
+ if(d.length!==5||d.some(x=>!Number.isInteger(x)||x<0||x>4))return false;
+ let a=[...d].sort((x,y)=>x-y);
+ while(a.length){
+  if(a[0]===0)a.shift();
+  else if(a.at(-1)===a.length-1){a.pop();a=a.map(x=>x-1)}
+  else return false;
+ }
+ return true;
+}
+function verifyUniqueDegree019(){
+ const edges=[],counts=new Map();
+ for(let i=0;i<5;i++)for(let j=i+1;j<5;j++)edges.push([i,j]);
+ for(let m=0;m<1024;m++){
+  const d=[0,0,0,0,0];
+  for(let k=0;k<10;k++)if((m>>k)&1){const [i,j]=edges[k];d[i]++;d[j]++}
+  const s=d.join("");
+  counts.set(s,(counts.get(s)||0)+1);
+ }
+ if(edges.length!==10||[...counts.values()].reduce((a,b)=>a+b,0)!==1024)throw Error("degree oracle graph census");
+ const controls=[["00000",1],["44444",1],["11110",3],["22222",12],["55555",0]];
+ for(const [s,c] of controls)if((counts.get(s)||0)!==c||uniqueDegree019(s.split("").map(Number))!==(c===1))throw Error("degree controls");
+ const mask=new Uint8Array(12500);
+ let K=0,memberChecks=0,rotationChecks=0,complementChecks=0,realizable=0,ambiguous=0;
+ for(let n=0;n<100000;n++){
+  const s=String(n).padStart(5,"0"),d=s.split("").map(Number),keep=uniqueDegree019(d),c=counts.get(s)||0;
+  if(keep!==(c===1))throw Error("degree independent realization oracle");
+  memberChecks++;
+  if(keep!==uniqueDegree019([d[4],...d.slice(0,4)]))throw Error("degree relabelling");
+  rotationChecks++;
+  if(d.every(x=>x<=4)){
+   if(keep!==uniqueDegree019(d.map(x=>4-x)))throw Error("degree graph complement");
+   complementChecks++;
+  }
+  if(c>0)realizable++;
+  if(c>1)ambiguous++;
+  if(keep){mask[n>>3]|=1<<(n&7);K++}
+ }
+ if(K!==332||realizable!==533||ambiguous!==201||memberChecks!==100000||
+ rotationChecks!==100000||complementChecks!==3125||realizable!==K+ambiguous)throw Error("degree frozen census");
+ return {mask,K,memberChecks,rotationChecks,complementChecks,realizable,ambiguous,graphSubsets:1024,controls:controls.length};
+}
+
+const degree019Verified=verifyUniqueDegree019();
+if(research90.length!==90||new Set(research90.map(r=>r.id)).size!==90||research90.some(r=>r.id==="V410_019"))throw Error("candidate 019 reference scope");
+const degree019Expanded=cycle23Audit(research90,degree019Verified);
+const degree019Conditional=conditionalNovelty(research90,degree019Verified.mask,100000);
+const degree019Replacement=boundedReplacement(research90,{id:"V410_019",mask:degree019Verified.mask},100000);
+if(degree019Conditional.targetMinErrors!==degree019Expanded.minErrors||
+ degree019Conditional.qualified!==degree019Expanded.nonemptyAtMost100.length||
+ degree019Replacement.pairs!==4005||degree019Replacement.two.loss<degree019Expanded.minErrors||
+ degree019Conditional.qualifying.some(r=>!degree019Expanded.nonemptyAtMost100.some(p=>p.id===r.id&&p.K===r.both&&p.targetMarginal===r.onlyReference&&p.referenceMarginal===r.onlyTarget)))throw Error("degree expanded cross-audit");
+const {mask:degree019Mask,...degree019Counts}=degree019Verified;
+console.log(JSON.stringify({classification:"INTERNAL/AI_AUTHORED",candidate:"V410_019",rule:"unique labelled degree-vector realization",...degree019Counts,maskSha256:digest(degree019Mask),degree019Expanded,degree019Conditional:{...degree019Conditional,qualifying:degree019Conditional.qualifying.map(({witness,...row})=>row)},degree019Replacement,decision:"research-only pending full inventory and cross-platform review"}));
