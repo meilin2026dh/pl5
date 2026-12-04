@@ -1,0 +1,2851 @@
+{
+  "classification": "INTERNAL/AI_AUTHORED",
+  "date": "2026-12-04",
+  "candidate": "V410_021",
+  "sourceSha": "7befdb69ec73ea6776c03709cea3d2b62666686e",
+  "requirementIds": [
+    "PL5-R1",
+    "PL5-R2"
+  ],
+  "sourceState": "docs/research/replays/v4004/CORE_PARTITION_V410_021_STATE.md",
+  "task": "冻结筛查门槛验收",
+  "protocol": {
+    "command": "node docs/research/replays/v4004/test_legacy_registry_bridge_v4013.mjs",
+    "gate": "全域双实现、冻结指纹、91配置、4095对有界替代、至少一项严格双边边际且1≤K≤100的交集条件最小差异为正；全部关联CI成功。"
+  },
+  "runs": [
+    {
+      "id": 47276105675,
+      "name": "Application checks",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "push"
+    },
+    {
+      "id": 47276112660,
+      "name": "PL5 V4.0.05 frozen replay ledger acceptance",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "pull_request"
+    },
+    {
+      "id": 47276112661,
+      "name": "Application checks",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "pull_request"
+    },
+    {
+      "id": 47276112674,
+      "name": "PL5 V4.1 static rule discovery",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "pull_request"
+    },
+    {
+      "id": 47276112671,
+      "name": "PL5 V3.7.66 bitmap performance audit",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "pull_request"
+    }
+  ],
+  "records": [
+    {
+      "job_id": 144850154109,
+      "raw": {
+        "classification": "INTERNAL/AI_AUTHORED",
+        "candidate": "V410_021",
+        "rule": "five-core integer partition multiplicities",
+        "K": 126,
+        "memberChecks": 100000,
+        "controls": 5,
+        "maskSha256": "e1c15a8c469d805e6695519acf9b6370395b04a3bee899daaace69347fed675c",
+        "core021Expanded": {
+          "referenceCount": 91,
+          "atoms": 99484,
+          "splitAtoms": 1,
+          "minErrors": 1,
+          "aliases": [],
+          "complements": [],
+          "conflicts": [
+            "legacy:legacy.high_count",
+            "V410_003",
+            "V410_004",
+            "V410_005",
+            "V410_007",
+            "V410_012",
+            "V410_016",
+            "V410_018"
+          ],
+          "nonemptyAtMost100": [
+            {
+              "id": "reference:mod2_zero",
+              "K": 86,
+              "targetMarginal": 49914,
+              "referenceMarginal": 40
+            },
+            {
+              "id": "reference:mod3_zero",
+              "K": 40,
+              "targetMarginal": 33294,
+              "referenceMarginal": 86
+            },
+            {
+              "id": "reference:mod5_zero",
+              "K": 70,
+              "targetMarginal": 19930,
+              "referenceMarginal": 56
+            },
+            {
+              "id": "reference:mod7_zero",
+              "K": 21,
+              "targetMarginal": 14265,
+              "referenceMarginal": 105
+            },
+            {
+              "id": "reference:mod11_zero",
+              "K": 15,
+              "targetMarginal": 9076,
+              "referenceMarginal": 111
+            },
+            {
+              "id": "reference:mod13_zero",
+              "K": 12,
+              "targetMarginal": 7681,
+              "referenceMarginal": 114
+            },
+            {
+              "id": "reference:omega_ge3",
+              "K": 83,
+              "targetMarginal": 56457,
+              "referenceMarginal": 43
+            },
+            {
+              "id": "reference:bigomega_ge3",
+              "K": 96,
+              "targetMarginal": 66932,
+              "referenceMarginal": 30
+            },
+            {
+              "id": "reference:squarefree_one",
+              "K": 62,
+              "targetMarginal": 60732,
+              "referenceMarginal": 64
+            },
+            {
+              "id": "reference:spectral_C1_gt_C2",
+              "K": 58,
+              "targetMarginal": 49272,
+              "referenceMarginal": 68
+            },
+            {
+              "id": "reference:det_H_gt_0",
+              "K": 7,
+              "targetMarginal": 15046,
+              "referenceMarginal": 119
+            },
+            {
+              "id": "reference:F3_squarefactor",
+              "K": 38,
+              "targetMarginal": 34450,
+              "referenceMarginal": 88
+            },
+            {
+              "id": "legacy:legacy.adjacent_equal",
+              "K": 77,
+              "targetMarginal": 94693,
+              "referenceMarginal": 49
+            },
+            {
+              "id": "legacy:legacy.adjacent_up",
+              "K": 94,
+              "targetMarginal": 97652,
+              "referenceMarginal": 32
+            },
+            {
+              "id": "legacy:legacy.digit_2",
+              "K": 92,
+              "targetMarginal": 79908,
+              "referenceMarginal": 34
+            },
+            {
+              "id": "legacy:legacy.digit_3",
+              "K": 70,
+              "targetMarginal": 79930,
+              "referenceMarginal": 56
+            },
+            {
+              "id": "legacy:legacy.digit_4",
+              "K": 57,
+              "targetMarginal": 79943,
+              "referenceMarginal": 69
+            },
+            {
+              "id": "legacy:legacy.digit_5",
+              "K": 56,
+              "targetMarginal": 79944,
+              "referenceMarginal": 70
+            },
+            {
+              "id": "legacy:legacy.even_position_sum",
+              "K": 47,
+              "targetMarginal": 79953,
+              "referenceMarginal": 79
+            },
+            {
+              "id": "legacy:legacy.head_sum",
+              "K": 70,
+              "targetMarginal": 79930,
+              "referenceMarginal": 56
+            },
+            {
+              "id": "legacy:legacy.inner_span",
+              "K": 72,
+              "targetMarginal": 88128,
+              "referenceMarginal": 54
+            },
+            {
+              "id": "legacy:legacy.max_frequency",
+              "K": 53,
+              "targetMarginal": 91387,
+              "referenceMarginal": 73
+            },
+            {
+              "id": "legacy:legacy.middle_sum",
+              "K": 25,
+              "targetMarginal": 83175,
+              "referenceMarginal": 101
+            },
+            {
+              "id": "legacy:legacy.odd_position_sum",
+              "K": 30,
+              "targetMarginal": 83170,
+              "referenceMarginal": 96
+            },
+            {
+              "id": "legacy:legacy.pick23_6__span",
+              "K": 99,
+              "targetMarginal": 84469,
+              "referenceMarginal": 27
+            },
+            {
+              "id": "legacy:legacy.pick41_4__first",
+              "K": 99,
+              "targetMarginal": 81445,
+              "referenceMarginal": 27
+            },
+            {
+              "id": "legacy:legacy.pick41_4__last",
+              "K": 94,
+              "targetMarginal": 81452,
+              "referenceMarginal": 32
+            },
+            {
+              "id": "legacy:legacy.pick41_4__max_gap",
+              "K": 92,
+              "targetMarginal": 81012,
+              "referenceMarginal": 34
+            },
+            {
+              "id": "legacy:legacy.pick41_4__span",
+              "K": 94,
+              "targetMarginal": 81835,
+              "referenceMarginal": 32
+            },
+            {
+              "id": "legacy:legacy.pick41_4__sum",
+              "K": 89,
+              "targetMarginal": 81185,
+              "referenceMarginal": 37
+            },
+            {
+              "id": "legacy:legacy.span",
+              "K": 57,
+              "targetMarginal": 94233,
+              "referenceMarginal": 69
+            },
+            {
+              "id": "legacy:legacy.sum",
+              "K": 13,
+              "targetMarginal": 83411,
+              "referenceMarginal": 113
+            },
+            {
+              "id": "legacy:legacy.tail_sum",
+              "K": 5,
+              "targetMarginal": 79995,
+              "referenceMarginal": 121
+            },
+            {
+              "id": "legacy:legacy.unique_count",
+              "K": 91,
+              "targetMarginal": 98549,
+              "referenceMarginal": 35
+            },
+            {
+              "id": "legacy:dsc.exclude_low_delta_diversity",
+              "K": 100,
+              "targetMarginal": 93500,
+              "referenceMarginal": 26
+            },
+            {
+              "id": "legacy:dsc.exclude_near_period2",
+              "K": 91,
+              "targetMarginal": 97109,
+              "referenceMarginal": 35
+            },
+            {
+              "id": "legacy:modular_recurrence.recurrence_d2_eq_d0_plus_d1_mod10",
+              "K": 10,
+              "targetMarginal": 9990,
+              "referenceMarginal": 116
+            },
+            {
+              "id": "legacy:modular_recurrence.recurrence_d3_eq_d1_plus_d2_mod10",
+              "K": 20,
+              "targetMarginal": 9980,
+              "referenceMarginal": 106
+            },
+            {
+              "id": "legacy:modular_recurrence.recurrence_d4_eq_d2_plus_d3_mod10",
+              "K": 30,
+              "targetMarginal": 9970,
+              "referenceMarginal": 96
+            },
+            {
+              "id": "V410_001",
+              "K": 22,
+              "targetMarginal": 4028,
+              "referenceMarginal": 104
+            },
+            {
+              "id": "V410_002",
+              "K": 5,
+              "targetMarginal": 37435,
+              "referenceMarginal": 121
+            },
+            {
+              "id": "V410_006",
+              "K": 22,
+              "targetMarginal": 45250,
+              "referenceMarginal": 104
+            },
+            {
+              "id": "V410_008",
+              "K": 13,
+              "targetMarginal": 28787,
+              "referenceMarginal": 113
+            },
+            {
+              "id": "V410_009",
+              "K": 27,
+              "targetMarginal": 14272,
+              "referenceMarginal": 99
+            },
+            {
+              "id": "V410_010",
+              "K": 4,
+              "targetMarginal": 5756,
+              "referenceMarginal": 122
+            },
+            {
+              "id": "V410_011",
+              "K": 3,
+              "targetMarginal": 877,
+              "referenceMarginal": 123
+            },
+            {
+              "id": "V410_014",
+              "K": 2,
+              "targetMarginal": 830,
+              "referenceMarginal": 124
+            },
+            {
+              "id": "V410_020",
+              "K": 2,
+              "targetMarginal": 284,
+              "referenceMarginal": 124
+            }
+          ],
+          "pairs": [
+            {
+              "id": "reference:mod2_zero",
+              "both": 86,
+              "onlyTarget": 40,
+              "onlyReference": 49914,
+              "neither": 49960
+            },
+            {
+              "id": "reference:mod3_zero",
+              "both": 40,
+              "onlyTarget": 86,
+              "onlyReference": 33294,
+              "neither": 66580
+            },
+            {
+              "id": "reference:mod5_zero",
+              "both": 70,
+              "onlyTarget": 56,
+              "onlyReference": 19930,
+              "neither": 79944
+            },
+            {
+              "id": "reference:mod7_zero",
+              "both": 21,
+              "onlyTarget": 105,
+              "onlyReference": 14265,
+              "neither": 85609
+            },
+            {
+              "id": "reference:mod11_zero",
+              "both": 15,
+              "onlyTarget": 111,
+              "onlyReference": 9076,
+              "neither": 90798
+            },
+            {
+              "id": "reference:mod13_zero",
+              "both": 12,
+              "onlyTarget": 114,
+              "onlyReference": 7681,
+              "neither": 92193
+            },
+            {
+              "id": "reference:omega_ge3",
+              "both": 83,
+              "onlyTarget": 43,
+              "onlyReference": 56457,
+              "neither": 43417
+            },
+            {
+              "id": "reference:bigomega_ge3",
+              "both": 96,
+              "onlyTarget": 30,
+              "onlyReference": 66932,
+              "neither": 32942
+            },
+            {
+              "id": "reference:squarefree_one",
+              "both": 62,
+              "onlyTarget": 64,
+              "onlyReference": 60732,
+              "neither": 39142
+            },
+            {
+              "id": "reference:spectral_C1_gt_C2",
+              "both": 58,
+              "onlyTarget": 68,
+              "onlyReference": 49272,
+              "neither": 50602
+            },
+            {
+              "id": "reference:det_H_gt_0",
+              "both": 7,
+              "onlyTarget": 119,
+              "onlyReference": 15046,
+              "neither": 84828
+            },
+            {
+              "id": "reference:F3_squarefactor",
+              "both": 38,
+              "onlyTarget": 88,
+              "onlyReference": 34450,
+              "neither": 65424
+            },
+            {
+              "id": "legacy:legacy.adjacent_consecutive",
+              "both": 105,
+              "onlyTarget": 21,
+              "onlyReference": 97757,
+              "neither": 2117
+            },
+            {
+              "id": "legacy:legacy.adjacent_down",
+              "both": 124,
+              "onlyTarget": 2,
+              "onlyReference": 97622,
+              "neither": 2252
+            },
+            {
+              "id": "legacy:legacy.adjacent_equal",
+              "both": 77,
+              "onlyTarget": 49,
+              "onlyReference": 94693,
+              "neither": 5181
+            },
+            {
+              "id": "legacy:legacy.adjacent_up",
+              "both": 94,
+              "onlyTarget": 32,
+              "onlyReference": 97652,
+              "neither": 2222
+            },
+            {
+              "id": "legacy:legacy.digit_1",
+              "both": 109,
+              "onlyTarget": 17,
+              "onlyReference": 79891,
+              "neither": 19983
+            },
+            {
+              "id": "legacy:legacy.digit_2",
+              "both": 92,
+              "onlyTarget": 34,
+              "onlyReference": 79908,
+              "neither": 19966
+            },
+            {
+              "id": "legacy:legacy.digit_3",
+              "both": 70,
+              "onlyTarget": 56,
+              "onlyReference": 79930,
+              "neither": 19944
+            },
+            {
+              "id": "legacy:legacy.digit_4",
+              "both": 57,
+              "onlyTarget": 69,
+              "onlyReference": 79943,
+              "neither": 19931
+            },
+            {
+              "id": "legacy:legacy.digit_5",
+              "both": 56,
+              "onlyTarget": 70,
+              "onlyReference": 79944,
+              "neither": 19930
+            },
+            {
+              "id": "legacy:legacy.even_position_sum",
+              "both": 47,
+              "onlyTarget": 79,
+              "onlyReference": 79953,
+              "neither": 19921
+            },
+            {
+              "id": "legacy:legacy.first_last_gap",
+              "both": 107,
+              "onlyTarget": 19,
+              "onlyReference": 83893,
+              "neither": 15981
+            },
+            {
+              "id": "legacy:legacy.head_sum",
+              "both": 70,
+              "onlyTarget": 56,
+              "onlyReference": 79930,
+              "neither": 19944
+            },
+            {
+              "id": "legacy:legacy.high_count",
+              "both": 0,
+              "onlyTarget": 126,
+              "onlyReference": 93750,
+              "neither": 6124
+            },
+            {
+              "id": "legacy:legacy.inner_span",
+              "both": 72,
+              "onlyTarget": 54,
+              "onlyReference": 88128,
+              "neither": 11746
+            },
+            {
+              "id": "legacy:legacy.max_frequency",
+              "both": 53,
+              "onlyTarget": 73,
+              "onlyReference": 91387,
+              "neither": 8487
+            },
+            {
+              "id": "legacy:legacy.middle_sum",
+              "both": 25,
+              "onlyTarget": 101,
+              "onlyReference": 83175,
+              "neither": 16699
+            },
+            {
+              "id": "legacy:legacy.mirror_pairs",
+              "both": 116,
+              "onlyTarget": 10,
+              "onlyReference": 98884,
+              "neither": 990
+            },
+            {
+              "id": "legacy:legacy.odd_count",
+              "both": 105,
+              "onlyTarget": 21,
+              "onlyReference": 93645,
+              "neither": 6229
+            },
+            {
+              "id": "legacy:legacy.odd_position_sum",
+              "both": 30,
+              "onlyTarget": 96,
+              "onlyReference": 83170,
+              "neither": 16704
+            },
+            {
+              "id": "legacy:legacy.pick23_6__consecutive_pairs",
+              "both": 110,
+              "onlyTarget": 16,
+              "onlyReference": 91007,
+              "neither": 8867
+            },
+            {
+              "id": "legacy:legacy.pick23_6__first",
+              "both": 118,
+              "onlyTarget": 8,
+              "onlyReference": 91983,
+              "neither": 7891
+            },
+            {
+              "id": "legacy:legacy.pick23_6__last",
+              "both": 107,
+              "onlyTarget": 19,
+              "onlyReference": 91899,
+              "neither": 7975
+            },
+            {
+              "id": "legacy:legacy.pick23_6__lower_half_count",
+              "both": 108,
+              "onlyTarget": 18,
+              "onlyReference": 84427,
+              "neither": 15447
+            },
+            {
+              "id": "legacy:legacy.pick23_6__max_gap",
+              "both": 108,
+              "onlyTarget": 18,
+              "onlyReference": 88318,
+              "neither": 11556
+            },
+            {
+              "id": "legacy:legacy.pick23_6__min_gap",
+              "both": 126,
+              "onlyTarget": 0,
+              "onlyReference": 98178,
+              "neither": 1696
+            },
+            {
+              "id": "legacy:legacy.pick23_6__odd_count",
+              "both": 110,
+              "onlyTarget": 16,
+              "onlyReference": 84397,
+              "neither": 15477
+            },
+            {
+              "id": "legacy:legacy.pick23_6__span",
+              "both": 99,
+              "onlyTarget": 27,
+              "onlyReference": 84469,
+              "neither": 15405
+            },
+            {
+              "id": "legacy:legacy.pick23_6__sum",
+              "both": 108,
+              "onlyTarget": 18,
+              "onlyReference": 81051,
+              "neither": 18823
+            },
+            {
+              "id": "legacy:legacy.pick41_4__consecutive_pairs",
+              "both": 123,
+              "onlyTarget": 3,
+              "onlyReference": 97748,
+              "neither": 2126
+            },
+            {
+              "id": "legacy:legacy.pick41_4__first",
+              "both": 99,
+              "onlyTarget": 27,
+              "onlyReference": 81445,
+              "neither": 18429
+            },
+            {
+              "id": "legacy:legacy.pick41_4__last",
+              "both": 94,
+              "onlyTarget": 32,
+              "onlyReference": 81452,
+              "neither": 18422
+            },
+            {
+              "id": "legacy:legacy.pick41_4__lower_half_count",
+              "both": 111,
+              "onlyTarget": 15,
+              "onlyReference": 89201,
+              "neither": 10673
+            },
+            {
+              "id": "legacy:legacy.pick41_4__max_gap",
+              "both": 92,
+              "onlyTarget": 34,
+              "onlyReference": 81012,
+              "neither": 18862
+            },
+            {
+              "id": "legacy:legacy.pick41_4__min_gap",
+              "both": 118,
+              "onlyTarget": 8,
+              "onlyReference": 91200,
+              "neither": 8674
+            },
+            {
+              "id": "legacy:legacy.pick41_4__odd_count",
+              "both": 110,
+              "onlyTarget": 16,
+              "onlyReference": 89181,
+              "neither": 10693
+            },
+            {
+              "id": "legacy:legacy.pick41_4__span",
+              "both": 94,
+              "onlyTarget": 32,
+              "onlyReference": 81835,
+              "neither": 18039
+            },
+            {
+              "id": "legacy:legacy.pick41_4__sum",
+              "both": 89,
+              "onlyTarget": 37,
+              "onlyReference": 81185,
+              "neither": 18689
+            },
+            {
+              "id": "legacy:legacy.span",
+              "both": 57,
+              "onlyTarget": 69,
+              "onlyReference": 94233,
+              "neither": 5641
+            },
+            {
+              "id": "legacy:legacy.sum",
+              "both": 13,
+              "onlyTarget": 113,
+              "onlyReference": 83411,
+              "neither": 16463
+            },
+            {
+              "id": "legacy:legacy.tail_sum",
+              "both": 5,
+              "onlyTarget": 121,
+              "onlyReference": 79995,
+              "neither": 19879
+            },
+            {
+              "id": "legacy:legacy.ternary11__first_last_same",
+              "both": 126,
+              "onlyTarget": 0,
+              "onlyReference": 99874,
+              "neither": 0
+            },
+            {
+              "id": "legacy:legacy.ternary11__longest_run",
+              "both": 115,
+              "onlyTarget": 11,
+              "onlyReference": 92024,
+              "neither": 7850
+            },
+            {
+              "id": "legacy:legacy.ternary11__one_count",
+              "both": 110,
+              "onlyTarget": 16,
+              "onlyReference": 88526,
+              "neither": 11348
+            },
+            {
+              "id": "legacy:legacy.ternary11__same_adjacent",
+              "both": 116,
+              "onlyTarget": 10,
+              "onlyReference": 90529,
+              "neither": 9345
+            },
+            {
+              "id": "legacy:legacy.ternary11__switch_count",
+              "both": 116,
+              "onlyTarget": 10,
+              "onlyReference": 90529,
+              "neither": 9345
+            },
+            {
+              "id": "legacy:legacy.ternary11__three_count",
+              "both": 118,
+              "onlyTarget": 8,
+              "onlyReference": 88607,
+              "neither": 11267
+            },
+            {
+              "id": "legacy:legacy.ternary11__three_first_half",
+              "both": 112,
+              "onlyTarget": 14,
+              "onlyReference": 95477,
+              "neither": 4397
+            },
+            {
+              "id": "legacy:legacy.ternary11__weighted_sum",
+              "both": 114,
+              "onlyTarget": 12,
+              "onlyReference": 85163,
+              "neither": 14711
+            },
+            {
+              "id": "legacy:legacy.ternary11__zero_count",
+              "both": 114,
+              "onlyTarget": 12,
+              "onlyReference": 88496,
+              "neither": 11378
+            },
+            {
+              "id": "legacy:legacy.unique_count",
+              "both": 91,
+              "onlyTarget": 35,
+              "onlyReference": 98549,
+              "neither": 1325
+            },
+            {
+              "id": "legacy:dsc.exclude_mod10_arithmetic",
+              "both": 124,
+              "onlyTarget": 2,
+              "onlyReference": 99776,
+              "neither": 98
+            },
+            {
+              "id": "legacy:dsc.exclude_exact_period2",
+              "both": 120,
+              "onlyTarget": 6,
+              "onlyReference": 99780,
+              "neither": 94
+            },
+            {
+              "id": "legacy:dsc.exclude_low_delta_diversity",
+              "both": 100,
+              "onlyTarget": 26,
+              "onlyReference": 93500,
+              "neither": 6374
+            },
+            {
+              "id": "legacy:dsc.exclude_near_period2",
+              "both": 91,
+              "onlyTarget": 35,
+              "onlyReference": 97109,
+              "neither": 2765
+            },
+            {
+              "id": "legacy:dsc.exclude_mod10_arithmetic_duplicate",
+              "both": 124,
+              "onlyTarget": 2,
+              "onlyReference": 99776,
+              "neither": 98
+            },
+            {
+              "id": "legacy:modular_recurrence.recurrence_d2_eq_d0_plus_d1_mod10",
+              "both": 10,
+              "onlyTarget": 116,
+              "onlyReference": 9990,
+              "neither": 89884
+            },
+            {
+              "id": "legacy:modular_recurrence.recurrence_d3_eq_d1_plus_d2_mod10",
+              "both": 20,
+              "onlyTarget": 106,
+              "onlyReference": 9980,
+              "neither": 89894
+            },
+            {
+              "id": "legacy:modular_recurrence.recurrence_d4_eq_d2_plus_d3_mod10",
+              "both": 30,
+              "onlyTarget": 96,
+              "onlyReference": 9970,
+              "neither": 89904
+            },
+            {
+              "id": "V410_001",
+              "both": 22,
+              "onlyTarget": 104,
+              "onlyReference": 4028,
+              "neither": 95846
+            },
+            {
+              "id": "V410_002",
+              "both": 5,
+              "onlyTarget": 121,
+              "onlyReference": 37435,
+              "neither": 62439
+            },
+            {
+              "id": "V410_003",
+              "both": 0,
+              "onlyTarget": 126,
+              "onlyReference": 19540,
+              "neither": 80334
+            },
+            {
+              "id": "V410_004",
+              "both": 0,
+              "onlyTarget": 126,
+              "onlyReference": 7560,
+              "neither": 92314
+            },
+            {
+              "id": "V410_005",
+              "both": 0,
+              "onlyTarget": 126,
+              "onlyReference": 17280,
+              "neither": 82594
+            },
+            {
+              "id": "V410_006",
+              "both": 22,
+              "onlyTarget": 104,
+              "onlyReference": 45250,
+              "neither": 54624
+            },
+            {
+              "id": "V410_007",
+              "both": 0,
+              "onlyTarget": 126,
+              "onlyReference": 760,
+              "neither": 99114
+            },
+            {
+              "id": "V410_008",
+              "both": 13,
+              "onlyTarget": 113,
+              "onlyReference": 28787,
+              "neither": 71087
+            },
+            {
+              "id": "V410_009",
+              "both": 27,
+              "onlyTarget": 99,
+              "onlyReference": 14272,
+              "neither": 85602
+            },
+            {
+              "id": "V410_010",
+              "both": 4,
+              "onlyTarget": 122,
+              "onlyReference": 5756,
+              "neither": 94118
+            },
+            {
+              "id": "V410_011",
+              "both": 3,
+              "onlyTarget": 123,
+              "onlyReference": 877,
+              "neither": 98997
+            },
+            {
+              "id": "V410_012",
+              "both": 0,
+              "onlyTarget": 126,
+              "onlyReference": 640,
+              "neither": 99234
+            },
+            {
+              "id": "nine.step_ge7",
+              "both": 126,
+              "onlyTarget": 0,
+              "onlyReference": 62822,
+              "neither": 37052
+            },
+            {
+              "id": "nine.all_012_same",
+              "both": 117,
+              "onlyTarget": 9,
+              "onlyReference": 98373,
+              "neither": 1501
+            },
+            {
+              "id": "nine.zero_road_absent",
+              "both": 111,
+              "onlyTarget": 15,
+              "onlyReference": 92113,
+              "neither": 7761
+            },
+            {
+              "id": "nine.all_odd_or_even",
+              "both": 105,
+              "onlyTarget": 21,
+              "onlyReference": 93645,
+              "neither": 6229
+            },
+            {
+              "id": "nine.sum_tail_and_low_span",
+              "both": 118,
+              "onlyTarget": 8,
+              "onlyReference": 99472,
+              "neither": 402
+            },
+            {
+              "id": "V410_014",
+              "both": 2,
+              "onlyTarget": 124,
+              "onlyReference": 830,
+              "neither": 99044
+            },
+            {
+              "id": "V410_016",
+              "both": 0,
+              "onlyTarget": 126,
+              "onlyReference": 448,
+              "neither": 99426
+            },
+            {
+              "id": "V410_018",
+              "both": 0,
+              "onlyTarget": 126,
+              "onlyReference": 120,
+              "neither": 99754
+            },
+            {
+              "id": "V410_020",
+              "both": 2,
+              "onlyTarget": 124,
+              "onlyReference": 284,
+              "neither": 99590
+            }
+          ]
+        },
+        "core021Conditional": {
+          "domain": 100000,
+          "referenceCount": 91,
+          "targetMinErrors": 1,
+          "qualified": 48,
+          "strictNew": 15,
+          "exactlyExpressible": 33,
+          "qualifying": [
+            {
+              "id": "reference:mod2_zero",
+              "both": 86,
+              "onlyTarget": 40,
+              "onlyReference": 49914,
+              "minErrors": 0,
+              "splitAtoms": 0
+            },
+            {
+              "id": "reference:mod3_zero",
+              "both": 40,
+              "onlyTarget": 86,
+              "onlyReference": 33294,
+              "minErrors": 0,
+              "splitAtoms": 0
+            },
+            {
+              "id": "reference:mod5_zero",
+              "both": 70,
+              "onlyTarget": 56,
+              "onlyReference": 19930,
+              "minErrors": 0,
+              "splitAtoms": 0
+            },
+            {
+              "id": "reference:mod7_zero",
+              "both": 21,
+              "onlyTarget": 105,
+              "onlyReference": 14265,
+              "minErrors": 0,
+              "splitAtoms": 0
+            },
+            {
+              "id": "reference:mod11_zero",
+              "both": 15,
+              "onlyTarget": 111,
+              "onlyReference": 9076,
+              "minErrors": 0,
+              "splitAtoms": 0
+            },
+            {
+              "id": "reference:mod13_zero",
+              "both": 12,
+              "onlyTarget": 114,
+              "onlyReference": 7681,
+              "minErrors": 0,
+              "splitAtoms": 0
+            },
+            {
+              "id": "reference:omega_ge3",
+              "both": 83,
+              "onlyTarget": 43,
+              "onlyReference": 56457,
+              "minErrors": 0,
+              "splitAtoms": 0
+            },
+            {
+              "id": "reference:bigomega_ge3",
+              "both": 96,
+              "onlyTarget": 30,
+              "onlyReference": 66932,
+              "minErrors": 0,
+              "splitAtoms": 0
+            },
+            {
+              "id": "reference:squarefree_one",
+              "both": 62,
+              "onlyTarget": 64,
+              "onlyReference": 60732,
+              "minErrors": 1,
+              "splitAtoms": 1
+            },
+            {
+              "id": "reference:spectral_C1_gt_C2",
+              "both": 58,
+              "onlyTarget": 68,
+              "onlyReference": 49272,
+              "minErrors": 0,
+              "splitAtoms": 0
+            },
+            {
+              "id": "reference:det_H_gt_0",
+              "both": 7,
+              "onlyTarget": 119,
+              "onlyReference": 15046,
+              "minErrors": 0,
+              "splitAtoms": 0
+            },
+            {
+              "id": "reference:F3_squarefactor",
+              "both": 38,
+              "onlyTarget": 88,
+              "onlyReference": 34450,
+              "minErrors": 0,
+              "splitAtoms": 0
+            },
+            {
+              "id": "legacy:legacy.adjacent_equal",
+              "both": 77,
+              "onlyTarget": 49,
+              "onlyReference": 94693,
+              "minErrors": 1,
+              "splitAtoms": 1
+            },
+            {
+              "id": "legacy:legacy.adjacent_up",
+              "both": 94,
+              "onlyTarget": 32,
+              "onlyReference": 97652,
+              "minErrors": 1,
+              "splitAtoms": 1
+            },
+            {
+              "id": "legacy:legacy.digit_2",
+              "both": 92,
+              "onlyTarget": 34,
+              "onlyReference": 79908,
+              "minErrors": 1,
+              "splitAtoms": 1
+            },
+            {
+              "id": "legacy:legacy.digit_3",
+              "both": 70,
+              "onlyTarget": 56,
+              "onlyReference": 79930,
+              "minErrors": 1,
+              "splitAtoms": 1
+            },
+            {
+              "id": "legacy:legacy.digit_4",
+              "both": 57,
+              "onlyTarget": 69,
+              "onlyReference": 79943,
+              "minErrors": 1,
+              "splitAtoms": 1
+            },
+            {
+              "id": "legacy:legacy.digit_5",
+              "both": 56,
+              "onlyTarget": 70,
+              "onlyReference": 79944,
+              "minErrors": 1,
+              "splitAtoms": 1
+            },
+            {
+              "id": "legacy:legacy.even_position_sum",
+              "both": 47,
+              "onlyTarget": 79,
+              "onlyReference": 79953,
+              "minErrors": 0,
+              "splitAtoms": 0
+            },
+            {
+              "id": "legacy:legacy.head_sum",
+              "both": 70,
+              "onlyTarget": 56,
+              "onlyReference": 79930,
+              "minErrors": 0,
+              "splitAtoms": 0
+            },
+            {
+              "id": "legacy:legacy.inner_span",
+              "both": 72,
+              "onlyTarget": 54,
+              "onlyReference": 88128,
+              "minErrors": 0,
+              "splitAtoms": 0
+            },
+            {
+              "id": "legacy:legacy.max_frequency",
+              "both": 53,
+              "onlyTarget": 73,
+              "onlyReference": 91387,
+              "minErrors": 0,
+              "splitAtoms": 0
+            },
+            {
+              "id": "legacy:legacy.middle_sum",
+              "both": 25,
+              "onlyTarget": 101,
+              "onlyReference": 83175,
+              "minErrors": 0,
+              "splitAtoms": 0
+            },
+            {
+              "id": "legacy:legacy.odd_position_sum",
+              "both": 30,
+              "onlyTarget": 96,
+              "onlyReference": 83170,
+              "minErrors": 0,
+              "splitAtoms": 0
+            },
+            {
+              "id": "legacy:legacy.pick23_6__span",
+              "both": 99,
+              "onlyTarget": 27,
+              "onlyReference": 84469,
+              "minErrors": 1,
+              "splitAtoms": 1
+            },
+            {
+              "id": "legacy:legacy.pick41_4__first",
+              "both": 99,
+              "onlyTarget": 27,
+              "onlyReference": 81445,
+              "minErrors": 1,
+              "splitAtoms": 1
+            },
+            {
+              "id": "legacy:legacy.pick41_4__last",
+              "both": 94,
+              "onlyTarget": 32,
+              "onlyReference": 81452,
+              "minErrors": 1,
+              "splitAtoms": 1
+            },
+            {
+              "id": "legacy:legacy.pick41_4__max_gap",
+              "both": 92,
+              "onlyTarget": 34,
+              "onlyReference": 81012,
+              "minErrors": 1,
+              "splitAtoms": 1
+            },
+            {
+              "id": "legacy:legacy.pick41_4__span",
+              "both": 94,
+              "onlyTarget": 32,
+              "onlyReference": 81835,
+              "minErrors": 1,
+              "splitAtoms": 1
+            },
+            {
+              "id": "legacy:legacy.pick41_4__sum",
+              "both": 89,
+              "onlyTarget": 37,
+              "onlyReference": 81185,
+              "minErrors": 1,
+              "splitAtoms": 1
+            },
+            {
+              "id": "legacy:legacy.span",
+              "both": 57,
+              "onlyTarget": 69,
+              "onlyReference": 94233,
+              "minErrors": 0,
+              "splitAtoms": 0
+            },
+            {
+              "id": "legacy:legacy.sum",
+              "both": 13,
+              "onlyTarget": 113,
+              "onlyReference": 83411,
+              "minErrors": 0,
+              "splitAtoms": 0
+            },
+            {
+              "id": "legacy:legacy.tail_sum",
+              "both": 5,
+              "onlyTarget": 121,
+              "onlyReference": 79995,
+              "minErrors": 0,
+              "splitAtoms": 0
+            },
+            {
+              "id": "legacy:legacy.unique_count",
+              "both": 91,
+              "onlyTarget": 35,
+              "onlyReference": 98549,
+              "minErrors": 0,
+              "splitAtoms": 0
+            },
+            {
+              "id": "legacy:dsc.exclude_low_delta_diversity",
+              "both": 100,
+              "onlyTarget": 26,
+              "onlyReference": 93500,
+              "minErrors": 1,
+              "splitAtoms": 1
+            },
+            {
+              "id": "legacy:dsc.exclude_near_period2",
+              "both": 91,
+              "onlyTarget": 35,
+              "onlyReference": 97109,
+              "minErrors": 0,
+              "splitAtoms": 0
+            },
+            {
+              "id": "legacy:modular_recurrence.recurrence_d2_eq_d0_plus_d1_mod10",
+              "both": 10,
+              "onlyTarget": 116,
+              "onlyReference": 9990,
+              "minErrors": 0,
+              "splitAtoms": 0
+            },
+            {
+              "id": "legacy:modular_recurrence.recurrence_d3_eq_d1_plus_d2_mod10",
+              "both": 20,
+              "onlyTarget": 106,
+              "onlyReference": 9980,
+              "minErrors": 0,
+              "splitAtoms": 0
+            },
+            {
+              "id": "legacy:modular_recurrence.recurrence_d4_eq_d2_plus_d3_mod10",
+              "both": 30,
+              "onlyTarget": 96,
+              "onlyReference": 9970,
+              "minErrors": 0,
+              "splitAtoms": 0
+            },
+            {
+              "id": "V410_001",
+              "both": 22,
+              "onlyTarget": 104,
+              "onlyReference": 4028,
+              "minErrors": 1,
+              "splitAtoms": 1
+            },
+            {
+              "id": "V410_002",
+              "both": 5,
+              "onlyTarget": 121,
+              "onlyReference": 37435,
+              "minErrors": 0,
+              "splitAtoms": 0
+            },
+            {
+              "id": "V410_006",
+              "both": 22,
+              "onlyTarget": 104,
+              "onlyReference": 45250,
+              "minErrors": 0,
+              "splitAtoms": 0
+            },
+            {
+              "id": "V410_008",
+              "both": 13,
+              "onlyTarget": 113,
+              "onlyReference": 28787,
+              "minErrors": 0,
+              "splitAtoms": 0
+            },
+            {
+              "id": "V410_009",
+              "both": 27,
+              "onlyTarget": 99,
+              "onlyReference": 14272,
+              "minErrors": 0,
+              "splitAtoms": 0
+            },
+            {
+              "id": "V410_010",
+              "both": 4,
+              "onlyTarget": 122,
+              "onlyReference": 5756,
+              "minErrors": 0,
+              "splitAtoms": 0
+            },
+            {
+              "id": "V410_011",
+              "both": 3,
+              "onlyTarget": 123,
+              "onlyReference": 877,
+              "minErrors": 0,
+              "splitAtoms": 0
+            },
+            {
+              "id": "V410_014",
+              "both": 2,
+              "onlyTarget": 124,
+              "onlyReference": 830,
+              "minErrors": 0,
+              "splitAtoms": 0
+            },
+            {
+              "id": "V410_020",
+              "both": 2,
+              "onlyTarget": 124,
+              "onlyReference": 284,
+              "minErrors": 0,
+              "splitAtoms": 0
+            }
+          ]
+        },
+        "core021Replacement": {
+          "domain": 100000,
+          "referenceCount": 91,
+          "targetId": "V410_021",
+          "K": 126,
+          "pairs": 4095,
+          "zero": {
+            "loss": 126,
+            "table": 0
+          },
+          "one": {
+            "ids": [
+              "reference:mod2_zero"
+            ],
+            "loss": 126,
+            "table": 0
+          },
+          "two": {
+            "ids": [
+              "reference:mod2_zero",
+              "reference:mod3_zero"
+            ],
+            "loss": 126,
+            "table": 0
+          }
+        },
+        "decision": "research-only pending full inventory and cross-platform review"
+      }
+    },
+    {
+      "job_id": 144850154465,
+      "raw": {
+        "classification": "INTERNAL/AI_AUTHORED",
+        "candidate": "V410_021",
+        "rule": "five-core integer partition multiplicities",
+        "K": 126,
+        "memberChecks": 100000,
+        "controls": 5,
+        "maskSha256": "e1c15a8c469d805e6695519acf9b6370395b04a3bee899daaace69347fed675c",
+        "core021Expanded": {
+          "referenceCount": 91,
+          "atoms": 99484,
+          "splitAtoms": 1,
+          "minErrors": 1,
+          "aliases": [],
+          "complements": [],
+          "conflicts": [
+            "legacy:legacy.high_count",
+            "V410_003",
+            "V410_004",
+            "V410_005",
+            "V410_007",
+            "V410_012",
+            "V410_016",
+            "V410_018"
+          ],
+          "nonemptyAtMost100": [
+            {
+              "id": "reference:mod2_zero",
+              "K": 86,
+              "targetMarginal": 49914,
+              "referenceMarginal": 40
+            },
+            {
+              "id": "reference:mod3_zero",
+              "K": 40,
+              "targetMarginal": 33294,
+              "referenceMarginal": 86
+            },
+            {
+              "id": "reference:mod5_zero",
+              "K": 70,
+              "targetMarginal": 19930,
+              "referenceMarginal": 56
+            },
+            {
+              "id": "reference:mod7_zero",
+              "K": 21,
+              "targetMarginal": 14265,
+              "referenceMarginal": 105
+            },
+            {
+              "id": "reference:mod11_zero",
+              "K": 15,
+              "targetMarginal": 9076,
+              "referenceMarginal": 111
+            },
+            {
+              "id": "reference:mod13_zero",
+              "K": 12,
+              "targetMarginal": 7681,
+              "referenceMarginal": 114
+            },
+            {
+              "id": "reference:omega_ge3",
+              "K": 83,
+              "targetMarginal": 56457,
+              "referenceMarginal": 43
+            },
+            {
+              "id": "reference:bigomega_ge3",
+              "K": 96,
+              "targetMarginal": 66932,
+              "referenceMarginal": 30
+            },
+            {
+              "id": "reference:squarefree_one",
+              "K": 62,
+              "targetMarginal": 60732,
+              "referenceMarginal": 64
+            },
+            {
+              "id": "reference:spectral_C1_gt_C2",
+              "K": 58,
+              "targetMarginal": 49272,
+              "referenceMarginal": 68
+            },
+            {
+              "id": "reference:det_H_gt_0",
+              "K": 7,
+              "targetMarginal": 15046,
+              "referenceMarginal": 119
+            },
+            {
+              "id": "reference:F3_squarefactor",
+              "K": 38,
+              "targetMarginal": 34450,
+              "referenceMarginal": 88
+            },
+            {
+              "id": "legacy:legacy.adjacent_equal",
+              "K": 77,
+              "targetMarginal": 94693,
+              "referenceMarginal": 49
+            },
+            {
+              "id": "legacy:legacy.adjacent_up",
+              "K": 94,
+              "targetMarginal": 97652,
+              "referenceMarginal": 32
+            },
+            {
+              "id": "legacy:legacy.digit_2",
+              "K": 92,
+              "targetMarginal": 79908,
+              "referenceMarginal": 34
+            },
+            {
+              "id": "legacy:legacy.digit_3",
+              "K": 70,
+              "targetMarginal": 79930,
+              "referenceMarginal": 56
+            },
+            {
+              "id": "legacy:legacy.digit_4",
+              "K": 57,
+              "targetMarginal": 79943,
+              "referenceMarginal": 69
+            },
+            {
+              "id": "legacy:legacy.digit_5",
+              "K": 56,
+              "targetMarginal": 79944,
+              "referenceMarginal": 70
+            },
+            {
+              "id": "legacy:legacy.even_position_sum",
+              "K": 47,
+              "targetMarginal": 79953,
+              "referenceMarginal": 79
+            },
+            {
+              "id": "legacy:legacy.head_sum",
+              "K": 70,
+              "targetMarginal": 79930,
+              "referenceMarginal": 56
+            },
+            {
+              "id": "legacy:legacy.inner_span",
+              "K": 72,
+              "targetMarginal": 88128,
+              "referenceMarginal": 54
+            },
+            {
+              "id": "legacy:legacy.max_frequency",
+              "K": 53,
+              "targetMarginal": 91387,
+              "referenceMarginal": 73
+            },
+            {
+              "id": "legacy:legacy.middle_sum",
+              "K": 25,
+              "targetMarginal": 83175,
+              "referenceMarginal": 101
+            },
+            {
+              "id": "legacy:legacy.odd_position_sum",
+              "K": 30,
+              "targetMarginal": 83170,
+              "referenceMarginal": 96
+            },
+            {
+              "id": "legacy:legacy.pick23_6__span",
+              "K": 99,
+              "targetMarginal": 84469,
+              "referenceMarginal": 27
+            },
+            {
+              "id": "legacy:legacy.pick41_4__first",
+              "K": 99,
+              "targetMarginal": 81445,
+              "referenceMarginal": 27
+            },
+            {
+              "id": "legacy:legacy.pick41_4__last",
+              "K": 94,
+              "targetMarginal": 81452,
+              "referenceMarginal": 32
+            },
+            {
+              "id": "legacy:legacy.pick41_4__max_gap",
+              "K": 92,
+              "targetMarginal": 81012,
+              "referenceMarginal": 34
+            },
+            {
+              "id": "legacy:legacy.pick41_4__span",
+              "K": 94,
+              "targetMarginal": 81835,
+              "referenceMarginal": 32
+            },
+            {
+              "id": "legacy:legacy.pick41_4__sum",
+              "K": 89,
+              "targetMarginal": 81185,
+              "referenceMarginal": 37
+            },
+            {
+              "id": "legacy:legacy.span",
+              "K": 57,
+              "targetMarginal": 94233,
+              "referenceMarginal": 69
+            },
+            {
+              "id": "legacy:legacy.sum",
+              "K": 13,
+              "targetMarginal": 83411,
+              "referenceMarginal": 113
+            },
+            {
+              "id": "legacy:legacy.tail_sum",
+              "K": 5,
+              "targetMarginal": 79995,
+              "referenceMarginal": 121
+            },
+            {
+              "id": "legacy:legacy.unique_count",
+              "K": 91,
+              "targetMarginal": 98549,
+              "referenceMarginal": 35
+            },
+            {
+              "id": "legacy:dsc.exclude_low_delta_diversity",
+              "K": 100,
+              "targetMarginal": 93500,
+              "referenceMarginal": 26
+            },
+            {
+              "id": "legacy:dsc.exclude_near_period2",
+              "K": 91,
+              "targetMarginal": 97109,
+              "referenceMarginal": 35
+            },
+            {
+              "id": "legacy:modular_recurrence.recurrence_d2_eq_d0_plus_d1_mod10",
+              "K": 10,
+              "targetMarginal": 9990,
+              "referenceMarginal": 116
+            },
+            {
+              "id": "legacy:modular_recurrence.recurrence_d3_eq_d1_plus_d2_mod10",
+              "K": 20,
+              "targetMarginal": 9980,
+              "referenceMarginal": 106
+            },
+            {
+              "id": "legacy:modular_recurrence.recurrence_d4_eq_d2_plus_d3_mod10",
+              "K": 30,
+              "targetMarginal": 9970,
+              "referenceMarginal": 96
+            },
+            {
+              "id": "V410_001",
+              "K": 22,
+              "targetMarginal": 4028,
+              "referenceMarginal": 104
+            },
+            {
+              "id": "V410_002",
+              "K": 5,
+              "targetMarginal": 37435,
+              "referenceMarginal": 121
+            },
+            {
+              "id": "V410_006",
+              "K": 22,
+              "targetMarginal": 45250,
+              "referenceMarginal": 104
+            },
+            {
+              "id": "V410_008",
+              "K": 13,
+              "targetMarginal": 28787,
+              "referenceMarginal": 113
+            },
+            {
+              "id": "V410_009",
+              "K": 27,
+              "targetMarginal": 14272,
+              "referenceMarginal": 99
+            },
+            {
+              "id": "V410_010",
+              "K": 4,
+              "targetMarginal": 5756,
+              "referenceMarginal": 122
+            },
+            {
+              "id": "V410_011",
+              "K": 3,
+              "targetMarginal": 877,
+              "referenceMarginal": 123
+            },
+            {
+              "id": "V410_014",
+              "K": 2,
+              "targetMarginal": 830,
+              "referenceMarginal": 124
+            },
+            {
+              "id": "V410_020",
+              "K": 2,
+              "targetMarginal": 284,
+              "referenceMarginal": 124
+            }
+          ],
+          "pairs": [
+            {
+              "id": "reference:mod2_zero",
+              "both": 86,
+              "onlyTarget": 40,
+              "onlyReference": 49914,
+              "neither": 49960
+            },
+            {
+              "id": "reference:mod3_zero",
+              "both": 40,
+              "onlyTarget": 86,
+              "onlyReference": 33294,
+              "neither": 66580
+            },
+            {
+              "id": "reference:mod5_zero",
+              "both": 70,
+              "onlyTarget": 56,
+              "onlyReference": 19930,
+              "neither": 79944
+            },
+            {
+              "id": "reference:mod7_zero",
+              "both": 21,
+              "onlyTarget": 105,
+              "onlyReference": 14265,
+              "neither": 85609
+            },
+            {
+              "id": "reference:mod11_zero",
+              "both": 15,
+              "onlyTarget": 111,
+              "onlyReference": 9076,
+              "neither": 90798
+            },
+            {
+              "id": "reference:mod13_zero",
+              "both": 12,
+              "onlyTarget": 114,
+              "onlyReference": 7681,
+              "neither": 92193
+            },
+            {
+              "id": "reference:omega_ge3",
+              "both": 83,
+              "onlyTarget": 43,
+              "onlyReference": 56457,
+              "neither": 43417
+            },
+            {
+              "id": "reference:bigomega_ge3",
+              "both": 96,
+              "onlyTarget": 30,
+              "onlyReference": 66932,
+              "neither": 32942
+            },
+            {
+              "id": "reference:squarefree_one",
+              "both": 62,
+              "onlyTarget": 64,
+              "onlyReference": 60732,
+              "neither": 39142
+            },
+            {
+              "id": "reference:spectral_C1_gt_C2",
+              "both": 58,
+              "onlyTarget": 68,
+              "onlyReference": 49272,
+              "neither": 50602
+            },
+            {
+              "id": "reference:det_H_gt_0",
+              "both": 7,
+              "onlyTarget": 119,
+              "onlyReference": 15046,
+              "neither": 84828
+            },
+            {
+              "id": "reference:F3_squarefactor",
+              "both": 38,
+              "onlyTarget": 88,
+              "onlyReference": 34450,
+              "neither": 65424
+            },
+            {
+              "id": "legacy:legacy.adjacent_consecutive",
+              "both": 105,
+              "onlyTarget": 21,
+              "onlyReference": 97757,
+              "neither": 2117
+            },
+            {
+              "id": "legacy:legacy.adjacent_down",
+              "both": 124,
+              "onlyTarget": 2,
+              "onlyReference": 97622,
+              "neither": 2252
+            },
+            {
+              "id": "legacy:legacy.adjacent_equal",
+              "both": 77,
+              "onlyTarget": 49,
+              "onlyReference": 94693,
+              "neither": 5181
+            },
+            {
+              "id": "legacy:legacy.adjacent_up",
+              "both": 94,
+              "onlyTarget": 32,
+              "onlyReference": 97652,
+              "neither": 2222
+            },
+            {
+              "id": "legacy:legacy.digit_1",
+              "both": 109,
+              "onlyTarget": 17,
+              "onlyReference": 79891,
+              "neither": 19983
+            },
+            {
+              "id": "legacy:legacy.digit_2",
+              "both": 92,
+              "onlyTarget": 34,
+              "onlyReference": 79908,
+              "neither": 19966
+            },
+            {
+              "id": "legacy:legacy.digit_3",
+              "both": 70,
+              "onlyTarget": 56,
+              "onlyReference": 79930,
+              "neither": 19944
+            },
+            {
+              "id": "legacy:legacy.digit_4",
+              "both": 57,
+              "onlyTarget": 69,
+              "onlyReference": 79943,
+              "neither": 19931
+            },
+            {
+              "id": "legacy:legacy.digit_5",
+              "both": 56,
+              "onlyTarget": 70,
+              "onlyReference": 79944,
+              "neither": 19930
+            },
+            {
+              "id": "legacy:legacy.even_position_sum",
+              "both": 47,
+              "onlyTarget": 79,
+              "onlyReference": 79953,
+              "neither": 19921
+            },
+            {
+              "id": "legacy:legacy.first_last_gap",
+              "both": 107,
+              "onlyTarget": 19,
+              "onlyReference": 83893,
+              "neither": 15981
+            },
+            {
+              "id": "legacy:legacy.head_sum",
+              "both": 70,
+              "onlyTarget": 56,
+              "onlyReference": 79930,
+              "neither": 19944
+            },
+            {
+              "id": "legacy:legacy.high_count",
+              "both": 0,
+              "onlyTarget": 126,
+              "onlyReference": 93750,
+              "neither": 6124
+            },
+            {
+              "id": "legacy:legacy.inner_span",
+              "both": 72,
+              "onlyTarget": 54,
+              "onlyReference": 88128,
+              "neither": 11746
+            },
+            {
+              "id": "legacy:legacy.max_frequency",
+              "both": 53,
+              "onlyTarget": 73,
+              "onlyReference": 91387,
+              "neither": 8487
+            },
+            {
+              "id": "legacy:legacy.middle_sum",
+              "both": 25,
+              "onlyTarget": 101,
+              "onlyReference": 83175,
+              "neither": 16699
+            },
+            {
+              "id": "legacy:legacy.mirror_pairs",
+              "both": 116,
+              "onlyTarget": 10,
+              "onlyReference": 98884,
+              "neither": 990
+            },
+            {
+              "id": "legacy:legacy.odd_count",
+              "both": 105,
+              "onlyTarget": 21,
+              "onlyReference": 93645,
+              "neither": 6229
+            },
+            {
+              "id": "legacy:legacy.odd_position_sum",
+              "both": 30,
+              "onlyTarget": 96,
+              "onlyReference": 83170,
+              "neither": 16704
+            },
+            {
+              "id": "legacy:legacy.pick23_6__consecutive_pairs",
+              "both": 110,
+              "onlyTarget": 16,
+              "onlyReference": 91007,
+              "neither": 8867
+            },
+            {
+              "id": "legacy:legacy.pick23_6__first",
+              "both": 118,
+              "onlyTarget": 8,
+              "onlyReference": 91983,
+              "neither": 7891
+            },
+            {
+              "id": "legacy:legacy.pick23_6__last",
+              "both": 107,
+              "onlyTarget": 19,
+              "onlyReference": 91899,
+              "neither": 7975
+            },
+            {
+              "id": "legacy:legacy.pick23_6__lower_half_count",
+              "both": 108,
+              "onlyTarget": 18,
+              "onlyReference": 84427,
+              "neither": 15447
+            },
+            {
+              "id": "legacy:legacy.pick23_6__max_gap",
+              "both": 108,
+              "onlyTarget": 18,
+              "onlyReference": 88318,
+              "neither": 11556
+            },
+            {
+              "id": "legacy:legacy.pick23_6__min_gap",
+              "both": 126,
+              "onlyTarget": 0,
+              "onlyReference": 98178,
+              "neither": 1696
+            },
+            {
+              "id": "legacy:legacy.pick23_6__odd_count",
+              "both": 110,
+              "onlyTarget": 16,
+              "onlyReference": 84397,
+              "neither": 15477
+            },
+            {
+              "id": "legacy:legacy.pick23_6__span",
+              "both": 99,
+              "onlyTarget": 27,
+              "onlyReference": 84469,
+              "neither": 15405
+            },
+            {
+              "id": "legacy:legacy.pick23_6__sum",
+              "both": 108,
+              "onlyTarget": 18,
+              "onlyReference": 81051,
+              "neither": 18823
+            },
+            {
+              "id": "legacy:legacy.pick41_4__consecutive_pairs",
+              "both": 123,
+              "onlyTarget": 3,
+              "onlyReference": 97748,
+              "neither": 2126
+            },
+            {
+              "id": "legacy:legacy.pick41_4__first",
+              "both": 99,
+              "onlyTarget": 27,
+              "onlyReference": 81445,
+              "neither": 18429
+            },
+            {
+              "id": "legacy:legacy.pick41_4__last",
+              "both": 94,
+              "onlyTarget": 32,
+              "onlyReference": 81452,
+              "neither": 18422
+            },
+            {
+              "id": "legacy:legacy.pick41_4__lower_half_count",
+              "both": 111,
+              "onlyTarget": 15,
+              "onlyReference": 89201,
+              "neither": 10673
+            },
+            {
+              "id": "legacy:legacy.pick41_4__max_gap",
+              "both": 92,
+              "onlyTarget": 34,
+              "onlyReference": 81012,
+              "neither": 18862
+            },
+            {
+              "id": "legacy:legacy.pick41_4__min_gap",
+              "both": 118,
+              "onlyTarget": 8,
+              "onlyReference": 91200,
+              "neither": 8674
+            },
+            {
+              "id": "legacy:legacy.pick41_4__odd_count",
+              "both": 110,
+              "onlyTarget": 16,
+              "onlyReference": 89181,
+              "neither": 10693
+            },
+            {
+              "id": "legacy:legacy.pick41_4__span",
+              "both": 94,
+              "onlyTarget": 32,
+              "onlyReference": 81835,
+              "neither": 18039
+            },
+            {
+              "id": "legacy:legacy.pick41_4__sum",
+              "both": 89,
+              "onlyTarget": 37,
+              "onlyReference": 81185,
+              "neither": 18689
+            },
+            {
+              "id": "legacy:legacy.span",
+              "both": 57,
+              "onlyTarget": 69,
+              "onlyReference": 94233,
+              "neither": 5641
+            },
+            {
+              "id": "legacy:legacy.sum",
+              "both": 13,
+              "onlyTarget": 113,
+              "onlyReference": 83411,
+              "neither": 16463
+            },
+            {
+              "id": "legacy:legacy.tail_sum",
+              "both": 5,
+              "onlyTarget": 121,
+              "onlyReference": 79995,
+              "neither": 19879
+            },
+            {
+              "id": "legacy:legacy.ternary11__first_last_same",
+              "both": 126,
+              "onlyTarget": 0,
+              "onlyReference": 99874,
+              "neither": 0
+            },
+            {
+              "id": "legacy:legacy.ternary11__longest_run",
+              "both": 115,
+              "onlyTarget": 11,
+              "onlyReference": 92024,
+              "neither": 7850
+            },
+            {
+              "id": "legacy:legacy.ternary11__one_count",
+              "both": 110,
+              "onlyTarget": 16,
+              "onlyReference": 88526,
+              "neither": 11348
+            },
+            {
+              "id": "legacy:legacy.ternary11__same_adjacent",
+              "both": 116,
+              "onlyTarget": 10,
+              "onlyReference": 90529,
+              "neither": 9345
+            },
+            {
+              "id": "legacy:legacy.ternary11__switch_count",
+              "both": 116,
+              "onlyTarget": 10,
+              "onlyReference": 90529,
+              "neither": 9345
+            },
+            {
+              "id": "legacy:legacy.ternary11__three_count",
+              "both": 118,
+              "onlyTarget": 8,
+              "onlyReference": 88607,
+              "neither": 11267
+            },
+            {
+              "id": "legacy:legacy.ternary11__three_first_half",
+              "both": 112,
+              "onlyTarget": 14,
+              "onlyReference": 95477,
+              "neither": 4397
+            },
+            {
+              "id": "legacy:legacy.ternary11__weighted_sum",
+              "both": 114,
+              "onlyTarget": 12,
+              "onlyReference": 85163,
+              "neither": 14711
+            },
+            {
+              "id": "legacy:legacy.ternary11__zero_count",
+              "both": 114,
+              "onlyTarget": 12,
+              "onlyReference": 88496,
+              "neither": 11378
+            },
+            {
+              "id": "legacy:legacy.unique_count",
+              "both": 91,
+              "onlyTarget": 35,
+              "onlyReference": 98549,
+              "neither": 1325
+            },
+            {
+              "id": "legacy:dsc.exclude_mod10_arithmetic",
+              "both": 124,
+              "onlyTarget": 2,
+              "onlyReference": 99776,
+              "neither": 98
+            },
+            {
+              "id": "legacy:dsc.exclude_exact_period2",
+              "both": 120,
+              "onlyTarget": 6,
+              "onlyReference": 99780,
+              "neither": 94
+            },
+            {
+              "id": "legacy:dsc.exclude_low_delta_diversity",
+              "both": 100,
+              "onlyTarget": 26,
+              "onlyReference": 93500,
+              "neither": 6374
+            },
+            {
+              "id": "legacy:dsc.exclude_near_period2",
+              "both": 91,
+              "onlyTarget": 35,
+              "onlyReference": 97109,
+              "neither": 2765
+            },
+            {
+              "id": "legacy:dsc.exclude_mod10_arithmetic_duplicate",
+              "both": 124,
+              "onlyTarget": 2,
+              "onlyReference": 99776,
+              "neither": 98
+            },
+            {
+              "id": "legacy:modular_recurrence.recurrence_d2_eq_d0_plus_d1_mod10",
+              "both": 10,
+              "onlyTarget": 116,
+              "onlyReference": 9990,
+              "neither": 89884
+            },
+            {
+              "id": "legacy:modular_recurrence.recurrence_d3_eq_d1_plus_d2_mod10",
+              "both": 20,
+              "onlyTarget": 106,
+              "onlyReference": 9980,
+              "neither": 89894
+            },
+            {
+              "id": "legacy:modular_recurrence.recurrence_d4_eq_d2_plus_d3_mod10",
+              "both": 30,
+              "onlyTarget": 96,
+              "onlyReference": 9970,
+              "neither": 89904
+            },
+            {
+              "id": "V410_001",
+              "both": 22,
+              "onlyTarget": 104,
+              "onlyReference": 4028,
+              "neither": 95846
+            },
+            {
+              "id": "V410_002",
+              "both": 5,
+              "onlyTarget": 121,
+              "onlyReference": 37435,
+              "neither": 62439
+            },
+            {
+              "id": "V410_003",
+              "both": 0,
+              "onlyTarget": 126,
+              "onlyReference": 19540,
+              "neither": 80334
+            },
+            {
+              "id": "V410_004",
+              "both": 0,
+              "onlyTarget": 126,
+              "onlyReference": 7560,
+              "neither": 92314
+            },
+            {
+              "id": "V410_005",
+              "both": 0,
+              "onlyTarget": 126,
+              "onlyReference": 17280,
+              "neither": 82594
+            },
+            {
+              "id": "V410_006",
+              "both": 22,
+              "onlyTarget": 104,
+              "onlyReference": 45250,
+              "neither": 54624
+            },
+            {
+              "id": "V410_007",
+              "both": 0,
+              "onlyTarget": 126,
+              "onlyReference": 760,
+              "neither": 99114
+            },
+            {
+              "id": "V410_008",
+              "both": 13,
+              "onlyTarget": 113,
+              "onlyReference": 28787,
+              "neither": 71087
+            },
+            {
+              "id": "V410_009",
+              "both": 27,
+              "onlyTarget": 99,
+              "onlyReference": 14272,
+              "neither": 85602
+            },
+            {
+              "id": "V410_010",
+              "both": 4,
+              "onlyTarget": 122,
+              "onlyReference": 5756,
+              "neither": 94118
+            },
+            {
+              "id": "V410_011",
+              "both": 3,
+              "onlyTarget": 123,
+              "onlyReference": 877,
+              "neither": 98997
+            },
+            {
+              "id": "V410_012",
+              "both": 0,
+              "onlyTarget": 126,
+              "onlyReference": 640,
+              "neither": 99234
+            },
+            {
+              "id": "nine.step_ge7",
+              "both": 126,
+              "onlyTarget": 0,
+              "onlyReference": 62822,
+              "neither": 37052
+            },
+            {
+              "id": "nine.all_012_same",
+              "both": 117,
+              "onlyTarget": 9,
+              "onlyReference": 98373,
+              "neither": 1501
+            },
+            {
+              "id": "nine.zero_road_absent",
+              "both": 111,
+              "onlyTarget": 15,
+              "onlyReference": 92113,
+              "neither": 7761
+            },
+            {
+              "id": "nine.all_odd_or_even",
+              "both": 105,
+              "onlyTarget": 21,
+              "onlyReference": 93645,
+              "neither": 6229
+            },
+            {
+              "id": "nine.sum_tail_and_low_span",
+              "both": 118,
+              "onlyTarget": 8,
+              "onlyReference": 99472,
+              "neither": 402
+            },
+            {
+              "id": "V410_014",
+              "both": 2,
+              "onlyTarget": 124,
+              "onlyReference": 830,
+              "neither": 99044
+            },
+            {
+              "id": "V410_016",
+              "both": 0,
+              "onlyTarget": 126,
+              "onlyReference": 448,
+              "neither": 99426
+            },
+            {
+              "id": "V410_018",
+              "both": 0,
+              "onlyTarget": 126,
+              "onlyReference": 120,
+              "neither": 99754
+            },
+            {
+              "id": "V410_020",
+              "both": 2,
+              "onlyTarget": 124,
+              "onlyReference": 284,
+              "neither": 99590
+            }
+          ]
+        },
+        "core021Conditional": {
+          "domain": 100000,
+          "referenceCount": 91,
+          "targetMinErrors": 1,
+          "qualified": 48,
+          "strictNew": 15,
+          "exactlyExpressible": 33,
+          "qualifying": [
+            {
+              "id": "reference:mod2_zero",
+              "both": 86,
+              "onlyTarget": 40,
+              "onlyReference": 49914,
+              "minErrors": 0,
+              "splitAtoms": 0
+            },
+            {
+              "id": "reference:mod3_zero",
+              "both": 40,
+              "onlyTarget": 86,
+              "onlyReference": 33294,
+              "minErrors": 0,
+              "splitAtoms": 0
+            },
+            {
+              "id": "reference:mod5_zero",
+              "both": 70,
+              "onlyTarget": 56,
+              "onlyReference": 19930,
+              "minErrors": 0,
+              "splitAtoms": 0
+            },
+            {
+              "id": "reference:mod7_zero",
+              "both": 21,
+              "onlyTarget": 105,
+              "onlyReference": 14265,
+              "minErrors": 0,
+              "splitAtoms": 0
+            },
+            {
+              "id": "reference:mod11_zero",
+              "both": 15,
+              "onlyTarget": 111,
+              "onlyReference": 9076,
+              "minErrors": 0,
+              "splitAtoms": 0
+            },
+            {
+              "id": "reference:mod13_zero",
+              "both": 12,
+              "onlyTarget": 114,
+              "onlyReference": 7681,
+              "minErrors": 0,
+              "splitAtoms": 0
+            },
+            {
+              "id": "reference:omega_ge3",
+              "both": 83,
+              "onlyTarget": 43,
+              "onlyReference": 56457,
+              "minErrors": 0,
+              "splitAtoms": 0
+            },
+            {
+              "id": "reference:bigomega_ge3",
+              "both": 96,
+              "onlyTarget": 30,
+              "onlyReference": 66932,
+              "minErrors": 0,
+              "splitAtoms": 0
+            },
+            {
+              "id": "reference:squarefree_one",
+              "both": 62,
+              "onlyTarget": 64,
+              "onlyReference": 60732,
+              "minErrors": 1,
+              "splitAtoms": 1
+            },
+            {
+              "id": "reference:spectral_C1_gt_C2",
+              "both": 58,
+              "onlyTarget": 68,
+              "onlyReference": 49272,
+              "minErrors": 0,
+              "splitAtoms": 0
+            },
+            {
+              "id": "reference:det_H_gt_0",
+              "both": 7,
+              "onlyTarget": 119,
+              "onlyReference": 15046,
+              "minErrors": 0,
+              "splitAtoms": 0
+            },
+            {
+              "id": "reference:F3_squarefactor",
+              "both": 38,
+              "onlyTarget": 88,
+              "onlyReference": 34450,
+              "minErrors": 0,
+              "splitAtoms": 0
+            },
+            {
+              "id": "legacy:legacy.adjacent_equal",
+              "both": 77,
+              "onlyTarget": 49,
+              "onlyReference": 94693,
+              "minErrors": 1,
+              "splitAtoms": 1
+            },
+            {
+              "id": "legacy:legacy.adjacent_up",
+              "both": 94,
+              "onlyTarget": 32,
+              "onlyReference": 97652,
+              "minErrors": 1,
+              "splitAtoms": 1
+            },
+            {
+              "id": "legacy:legacy.digit_2",
+              "both": 92,
+              "onlyTarget": 34,
+              "onlyReference": 79908,
+              "minErrors": 1,
+              "splitAtoms": 1
+            },
+            {
+              "id": "legacy:legacy.digit_3",
+              "both": 70,
+              "onlyTarget": 56,
+              "onlyReference": 79930,
+              "minErrors": 1,
+              "splitAtoms": 1
+            },
+            {
+              "id": "legacy:legacy.digit_4",
+              "both": 57,
+              "onlyTarget": 69,
+              "onlyReference": 79943,
+              "minErrors": 1,
+              "splitAtoms": 1
+            },
+            {
+              "id": "legacy:legacy.digit_5",
+              "both": 56,
+              "onlyTarget": 70,
+              "onlyReference": 79944,
+              "minErrors": 1,
+              "splitAtoms": 1
+            },
+            {
+              "id": "legacy:legacy.even_position_sum",
+              "both": 47,
+              "onlyTarget": 79,
+              "onlyReference": 79953,
+              "minErrors": 0,
+              "splitAtoms": 0
+            },
+            {
+              "id": "legacy:legacy.head_sum",
+              "both": 70,
+              "onlyTarget": 56,
+              "onlyReference": 79930,
+              "minErrors": 0,
+              "splitAtoms": 0
+            },
+            {
+              "id": "legacy:legacy.inner_span",
+              "both": 72,
+              "onlyTarget": 54,
+              "onlyReference": 88128,
+              "minErrors": 0,
+              "splitAtoms": 0
+            },
+            {
+              "id": "legacy:legacy.max_frequency",
+              "both": 53,
+              "onlyTarget": 73,
+              "onlyReference": 91387,
+              "minErrors": 0,
+              "splitAtoms": 0
+            },
+            {
+              "id": "legacy:legacy.middle_sum",
+              "both": 25,
+              "onlyTarget": 101,
+              "onlyReference": 83175,
+              "minErrors": 0,
+              "splitAtoms": 0
+            },
+            {
+              "id": "legacy:legacy.odd_position_sum",
+              "both": 30,
+              "onlyTarget": 96,
+              "onlyReference": 83170,
+              "minErrors": 0,
+              "splitAtoms": 0
+            },
+            {
+              "id": "legacy:legacy.pick23_6__span",
+              "both": 99,
+              "onlyTarget": 27,
+              "onlyReference": 84469,
+              "minErrors": 1,
+              "splitAtoms": 1
+            },
+            {
+              "id": "legacy:legacy.pick41_4__first",
+              "both": 99,
+              "onlyTarget": 27,
+              "onlyReference": 81445,
+              "minErrors": 1,
+              "splitAtoms": 1
+            },
+            {
+              "id": "legacy:legacy.pick41_4__last",
+              "both": 94,
+              "onlyTarget": 32,
+              "onlyReference": 81452,
+              "minErrors": 1,
+              "splitAtoms": 1
+            },
+            {
+              "id": "legacy:legacy.pick41_4__max_gap",
+              "both": 92,
+              "onlyTarget": 34,
+              "onlyReference": 81012,
+              "minErrors": 1,
+              "splitAtoms": 1
+            },
+            {
+              "id": "legacy:legacy.pick41_4__span",
+              "both": 94,
+              "onlyTarget": 32,
+              "onlyReference": 81835,
+              "minErrors": 1,
+              "splitAtoms": 1
+            },
+            {
+              "id": "legacy:legacy.pick41_4__sum",
+              "both": 89,
+              "onlyTarget": 37,
+              "onlyReference": 81185,
+              "minErrors": 1,
+              "splitAtoms": 1
+            },
+            {
+              "id": "legacy:legacy.span",
+              "both": 57,
+              "onlyTarget": 69,
+              "onlyReference": 94233,
+              "minErrors": 0,
+              "splitAtoms": 0
+            },
+            {
+              "id": "legacy:legacy.sum",
+              "both": 13,
+              "onlyTarget": 113,
+              "onlyReference": 83411,
+              "minErrors": 0,
+              "splitAtoms": 0
+            },
+            {
+              "id": "legacy:legacy.tail_sum",
+              "both": 5,
+              "onlyTarget": 121,
+              "onlyReference": 79995,
+              "minErrors": 0,
+              "splitAtoms": 0
+            },
+            {
+              "id": "legacy:legacy.unique_count",
+              "both": 91,
+              "onlyTarget": 35,
+              "onlyReference": 98549,
+              "minErrors": 0,
+              "splitAtoms": 0
+            },
+            {
+              "id": "legacy:dsc.exclude_low_delta_diversity",
+              "both": 100,
+              "onlyTarget": 26,
+              "onlyReference": 93500,
+              "minErrors": 1,
+              "splitAtoms": 1
+            },
+            {
+              "id": "legacy:dsc.exclude_near_period2",
+              "both": 91,
+              "onlyTarget": 35,
+              "onlyReference": 97109,
+              "minErrors": 0,
+              "splitAtoms": 0
+            },
+            {
+              "id": "legacy:modular_recurrence.recurrence_d2_eq_d0_plus_d1_mod10",
+              "both": 10,
+              "onlyTarget": 116,
+              "onlyReference": 9990,
+              "minErrors": 0,
+              "splitAtoms": 0
+            },
+            {
+              "id": "legacy:modular_recurrence.recurrence_d3_eq_d1_plus_d2_mod10",
+              "both": 20,
+              "onlyTarget": 106,
+              "onlyReference": 9980,
+              "minErrors": 0,
+              "splitAtoms": 0
+            },
+            {
+              "id": "legacy:modular_recurrence.recurrence_d4_eq_d2_plus_d3_mod10",
+              "both": 30,
+              "onlyTarget": 96,
+              "onlyReference": 9970,
+              "minErrors": 0,
+              "splitAtoms": 0
+            },
+            {
+              "id": "V410_001",
+              "both": 22,
+              "onlyTarget": 104,
+              "onlyReference": 4028,
+              "minErrors": 1,
+              "splitAtoms": 1
+            },
+            {
+              "id": "V410_002",
+              "both": 5,
+              "onlyTarget": 121,
+              "onlyReference": 37435,
+              "minErrors": 0,
+              "splitAtoms": 0
+            },
+            {
+              "id": "V410_006",
+              "both": 22,
+              "onlyTarget": 104,
+              "onlyReference": 45250,
+              "minErrors": 0,
+              "splitAtoms": 0
+            },
+            {
+              "id": "V410_008",
+              "both": 13,
+              "onlyTarget": 113,
+              "onlyReference": 28787,
+              "minErrors": 0,
+              "splitAtoms": 0
+            },
+            {
+              "id": "V410_009",
+              "both": 27,
+              "onlyTarget": 99,
+              "onlyReference": 14272,
+              "minErrors": 0,
+              "splitAtoms": 0
+            },
+            {
+              "id": "V410_010",
+              "both": 4,
+              "onlyTarget": 122,
+              "onlyReference": 5756,
+              "minErrors": 0,
+              "splitAtoms": 0
+            },
+            {
+              "id": "V410_011",
+              "both": 3,
+              "onlyTarget": 123,
+              "onlyReference": 877,
+              "minErrors": 0,
+              "splitAtoms": 0
+            },
+            {
+              "id": "V410_014",
+              "both": 2,
+              "onlyTarget": 124,
+              "onlyReference": 830,
+              "minErrors": 0,
+              "splitAtoms": 0
+            },
+            {
+              "id": "V410_020",
+              "both": 2,
+              "onlyTarget": 124,
+              "onlyReference": 284,
+              "minErrors": 0,
+              "splitAtoms": 0
+            }
+          ]
+        },
+        "core021Replacement": {
+          "domain": 100000,
+          "referenceCount": 91,
+          "targetId": "V410_021",
+          "K": 126,
+          "pairs": 4095,
+          "zero": {
+            "loss": 126,
+            "table": 0
+          },
+          "one": {
+            "ids": [
+              "reference:mod2_zero"
+            ],
+            "loss": 126,
+            "table": 0
+          },
+          "two": {
+            "ids": [
+              "reference:mod2_zero",
+              "reference:mod3_zero"
+            ],
+            "loss": 126,
+            "table": 0
+          }
+        },
+        "decision": "research-only pending full inventory and cross-platform review"
+      }
+    }
+  ],
+  "checks": {
+    "crossPlatformExact": true,
+    "memberCount": true,
+    "pairCount": true,
+    "pairConservation": true,
+    "conditionalParity": true,
+    "positive": true,
+    "negative": true,
+    "conflicts": true,
+    "globalContribution": true,
+    "boundedReplacement": true,
+    "allRequiredCI": true
+  },
+  "summary": {
+    "K": 126,
+    "compression": 0.99874,
+    "atoms": 99484,
+    "splitAtoms": 1,
+    "minErrors": 1,
+    "qualified": 48,
+    "strictNew": 15,
+    "exactlyExpressible": 33,
+    "conflicts": 8,
+    "boundedLoss": 126,
+    "decision": "准予研究级版本化封装，尚未注册；91研究配置/87默认保持。"
+  },
+  "audit": {
+    "originalMission": "持续增长的可解释过滤算法库、多约束组合优化、候选集压缩。复用已校准基线；最早完整立项原文仍缺口。",
+    "increment": "已核对两个平台原始记录逐字段一致，独立复算91对计数守恒及48项条件资格；冻结门槛通过。",
+    "limitations": "仅同一签名原子的微小结构增量，15项条件正结果不是15个独立原子；33项条件零差异、8项冲突如实保留。原始筛查算法未在本轮本地独立重跑；无历史回溯覆盖、代价优势、数学原创性或跨项目成果证据。",
+    "evidence": "V3/N0/E3，仅合成有限域跨平台；内部自审，非外部评阅。",
+    "alignment": "符合",
+    "delivery": "R1/R2局部筛查完成，R3/R4未测，R5未注册；整体部分完成。",
+    "correction": "不以K或条件正结果数量夸大贡献；不更改门槛、历史数据、默认配置或main。",
+    "nextTask": "021独立版本化封装与增量注册兼容性；验证前91指纹、默认87、重复注册拒绝、成员与位图一致，跨平台CI通过才验收。"
+  }
+}
