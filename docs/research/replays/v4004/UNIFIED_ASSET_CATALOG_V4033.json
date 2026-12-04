@@ -728,7 +728,7 @@
       "status": "INFRASTRUCTURE_CONTRACT"
     }
   ],
-  "knownStaticConfigurations": 91,
+  "knownStaticConfigurations": 92,
   "contextualConfigurations": {
     "pattern": 6,
     "fixedBudget": 6,
@@ -748,7 +748,7 @@
   "staticScope": {
     "baseConfigurations": 82,
     "nineSpacePredefined": 5,
-    "researchAssetExtensions": 4
+    "researchAssetExtensions": 5
   },
   "reversibleHardExecution": {
     "configurations": 87,
@@ -819,6 +819,22 @@
       "maskSha256": "3f0cad193f1b91a970db382359f886ff6a8b9fa5c1eb581ee53c7abb8d311661",
       "decisionCommit": "54742f01b46efc03ef65ebcfd2564bddcbb3866d",
       "module": "symmetric_semigroup_asset_v4050.mjs",
+      "acceptance": "REGISTERED_RESEARCH_CI_PENDING",
+      "executionScope": "opt-in only; frozen 87-configuration execution and score baseline unchanged"
+    },
+    {
+      "id": "V410_021",
+      "version": "1.0.0",
+      "classification": "INTERNAL/AI_AUTHORED",
+      "family": "research_candidate",
+      "scope": "RESEARCH_ONLY",
+      "domain": 100000,
+      "encoding": "little-endian-bit-index",
+      "definition": "Five decimal multiplicities of integer partition parts 1..5; keep iff no cell hook length is divisible by five; empty partition included",
+      "K": 126,
+      "maskSha256": "e1c15a8c469d805e6695519acf9b6370395b04a3bee899daaace69347fed675c",
+      "decisionCommit": "b46b209bab76bbbb09c2e72761d8c72c7cd38b33",
+      "module": "core_partition_asset_v4052.mjs",
       "acceptance": "REGISTERED_RESEARCH_CI_PENDING",
       "executionScope": "opt-in only; frozen 87-configuration execution and score baseline unchanged"
     }
