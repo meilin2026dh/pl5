@@ -1562,3 +1562,114 @@ console.log(JSON.stringify({classification:"INTERNAL/AI_AUTHORED",task:"residual
  * freeze before full screening; do not encode individual residual IDs.
  * Negative or invariant structure retained; no gate relaxation.
  */
+
+
+/** V4.1 candidate 026: nonnegative 2x2 matrix integral Perron-root filter.
+ * INTERNAL/AI_AUTHORED; MCAR 2.0 PL5-R1/R2, 2026-12-05; one task.
+ * Parent 583528eecf12e8611b0ebfe00c43494822243fc8.
+ * Both raw platform profiles (jobs 145415894048, 145415894481) from
+ * https://github.com/meilin2026dh/pl5/actions/runs/47440275389 agree:
+ * 99490 atoms; 425 residual atoms, 935 members, 637 pairs, maximum
+ * minority count 443; 51 equal-multiset pairs, 586 different-multiset
+ * pairs; Hamming distances 1..5: 46,78,137,184,192. All four parent
+ * workflows successful. No residual member identities used for selection.
+ * Reason for single frozen choice: broadly distributed positional and
+ * multiset differences motivate a position-dependent algebraic relation
+ * rather than another very sparse latent-combinatorial encoding.
+ * No family sweep or threshold optimization. Static selection only.
+ *
+ * Definition: digits a,b,c,d encode M=[[a,b],[c,d]], fifth digit e.
+ * Keep iff b,c>0 and e>max(a,d) and (e-a)(e-d)=bc. In this case
+ * M(b,e-a)^T=e(b,e-a)^T with both entries positive. The two real roots
+ * are (a+d +/- sqrt((a-d)^2+4bc))/2; the larger root is e, and since
+ * a+d>=0, its modulus dominates that of the smaller root (ties allowed
+ * when a=d=0). Conversely b,c>0 force the larger root >max(a,d).
+ * Thus the predicate is exactly an integral spectral-radius certificate
+ * in the specified one-digit range, including periodic matrices.
+ * Classical foundation: Perron 1907, doi:10.1007/BF01449896;
+ * Frobenius 1912, nonnegative matrices; see Hawkins 2008,
+ * doi:10.1007/s00407-008-0026-x. N1 initial comparison, not a new
+ * theorem. Unlike 014's finite-field matrix-word condition or 009's
+ * Hankel rank, this uses an exact integer spectral-root certificate;
+ * unlike 025, it does not encode latent binary correlation spectra.
+ * Semantic distinction must still pass frozen full-library screening.
+ *
+ * Predeclared acceptance: retain existing 94/87 scope, no exact alias
+ * or complement, at least one strict two-rule intersection with
+ * 1<=K<=100 and positive conditional Boolean disagreement, all cross
+ * checks and required platform CI. Standalone K=755 is not a quality
+ * claim; no gate relaxation. No history or cost measurement.
+ * Independent Python full-domain predicate versus divisor construction
+ * gave identical sets, K=755, packed SHA256 below. JS isolated
+ * predicate versus discriminant oracle, 100000 member comparisons,
+ * 100000 each transpose and basis-swap checks, 12 controls passed.
+ * Full repository execution and full-library novelty pending CI.
+ *
+ * Mission sources actually read: MCAR2_PL5_CHARTER_STATE_20261202.md,
+ * PROJECT_ORIGIN_CALIBRATION_20261201.md, parent diff and raw logs.
+ * Direct latest authorization A, earlier 11-01/11-23/11-30 summaries B;
+ * earliest full original missing, existing calibrated baseline reused.
+ * Preserve earlier 013/015/017/019/023/025 negatives, 016 correction,
+ * 024 conditional negatives, and intermittent timeout/cancellation lineage.
+ * No changes to assets, defaults, scoring, main or historical files.
+ * Existing bounded audit and CI configuration only; no new jobs.
+ */
+function verifyPerron026(){
+ const mask=new Uint8Array(12500),oracle=new Uint8Array(12500);
+ const bit=(m,n)=>(m[n>>3]>>(n&7))&1;
+ const encode=(a,b,c,d,e)=>10000*a+1000*b+100*c+10*d+e;
+ // Independent oracle: solve the larger characteristic root for each matrix.
+ let matrices=0,integralRoots=0;
+ for(let a=0;a<10;a++)for(let b=1;b<10;b++)for(let c=1;c<10;c++)for(let d=0;d<10;d++){
+  matrices++;const D=(a-d)**2+4*b*c,q=Math.floor(Math.sqrt(D));
+  if(q*q!==D||(a+d+q)%2)continue;
+  const e=(a+d+q)/2;if(e>9)continue;
+  integralRoots++;const n=encode(a,b,c,d,e);oracle[n>>3]|=1<<(n&7);
+ }
+ // Direct predicate uses integer multiplication, not characteristic-root enumeration.
+ let K=0,memberChecks=0,transposeChecks=0,basisSwapChecks=0;
+ for(let n=0;n<100000;n++){
+  const [a,b,c,d,e]=Array.from(String(n).padStart(5,"0"),Number);
+  const keep=b>0&&c>0&&e>Math.max(a,d)&&(e-a)*(e-d)===b*c;
+  if(Number(keep)!==bit(oracle,n))throw Error("Perron member mismatch");
+  if(keep){K++;mask[n>>3]|=1<<(n&7)}
+  memberChecks++;
+ }
+ for(let n=0;n<100000;n++){
+  const [a,b,c,d,e]=Array.from(String(n).padStart(5,"0"),Number),t=bit(mask,n);
+  if(t!==bit(mask,encode(a,c,b,d,e)))throw Error("Perron transpose invariant");
+  if(t!==bit(mask,encode(d,c,b,a,e)))throw Error("Perron basis invariant");
+  transposeChecks++;basisSwapChecks++;
+ }
+ const controls=[["01101",true],["09909",true],["23325",true],["31134",true],["11112",true],["31132",false],["31133",false],["00000",false],["01001",false],["01100",false],["12345",false],["99999",false]];
+ for(const [s,e] of controls)if(Boolean(bit(mask,Number(s)))!==e||Boolean(bit(oracle,Number(s)))!==e)throw Error("Perron control");
+ if(K!==755||matrices!==8100||integralRoots!==K||memberChecks!==100000||transposeChecks!==100000||basisSwapChecks!==100000)throw Error("Perron frozen census");
+ return {mask,K,matrices,integralRoots,memberChecks,transposeChecks,basisSwapChecks,controls:controls.length};
+}
+const perron026Verified=verifyPerron026();
+if(digest(perron026Verified.mask)!=="14070cb7c3d4bec324d885b7f0b17a2d9f99d45b075eaf6844e8aeed0fbf5b10")throw Error("Perron frozen mask digest");
+if(research94.length!==94||new Set(research94.map(r=>r.id)).size!==94||research94.some(r=>r.id==="V410_026")||hardRules.length!==87)throw Error("Perron frozen reference scope");
+const perron026Expanded=cycle23Audit(research94,perron026Verified);
+const perron026Conditional=conditionalNovelty(research94,perron026Verified.mask,100000);
+const perron026Replacement=boundedReplacement(research94,{id:"V410_026",mask:perron026Verified.mask},100000);
+const perron026Capacity=new Map(residualProfileV4057.referenceCapacity.map(x=>[x.id,x.maxMinority]));
+if(perron026Conditional.targetMinErrors!==perron026Expanded.minErrors||
+ perron026Expanded.atoms!==99490||perron026Expanded.minErrors>443||perron026Expanded.splitAtoms>425||
+ perron026Conditional.qualified!==perron026Expanded.nonemptyAtMost100.length||
+ perron026Replacement.pairs!==4371||perron026Replacement.two.loss<perron026Expanded.minErrors||
+ perron026Conditional.qualifying.some(r=>!perron026Expanded.nonemptyAtMost100.some(p=>p.id===r.id&&p.K===r.both&&p.targetMarginal===r.onlyReference&&p.referenceMarginal===r.onlyTarget)||r.minErrors>perron026Capacity.get(r.id)))throw Error("Perron expanded cross-audit");
+const {mask:perron026Mask,...perron026Counts}=perron026Verified;
+const perron026Gate=perron026Expanded.aliases.length===0&&perron026Expanded.complements.length===0&&perron026Conditional.strictNew>0;
+console.log(JSON.stringify({classification:"INTERNAL/AI_AUTHORED",candidate:"V410_026",rule:"integral Perron-root matrix certificate",...perron026Counts,maskSha256:digest(perron026Mask),perron026Expanded,perron026Conditional:{...perron026Conditional,qualifying:perron026Conditional.qualifying.map(({witness,...row})=>row)},perron026Replacement,staticGate:perron026Gate,decision:"research-only pending frozen full-library and platform evidence"}));
+/* STATE: PL5-R1/R2 partial; R5 unchanged; R3/R4 not measured.
+ * Mission alignment: conforms, directly advances explainable filtering
+ * rule discovery using residual aggregate diagnostics without member-specific
+ * fitting. Internal five-function review: exact integer definition,
+ * distinct near-neighbor structure, smaller-root and reducibility negatives,
+ * independent oracles and invariants, unchanged scope/gate. Not external review.
+ * No mathematical novelty or verified cross-project overlap claim.
+ * V3 for isolated membership only, N1, E1; full-library gate and CI pending.
+ * Next sole task: inspect frozen 026 results and both platforms, verify
+ * conditional independent contribution and gate, retain negative evidence
+ * or package only after acceptance. Do not add a second candidate.
+ */
