@@ -1357,3 +1357,98 @@ if(digest(assetRegistry.get(faceCountAsset.id))!==faceCountAsset.maskSha256)thro
 let faceDuplicateRejected=false;try{assetRegistry.register(faceCountAsset.id,faceAssetMask)}catch{faceDuplicateRejected=true}
 if(!faceDuplicateRejected)throw Error("face duplicate registration");
 console.log(JSON.stringify({classification:"INTERNAL/AI_AUTHORED",assetId:faceCountAsset.id,version:faceCountAsset.version,faceAssetTest,maskSha256:faceCountAsset.maskSha256,baselineConfigurations:87,priorResearchConfigurations:93,registeredResearchConfigurations:94,deltaPairs:93,priorFingerprintsUnchanged:true,faceDuplicateRejected,scope:"research-only; no default execution or scoring change"}));
+
+
+/** V4.1 candidate 025: cyclic binary disagreement spectrum, INTERNAL/AI_AUTHORED.
+ * MCAR 2.0 PL5-R1/R2, 2026-12-05. Fixed before reference evaluation:
+ * five digits are half the Hamming disagreements at shifts 1..5 of
+ * some binary word on Z/11Z. The half-count is integral by balance
+ * of transitions. Equivalently d_j=k-lambda(j) for a subset of size k.
+ * Classical periodic autocorrelation; see K.-U. Schmidt, Sequences
+ * with Small Correlation, section 2.2, Proposition 2.2.1 and preceding
+ * definitions, https://math.uni-paderborn.de/fileadmin-eim/mathematik/AG-Diskrete_Mathematik/Publications-schmidt/sequences.pdf
+ * N1 initial comparison only, no new theorem. Unlike 011's energy
+ * equality on digit positions or 024's face-rank census, this tests
+ * realizability of a five-shift spectrum of a latent binary cycle.
+ * Frozen gate: no exact alias/complement and >=1 strict two-rule
+ * intersection with 1<=K<=100 and positive conditional Boolean
+ * disagreement. Fail closed on member/census/cross-audit mismatch.
+ * No parameter sweep, historical inputs, scoring, default changes,
+ * or extra CI budget. Python independent enumeration: 63 spectra,
+ * 100000-member agreement, SHA256 b65ea047af9a4a36c4014bb4885338e9c5f87b50b5658151b06f5c7a41709ff7.
+ * Mission sources read: MCAR2_PL5_CHARTER_STATE_20261202.md,
+ * PROJECT_ORIGIN_CALIBRATION_20261201.md, v410_024_asset_acceptance_evidence.json.
+ * Current authorization A; 2026-11-01/11-23/11-30 confirmations B;
+ * earliest full original still missing. Parent 7b5cfa7648d301733a108f71004d155d0fcaf4ec:
+ * CI 47410466491/47410466510/47410466474 success; 47410466376 cancelled,
+ * not counted as success; 024 acceptance applies only to its tested SHA.
+ * Preserve 013/015/017/019/023 negatives, 016 control correction,
+ * 024 conditional negatives and prior intermittent cancellations.
+ */
+function verifySpectrum025(){
+ const words=new Set(),oracle=new Set();
+ // Direct cyclic Hamming comparison for every binary word.
+ for(let s=0;s<2048;s++){
+  const d=[];
+  for(let j=1;j<=5;j++){
+   let h=0;
+   for(let i=0;i<11;i++)h+=((s>>i)^(s>>((i+j)%11)))&1;
+   if(h%2)throw Error("spectrum parity");
+   d.push(h/2);
+  }
+  words.add(d.join(""));
+ }
+ // Independent oracle: enumerate subsets of size <=5 only, by
+ // complement invariance. Each unordered pair contributes to one
+ // circular distance class; d_j=k-number of pairs in class j.
+ let subsets=0;
+ function visit(start,S){
+  subsets++;
+  const d=Array(5).fill(S.length);
+  for(let a=0;a<S.length;a++)for(let b=a+1;b<S.length;b++){
+   const gap=S[b]-S[a];d[Math.min(gap,11-gap)-1]--;
+  }
+  oracle.add(d.join(""));
+  if(S.length===5)return;
+  for(let i=start;i<11;i++)visit(i+1,[...S,i]);
+ }
+ visit(0,[]);
+ const controls=[["00000",true],["11111",true],["22222",false],["12222",true],["22223",false],["33333",true],["12345",true],["55555",false],["01111",false],["23333",true],["54321",false],["12333",true]];
+ for(const [s,e] of controls)if(words.has(s)!==e||oracle.has(s)!==e)throw Error("spectrum controls");
+ const mask=new Uint8Array(12500),sumHistogram={};let K=0,memberChecks=0;
+ for(let n=0;n<100000;n++){
+  const s=String(n).padStart(5,"0"),keep=words.has(s);
+  if(keep!==oracle.has(s))throw Error("spectrum independent construction");
+  if(keep){K++;mask[n>>3]|=1<<(n&7);const sum=[...s].reduce((a,b)=>a+Number(b),0);sumHistogram[sum]=(sumHistogram[sum]??0)+1}
+  memberChecks++;
+ }
+ if(K!==63||words.size!==63||oracle.size!==63||subsets!==1024||memberChecks!==100000||
+ JSON.stringify(sumHistogram)!==JSON.stringify({0:1,5:1,9:5,12:10,14:20,15:26}))throw Error("spectrum frozen census");
+ return {mask,K,memberChecks,controls:controls.length,binaryWords:2048,subsets,sumHistogram};
+}
+
+const spectrum025Verified=verifySpectrum025();
+if(digest(spectrum025Verified.mask)!=="b65ea047af9a4a36c4014bb4885338e9c5f87b50b5658151b06f5c7a41709ff7")throw Error("spectrum digest");
+if(research94.length!==94||new Set(research94.map(r=>r.id)).size!==94||research94.some(r=>r.id==="V410_025")||hardRules.length!==87)throw Error("spectrum reference scope");
+const spectrum025Expanded=cycle23Audit(research94,spectrum025Verified);
+const spectrum025Conditional=conditionalNovelty(research94,spectrum025Verified.mask,100000);
+const spectrum025Replacement=boundedReplacement(research94,{id:"V410_025",mask:spectrum025Verified.mask},100000);
+if(spectrum025Conditional.targetMinErrors!==spectrum025Expanded.minErrors||
+ spectrum025Conditional.qualified!==spectrum025Expanded.nonemptyAtMost100.length||
+ spectrum025Replacement.pairs!==4371||spectrum025Replacement.two.loss<spectrum025Expanded.minErrors||
+ spectrum025Conditional.qualifying.some(r=>!spectrum025Expanded.nonemptyAtMost100.some(p=>p.id===r.id&&p.K===r.both&&p.targetMarginal===r.onlyReference&&p.referenceMarginal===r.onlyTarget)))throw Error("spectrum expanded cross-audit");
+const {mask:spectrum025Mask,...spectrum025Counts}=spectrum025Verified;
+const spectrum025Gate=spectrum025Expanded.aliases.length===0&&spectrum025Expanded.complements.length===0&&spectrum025Conditional.strictNew>0;
+console.log(JSON.stringify({classification:"INTERNAL/AI_AUTHORED",candidate:"V410_025",rule:"cyclic binary disagreement spectrum",...spectrum025Counts,maskSha256:digest(spectrum025Mask),spectrum025Expanded,spectrum025Conditional:{...spectrum025Conditional,qualifying:spectrum025Conditional.qualifying.map(({witness,...row})=>row)},spectrum025Replacement,staticGate:spectrum025Gate,decision:"research-only pending full inventory and cross-platform review"}));
+/* STATE: PL5-R1/R2 partial; R5 prior frozen acceptance unchanged; R3/R4 not measured.
+ * Internal five-function review: fixed definition, near-neighbor difference,
+ * independent subset-pair construction, empty/invalid controls, census,
+ * unchanged scope and fail-closed gate. Python independently checked digest;
+ * isolated JS census and full-domain comparison executed; full repository
+ * not run locally; full-library evidence and new CI pending.
+ * Mission alignment: direct new explainable filter structure, not archive
+ * work; no mathematical originality or cross-project claim. Static K is
+ * not historical coverage or computational cost improvement.
+ * Next sole task: evaluate frozen 94-mask evidence and both platforms;
+ * package only if gate passes, otherwise preserve negative result.
+ */
