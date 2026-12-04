@@ -1048,3 +1048,72 @@ if(digest(assetRegistry.get(corePartitionAsset.id))!==corePartitionAsset.maskSha
 let coreDuplicateRejected=false;try{assetRegistry.register(corePartitionAsset.id,coreAssetMask)}catch{coreDuplicateRejected=true}
 if(!coreDuplicateRejected)throw Error("core duplicate registration");
 console.log(JSON.stringify({classification:"INTERNAL/AI_AUTHORED",assetId:corePartitionAsset.id,version:corePartitionAsset.version,coreAssetTest,maskSha256:corePartitionAsset.maskSha256,baselineConfigurations:87,priorResearchConfigurations:91,registeredResearchConfigurations:92,deltaPairs:91,priorFingerprintsUnchanged:true,coreDuplicateRejected,scope:"research-only; no default execution or scoring change"}));
+
+
+/** V4.1 candidate 022: exact unit-fraction decomposition, INTERNAL/AI_AUTHORED.
+ * PL5-R1/R2; 2026-12-04. Frozen rule: five positive decimal denominators
+ * d_i in 1..9, sum_i 1/d_i=1. Zero is rejected. No parameter sweep.
+ * Nearest project structure 016: ordered aligned dyadic intervals;
+ * 022 uses unrestricted decimal denominators, exact rational sum and
+ * permutation invariance, not prefix alignment or modular depth encoding.
+ * Classical unit fractions; N0, no mathematical originality claim.
+ * Hypothesis: within the 92 frozen reference configurations, at least
+ * one strict two-rule intersection with 1<=K<=100 has positive minimum
+ * disagreement against all Boolean expressions of the old inventory.
+ * Fail closed on member mismatch, census drift or cross-audit disagreement;
+ * preserve zero conditional loss as a negative result. No automatic promotion.
+ * Existing specialized CI budget; no historical data, default or scoring change.
+ * Mission sources: MCAR2_PL5_CHARTER_STATE_20261202.md,
+ * PROJECT_ORIGIN_CALIBRATION_20261201.md, v410_021_asset_acceptance_evidence.json.
+ * Prior failure lineage: 013/015/017/019 not promoted, 016 control correction,
+ * 020/021 small contributions, intermittent CI timeout; latest parent bitmap
+ * workflow 47299707772 cancelled, not treated as successful.
+ */
+function unitFraction022(d){
+ const w=[0,2520,1260,840,630,504,420,360,315,280];
+ return d.every(x=>x>0)&&d.reduce((s,x)=>s+w[x],0)===2520;
+}
+function unitFractionOracle022(d){
+ if(d.includes(0))return false;
+ const p=d.reduce((a,b)=>a*b,1);
+ return d.reduce((s,x)=>s+p/x,0)===p;
+}
+function verifyUnitFraction022(){
+ const controls=[["55555",true],["28888",true],["44888",false],["00000",false],["99999",false]];
+ for(const [s,e] of controls){
+  const d=[...s].map(Number);
+  if(unitFraction022(d)!==e||unitFractionOracle022(d)!==e)throw Error("unit fraction controls");
+ }
+ const mask=new Uint8Array(12500),counts=new Map();
+ let K=0,memberChecks=0;
+ for(let n=0;n<100000;n++){
+  const d=[...String(n).padStart(5,"0")].map(Number),keep=unitFraction022(d);
+  if(keep!==unitFractionOracle022(d))throw Error("unit fraction independent product oracle");
+  if(keep){
+   K++;mask[n>>3]|=1<<(n&7);
+   const key=[...d].sort((a,b)=>a-b).join("");
+   counts.set(key,(counts.get(key)||0)+1);
+  }
+  memberChecks++;
+ }
+ // Independent local exact rational sorted-multiset construction with
+ // permutation expansion established these eight counts and mask digest.
+ const expected=[["26999",20],["28888",5],["33999",10],["34688",60],
+  ["36666",5],["44488",10],["44666",10],["55555",1]];
+ if(K!==121||memberChecks!==100000||counts.size!==expected.length||
+  expected.some(([k,v])=>counts.get(k)!==v)||
+  digest(mask)!=="da757852084d1e93133994e0c2d40d74f0b6c887a98fd87af268b2e2090b8155")throw Error("unit fraction frozen census");
+ return {mask,K,memberChecks,controls:controls.length,multisets:expected};
+}
+const fraction022Verified=verifyUnitFraction022();
+if(research92.length!==92||new Set(research92.map(r=>r.id)).size!==92||
+ research92.some(r=>r.id==="V410_022"))throw Error("unit fraction reference scope");
+const fraction022Expanded=cycle23Audit(research92,fraction022Verified);
+const fraction022Conditional=conditionalNovelty(research92,fraction022Verified.mask,100000);
+const fraction022Replacement=boundedReplacement(research92,{id:"V410_022",mask:fraction022Verified.mask},100000);
+if(fraction022Conditional.targetMinErrors!==fraction022Expanded.minErrors||
+ fraction022Conditional.qualified!==fraction022Expanded.nonemptyAtMost100.length||
+ fraction022Replacement.pairs!==4186||fraction022Replacement.two.loss<fraction022Expanded.minErrors||
+ fraction022Conditional.qualifying.some(r=>!fraction022Expanded.nonemptyAtMost100.some(p=>p.id===r.id&&p.K===r.both&&p.targetMarginal===r.onlyReference&&p.referenceMarginal===r.onlyTarget)))throw Error("unit fraction expanded cross-audit");
+const {mask:fraction022Mask,...fraction022Counts}=fraction022Verified;
+console.log(JSON.stringify({classification:"INTERNAL/AI_AUTHORED",candidate:"V410_022",rule:"exact five-term unit fraction decomposition",...fraction022Counts,maskSha256:digest(fraction022Mask),fraction022Expanded,fraction022Conditional:{...fraction022Conditional,qualifying:fraction022Conditional.qualifying.map(({witness,...row})=>row)},fraction022Replacement,decision:"research-only pending full inventory and cross-platform review"}));
