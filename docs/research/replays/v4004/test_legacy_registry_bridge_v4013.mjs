@@ -1230,3 +1230,99 @@ console.log(JSON.stringify({classification:"INTERNAL/AI_AUTHORED",candidate:"V41
  * cost improvement. Failure retained; next sole task: check full 93-mask
  * evidence and cross-platform CI, then decide whether to package or reject.
  */
+
+/** V4.1 candidate 024: simplicial face-count vector filter, INTERNAL/AI_AUTHORED.
+ * MCAR 2.0 PL5-R1/R2, 2026-12-05 (UTC+8). Five decimal digits count
+ * nonempty faces of sizes 1..5 of a downward-closed family on at most
+ * five labelled vertices; the empty face is implicit and required.
+ * Zero vector allowed, counts exceeding digit bounds not encoded.
+ * Frozen mathematical structure, no parameter sweep or historical input.
+ * Kruskal-Katona lower-shadow bound via binomial expansion; classical.
+ * Kruskal (1963), The Number of Simplices in a Complex,
+ * DOI 10.1525/9780520319875-014; statement checked against
+ * https://encyclopediaofmath.org/wiki/Kruskal-Katona_theorem
+ * and Stanley, Algebraic Combinatorics, ch.13, Theorem 13.6
+ * https://math.mit.edu/~rstan/algcomb/chapter13.pdf .
+ * N1 only; no mathematical originality claim. Nearest project rule 019
+ * uses graph degree vectors and uniqueness; 015 uses binary matroid
+ * circuits. This counts all face ranks of a downward-closed set family,
+ * not degrees or linear dependence. No equivalence assumed.
+ * Frozen gate: no exact alias/complement, >=1 strict two-rule intersection
+ * with 1<=K<=100 and positive conditional minimum Boolean disagreement.
+ * Fail closed on member/census/cross-audit mismatch. No auto-promotion.
+ * Python independent enumeration (cardinality-ordered faces) and
+ * binomial criterion agreed across 100000 members; 7580 nonvoid families,
+ * 68 distinct encodable vectors, digest below. JS numeric-order oracle
+ * independently executed locally, same census. Full repo not run locally.
+ * Use existing specialized CI budget only; no history, defaults or scoring.
+ * Mission sources: MCAR2_PL5_CHARTER_STATE_20261202.md,
+ * PROJECT_ORIGIN_CALIBRATION_20261201.md, 023 rejection evidence.
+ * Earlier confirmations 2026-11-01/11-23/11-30 grade B, latest direct
+ * authorization grade A; earliest full original still missing.
+ * Parent ebed8bbf6698e9691f54317460f3cda5ad71925b:
+ * four successful CI 47368419734/47368419607/47368419621/47368419637.
+ * Retain 013/015/017/019/023 negatives, 016 control correction,
+ * 020/021/022 limited structure contributions and timeout lineage.
+ */
+function faceVector024(d){
+ const choose=(n,k)=>{if(k>n||k<0)return 0;let v=1;for(let j=1;j<=k;j++)v=v*(n-j+1)/j;return v};
+ if(d.length!==5||d.some((v,i)=>!Number.isInteger(v)||v<0||v>9||v>choose(5,i+1)))return false;
+ for(let i=1;i<5;i++){
+  let m=d[i],shadow=0;
+  for(let j=i+1;j>=1&&m;j--){
+   let a=j;while(choose(a+1,j)<=m)a++;
+   m-=choose(a,j);shadow+=choose(a,j-1);
+  }
+  if(m||shadow>d[i-1])return false;
+ }
+ return true;
+}
+function verifyFaceVector024(){
+ // Exhaustive downset oracle: numeric face masks increase along inclusion.
+ // Empty face is always present. No use of binomial-shadow criterion.
+ const present=Array(32).fill(false), counts=Array(5).fill(0), words=new Set();
+ present[0]=true;
+ let families=0;
+ const rank=s=>{let k=0;while(s){k+=s&1;s>>=1}return k};
+ function visit(s){
+  if(s===32){families++;if(counts.every(v=>v<=9))words.add(counts.join(""));return}
+  visit(s+1);
+  for(let j=0;j<5;j++)if((s&(1<<j))&&!present[s^(1<<j)])return;
+  present[s]=true;const r=rank(s)-1;counts[r]++;
+  visit(s+1);counts[r]--;present[s]=false;
+ }
+ visit(1);
+ const controls=[["00000",true],["21000",true],["33100",true],["46410",true],["59720",true],["30010",false],["59820",false],["60000",false],["59999",false]];
+ for(const [s,e] of controls)if(faceVector024([...s].map(Number))!==e||words.has(s)!==e)throw Error("face vector controls");
+ const mask=new Uint8Array(12500);let K=0,memberChecks=0;
+ for(let n=0;n<100000;n++){
+  const s=String(n).padStart(5,"0"),keep=faceVector024([...s].map(Number));
+  if(keep!==words.has(s))throw Error("face vector independent downset construction");
+  if(keep){K++;mask[n>>3]|=1<<(n&7)}memberChecks++;
+ }
+ if(families!==7580||words.size!==68||K!==68||memberChecks!==100000)throw Error("face vector frozen census");
+ return {mask,K,memberChecks,controls:controls.length,families};
+}
+
+const face024Verified=verifyFaceVector024();
+if(digest(face024Verified.mask)!=="d10d439fe6d5713feb0c21e7f6803b58fea2094c2b08ff3eda27e9f0918baec6")throw Error("face vector digest");
+if(research93.length!==93||new Set(research93.map(r=>r.id)).size!==93||research93.some(r=>r.id==="V410_024")||hardRules.length!==87)throw Error("face vector reference scope");
+const face024Expanded=cycle23Audit(research93,face024Verified);
+const face024Conditional=conditionalNovelty(research93,face024Verified.mask,100000);
+const face024Replacement=boundedReplacement(research93,{id:"V410_024",mask:face024Verified.mask},100000);
+if(face024Conditional.targetMinErrors!==face024Expanded.minErrors||
+ face024Conditional.qualified!==face024Expanded.nonemptyAtMost100.length||
+ face024Replacement.pairs!==4278||face024Replacement.two.loss<face024Expanded.minErrors||
+ face024Conditional.qualifying.some(r=>!face024Expanded.nonemptyAtMost100.some(p=>p.id===r.id&&p.K===r.both&&p.targetMarginal===r.onlyReference&&p.referenceMarginal===r.onlyTarget)))throw Error("face vector expanded cross-audit");
+const {mask:face024Mask,...face024Counts}=face024Verified;
+const face024Gate=face024Expanded.aliases.length===0&&face024Expanded.complements.length===0&&face024Conditional.strictNew>0;
+console.log(JSON.stringify({classification:"INTERNAL/AI_AUTHORED",candidate:"V410_024",rule:"simplicial face-count vector",...face024Counts,maskSha256:digest(face024Mask),face024Expanded,face024Conditional:{...face024Conditional,qualifying:face024Conditional.qualifying.map(({witness,...row})=>row)},face024Replacement,staticGate:face024Gate,decision:"research-only pending full inventory and cross-platform review"}));
+/* STATE: PL5-R1/R2 partial, R5 unchanged, R3/R4 not measured.
+ * Mission alignment: directly tests a new explainable filtering structure.
+ * Internal five-function review only: criterion/constructive oracle,
+ * near-neighbor distinction, empty and invalid controls, exact census,
+ * frozen scope and gate. Cross-project overlap not independently verified.
+ * No history or cost evidence; no promotion based on small K.
+ * Next sole task: inspect full inventory and both platform records,
+ * accept packaging only if gate passes; otherwise preserve negative result.
+ */
