@@ -728,7 +728,7 @@
       "status": "INFRASTRUCTURE_CONTRACT"
     }
   ],
-  "knownStaticConfigurations": 92,
+  "knownStaticConfigurations": 93,
   "contextualConfigurations": {
     "pattern": 6,
     "fixedBudget": 6,
@@ -748,7 +748,7 @@
   "staticScope": {
     "baseConfigurations": 82,
     "nineSpacePredefined": 5,
-    "researchAssetExtensions": 5
+    "researchAssetExtensions": 6
   },
   "reversibleHardExecution": {
     "configurations": 87,
@@ -835,6 +835,22 @@
       "maskSha256": "e1c15a8c469d805e6695519acf9b6370395b04a3bee899daaace69347fed675c",
       "decisionCommit": "b46b209bab76bbbb09c2e72761d8c72c7cd38b33",
       "module": "core_partition_asset_v4052.mjs",
+      "acceptance": "REGISTERED_RESEARCH_CI_PENDING",
+      "executionScope": "opt-in only; frozen 87-configuration execution and score baseline unchanged"
+    },
+    {
+      "id": "V410_022",
+      "version": "1.0.0",
+      "classification": "INTERNAL/AI_AUTHORED",
+      "family": "research_candidate",
+      "scope": "RESEARCH_ONLY",
+      "domain": 100000,
+      "encoding": "little-endian-bit-index",
+      "definition": "Five positive decimal denominators 1..9; keep iff the exact sum of their reciprocals equals one",
+      "K": 121,
+      "maskSha256": "da757852084d1e93133994e0c2d40d74f0b6c887a98fd87af268b2e2090b8155",
+      "decisionCommit": "afc9faf42284504bca134db8b4a54d0f2ae6b2e9",
+      "module": "exact_unit_fraction_asset_v4054.mjs",
       "acceptance": "REGISTERED_RESEARCH_CI_PENDING",
       "executionScope": "opt-in only; frozen 87-configuration execution and score baseline unchanged"
     }
