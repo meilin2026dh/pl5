@@ -1452,3 +1452,113 @@ console.log(JSON.stringify({classification:"INTERNAL/AI_AUTHORED",candidate:"V41
  * Next sole task: evaluate frozen 94-mask evidence and both platforms;
  * package only if gate passes, otherwise preserve negative result.
  */
+
+/** V4.1 residual signature structure discovery, INTERNAL/AI_AUTHORED.
+ * MCAR 2.0 PL5-R1/R2, sole task. After 025 rejection, the 94 frozen
+ * configurations partition 100000 members into 99490 atoms. Instead
+ * of another blind rule trial, identify the remaining structural degrees
+ * of freedom. Fixed diagnostic: atom-size census, pair Hamming distances,
+ * equal-digit-multiset pairs, and per-reference upper bound on conditional
+ * minimum disagreement. No candidate-specific tuning or historical input.
+ * For atom size s, any new binary rule contributes at most floor(s/2)
+ * to minimum Boolean disagreement; all such contributions are zero on
+ * singleton atoms. Thus at most 510 total added disagreement, <=1020
+ * residual members, <=510 residual atoms. These are upper bounds only.
+ * Each rule's conditional bound sums floor(s/2) over atoms it keeps.
+ * Exact partition comparison via direct signatures and iterative
+ * refinement; 4096 exhaustive 4-member/3-mask cases checked against
+ * brute truth tables, plus leading-zero decimal case. Classical finite
+ * partitions; no new mathematics or external review claim. No new
+ * filtering rule promoted. Scope and gate unchanged.
+ * Mission sources: MCAR2_PL5_CHARTER_STATE_20261202.md,
+ * PROJECT_ORIGIN_CALIBRATION_20261201.md, v410_025_rejection_evidence.json.
+ * Latest direct authorization A; prior historical confirmations B;
+ * earliest complete original missing. Parent 30c58e7e8acd1cd0c4e43afd789b0ef6ab893dd6
+ * CI 47431432798/47431432846/47431432785/47431432735 all success.
+ * Retain 013/015/017/019/023/025 negatives, 016 correction, 024 limited
+ * contributions, intermittent cancellation/timeout lineage.
+ * Existing specialized CI only; no additional jobs or budget increase.
+ * No history, scoring, default or registry changes. Full-domain
+ * execution pending; no cross-platform acceptance claim.
+ */
+function residualAtomProfileV4057(ref,domain){
+ const bit=(m,n)=>(m[n>>3]>>(n&7))&1;
+ if(!Number.isInteger(domain)||domain<1||!ref.length||new Set(ref.map(r=>r.id)).size!==ref.length||ref.some(r=>r.mask.length!==Math.ceil(domain/8)))throw Error("residual profile input");
+ // Oracle A: direct signatures. Oracle B: refine class labels one rule at a time.
+ const groups=new Map(),labels=new Uint32Array(domain);
+ for(let n=0;n<domain;n++){
+  let sig="";for(const r of ref)sig+=bit(r.mask,n);
+  if(!groups.has(sig))groups.set(sig,[]);
+  groups.get(sig).push(n);
+ }
+ for(const r of ref){
+  const next=new Map();
+  for(let n=0;n<domain;n++){
+   const key=2*labels[n]+bit(r.mask,n);
+   if(!next.has(key))next.set(key,next.size);
+   labels[n]=next.get(key);
+  }
+ }
+ const seen=new Set(),sizeHistogram={},hammingHistogram={},sameMultisetByDistance={},referenceCapacity=ref.map(r=>({id:r.id,atoms:0,members:0,maxMinority:0}));
+ let total=0,residualAtoms=0,residualMembers=0,pairCount=0,maxMinority=0;
+ const width=Math.max(1,String(domain-1).length),words=n=>String(n).padStart(width,"0");
+ for(const [sig,g] of groups){
+  const s=g.length,cls=labels[g[0]];
+  if(seen.has(cls)||g.some(n=>labels[n]!==cls))throw Error("partition refinement disagreement");
+  seen.add(cls);total+=s;sizeHistogram[s]=(sizeHistogram[s]??0)+1;
+  if(s===1)continue;
+  residualAtoms++;residualMembers+=s;pairCount+=s*(s-1)/2;maxMinority+=Math.floor(s/2);
+  for(let j=0;j<ref.length;j++)if(sig[j]==="1"){
+   const r=referenceCapacity[j];r.atoms++;r.members+=s;r.maxMinority+=Math.floor(s/2);
+  }
+  const ds=g.map(words),sorted=ds.map(s=>[...s].sort().join(""));
+  for(let i=0;i<s;i++)for(let j=i+1;j<s;j++){
+   let h=0;for(let k=0;k<width;k++)h+=Number(ds[i][k]!==ds[j][k]);
+   hammingHistogram[h]=(hammingHistogram[h]??0)+1;
+   if(sorted[i]===sorted[j])sameMultisetByDistance[h]=(sameMultisetByDistance[h]??0)+1;
+  }
+ }
+ const excess=domain-groups.size;
+ if(total!==domain||seen.size!==groups.size||residualMembers-residualAtoms!==excess||residualAtoms>excess||residualMembers>2*excess||maxMinority>excess||Object.values(hammingHistogram).reduce((a,b)=>a+b,0)!==pairCount)throw Error("residual conservation");
+ return {domain,referenceCount:ref.length,atoms:groups.size,excess,residualAtoms,residualMembers,sizeHistogram,pairCount,maxMinority,hammingHistogram,sameMultisetByDistance,referenceCapacity};
+}
+function testResidualAtomProfileV4057(){
+ let checks=0;
+ for(let a=0;a<16;a++)for(let b=0;b<16;b++)for(let c=0;c<16;c++){
+  const ref=[a,b,c].map((x,i)=>({id:String(i),mask:Uint8Array.of(x)})),q=residualAtomProfileV4057(ref,4);
+  let pairs=0,minor=0;
+  for(let i=0;i<4;i++)for(let j=i+1;j<4;j++)pairs+=Number([a,b,c].every(m=>((m>>i)&1)===((m>>j)&1)));
+  const signatures=Array.from({length:4},(_,n)=>[a,b,c].map(m=>(m>>n)&1).join(""));
+  for(let t=0;t<16;t++){
+   let best=4;
+   for(let f=0;f<256;f++){
+    let err=0;
+    for(let n=0;n<4;n++)err+=Number(((f>>parseInt(signatures[n],2))&1)!==((t>>n)&1));
+    best=Math.min(best,err);
+   }
+   minor=Math.max(minor,best);
+  }
+  if(q.atoms!==new Set(signatures).size||q.pairCount!==pairs||q.maxMinority!==minor)throw Error("residual toy oracle");
+  checks++;
+ }
+ // Leading-zero digit orientation is represented, not collapsed by sorting.
+ const all=residualAtomProfileV4057([{id:"constant",mask:Uint8Array.of(0,0)}],12);
+ if(all.atoms!==1||all.residualMembers!==12||all.pairCount!==66||all.sameMultisetByDistance[2]!==1)throw Error("residual decimal toy");
+ return checks+1;
+}
+const residualToyV4057=testResidualAtomProfileV4057();
+const residualProfileV4057=residualAtomProfileV4057(research94,100000);
+if(residualToyV4057!==4097||residualProfileV4057.referenceCount!==94||
+ residualProfileV4057.atoms!==spectrum025Expanded.atoms||residualProfileV4057.atoms!==99490||
+ residualProfileV4057.excess!==510||hardRules.length!==87)throw Error("residual frozen scope");
+console.log(JSON.stringify({classification:"INTERNAL/AI_AUTHORED",task:"residual signature structural profile",toyChecks:residualToyV4057,...residualProfileV4057}));
+/* STATE: R1/R2 partial, R5 unchanged, R3/R4 not measured.
+ * Mission alignment: directly narrows new-rule discovery to unresolved
+ * structure; no new rule or originality claim, no cross-project review.
+ * Internal five-function review: partition equivalence, brute truth
+ * tables, bound, decimal leading-zero case, frozen delivery scope.
+ * Next sole task: read both platform residual profiles, select at most
+ * one general interpretable mathematical rule using aggregate structure,
+ * freeze before full screening; do not encode individual residual IDs.
+ * Negative or invariant structure retained; no gate relaxation.
+ */
