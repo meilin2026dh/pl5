@@ -971,3 +971,50 @@ if(digest(assetRegistry.get(semigroupAsset.id))!==semigroupAsset.maskSha256)thro
 let semigroupDuplicateRejected=false;try{assetRegistry.register(semigroupAsset.id,semigroupAssetMask)}catch{semigroupDuplicateRejected=true}
 if(!semigroupDuplicateRejected)throw Error("semigroup duplicate registration");
 console.log(JSON.stringify({classification:"INTERNAL/AI_AUTHORED",assetId:semigroupAsset.id,version:semigroupAsset.version,semigroupAssetTest,maskSha256:semigroupAsset.maskSha256,baselineConfigurations:87,priorResearchConfigurations:90,registeredResearchConfigurations:91,deltaPairs:90,priorFingerprintsUnchanged:true,semigroupDuplicateRejected,scope:"research-only; no default execution or scoring change"}));
+
+
+/** V4.1 candidate 021: five-core integer partitions, INTERNAL/AI_AUTHORED.
+ * PL5-R1/R2, 2026-12-04. Freeze multiplicities d_1..d_5 of parts 1..5.
+ * Keep iff no cell hook length is divisible by five. Beta-number
+ * closure under subtraction of five is the equivalent abacus test.
+ * Distinct from crossing set partitions (001), prefix trees (014)
+ * and additive monoids (020): integer partitions with hook constraints.
+ * Classical structure application, N0; no new mathematical theorem.
+ * Hypothesis: at least one strict two-rule intersection of size 1..100
+ * with the 91 existing configurations has positive conditional loss.
+ * Otherwise retain negative result; never promote automatically.
+ * Existing 5-minute CI budget; one frozen candidate; no parameter sweep,
+ * historical window, default or scoring change.
+ */
+function core021(d){
+ const rows=[];for(let s=5;s>=1;s--)for(let k=0;k<d[s-1];k++)rows.push(s);
+ const b=new Set(rows.map((s,i)=>s+rows.length-1-i));
+ return [...b].every(x=>x<5||b.has(x-5));
+}
+function hookOracle021(d){
+ const heights=Array.from({length:5},(_,i)=>d.slice(i).reduce((a,b)=>a+b,0));
+ let i=0;for(let s=5;s>=1;s--)for(let k=0;k<d[s-1];k++,i++)for(let j=1;j<=s;j++)if((s-j+heights[j-1]-i)%5===0)return false;
+ return true;
+}
+function verifyCore021(){
+ const controls=[["00000",true],["00001",false],["00010",true],["50000",false],["40000",true]];
+ for(const [s,e] of controls){const d=[...s].map(Number);if(core021(d)!==e||hookOracle021(d)!==e)throw Error("core controls")}
+ const mask=new Uint8Array(12500);let K=0,memberChecks=0;
+ for(let n=0;n<100000;n++){const d=[...String(n).padStart(5,"0")].map(Number),keep=core021(d);
+  if(keep!==hookOracle021(d))throw Error("core independent hook oracle");
+  if(keep){K++;mask[n>>3]|=1<<(n&7)}memberChecks++;
+ }
+ if(K!==126||memberChecks!==100000||digest(mask)!=="e1c15a8c469d805e6695519acf9b6370395b04a3bee899daaace69347fed675c")throw Error("core frozen census");
+ return {mask,K,memberChecks,controls:controls.length};
+}
+const core021Verified=verifyCore021();
+if(research91.length!==91||new Set(research91.map(r=>r.id)).size!==91||research91.some(r=>r.id==="V410_021"))throw Error("core reference scope");
+const core021Expanded=cycle23Audit(research91,core021Verified);
+const core021Conditional=conditionalNovelty(research91,core021Verified.mask,100000);
+const core021Replacement=boundedReplacement(research91,{id:"V410_021",mask:core021Verified.mask},100000);
+if(core021Conditional.targetMinErrors!==core021Expanded.minErrors||
+ core021Conditional.qualified!==core021Expanded.nonemptyAtMost100.length||
+ core021Replacement.pairs!==4095||core021Replacement.two.loss<core021Expanded.minErrors||
+ core021Conditional.qualifying.some(r=>!core021Expanded.nonemptyAtMost100.some(p=>p.id===r.id&&p.K===r.both&&p.targetMarginal===r.onlyReference&&p.referenceMarginal===r.onlyTarget)))throw Error("core expanded cross-audit");
+const {mask:core021Mask,...core021Counts}=core021Verified;
+console.log(JSON.stringify({classification:"INTERNAL/AI_AUTHORED",candidate:"V410_021",rule:"five-core integer partition multiplicities",...core021Counts,maskSha256:digest(core021Mask),core021Expanded,core021Conditional:{...core021Conditional,qualifying:core021Conditional.qualifying.map(({witness,...row})=>row)},core021Replacement,decision:"research-only pending full inventory and cross-platform review"}));
