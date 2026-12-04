@@ -1150,3 +1150,83 @@ if(digest(assetRegistry.get(unitFractionAsset.id))!==unitFractionAsset.maskSha25
 let fractionDuplicateRejected=false;try{assetRegistry.register(unitFractionAsset.id,fractionAssetMask)}catch{fractionDuplicateRejected=true}
 if(!fractionDuplicateRejected)throw Error("fraction duplicate registration");
 console.log(JSON.stringify({classification:"INTERNAL/AI_AUTHORED",assetId:unitFractionAsset.id,version:unitFractionAsset.version,fractionAssetTest,maskSha256:unitFractionAsset.maskSha256,baselineConfigurations:87,priorResearchConfigurations:92,registeredResearchConfigurations:93,deltaPairs:92,priorFingerprintsUnchanged:true,fractionDuplicateRejected,scope:"research-only; no default execution or scoring change"}));
+
+/** V4.1 candidate 023: factorial-radix involution filter, INTERNAL/AI_AUTHORED.
+ * MCAR 2.0 PL5-R1/R2, 2026-12-04. Freeze the five decimal digits as
+ * Lehmer ranks with bounds 5,4,3,2,1, decode by deletion from [0..5],
+ * retain iff p[p[i]]=i for all six positions. Unlike 012's residue-lift
+ * permutation on five positions and 019's degree-vector realizations,
+ * this is a bijective mixed-radix encoding and a fixed-point-of-inverse
+ * constraint. Classical encoding and involutions; no new theorem.
+ * Literature initial check: Elder et al., FPSAC 2023, Definition 4.1,
+ * https://nadialafreniere.github.io/Permutations_FPSAC2023.pdf ;
+ * code semantics independent of that reference, N1 only.
+ * Gate fixed before reference evaluation: no exact alias/complement,
+ * >=1 strict two-rule intersection with 1<=K<=100 and positive
+ * conditional minimum Boolean disagreement. Fail closed on mismatch;
+ * no automatic promotion. One candidate, no parameter sweep.
+ * Independent Python disjoint-pair enumeration and rank decoder agreed
+ * on all 100000 members, K=76, counts by transpositions 1/15/45/15.
+ * Existing specialized CI budget unchanged; no historical inputs.
+ * Parent 4126063f23750e07e5e3422efab81522af564ce8:
+ * four CI runs 47347044866/47347044843/47347044647/47347044749 success.
+ * Charter and origin calibration read; current authorization A, earlier
+ * 2026-11-01/11-23/11-30 summaries B, earliest full original missing.
+ * 013/015/017/019 negative outcomes, 016 control correction, 020/021
+ * small contributions, 022 conditional negatives and intermittent CI
+ * timeouts/cancellations retained. 93 research, 87 default unchanged.
+ */
+function involution023(d){
+ if(d.length!==5||d.some((v,i)=>!Number.isInteger(v)||v<0||v>5-i))return false;
+ const pool=[0,1,2,3,4,5],p=[];
+ for(const v of d)p.push(pool.splice(v,1)[0]);
+ p.push(pool[0]);
+ return p.every((v,i)=>p[v]===i);
+}
+function verifyInvolution023(){
+ // Independent construction from disjoint unordered pairs plus fixed points.
+ const words=new Set(),byPairs=[0,0,0,0],p=[0,1,2,3,4,5];
+ function generate(left,k){
+  if(!left.length){
+   const word=p.slice(0,5).map((v,i)=>p.slice(i+1).filter(x=>x<v).length).join("");
+   if(words.has(word))throw Error("involution oracle duplicate");
+   words.add(word);byPairs[k]++;return;
+  }
+  const [a,...rest]=left;
+  generate(rest,k);
+  for(const b of rest){
+   p[a]=b;p[b]=a;generate(rest.filter(x=>x!==b),k+1);p[a]=a;p[b]=b;
+  }
+ }
+ generate([0,1,2,3,4,5],0);
+ const controls=[["00000",true],["10000",true],["00001",true],["54321",true],["11000",false],["60000",false],["05000",false],["00002",false]];
+ for(const [s,e] of controls)if(involution023([...s].map(Number))!==e||words.has(s)!==e)throw Error("involution controls");
+ const mask=new Uint8Array(12500);let K=0,memberChecks=0;
+ for(let n=0;n<100000;n++){
+  const s=String(n).padStart(5,"0"),keep=involution023([...s].map(Number));
+  if(keep!==words.has(s))throw Error("involution independent construction");
+  if(keep){K++;mask[n>>3]|=1<<(n&7)}memberChecks++;
+ }
+ if(K!==76||memberChecks!==100000||words.size!==76||byPairs.join()!=="1,15,45,15"||
+  digest(mask)!=="ce4f002b7b20ed02b7c24b156d79d0930601f8f23e9bd0d4da7531f9ee84e3ee")throw Error("involution frozen census");
+ return {mask,K,memberChecks,controls:controls.length,byPairs};
+}
+const involution023Verified=verifyInvolution023();
+if(research93.length!==93||new Set(research93.map(r=>r.id)).size!==93||research93.some(r=>r.id==="V410_023")||hardRules.length!==87)throw Error("involution reference scope");
+const involution023Expanded=cycle23Audit(research93,involution023Verified);
+const involution023Conditional=conditionalNovelty(research93,involution023Verified.mask,100000);
+const involution023Replacement=boundedReplacement(research93,{id:"V410_023",mask:involution023Verified.mask},100000);
+if(involution023Conditional.targetMinErrors!==involution023Expanded.minErrors||
+ involution023Conditional.qualified!==involution023Expanded.nonemptyAtMost100.length||
+ involution023Replacement.pairs!==4278||involution023Replacement.two.loss<involution023Expanded.minErrors||
+ involution023Conditional.qualifying.some(r=>!involution023Expanded.nonemptyAtMost100.some(p=>p.id===r.id&&p.K===r.both&&p.targetMarginal===r.onlyReference&&p.referenceMarginal===r.onlyTarget)))throw Error("involution expanded cross-audit");
+const {mask:involution023Mask,...involution023Counts}=involution023Verified;
+const involution023Gate=involution023Expanded.aliases.length===0&&involution023Expanded.complements.length===0&&involution023Conditional.strictNew>0;
+console.log(JSON.stringify({classification:"INTERNAL/AI_AUTHORED",candidate:"V410_023",rule:"factorial-radix involution on six elements",...involution023Counts,maskSha256:digest(involution023Mask),involution023Expanded,involution023Conditional:{...involution023Conditional,qualifying:involution023Conditional.qualifying.map(({witness,...row})=>row)},involution023Replacement,staticGate:involution023Gate,decision:"research-only pending full inventory and cross-platform review"}));
+/* STATE: R1/R2 partial, R5 predecessor acceptance unchanged, R3/R4 untested.
+ * Mission alignment: direct new explainable filtering structure and falsifiable
+ * conditional contribution gate. Internal self-review only; no cross-project
+ * originality claim. Static K is not historical retrospective coverage or
+ * cost improvement. Failure retained; next sole task: check full 93-mask
+ * evidence and cross-platform CI, then decide whether to package or reject.
+ */
