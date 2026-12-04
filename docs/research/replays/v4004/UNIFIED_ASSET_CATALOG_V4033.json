@@ -728,7 +728,7 @@
       "status": "INFRASTRUCTURE_CONTRACT"
     }
   ],
-  "knownStaticConfigurations": 93,
+  "knownStaticConfigurations": 94,
   "contextualConfigurations": {
     "pattern": 6,
     "fixedBudget": 6,
@@ -748,7 +748,7 @@
   "staticScope": {
     "baseConfigurations": 82,
     "nineSpacePredefined": 5,
-    "researchAssetExtensions": 6
+    "researchAssetExtensions": 7
   },
   "reversibleHardExecution": {
     "configurations": 87,
@@ -851,6 +851,22 @@
       "maskSha256": "da757852084d1e93133994e0c2d40d74f0b6c887a98fd87af268b2e2090b8155",
       "decisionCommit": "afc9faf42284504bca134db8b4a54d0f2ae6b2e9",
       "module": "exact_unit_fraction_asset_v4054.mjs",
+      "acceptance": "REGISTERED_RESEARCH_CI_PENDING",
+      "executionScope": "opt-in only; frozen 87-configuration execution and score baseline unchanged"
+    },
+    {
+      "id": "V410_024",
+      "version": "1.0.0",
+      "classification": "INTERNAL/AI_AUTHORED",
+      "family": "research_candidate",
+      "scope": "RESEARCH_ONLY",
+      "domain": 100000,
+      "encoding": "little-endian-bit-index",
+      "definition": "Five decimal counts of nonempty faces of ranks 1..5 of a downward-closed family on at most five labelled vertices; empty face implicit, counts above nine not encoded",
+      "K": 68,
+      "maskSha256": "d10d439fe6d5713feb0c21e7f6803b58fea2094c2b08ff3eda27e9f0918baec6",
+      "decisionCommit": "ece4672b8d1d2c221ecaf6bc1f261bf253a38d8c",
+      "module": "simplicial_face_count_asset_v4056.mjs",
       "acceptance": "REGISTERED_RESEARCH_CI_PENDING",
       "executionScope": "opt-in only; frozen 87-configuration execution and score baseline unchanged"
     }
