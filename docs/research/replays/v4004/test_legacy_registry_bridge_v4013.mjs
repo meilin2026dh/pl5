@@ -2115,3 +2115,119 @@ console.log(JSON.stringify({classification:"INTERNAL/AI_AUTHORED",candidate:"V41
  * verify frozen 029 full-library output and all required CI, retain
  * rejection or package based on unchanged gate.
  */
+
+
+/** V4.1 candidate 030: integer-valued cubic interpolation filter.
+ * INTERNAL/AI_AUTHORED; 2026-12-05; MCAR 2.0 PL5-R1/R2; sole task.
+ * Parent 97b6708b83f0406a492882d07fe1a66ad2e0d0ea, four parent PR CI successful:
+ * 47515549725/47515549755/47515549701/47515549697.
+ * Read protected charter, 2026-12-01 calibration and 029 rejection ledger.
+ * A=current explicit authorization; B=2026-11-01, 11-23 and 11-30
+ * dated summaries; earliest complete origin missing. Cross-discussion
+ * retrieval found the same prior 026 and 027-029 work, but no verified
+ * distinct integer interpolation implementation or semantic fingerprint.
+ * No import or mathematical originality claim; cross-project overlap
+ * not independently exhausted. PR #11/#13 remain draft, Issue #12 open,
+ * associated PR CI 5/5 and 10/10 success; main c0e38040ec5f389d6444e64b90e7adc42adfca62.
+ *
+ * Frozen definition: the five ordered decimal digits are values at
+ * consecutive integer arguments 0..4 of an integer-valued polynomial
+ * of degree at most three. Include constants and lower degrees.
+ * Equivalently fourth forward difference is zero. Newton's binomial
+ * basis interpolates the first four integer values with integer
+ * coefficients in that basis; its value at 4 is uniquely determined.
+ * No fitted parameters, no historical input, no member-specific
+ * exceptions. Classical finite-difference interpolation, N0.
+ * Near-neighbor code checked: 007 constrains nonzero second differences
+ * modulo 11; 010 treats digits as coefficients and factors over F5.
+ * Here exact integer evaluations rather than residue conditions or
+ * coefficient factorization. Different definitions do not prove
+ * independent contribution. Frozen SHA and 95/87 scope below.
+ * Acceptance: separate Newton-basis construction, direct integer
+ * formula and isolated Python recursive differences agree on all
+ * 100000 members; reversal/reflection invariants and controls.
+ * Existing full-domain signature audit first: zero minErrors,
+ * alias/complement or zero eligible intersections is a sufficient
+ * rejection certificate, so do not run the costlier remaining audits.
+ * Otherwise verify exact conditional novelty; if strictNew is zero,
+ * reject without bounded replacement. Only survivors execute existing
+ * 4465-pair replacement audit. This short-circuit cannot pass any rule
+ * rejected by the frozen gate: gate is conjunction of no alias or
+ * complement and at least one eligible reference with positive
+ * conditional minimum Boolean difference. Conditional loss cannot
+ * exceed full-domain loss; qualifying references are identical by
+ * pair conservation. Preserve all executed negative evidence and
+ * explicitly distinguish skipped checks from computed zeros.
+ * Existing 029 negative is a control for early rejection; no timing
+ * improvement claimed. No new workflow or budget, no registry change.
+ * Isolated Node and Python full-domain parity K=1550, matching packed
+ * SHA256, 100000 members/reversal and Node reflection checks; full
+ * repository not locally executed. One original Node control list
+ * repeated 00000; replaced duplicate with 00010 (direct false).
+ * N0/V3 isolated member construction/E1, not full-library acceptance.
+ * Preserve 013/015/017/019/023/025/027/028/029 rejection, 016 correction,
+ * 024/026 conditional negatives and intermittent CI timeout lineage.
+ */
+function verifyCubic030(){
+ const decode=n=>Array.from(String(n).padStart(5,"0"),Number),bit=(m,n)=>(m[n>>3]>>(n&7))&1;
+ const keep=d=>d[0]-4*d[1]+6*d[2]-4*d[3]+d[4]===0;
+ const mask=new Uint8Array(12500),oracle=new Uint8Array(12500);
+ let K=0,memberChecks=0,reverseChecks=0,reflectionChecks=0;
+ for(let n=0;n<10000;n++){
+  let a=Array.from(String(n).padStart(4,"0"),Number);const coeff=[a[0]];
+  while(a.length>1){a=a.slice(1).map((x,i)=>x-a[i]);coeff.push(a[0])}
+  const e=coeff[0]+4*coeff[1]+6*coeff[2]+4*coeff[3];
+  if(e>=0&&e<=9){const j=10*n+e;oracle[j>>3]|=1<<(j&7)}
+ }
+ for(let n=0;n<100000;n++){
+  const d=decode(n),v=keep(d);
+  if(Number(v)!==bit(oracle,n))throw Error("cubic oracle");
+  if(v){mask[n>>3]|=1<<(n&7);K++}memberChecks++;
+  if(v!==keep([...d].reverse()))throw Error("cubic reversal");reverseChecks++;
+  if(v!==keep(d.map(x=>9-x)))throw Error("cubic reflection");reflectionChecks++;
+ }
+ const controls=[["00000",true],["01234",true],["43210",true],["01490",false],["99999",true],["01235",false],["00136",true],["00001",false],["98765",true],["00010",false]];
+ for(const [s,t] of controls)if(Boolean(bit(mask,Number(s)))!==t||Boolean(bit(oracle,Number(s)))!==t)throw Error("cubic control "+s);
+ if(K!==1550||memberChecks!==100000||reverseChecks!==100000||reflectionChecks!==100000)throw Error("cubic census");
+ return {mask,K,memberChecks,reverseChecks,reflectionChecks,controls:controls.length};
+}
+function earlyReject030(expanded){
+ if(expanded.aliases.length||expanded.complements.length)return "alias_or_complement";
+ if(expanded.minErrors===0)return "zero_full_domain_difference";
+ if(!expanded.nonemptyAtMost100.length)return "no_eligible_intersection";
+ return null;
+}
+if(earlyReject030(parking029Expanded)!=="zero_full_domain_difference"||parking029Gate)throw Error("cubic prefilter negative control");
+const cubic030Verified=verifyCubic030();
+if(digest(cubic030Verified.mask)!=="673aae8e25f57ba493fd4143439d33e2ce430a52fae741dd1d9fb04610697a2d")throw Error("cubic frozen digest");
+if(research95.length!==95||new Set(research95.map(r=>r.id)).size!==95||research95.some(r=>r.id==="V410_030")||hardRules.length!==87)throw Error("cubic frozen scope");
+const cubic030Expanded=cycle23Audit(research95,cubic030Verified);
+if(cubic030Expanded.atoms!==99495||cubic030Expanded.minErrors>capEnvelopeProfileV410.maxMinority)throw Error("cubic structural bound");
+let cubic030Reject=earlyReject030(cubic030Expanded),cubic030Conditional=null,cubic030Replacement=null;
+if(cubic030Reject===null){
+ const c=conditionalNovelty(research95,cubic030Verified.mask,100000);
+ if(c.targetMinErrors!==cubic030Expanded.minErrors||c.qualified!==cubic030Expanded.nonemptyAtMost100.length||
+ c.qualifying.some(r=>!cubic030Expanded.nonemptyAtMost100.some(p=>p.id===r.id&&p.K===r.both&&p.targetMarginal===r.onlyReference&&p.referenceMarginal===r.onlyTarget)))throw Error("cubic cross-audit");
+ for(const row of c.qualifying){
+  const p=cubic030Expanded.pairs.find(x=>x.id===row.id),r=capEnvelopeProfileV410.referenceCapacity.find(x=>x.id===row.id);
+  const b=conditionalEnvelopeV410(100000,p.both+p.onlyReference,cubic030Verified.K,r.maxMinority,100);
+  if(!b.feasible||row.minErrors>b.maxErrors||row.both<b.lo||row.both>b.hi)throw Error("cubic capacity bound");
+ }
+ cubic030Conditional={...c,qualifying:c.qualifying.map(({witness,...row})=>row)};
+ if(c.strictNew===0)cubic030Reject="zero_conditional_difference";
+ else{
+  cubic030Replacement=boundedReplacement(research95,{id:"V410_030",mask:cubic030Verified.mask},100000);
+  if(cubic030Replacement.pairs!==4465||cubic030Replacement.two.loss<cubic030Expanded.minErrors)throw Error("cubic bounded replacement");
+ }
+}
+const {mask:cubic030Mask,...cubic030Counts}=cubic030Verified;
+console.log(JSON.stringify({classification:"INTERNAL/AI_AUTHORED",candidate:"V410_030",rule:"integer-valued cubic interpolation",...cubic030Counts,maskSha256:digest(cubic030Mask),cubic030Expanded,cubic030Conditional,cubic030Replacement,earlyReject:cubic030Reject,staticGate:cubic030Reject===null,decision:"research-only pending frozen full-library and platform evidence"}));
+/* STATE: R1/R2 partial, R5 unchanged, R3/R4 not measured.
+ * Internal self-review: exact fourth difference, Newton construction,
+ * lower degree inclusion, leading-zero controls, symmetry, fixed gate,
+ * explicit skipped vs zero distinction; no independent external review.
+ * Mission alignment conforms: one frozen interpretable candidate,
+ * rejection-first route after 029; not a new mathematical theorem.
+ * Next sole task: inspect frozen 030 full-library and all required CI;
+ * retain negative evidence or package only if frozen gate passes.
+ */
