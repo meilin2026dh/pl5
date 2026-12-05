@@ -1,3 +1,4 @@
+import {perronAsset,perronKeep,compilePerronMask,testPerronAsset} from './integral_perron_root_asset_v4059.mjs';
 import {faceCountAsset,faceCountKeep,compileFaceCountMask,testFaceCountAsset} from './simplicial_face_count_asset_v4056.mjs';
 import {unitFractionAsset,unitFractionKeep,compileUnitFractionMask,testUnitFractionAsset} from './exact_unit_fraction_asset_v4054.mjs';
 import {corePartitionAsset,corePartitionKeep,compileCorePartitionMask,testCorePartitionAsset} from './core_partition_asset_v4052.mjs';
@@ -467,7 +468,7 @@ console.log(JSON.stringify({classification:"INTERNAL/AI_AUTHORED",candidate:"V41
 const assetTest=testCentralMatrixAsset(centralMatrixKeep,compileCentralMatrixMask);
 const assetMask=compileCentralMatrixMask();
 const assetManifest=catalog.researchAssetExtensions;
-if(catalog.knownStaticConfigurations!==94||catalog.staticScope.researchAssetExtensions!==7||!Array.isArray(assetManifest)||assetManifest.length!==7||Object.entries(centralMatrixAsset).some(([k,v])=>assetManifest[0][k]!==v)||assetManifest[0].module!=="central_matrix_word_asset_v4041.mjs"||assetManifest[0].acceptance!=="REGISTERED_RESEARCH_CI_PENDING")throw Error("asset manifest drift");
+if(catalog.knownStaticConfigurations!==95||catalog.staticScope.researchAssetExtensions!==8||!Array.isArray(assetManifest)||assetManifest.length!==8||Object.entries(centralMatrixAsset).some(([k,v])=>assetManifest[0][k]!==v)||assetManifest[0].module!=="central_matrix_word_asset_v4041.mjs"||assetManifest[0].acceptance!=="REGISTERED_RESEARCH_CI_PENDING")throw Error("asset manifest drift");
 if(assetTest.checks!==100000||assetTest.rejected!==9||assetTest.K!==centralMatrixAsset.K||digest(assetMask)!==centralMatrixAsset.maskSha256||!assetMask.every((v,i)=>v===centralVerified.mask[i]))throw Error("asset frozen parity");
 const frozenBefore=hardRules.map(r=>({id:r.id,sha:digest(r.mask)}));
 const assetRegistry=createRegistry(100000);
@@ -607,7 +608,7 @@ const prefixAssetTest=testPrefixTreeAsset(prefixTreeKeep,compilePrefixTreeMask);
 const prefixAssetMask=compilePrefixTreeMask();
 const prefixEntry=assetManifest[1];
 if(Object.entries(prefixTreeAsset).some(([k,v])=>prefixEntry[k]!==v)||prefixEntry.module!=="ordered_prefix_tree_asset_v4046.mjs"||
- prefixEntry.acceptance!=="REGISTERED_RESEARCH_CI_PENDING"||new Set(assetManifest.map(x=>x.id)).size!==7)throw Error("prefix asset manifest drift");
+ prefixEntry.acceptance!=="REGISTERED_RESEARCH_CI_PENDING"||new Set(assetManifest.map(x=>x.id)).size!==8)throw Error("prefix asset manifest drift");
 if(prefixAssetTest.checks!==100000||prefixAssetTest.rejected!==9||prefixAssetTest.shapeCount!==14||
  prefixAssetTest.K!==prefixTreeAsset.K||digest(prefixAssetMask)!==prefixTreeAsset.maskSha256||
  !prefixAssetMask.every((v,i)=>v===prefixTreeVerified.mask[i]))throw Error("prefix asset frozen parity");
@@ -774,7 +775,7 @@ const edgeAssetTest=testEdgeCycleAsset(edgeCycleKeep,compileEdgeCycleMask);
 const edgeAssetMask=compileEdgeCycleMask();
 const edgeEntry=assetManifest[2];
 if(Object.entries(edgeCycleAsset).some(([k,v])=>edgeEntry[k]!==v)||edgeEntry.module!=="ordered_edge_cycle_asset_v4048.mjs"||
- edgeEntry.acceptance!=="REGISTERED_RESEARCH_CI_PENDING"||new Set(assetManifest.map(x=>x.id)).size!==7)throw Error("edge asset manifest drift");
+ edgeEntry.acceptance!=="REGISTERED_RESEARCH_CI_PENDING"||new Set(assetManifest.map(x=>x.id)).size!==8)throw Error("edge asset manifest drift");
 if(edgeAssetTest.checks!==100000||edgeAssetTest.rejected!==9||edgeAssetTest.oracleWords!==120||
  edgeAssetTest.controls!==4||edgeAssetTest.K!==edgeCycleAsset.K||digest(edgeAssetMask)!==edgeCycleAsset.maskSha256||
  !edgeAssetMask.every((v,i)=>v===edgeCycleVerified.mask[i]))throw Error("edge asset frozen parity");
@@ -951,7 +952,7 @@ const semigroupAssetTest=testSemigroupAsset(semigroupKeep,compileSemigroupMask);
 const semigroupAssetMask=compileSemigroupMask();
 const semigroupEntry=assetManifest[3];
 if(Object.entries(semigroupAsset).some(([k,v])=>semigroupEntry[k]!==v)||semigroupEntry.module!=="symmetric_semigroup_asset_v4050.mjs"||
- semigroupEntry.acceptance!=="REGISTERED_RESEARCH_CI_PENDING"||new Set(assetManifest.map(x=>x.id)).size!==7)throw Error("semigroup asset manifest drift");
+ semigroupEntry.acceptance!=="REGISTERED_RESEARCH_CI_PENDING"||new Set(assetManifest.map(x=>x.id)).size!==8)throw Error("semigroup asset manifest drift");
 if(semigroupAssetTest.checks!==100000||semigroupAssetTest.rejected!==9||semigroupAssetTest.positiveCoordinates!==59049||
  semigroupAssetTest.controls!==5||semigroupAssetTest.K!==semigroupAsset.K||digest(semigroupAssetMask)!==semigroupAsset.maskSha256||
  !semigroupAssetMask.every((v,i)=>v===semigroup020Verified.mask[i]))throw Error("semigroup asset frozen parity");
@@ -1027,7 +1028,7 @@ const coreAssetTest=testCorePartitionAsset(corePartitionKeep,compileCorePartitio
 const coreAssetMask=compileCorePartitionMask();
 const coreEntry=assetManifest[4];
 if(Object.entries(corePartitionAsset).some(([k,v])=>coreEntry[k]!==v)||coreEntry.module!=="core_partition_asset_v4052.mjs"||
- coreEntry.acceptance!=="REGISTERED_RESEARCH_CI_PENDING"||new Set(assetManifest.map(x=>x.id)).size!==7)throw Error("core asset manifest drift");
+ coreEntry.acceptance!=="REGISTERED_RESEARCH_CI_PENDING"||new Set(assetManifest.map(x=>x.id)).size!==8)throw Error("core asset manifest drift");
 if(coreAssetTest.checks!==100000||coreAssetTest.rejected!==9||coreAssetTest.controls!==5||!coreAssetTest.freshMask||
  coreAssetTest.K!==corePartitionAsset.K||digest(coreAssetMask)!==corePartitionAsset.maskSha256||
  !coreAssetMask.every((v,i)=>v===core021Verified.mask[i]))throw Error("core asset frozen parity");
@@ -1126,7 +1127,7 @@ const fractionAssetMask=compileUnitFractionMask();
 const fractionEntry=assetManifest[5];
 if(!fractionEntry||Object.entries(unitFractionAsset).some(([k,v])=>fractionEntry[k]!==v)||
  fractionEntry.module!=="exact_unit_fraction_asset_v4054.mjs"||fractionEntry.acceptance!=="REGISTERED_RESEARCH_CI_PENDING"||
- new Set(assetManifest.map(x=>x.id)).size!==7)throw Error("fraction asset manifest drift");
+ new Set(assetManifest.map(x=>x.id)).size!==8)throw Error("fraction asset manifest drift");
 if(fractionAssetTest.checks!==100000||fractionAssetTest.rejected!==9||fractionAssetTest.controls!==7||
  !fractionAssetTest.freshMask||fractionAssetTest.K!==unitFractionAsset.K||
  JSON.stringify(fractionAssetTest.multisets)!==JSON.stringify(fraction022Verified.multisets)||
@@ -1333,7 +1334,7 @@ const faceAssetTest=testFaceCountAsset(faceCountKeep,compileFaceCountMask);
 const faceAssetMask=compileFaceCountMask(),faceEntry=assetManifest[6];
 if(!faceEntry||Object.entries(faceCountAsset).some(([k,v])=>faceEntry[k]!==v)||
  faceEntry.module!=="simplicial_face_count_asset_v4056.mjs"||faceEntry.acceptance!=="REGISTERED_RESEARCH_CI_PENDING"||
- new Set(assetManifest.map(x=>x.id)).size!==7)throw Error("face asset manifest drift");
+ new Set(assetManifest.map(x=>x.id)).size!==8)throw Error("face asset manifest drift");
 if(!face024Gate||faceAssetTest.checks!==100000||faceAssetTest.rejected!==9||faceAssetTest.controls!==9||
  faceAssetTest.families!==7580||faceAssetTest.encodable!==68||!faceAssetTest.freshMask||
  faceAssetTest.K!==faceCountAsset.K||digest(faceAssetMask)!==faceCountAsset.maskSha256||
@@ -1673,3 +1674,33 @@ console.log(JSON.stringify({classification:"INTERNAL/AI_AUTHORED",candidate:"V41
  * conditional independent contribution and gate, retain negative evidence
  * or package only after acceptance. Do not add a second candidate.
  */
+
+/** Incremental research asset 026: preserve prior 94 masks and default 87. */
+const perronAssetTest=testPerronAsset(perronKeep,compilePerronMask);
+const perronAssetMask=compilePerronMask(),perronEntry=assetManifest[7];
+if(!perronEntry||Object.entries(perronAsset).some(([k,v])=>perronEntry[k]!==v)||
+ perronEntry.module!=="integral_perron_root_asset_v4059.mjs"||perronEntry.acceptance!=="REGISTERED_RESEARCH_CI_PENDING"||
+ new Set(assetManifest.map(x=>x.id)).size!==8)throw Error("Perron asset manifest drift");
+if(!perron026Gate||perronAssetTest.checks!==100000||perronAssetTest.rejected!==9||perronAssetTest.controls!==12||
+ perronAssetTest.constructions!==755||!perronAssetTest.freshMask||
+ perronAssetTest.K!==perronAsset.K||digest(perronAssetMask)!==perronAsset.maskSha256||
+ !perronAssetMask.every((v,i)=>v===perron026Verified.mask[i]))throw Error("Perron asset frozen parity");
+const perronBefore=research94.map(r=>({id:r.id,sha:digest(r.mask)}));
+if(perronBefore.some((r,i)=>r.id!==research94[i].id||r.sha!==digest(assetRegistry.get(r.id))))throw Error("prior Perron registration drift");
+const perronRow=assetRegistry.register(perronAsset.id,perronAssetMask);
+if(perronRow.K!==755||perronRow.degenerate||perronRow.matches.length)throw Error("Perron registry novelty drift");
+const perronPairs=research94.map(r=>assetRegistry.pair(perronAsset.id,r.id));
+for(let i=0;i<perronPairs.length;i++){
+ const x=perronPairs[i],y=perron026Expanded.pairs[i];
+ if(research94[i].id!==y.id||x.both!==y.both||x.onlyA!==y.onlyTarget||x.onlyB!==y.onlyReference||x.neither!==y.neither||
+ x.both+x.onlyA+x.onlyB+x.neither!==100000)throw Error("Perron incremental pair parity");
+}
+const research95=[...research94,{id:perronAsset.id,mask:perronAssetMask,family:perronAsset.family}];
+if(research95.length!==95||new Set(research95.map(r=>r.id)).size!==95||perronPairs.length!==94||
+ perronBefore.some((r,i)=>r.id!==research95[i].id||r.sha!==digest(research95[i].mask)||r.sha!==digest(assetRegistry.get(r.id)))||
+ hardRules.length!==87||scoreActual.namedRules!==87)throw Error("Perron baseline changed");
+const perronCopy=assetRegistry.get(perronAsset.id);perronCopy[0]^=255;
+if(digest(assetRegistry.get(perronAsset.id))!==perronAsset.maskSha256)throw Error("Perron registry aliasing");
+let perronDuplicateRejected=false;try{assetRegistry.register(perronAsset.id,perronAssetMask)}catch{perronDuplicateRejected=true}
+if(!perronDuplicateRejected)throw Error("Perron duplicate registration");
+console.log(JSON.stringify({classification:"INTERNAL/AI_AUTHORED",assetId:perronAsset.id,version:perronAsset.version,perronAssetTest,maskSha256:perronAsset.maskSha256,baselineConfigurations:87,priorResearchConfigurations:94,registeredResearchConfigurations:95,deltaPairs:94,priorFingerprintsUnchanged:true,perronDuplicateRejected,scope:"research-only; no default execution or scoring change"}));

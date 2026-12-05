@@ -728,7 +728,7 @@
       "status": "INFRASTRUCTURE_CONTRACT"
     }
   ],
-  "knownStaticConfigurations": 94,
+  "knownStaticConfigurations": 95,
   "contextualConfigurations": {
     "pattern": 6,
     "fixedBudget": 6,
@@ -748,7 +748,7 @@
   "staticScope": {
     "baseConfigurations": 82,
     "nineSpacePredefined": 5,
-    "researchAssetExtensions": 7
+    "researchAssetExtensions": 8
   },
   "reversibleHardExecution": {
     "configurations": 87,
@@ -867,6 +867,22 @@
       "maskSha256": "d10d439fe6d5713feb0c21e7f6803b58fea2094c2b08ff3eda27e9f0918baec6",
       "decisionCommit": "ece4672b8d1d2c221ecaf6bc1f261bf253a38d8c",
       "module": "simplicial_face_count_asset_v4056.mjs",
+      "acceptance": "REGISTERED_RESEARCH_CI_PENDING",
+      "executionScope": "opt-in only; frozen 87-configuration execution and score baseline unchanged"
+    },
+    {
+      "id": "V410_026",
+      "version": "1.0.0",
+      "classification": "INTERNAL/AI_AUTHORED",
+      "family": "research_candidate",
+      "scope": "RESEARCH_ONLY",
+      "domain": 100000,
+      "encoding": "little-endian-bit-index",
+      "definition": "Digits a,b,c,d encode a nonnegative 2x2 matrix; b,c positive; fifth digit e is its spectral radius iff e>max(a,d) and (e-a)(e-d)=bc",
+      "K": 755,
+      "maskSha256": "14070cb7c3d4bec324d885b7f0b17a2d9f99d45b075eaf6844e8aeed0fbf5b10",
+      "decisionCommit": "a65f531a440f88449239aaad4dc403b12dbe366e",
+      "module": "integral_perron_root_asset_v4059.mjs",
       "acceptance": "REGISTERED_RESEARCH_CI_PENDING",
       "executionScope": "opt-in only; frozen 87-configuration execution and score baseline unchanged"
     }
