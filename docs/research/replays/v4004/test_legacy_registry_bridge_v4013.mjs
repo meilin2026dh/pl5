@@ -1,4 +1,5 @@
 import {verifyCenteredHexagon035} from './centered_hexagon_035.mjs';
+import {auditCenteredHexagonCombinations} from './centered_hexagon_035_combinations.mjs';
 import {verifyCyclicLanding031} from './cyclic_landing_031.mjs';
 import {perronAsset,perronKeep,compilePerronMask,testPerronAsset} from './integral_perron_root_asset_v4059.mjs';
 import {faceCountAsset,faceCountKeep,compileFaceCountMask,testFaceCountAsset} from './simplicial_face_count_asset_v4056.mjs';
@@ -2848,4 +2849,6 @@ function screenFrozenCandidate(id, rule, verified, frozenSha) {
   cellSize, referencesRetainingCell:retaining, referencesExcludingCell:research95.length-retaining,
   gateCap:100, capShortfall:minKept-100};
  console.log(JSON.stringify(result));
+ console.log(JSON.stringify(auditCenteredHexagonCombinations(research95, verified.mask, result,
+                                                            {included, excluded})));
 }
