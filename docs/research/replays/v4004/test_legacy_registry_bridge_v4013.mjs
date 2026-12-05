@@ -2854,3 +2854,77 @@ function screenFrozenCandidate(id, rule, verified, frozenSha) {
  console.log(JSON.stringify(combination));
  console.log(JSON.stringify(auditCenteredHexagonOrder(research95, verified.mask, combination)));
 }
+
+/** V410_036: exactly two decimal digit-addition preimages. INTERNAL/AI_AUTHORED.
+ * PL5-R1/R2; one fixed filter, parent 01517096bb046462269de47aae4649f8b69198b2.
+ * Mission: explainable filter library, structural contribution, combination
+ * optimization; origin calibration 2026-12-01 reread (11-01/11-23/11-30
+ * evidence B, current authorization A; earliest complete original missing).
+ * Cross-discussion index and 035 integration reviewed; no verified duplicate
+ * implementation found, not exhaustive. Existing additiveCollision concerns
+ * equality of sums of four distinct digits, not integer-map preimages.
+ * Mathematical foundation: classical Kaprekar junction numbers, OEIS A230094;
+ * Juan Gabriel Triana, Colombian numbers, Kaprekar’s test, and generator
+ * sequences (2026-09-01), section 3,
+ * https://pisrt.org/psrpress/journals/oms/01-vol-10-2026-issue-1/colombian-numbers-kaprekars-test-and-generator-sequences/
+ * N1 literature comparison; no new number-theoretic claim.
+ * Fixed rule before full reference evaluation: keep iff n has exactly two
+ * positive integer preimages under x -> x + decimal digit sum(x). Zero is
+ * not a generator. Since 1<=s(x)<=45 and s(x)=x mod 9, x lies in
+ * [max(1,n-45),n-1] and x=5n mod 9; at most five inverse checks.
+ * Independent forward construction covers every positive x<100000.
+ * Acceptance: all-domain multiplicity and fingerprint parity, existing
+ * frozen 95-reference gate (strict two-sided intersection 1..100 with
+ * positive conditional Boolean difference, no exact alias or complement).
+ * Existing bounded replacement on pass, retain negatives on failure.
+ * Local isolated Node v22.16.0 and Python forward enumeration actually
+ * run, K=9747, histogram [9785,80468,9747], same packed SHA256 below.
+ * 499880 inverse checks; 90.253% standalone static compression.
+ * No full local registry run; complete screening and new-SHA CI pending.
+ * PR11/13 still draft, Issue12 open, main recent query c0e38040ec5f389d6444e64b90e7adc42adfca62.
+ * Parent PR34 8 PR-event runs all success (47581292121/47581292093/
+ * 47581292133/47581292114/47581292136/47581292191/47581292154/47581292081);
+ * preserve negative 034/035 and prior timeout lineage. No new workflow,
+ * no historical data access, fitted parameters, default or asset edits.
+ */
+function verifyDigitAddition036() {
+ const N=100000, mask=new Uint8Array(N/8), oracle=new Uint8Array(N);
+ const digitSum=x=>{let s=0;while(x){s+=x%10;x=Math.floor(x/10)}return s};
+ // Forward enumeration uses decimal strings, independently of the inverse search.
+ for(let x=1;x<N;x++){
+  const y=x+Array.from(String(x),Number).reduce((a,b)=>a+b,0);
+  if(y<N)oracle[y]++;
+ }
+ const histogram=[0,0,0];let K=0,memberChecks=0,inverseChecks=0;
+ for(let n=0;n<N;n++){
+  // x=n-s(x), 1<=s(x)<=45; n=2x mod 9 implies x=5n mod 9.
+  const lo=Math.max(1,n-45),hi=n-1,r=(5*n)%9;
+  let count=0;
+  for(let x=lo+(r-lo%9+9)%9;x<=hi;x+=9){
+   inverseChecks++;if(x+digitSum(x)===n)count++;
+  }
+  if(count!==oracle[n]||count>2)throw Error('036 preimage count '+n);
+  histogram[count]++;memberChecks++;
+  if(count===2){mask[n>>3]|=1<<(n&7);K++}
+ }
+ const controls=[[0,0],[1,0],[2,1],[99,1],[100,1],[101,2],[102,1],[103,2],[117,2],[118,1],[202,2],[99943,2],[99998,1],[99999,1]];
+ for(const [n,c] of controls)if(oracle[n]!==c)throw Error('036 control '+n);
+ if(K!==9747||JSON.stringify(histogram)!==JSON.stringify([9785,80468,9747])||memberChecks!==N)throw Error('036 frozen census');
+ return {mask,K,histogram,memberChecks,inverseChecks,controls:controls.length};
+}
+{
+ const result=screenFrozenCandidate('V410_036','exactly two decimal digit-addition preimages',
+   verifyDigitAddition036(),'87499fa2ba9e065bd01faee306d24b09853021883a8b4a6380c978eec9813fd7');
+ console.log(JSON.stringify(result));
+}
+/* STATE / 初心符合性审查: 符合。R1/R2 partial; R5 unchanged; R3/R4 unmeasured.
+ * New engineering increment: inverse preimage filter with exact modular
+ * search and independent forward enumeration; no mathematical originality
+ * claim. Cross-project duplication not exhaustively excluded.
+ * Internal five-function review only: proof of complete inverse range,
+ * leading zero/zero/last-domain controls, independent construction,
+ * unchanged gate and delivery scope. V3 isolated, N1, E1 static.
+ * No new registered rule until gate and both platforms pass; 95/87 unchanged.
+ * Next sole task: obtain full 036 static output and new-SHA platform CI;
+ * retain negative result or package only on the unchanged gate.
+ */
