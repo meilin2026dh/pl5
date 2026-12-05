@@ -2016,3 +2016,102 @@ console.log(JSON.stringify({classification:"INTERNAL/AI_AUTHORED",task:"cap-awar
  * rule families before freezing the next interpretable rule. Do not
  * change gate or encode member identities.
  */
+
+/** V4.1 candidate 029: ordered first-free allocation feasibility.
+ * INTERNAL/AI_AUTHORED; 2026-12-05; MCAR 2.0 PL5-R1/R2; sole task.
+ * Parent 8d1bf0cb49027ba8ff739d98c7c6280c6cf235c3; four parent PR CI successful:
+ * 47505765001/47505765031/47505765029/47505764998.
+ * Read origin calibration, protected mission charter and capacity
+ * acceptance commit. A=current explicit authorization; B=2026-11-01,
+ * 11-23 and 11-30 dated summaries; earliest complete origin missing.
+ * Cross-discussion search: existing 026 same SHA, earlier polynomial,
+ * finite-field and Boolean combination work; no verified distinct
+ * implementation of this predicate. Do not duplicate imported assets.
+ * Freeze five digits as preferences for five ordered slots 0..4;
+ * sequentially allocate first free slot >= preference, retain iff
+ * all five allocations succeed. No member-specific exceptions,
+ * parameters, family sweep, historical input or rule tuning.
+ * Classical parking-function criterion: sorted d[i]<=i (zero-based).
+ * Konheim & Weiss, An Occupancy Discipline and Applications,
+ * SIAM J Appl Math 14 (1966), 1266-1274; initial bibliographic
+ * comparison via https://mathworld.wolfram.com/ParkingFunction.html
+ * (original paper not inspected). Classical count 6^4=1296.
+ * Unlike 016 prefix-tree depth, 018 ordered graph edges, 023
+ * factorial-radix involution or 028 integer recurrence, this encodes
+ * feasible ordered slot allocation; actual novelty remains subject to
+ * full-inventory semantic and conditional gates. No originality claim.
+ * Prewritten acceptance: independent allocation vs sorted predicate
+ * full-domain equality, rotation/reversal, ten controls, frozen
+ * packed SHA256; no aliases or complements; at least one strict
+ * two-rule intersection 1<=K<=100 with positive conditional
+ * minimum Boolean difference; bounded replacement and all required CI.
+ * Also use existing cap envelope to cross-check observed losses.
+ * Failure preserves negative evidence; 95/87 scope fixed. Smaller
+ * standalone cardinality is not quality or historical coverage.
+ * Local isolated JS verification {"K":1296,"memberChecks":100000,"rotationChecks":100000,"reverseChecks":100000,"controls":10}.
+ * Independent Python cumulative-count vs allocation full-domain
+ * parity: K=1296, packed fingerprint verified. Full repo not run.
+ * Preserve 013/015/017/019/023/025/027/028 rejection, 016 correction,
+ * 024/026 conditional negatives and intermittent CI timeout lineage.
+ * No new CI jobs, historical data, default, score or registry changes.
+ */
+function verifyParking029(){
+ const encode=d=>d.reduce((s,x)=>10*s+x,0);
+ const decode=n=>Array.from(String(n).padStart(5,"0"),Number);
+ const direct=d=>[...d].sort((a,b)=>a-b).every((x,i)=>x<=i);
+ const mask=new Uint8Array(12500),oracle=new Uint8Array(12500);
+ const bit=(m,n)=>(m[n>>3]>>(n&7))&1;
+ let K=0,memberChecks=0,rotationChecks=0,reverseChecks=0;
+ for(let n=0;n<100000;n++){
+  const d=decode(n);
+  // Independent constructive oracle: sequential first-free allocation.
+  const used=new Uint8Array(5);let count=0;
+  for(const x of d){let j=x;while(j<5&&used[j])j++;if(j===5||j>5)break;used[j]=1;count++}
+  if(count===5)oracle[n>>3]|=1<<(n&7);
+  const keep=direct(d);
+  if(Number(keep)!==bit(oracle,n))throw Error("parking member mismatch");
+  if(keep){mask[n>>3]|=1<<(n&7);K++}memberChecks++;
+ }
+ for(let n=0;n<100000;n++){
+  const d=decode(n),v=bit(mask,n);
+  if(v!==bit(mask,encode([...d.slice(1),d[0]])))throw Error("parking rotation");
+  if(v!==bit(mask,encode([...d].reverse())))throw Error("parking reversal");
+  rotationChecks++;reverseChecks++;
+ }
+ const controls=[["00000",true],["01234",true],["43210",true],["00144",false],["11111",false],["00004",true],["00005",false],["44440",false],["00900",false],["00123",true]];
+ for(const [s,t] of controls)if(Boolean(bit(mask,Number(s)))!==t)throw Error("parking control "+s);
+ if(K!==1296||memberChecks!==100000||rotationChecks!==100000||reverseChecks!==100000)throw Error("parking census");
+ return {mask,K,memberChecks,rotationChecks,reverseChecks,controls:controls.length};
+}
+const parking029Verified=verifyParking029();
+if(digest(parking029Verified.mask)!=="3411ec1ca8111e5e167ce6a4eda736c016d94c73a30efe3bfbcedc4ead50751c")throw Error("parking frozen digest");
+if(research95.length!==95||new Set(research95.map(r=>r.id)).size!==95||research95.some(r=>r.id==="V410_029")||hardRules.length!==87)throw Error("parking scope");
+const parking029Expanded=cycle23Audit(research95,parking029Verified);
+const parking029Conditional=conditionalNovelty(research95,parking029Verified.mask,100000);
+const parking029Replacement=boundedReplacement(research95,{id:"V410_029",mask:parking029Verified.mask},100000);
+if(parking029Expanded.atoms!==99495||
+ parking029Conditional.targetMinErrors!==parking029Expanded.minErrors||
+ parking029Conditional.qualified!==parking029Expanded.nonemptyAtMost100.length||
+ parking029Replacement.pairs!==4465||parking029Replacement.two.loss<parking029Expanded.minErrors||
+ parking029Conditional.qualifying.some(r=>!parking029Expanded.nonemptyAtMost100.some(p=>p.id===r.id&&p.K===r.both&&p.targetMarginal===r.onlyReference&&p.referenceMarginal===r.onlyTarget)))throw Error("parking cross-audit");
+const parking029Capacity=parking029Expanded.pairs.map((p,i)=>{
+ const r=capEnvelopeProfileV410.referenceCapacity[i],S=p.both+p.onlyReference;
+ if(r.id!==p.id)throw Error("parking capacity order");
+ const bound=conditionalEnvelopeV410(100000,S,parking029Verified.K,r.maxMinority,100);
+ const observed=parking029Conditional.qualifying.find(q=>q.id===p.id);
+ if(observed&&(!bound.feasible||observed.both<bound.lo||observed.both>bound.hi||observed.minErrors>bound.maxErrors))throw Error("parking capacity bound");
+ return {id:p.id,S,H:r.maxMinority,...bound,qualified:Boolean(observed),observedErrors:observed?.minErrors??null};
+});
+const {mask:parking029Mask,...parking029Counts}=parking029Verified;
+const parking029Gate=parking029Expanded.aliases.length===0&&parking029Expanded.complements.length===0&&parking029Conditional.strictNew>0;
+console.log(JSON.stringify({classification:"INTERNAL/AI_AUTHORED",candidate:"V410_029",rule:"ordered first-free allocation feasibility",...parking029Counts,maskSha256:digest(parking029Mask),parking029Expanded,parking029Conditional:{...parking029Conditional,qualifying:parking029Conditional.qualifying.map(({witness,...row})=>row)},parking029Replacement,parking029Capacity,staticGate:parking029Gate,decision:"research-only pending frozen full-library and platform evidence"}));
+/* STATE: R1/R2 partial; R5 unchanged; R3/R4 not measured.
+ * Internal self-review: exact sorted/allocation equivalence, leading
+ * zeros and overflow controls, separate Python and JS oracles,
+ * prior family comparison and immutable acceptance conditions.
+ * N1/V3 isolated/E1; no external review or full repository run.
+ * Mission conforms; returned to rule discovery after capacity work.
+ * Cross-project overlap not independently verified. Next sole task:
+ * verify frozen 029 full-library output and all required CI, retain
+ * rejection or package based on unchanged gate.
+ */
