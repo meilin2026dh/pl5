@@ -2278,3 +2278,103 @@ console.log(JSON.stringify({classification:"INTERNAL/AI_AUTHORED",candidate:"V41
   strictNew: conditional?.strictNew ?? null, earlyReject, staticGate: earlyReject === null,
   decision: earlyReject === null ? 'passed static screen' : 'rejected by static screen'}));
 }
+
+
+/** V410_032: six-mark distinct-distance (Golomb ruler) filter.
+ * INTERNAL/AI_AUTHORED; 2026-12-05; MCAR 2.0 R1/R2; one candidate.
+ * Parent 545e05f555ac69310ee179b4280b9c76a4e83ac3, PR #34 draft.
+ * Parent associated Actions 47527205353/47527205352/47527205456/
+ * 47527205342/47527199185 all success; new SHA not yet verified.
+ * Read charter, origin calibration, 026 asset STATE and 031 rejection.
+ * A=current authorization; B=2026-11-01/11-23/11-30 summaries;
+ * earliest full origin absent. Cross-discussion search recovered the
+ * 2026-12-01 unified registry constraint and 026 index, no distinct
+ * 032 implementation or fingerprint; search not exhaustive.
+ * Main and specified branch heads unchanged; PR #11/#13 draft,
+ * Issue #12 open. Do not repeat prior rejected 027-031 structures.
+ * Frozen definition: digits are five strictly positive successive gaps
+ * between six increasing integer marks starting at 0; all 15 distances
+ * are distinct. Equivalently all nonempty contiguous interval sums
+ * differ. No parameters or historical input. Classical Golomb ruler
+ * definition: https://mathworld.wolfram.com/GolombRuler.html (N1).
+ * Nearest 002 checks equal sums of distinct digit values, not distances
+ * among cumulative ordered marks; 031 uses modular landing positions.
+ * Different definitions alone do not establish independent contribution.
+ * Hypothesis: at least one eligible 1..100 intersection has positive
+ * conditional Boolean difference with strict two-sided marginal.
+ * Gate identical to 030/031; reject aliases/complements or zero
+ * full-domain/conditional difference. Only survivors run bounded
+ * replacement; skip is not a measured zero. Frozen 95/87 scope.
+ * Independently executed Python direct interval sums: K=2502,
+ * packed SHA256 59ca4ca00a15be9f38bd6259bc539f412dc300fe4b97ee3e0dc1dbc3ff98382d.
+ * Isolated JS direct vs constructive prefix extension executed for
+ * 100000 members and 100000 reversals; all agree, K=2502.
+ * Static compression 97.498%; not an admission criterion by itself.
+ * V3 isolated/E1/N1, no external review or full-library result yet.
+ * No registry, history, default, or budget modification.
+ */
+{
+ const id='V410_032', domain=100000, cap=100;
+ function keep(d){
+  if(d.includes(0))return false;
+  const used=new Set();
+  for(let i=0;i<5;i++){
+   let s=0;
+   for(let j=i;j<5;j++){s+=d[j];if(used.has(s))return false;used.add(s)}
+  }
+  return true;
+ }
+ const mask=new Uint8Array(12500), oracle=new Uint8Array(12500);
+ const bit=(m,n)=>Boolean((m[n>>3]>>(n&7))&1);
+ function extend(marks,gaps,dist){
+  if(gaps.length===5){const n=gaps.reduce((s,x)=>s*10+x,0);oracle[n>>3]|=1<<(n&7);return}
+  for(let v=1;v<=9;v++){
+   const x=marks[marks.length-1]+v, ds=marks.map(y=>x-y);
+   if(ds.some(z=>dist.has(z)))continue;
+   extend([...marks,x],[...gaps,v],new Set([...dist,...ds]));
+  }
+ }
+ extend([0],[],new Set());
+ let K=0,memberChecks=0,reverseChecks=0;
+ for(let n=0;n<domain;n++){
+  const d=Array.from(String(n).padStart(5,'0'),Number),v=keep(d);
+  if(v!==bit(oracle,n))throw Error('Golomb construction mismatch');
+  if(v!==keep(d.slice().reverse()))throw Error('Golomb reversal');
+  if(v){mask[n>>3]|=1<<(n&7);K++}
+  memberChecks++;reverseChecks++;
+ }
+ const controls=[['12458',true],['85421',true],['00000',false],['11234',false],['12345',false]];
+ for(const [s,v] of controls)if(bit(mask,Number(s))!==v||bit(oracle,Number(s))!==v)throw Error('Golomb control '+s);
+ if(K!==2502||memberChecks!==domain||reverseChecks!==domain||digest(mask)!=='59ca4ca00a15be9f38bd6259bc539f412dc300fe4b97ee3e0dc1dbc3ff98382d')throw Error('Golomb frozen census');
+ if(research95.length!==95||research95.some(r=>r.id===id)||hardRules.length!==87)throw Error('Golomb frozen scope');
+ const expanded=cycle23Audit(research95,{mask,K});
+ if(expanded.atoms!==99495||expanded.minErrors>capEnvelopeProfileV410.maxMinority)throw Error('Golomb residual profile');
+ let earlyReject=earlyReject030(expanded),conditional=null,replacement=null;
+ if(earlyReject===null){
+  conditional=conditionalNovelty(research95,mask,domain,cap);
+  if(conditional.targetMinErrors!==expanded.minErrors||conditional.qualified!==expanded.nonemptyAtMost100.length)throw Error('Golomb conditional census');
+  for(const row of conditional.qualifying){
+   const pair=expanded.nonemptyAtMost100.find(p=>p.id===row.id);
+   if(!pair||pair.K!==row.both||pair.targetMarginal!==row.onlyReference||pair.referenceMarginal!==row.onlyTarget)throw Error('Golomb pair mismatch');
+   const capacity=capEnvelopeProfileV410.referenceCapacity.find(r=>r.id===row.id);
+   const b=conditionalEnvelopeV410(domain,row.both+row.onlyReference,K,capacity.maxMinority,cap);
+   if(!b.feasible||row.minErrors>b.maxErrors||row.both<b.lo||row.both>b.hi)throw Error('Golomb conditional bound');
+  }
+  if(conditional.strictNew===0)earlyReject='zero_conditional_difference';
+ }
+ if(earlyReject===null){
+  replacement=boundedReplacement(research95,{id,mask},domain);
+  if(replacement.pairs!==4465||replacement.two.loss<expanded.minErrors)throw Error('Golomb bounded replacement');
+ }
+ console.log(JSON.stringify({classification:'INTERNAL/AI_AUTHORED',candidate:id,rule:'six-mark distinct-distance',K,memberChecks,reverseChecks,controls:controls.length,maskSha256:digest(mask),expanded,conditional,replacement,earlyReject,staticGate:earlyReject===null,decision:'research-only pending cross-platform evidence'}));
+}
+/* STATE: mission conforms. R1/R2 partial (new frozen structural
+ * candidate and independent member oracle); R5 unchanged; R3/R4 not
+ * measured. Internal self-review: positive gaps, zero and collision
+ * controls, distinct-distance construction, reversal, frozen gate and
+ * explicit skipped checks. No mathematical originality or cross-project
+ * contribution claimed. 013/015/017/019/023/025/027-031 negative
+ * evidence preserved; 016 correction and 024/026 conditional negatives
+ * preserved. Next sole task: inspect actual 032 full-library results and
+ * new-SHA CI, preserve rejection or package only if gate and CI pass.
+ */
