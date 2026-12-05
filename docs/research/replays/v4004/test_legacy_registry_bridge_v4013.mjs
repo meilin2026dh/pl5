@@ -1,3 +1,4 @@
+import {verifyCenteredHexagon035} from './centered_hexagon_035.mjs';
 import {verifyCyclicLanding031} from './cyclic_landing_031.mjs';
 import {perronAsset,perronKeep,compilePerronMask,testPerronAsset} from './integral_perron_root_asset_v4059.mjs';
 import {faceCountAsset,faceCountKeep,compileFaceCountMask,testFaceCountAsset} from './simplicial_face_count_asset_v4056.mjs';
@@ -2717,32 +2718,55 @@ function verifyTridiagonal034(){
  swapDiff!==1244||detChecks!==N||reverseChecks!==N)throw Error("tridiagonal frozen census");
  return {mask,K,positive,negative,swapDiff,detChecks,reverseChecks};
 }
-{
- const id="V410_034",domain=100000,cap=100;
- const verified=verifyTridiagonal034();
- if(digest(verified.mask)!=="4f3e75fb6556e0c6390e3cd345938345650f632ce583f0398b93eee5b591137a")throw Error("tridiagonal fingerprint");
- if(research95.length!==95||research95.some(r=>r.id===id)||hardRules.length!==87)throw Error("tridiagonal scope");
- const expanded=cycle23Audit(research95,verified);
- if(expanded.atoms!==99495||expanded.minErrors>capEnvelopeProfileV410.maxMinority)throw Error("tridiagonal structural bound");
- let earlyReject=earlyReject030(expanded),conditional=null,replacement=null;
- if(earlyReject===null){
-  conditional=conditionalNovelty(research95,verified.mask,domain,cap);
-  if(conditional.targetMinErrors!==expanded.minErrors||conditional.qualified!==expanded.nonemptyAtMost100.length)throw Error("tridiagonal conditional census");
-  for(const row of conditional.qualifying){
-   const p=expanded.nonemptyAtMost100.find(x=>x.id===row.id);
-   if(!p||p.K!==row.both||p.targetMarginal!==row.onlyReference||p.referenceMarginal!==row.onlyTarget)throw Error("tridiagonal pair mismatch");
-   const r=capEnvelopeProfileV410.referenceCapacity.find(x=>x.id===row.id);
-   const b=conditionalEnvelopeV410(domain,row.both+row.onlyReference,verified.K,r.maxMinority,cap);
-   if(!b.feasible||row.minErrors>b.maxErrors||row.both<b.lo||row.both>b.hi)throw Error("tridiagonal bound");
+// Shared by candidates assessed against this exact reference inventory.
+function screenFrozenCandidate(id, rule, verified, frozenSha) {
+ const {mask, ...checks} = verified, domain = 100000, cap = 100;
+ const maskSha256 = digest(mask);
+ if (maskSha256 !== frozenSha) throw Error(id + ' fingerprint');
+ if (research95.length !== 95 || new Set(research95.map(r => r.id)).size !== 95 ||
+     research95.some(r => r.id === id) || hardRules.length !== 87)
+  throw Error(id + ' reference roster');
+
+ const expanded = cycle23Audit(research95, verified);
+ if (expanded.atoms !== 99495 || expanded.minErrors > capEnvelopeProfileV410.maxMinority)
+  throw Error(id + ' structural bound');
+ let earlyReject = earlyReject030(expanded), conditional = null, replacement = null;
+ if (earlyReject === null) {
+  conditional = conditionalNovelty(research95, mask, domain, cap);
+  if (conditional.targetMinErrors !== expanded.minErrors ||
+      conditional.qualified !== expanded.nonemptyAtMost100.length)
+   throw Error(id + ' conditional census');
+  for (const row of conditional.qualifying) {
+   const pair = expanded.nonemptyAtMost100.find(p => p.id === row.id);
+   if (!pair || pair.K !== row.both || pair.targetMarginal !== row.onlyReference ||
+       pair.referenceMarginal !== row.onlyTarget)
+    throw Error(id + ' pair mismatch: ' + row.id);
+   const capacity = capEnvelopeProfileV410.referenceCapacity.find(r => r.id === row.id);
+   const bounds = conditionalEnvelopeV410(domain, row.both + row.onlyReference,
+                                          verified.K, capacity.maxMinority, cap);
+   if (!bounds.feasible || row.minErrors > bounds.maxErrors || row.both < bounds.lo ||
+       row.both > bounds.hi)
+    throw Error(id + ' conditional bound: ' + row.id);
   }
-  if(conditional.strictNew===0)earlyReject="zero_conditional_difference";
+  if (conditional.strictNew === 0) earlyReject = 'zero_conditional_difference';
  }
- if(earlyReject===null){
-  replacement=boundedReplacement(research95,{id,mask:verified.mask},domain);
-  if(replacement.pairs!==4465||replacement.two.loss<expanded.minErrors)throw Error("tridiagonal bounded replacement");
+ if (earlyReject === null) {
+  replacement = boundedReplacement(research95, {id, mask}, domain);
+  if (replacement.pairs !== 4465 || replacement.two.loss < expanded.minErrors)
+   throw Error(id + ' bounded replacement');
  }
- const {mask,...checks}=verified;
- console.log(JSON.stringify({classification:"INTERNAL/AI_AUTHORED",candidate:id,rule:"integer tridiagonal unimodularity",...checks,maskSha256:digest(mask),expanded,conditional:conditional===null?null:{...conditional,qualifying:conditional.qualifying.map(({witness,...row})=>row)},replacement,earlyReject,staticGate:earlyReject===null,decision:"research-only pending cross-platform evidence"}));
+ return {classification:'INTERNAL/AI_AUTHORED', candidate:id, rule, ...checks, maskSha256,
+         expanded, conditional, replacement, earlyReject, staticGate:earlyReject === null,
+         decision:'research-only pending cross-platform evidence'};
+}
+
+{
+ const result = screenFrozenCandidate('V410_034', 'integer tridiagonal unimodularity',
+                                      verifyTridiagonal034(),
+                                      '4f3e75fb6556e0c6390e3cd345938345650f632ce583f0398b93eee5b591137a');
+ // The archived 034 output omits witness keys. Preserve its exact record.
+ if (result.conditional) result.conditional.qualifying = result.conditional.qualifying.map(({witness,...row}) => row);
+ console.log(JSON.stringify(result));
 }
 /* STATE: mission conforms; R1/R2 partial, R5 unchanged, R3/R4 unmeasured.
  * Internal five-function self-review: integer arithmetic, determinant
@@ -2752,3 +2776,76 @@ function verifyTridiagonal034(){
  * Next sole task: compare actual full 034 95-reference records and
  * cross-platform CI; retain rejection or package only if gate passes.
  */
+
+// V410_035. A centered hexagonal count is 1 modulo 6 since k(k+1) is even.
+{
+ const verified = verifyCenteredHexagon035();
+ const result = screenFrozenCandidate('V410_035', 'centered hexagonal number',
+                                      verified,
+                                      '263e5f45c8a9e1ee6edbbfd659579df713057135f721aa4328d2eadf32418e76');
+ for (const id of ['reference:mod2_zero','reference:mod3_zero']) {
+  const pair = result.expanded.pairs.find(p => p.id === id);
+  if (!pair || pair.both !== 0 || pair.onlyTarget !== result.K)
+   throw Error('V410_035 divisibility control: ' + id);
+ }
+ // Replay the fixed 58-rule frontier's sole 100-member intersection as a
+ // descriptive comparison, after the 95-reference gate has decided.
+ const recurrenceIds = [
+  'legacy:modular_recurrence.recurrence_d2_eq_d0_plus_d1_mod10',
+  'legacy:modular_recurrence.recurrence_d3_eq_d1_plus_d2_mod10',
+  'legacy:modular_recurrence.recurrence_d4_eq_d2_plus_d3_mod10',
+ ];
+ const recurrenceMasks = recurrenceIds.map(id => research95.find(r => r.id === id)?.mask);
+ if (recurrenceMasks.some(mask => !mask)) throw Error('V410_035 missing recurrence mask');
+ const [a,b,c] = recurrenceMasks;
+ const legacyMask = Uint8Array.from(a, (byte, i) => byte & b[i] & c[i]);
+ const maskSha256 = digest(legacyMask);
+ let legacyK = 0, both = 0;
+ for (let n = 0; n < 100000; n++) {
+  const bit = 1 << (n & 7);
+  if (legacyMask[n >> 3] & bit) {
+   legacyK++;
+   if (verified.mask[n >> 3] & bit) both++;
+  }
+ }
+ if (legacyK !== 100 || maskSha256 !== '45fb4e6c4443a078465f1f1ffe2ac11d3e78e88ba76000268c785784840beb7a')
+  throw Error('V410_035 legacy 100-member fingerprint');
+ result.legacy100 = {referenceIds:recurrenceIds, maskSha256, legacyK, both,
+                     onlyLegacy:legacyK - both, only035:verified.K - both,
+                     neither:100000 - legacyK - verified.K + both};
+ const exact100 = result.conditional.qualifying.filter(row => row.both === 100);
+ if (exact100.length !== 1) throw Error('V410_035 exact-100 intersection count');
+ const partner = research95.find(r => r.id === exact100[0].id);
+ const exactMask = Uint8Array.from(verified.mask, (byte, i) => byte & partner.mask[i]);
+ const exactSha = digest(exactMask);
+ if (exactSha !== 'c5554dc96c45f2c55826bb698f940399fd2469ed0587e405cb08f05b79ea00f8' ||
+     exactMask.some((byte,i) => (byte & legacyMask[i]) !== 0))
+  throw Error('V410_035 compared 100-member sets');
+ result.exact100Comparison = {partner:partner.id, K:100, maskSha256:exactSha, overlapWithLegacy100:0};
+ // Diagnose the rejected result. Every strict intersection has size at most K.
+ // Reusing the same conditional calculation across that full range gives the
+ // smallest intersection that can still separate previously identical signatures.
+ const allStrict = conditionalNovelty(research95, verified.mask, 100000, verified.K);
+ const informative = allStrict.qualifying.filter(row => row.minErrors > 0);
+ const minKept = Math.min(...informative.map(row => row.both));
+ const atMinimum = informative.filter(row => row.both === minKept);
+ if (result.earlyReject !== 'zero_conditional_difference' || result.expanded.splitAtoms !== 1 ||
+     allStrict.targetMinErrors !== 1 || !atMinimum.length || minKept !== 106)
+  throw Error('V410_035 frozen single-reference boundary');
+ const {included, excluded} = atMinimum[0].witness;
+ const bitAt = (mask, n) => (mask[n >> 3] >> (n & 7)) & 1;
+ const signature = research95.map(r => bitAt(r.mask, included));
+ if (!research95.every((r,i) => bitAt(r.mask, excluded) === signature[i]))
+  throw Error('V410_035 witness signature');
+ let cellSize = 0;
+ for (let n = 0; n < 100000; n++) {
+  if (research95.every((r,i) => bitAt(r.mask,n) === signature[i])) cellSize++;
+ }
+ const retaining = signature.reduce((s,b) => s+b,0);
+ if (cellSize !== 2 || retaining !== 58 || result.conditional.qualified !== 24 || both !== 0)
+  throw Error('V410_035 frozen witness and comparison');
+ result.singleReferenceBoundary = {minKept, referenceIds:atMinimum.map(r => r.id),
+  cellSize, referencesRetainingCell:retaining, referencesExcludingCell:research95.length-retaining,
+  gateCap:100, capShortfall:minKept-100};
+ console.log(JSON.stringify(result));
+}
