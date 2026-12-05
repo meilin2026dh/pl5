@@ -1,0 +1,67 @@
+name: PL5 V4.1 static rule discovery
+on:
+  pull_request:
+    paths:
+      - 'docs/research/replays/v4004/test_crossing_partition_v4010.mjs'
+      - 'docs/research/replays/v4004/test_additive_collision_v4011.mjs'
+      - 'docs/research/replays/v4004/static_replay.mjs'
+      - 'docs/research/replays/v4004/static_rule_registry_v4012.mjs'
+      - 'docs/research/replays/v4004/test_static_rule_registry_v4012.mjs'
+      - 'docs/research/replays/v4004/export_legacy_static_v4013.py'
+      - 'docs/research/replays/v4004/test_legacy_registry_bridge_v4013.mjs'
+      - 'docs/research/replays/v4004/central_matrix_word_asset_v4041.mjs'
+      - 'docs/research/replays/v4004/reversible_hard_audit_v4035.mjs'
+      - 'docs/research/replays/v4004/structural_score_v4036.mjs'
+      - 'docs/research/replays/v4004/score_overlap_v4037.mjs'
+      - 'docs/research/replays/v4004/family_contribution_v4038.mjs'
+      - 'docs/research/replays/v4004/audit_reversible_hard_v4035.py'
+      - 'docs/research/replays/v4004/unified_asset_audit_v4033.mjs'
+      - 'docs/research/replays/v4004/UNIFIED_ASSET_CATALOG_V4033.json'
+      - 'docs/research/replays/v4004/winding_rule_v4014.mjs'
+      - 'docs/research/replays/v4004/joint_expressivity_v4015.mjs'
+      - 'docs/research/replays/v4004/nonseparable_order_v4016.mjs'
+      - 'docs/research/replays/v4004/affine_plane_v4017.mjs'
+      - 'docs/research/replays/v4004/quadrilateral_interior_v4018.mjs'
+      - 'docs/research/replays/v4004/bounded_replacement_v4019.mjs'
+      - 'docs/research/replays/v4004/modular_quadratic_v4020.mjs'
+      - 'docs/research/replays/v4004/cyclic_matching_v4021.mjs'
+      - 'docs/research/replays/v4004/hankel_rank_v4022.mjs'
+      - 'docs/research/replays/v4004/triple_complementarity_v4023.mjs'
+      - 'docs/research/replays/v4004/triple_order_v4024.mjs'
+      - 'docs/research/replays/v4004/triple_budget_search_v4028.mjs'
+      - 'docs/research/replays/v4004/quartic_factorization_v4025.mjs'
+      - 'docs/research/replays/v4004/balanced_cycle_spectrum_v4027.mjs'
+      - 'docs/research/replays/v4004/quartic_asset_v4026.mjs'
+      - 'docs/research/replays/v4004/test_quartic_asset_v4026.mjs'
+      - 'pl5-cumulative/research_backend/pailie5/**'
+      - '.github/workflows/pl5-v41-static-discovery.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Crossing equality partition full-domain audit
+        run: node docs/research/replays/v4004/test_crossing_partition_v4010.mjs
+      - name: Additive collision support full-domain audit
+        run: node docs/research/replays/v4004/test_additive_collision_v4011.mjs
+      - name: Static rule registry exact semantic identity
+        run: node docs/research/replays/v4004/test_static_rule_registry_v4012.mjs
+      - name: Quartic filter compact asset parity
+        run: node docs/research/replays/v4004/test_quartic_asset_v4026.mjs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install existing static adapter dependencies
+        run: python -m pip install "numpy>=1.26,<3" "scipy>=1.11,<2" "pandas>=2.1,<3"
+      - name: Legacy static mask exact registry reconciliation
+        run: node docs/research/replays/v4004/test_legacy_registry_bridge_v4013.mjs
