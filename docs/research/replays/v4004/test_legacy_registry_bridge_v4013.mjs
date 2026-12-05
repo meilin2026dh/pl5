@@ -1814,3 +1814,91 @@ console.log(JSON.stringify({classification:"INTERNAL/AI_AUTHORED",candidate:"V41
  * verify frozen 027 full-library screening and required platform CI,
  * retain negatives or package only if unchanged gate passes.
  */
+
+
+/** V4.1 candidate 028: positive Euclidean division-block length.
+ * INTERNAL/AI_AUTHORED; MCAR 2.0 PL5-R1/R2; 2026-12-05; sole task.
+ * Parent 60cf905e2cde5a7eb0dc4448af99a4c8a04af126; four associated CI runs successful:
+ * 47485012376/47485012398/47485012400/47485012483.
+ * Mission charter, origin calibration and 027 rejection evidence read.
+ * Earlier 11-01/11-23/11-30 authorizations remain summarized, earliest
+ * complete original missing. Cross-discussion search found no verified
+ * distinct implementation or fingerprint for this rule. No duplicate import.
+ * Definition frozen without family sweep: first two digits encode A,
+ * next two B, fifth e. A,B positive, e positive equals the number of
+ * Euclidean division steps starting from max(A,B), min(A,B), including
+ * the final zero remainder. Leading zeros retained. No history accessed.
+ * Classical Euclidean algorithm (Elements VII.1-2, subtractive form);
+ * division-block count is a standard algorithmic statistic, not a new
+ * theorem. Unlike 027's boundary gcd terms, this uses the full ordered
+ * remainder trajectory length; mathematical novelty not claimed, N0.
+ * Independent oracle groups repeated subtractions by divisor, not modulo.
+ * Acceptance: full-domain parity, operand swap and positive common
+ * integer scaling invariance, explicit controls and frozen fingerprint.
+ * Fixed 95/87 scope; no exact aliases/complements, >=1 strict two-rule
+ * intersection with 1<=K<=100 and positive conditional minimum difference.
+ * Existing bounded replacement and required cross-platform CI. Reject
+ * on failure, preserve negative evidence. Standalone K is not quality.
+ * Local Python modulo/subtraction parity and JS isolated verification:
+ * {"K":9801,"positivePairs":9801,"memberChecks":100000,"swapChecks":100000,"scaleChecks":58900,"histogram":[0,847,1756,2454,2366,1518,658,178,22,2],"controls":12}. No complete local repository run.
+ * No change to existing assets, defaults, scoring or historical data.
+ * Preserve 013/015/017/019/023/025/027 negative evidence, 016 correction,
+ * 024/026 conditional negatives and intermittent CI timeout lineage.
+ */
+function verifyEuclid028(){
+ const bit=(m,n)=>(m[n>>3]>>(n&7))&1;
+ const encode=(a,b,e)=>1000*a+10*b+e;
+ const direct=(a,b)=>{if(!a||!b)return 0;let x=Math.max(a,b),y=Math.min(a,b),t=0;while(y){[x,y]=[y,x%y];t++}return t};
+ const mask=new Uint8Array(12500),oracle=new Uint8Array(12500),histogram=Array(10).fill(0);
+ let K=0,positivePairs=0,memberChecks=0,swapChecks=0,scaleChecks=0;
+ // Independent enumeration: one quotient block is a maximal sequence of subtractions.
+ for(let a=1;a<100;a++)for(let b=1;b<100;b++){
+  positivePairs++;let x=Math.max(a,b),y=Math.min(a,b),t=0;
+  while(y){while(x>=y)x-=y;[x,y]=[y,x];t++}
+  if(t<1||t>9)throw Error("Euclid digit range");
+  const n=encode(a,b,t);oracle[n>>3]|=1<<(n&7);histogram[t]++;
+ }
+ for(let n=0;n<100000;n++){
+  const a=Math.floor(n/1000),b=Math.floor(n/10)%100,e=n%10;
+  const keep=e>0&&direct(a,b)===e;
+  if(Number(keep)!==bit(oracle,n))throw Error("Euclid member mismatch");
+  if(keep){mask[n>>3]|=1<<(n&7);K++}memberChecks++;
+ }
+ for(let n=0;n<100000;n++){
+  const a=Math.floor(n/1000),b=Math.floor(n/10)%100,e=n%10;
+  if(bit(mask,n)!==bit(mask,encode(b,a,e)))throw Error("Euclid swap invariant");
+  swapChecks++;
+  if(a&&b)for(let k=2;k*Math.max(a,b)<100;k++){
+   if(bit(mask,n)!==bit(mask,encode(k*a,k*b,e)))throw Error("Euclid scaling invariant");
+   scaleChecks++;
+  }
+ }
+ const controls=[["01011",true],["01021",true],["02032",true],["03022",true],["02031",false],["00010",false],["00011",false],["01000",false],["01010",false],["99991",true],["99999",false],["55899",true]];
+ for(const [s,t] of controls)if(Boolean(bit(mask,Number(s)))!==t||Boolean(bit(oracle,Number(s)))!==t)throw Error("Euclid control "+s);
+ if(K!==9801||positivePairs!==9801||memberChecks!==100000||swapChecks!==100000||
+ JSON.stringify(histogram)!==JSON.stringify([0,847,1756,2454,2366,1518,658,178,22,2]))throw Error("Euclid census");
+ return {mask,K,positivePairs,memberChecks,swapChecks,scaleChecks,histogram,controls:controls.length};
+}
+const euclid028Verified=verifyEuclid028();
+if(digest(euclid028Verified.mask)!=="33bd9fbffb918e9549a8947016b8fc6984bbb1ab7d0023116afac04eee28a364")throw Error("Euclid frozen digest");
+if(research95.length!==95||new Set(research95.map(r=>r.id)).size!==95||research95.some(r=>r.id==="V410_028")||hardRules.length!==87)throw Error("Euclid scope");
+const euclid028Expanded=cycle23Audit(research95,euclid028Verified);
+const euclid028Conditional=conditionalNovelty(research95,euclid028Verified.mask,100000);
+const euclid028Replacement=boundedReplacement(research95,{id:"V410_028",mask:euclid028Verified.mask},100000);
+if(euclid028Expanded.atoms!==99495||euclid028Expanded.minErrors>443||
+ euclid028Conditional.targetMinErrors!==euclid028Expanded.minErrors||
+ euclid028Conditional.qualified!==euclid028Expanded.nonemptyAtMost100.length||
+ euclid028Replacement.pairs!==4465||euclid028Replacement.two.loss<euclid028Expanded.minErrors||
+ euclid028Conditional.qualifying.some(r=>!euclid028Expanded.nonemptyAtMost100.some(p=>p.id===r.id&&p.K===r.both&&p.targetMarginal===r.onlyReference&&p.referenceMarginal===r.onlyTarget)))throw Error("Euclid cross-audit");
+const {mask:euclid028Mask,...euclid028Counts}=euclid028Verified;
+const euclid028Gate=euclid028Expanded.aliases.length===0&&euclid028Expanded.complements.length===0&&euclid028Conditional.strictNew>0;
+console.log(JSON.stringify({classification:"INTERNAL/AI_AUTHORED",candidate:"V410_028",rule:"positive Euclidean division-block length",...euclid028Counts,maskSha256:digest(euclid028Mask),euclid028Expanded,euclid028Conditional:{...euclid028Conditional,qualifying:euclid028Conditional.qualifying.map(({witness,...row})=>row)},euclid028Replacement,staticGate:euclid028Gate,decision:"research-only pending frozen full-library and platform evidence"}));
+/* STATE: R1/R2 partial; R5 unchanged; R3/R4 not measured.
+ * Internal five-function review: exact step convention, distinct trajectory
+ * statistic, zero/leading-zero and final-step controls, separate oracle,
+ * unchanged scope and acceptance. No external review. N0/E1/V3 isolated.
+ * Mission alignment conforms: one interpretable new rule, no redundant
+ * archive work or lowered gate. Cross-project overlap unverified.
+ * Next sole task: verify frozen 028 full-library output and platform CI,
+ * reject or package based on unchanged gate; preserve all negatives.
+ */
