@@ -1704,3 +1704,113 @@ if(digest(assetRegistry.get(perronAsset.id))!==perronAsset.maskSha256)throw Erro
 let perronDuplicateRejected=false;try{assetRegistry.register(perronAsset.id,perronAssetMask)}catch{perronDuplicateRejected=true}
 if(!perronDuplicateRejected)throw Error("Perron duplicate registration");
 console.log(JSON.stringify({classification:"INTERNAL/AI_AUTHORED",assetId:perronAsset.id,version:perronAsset.version,perronAssetTest,maskSha256:perronAsset.maskSha256,baselineConfigurations:87,priorResearchConfigurations:94,registeredResearchConfigurations:95,deltaPairs:94,priorFingerprintsUnchanged:true,perronDuplicateRejected,scope:"research-only; no default execution or scoring change"}));
+
+
+/** V4.1 candidate 027: positive interior lattice-point count certificate.
+ * INTERNAL/AI_AUTHORED; MCAR 2.0 PL5-R1/R2, 2026-12-05, sole task.
+ * Parent 9521dd89ad840ba8fc33b7a93437bfd5d4b4d03b; four CI successful
+ * 47474387349/47474387416/47474387347/47474387313.
+ * Mission charter and origin calibration reread, 026 acceptance ledger
+ * reread; earlier complete origin remains missing. Current direct
+ * authorization A; dated 11-01/11-23/11-30 summaries B. Cross-discussion
+ * search and shared index summary found no verified distinct implementation
+ * or fingerprint beyond 026; absence is not proof. One engineering
+ * deliverable, no parallel asset or second rule.
+ * Fixed definition before full-library screening: (0,0),(a,b),(c,d)
+ * are noncollinear lattice vertices, e in 1..9 equals strict interior
+ * lattice-point count. By Pick's theorem, 2e=|ad-bc|-B+2 with
+ * B=gcd(a,b)+gcd(c,d)+gcd(a-c,b-d); gcd uses absolute values.
+ * Positivity excludes empty interiors; no parameter search or fitting.
+ * Classical foundation: G. Pick, Geometrisches zur Zahlenlehre,
+ * Lotos 19 (1899), 311-319; see Beck and Robins, Computing the
+ * Continuous Discretely, Theorem 2.8 (https://www.math.kth.se/math/GRU/2012.2013/SF2742/texter/BeckRobinsBook.pdf).
+ * N1: initial bibliographic comparison, original text not inspected.
+ * Compared to 006 (strict hull of five sample points), this counts
+ * all interior lattice points of an encoded triangle; 017 is a
+ * primitive lower Newton chain, not this count; 026 is an integer
+ * spectral root. No mathematical originality claimed.
+ * R1 acceptance: full-domain independent barycentric enumeration
+ * agrees, leading-zero/degenerate/boundary/large-count controls,
+ * coordinate exchange and vertex exchange invariants. R2: fixed
+ * 95/87 scope, no exact aliases or complements, >=1 strict two-rule
+ * intersection with 1<=K<=100 and positive conditional Boolean
+ * disagreement, existing bounded replacement audit and all CI.
+ * Python independent formula and strict barycentric count checked
+ * all 10000 triangles, degenerate 570, zero 1460, >9 3752,
+ * K=4218; packed fingerprint below. Static K is not quality.
+ * No history, cost comparison, scoring, default or asset changes.
+ * Retain 013/015/017/019/023/025 negatives, 016 correction,
+ * 024/026 conditional negatives and intermittent CI failures.
+ * Existing bounded audit and CI only; no additional workflow jobs.
+ */
+function verifyPick027(){
+ const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a};
+ const bit=(m,n)=>(m[n>>3]>>(n&7))&1;
+ const encode=(a,b,c,d,e)=>10000*a+1000*b+100*c+10*d+e;
+ const direct=(a,b,c,d,e)=>{
+  const D=Math.abs(a*d-b*c);
+  return D>0&&e>0&&2*e===D-gcd(a,b)-gcd(c,d)-gcd(a-c,b-d)+2;
+ };
+ const mask=new Uint8Array(12500),oracle=new Uint8Array(12500),histogram=Array(10).fill(0);
+ let triangles=0,degenerate=0,zero=0,above9=0,K=0,memberChecks=0,coordinateChecks=0,vertexChecks=0;
+ // Independent oracle: strict oriented edge tests, not area/boundary formula.
+ for(let a=0;a<10;a++)for(let b=0;b<10;b++)for(let c=0;c<10;c++)for(let d=0;d<10;d++){
+  triangles++;const orientation=a*d-b*c;
+  if(!orientation){degenerate++;continue}
+  let inside=0;
+  for(let x=0;x<10;x++)for(let y=0;y<10;y++){
+   const u=a*y-b*x,v=(c-a)*(y-b)-(d-b)*(x-a),w=-c*(y-d)+d*(x-c);
+   if(orientation>0?u>0&&v>0&&w>0:u<0&&v<0&&w<0)inside++;
+  }
+  if(!inside){zero++;continue}
+  if(inside>9){above9++;continue}
+  histogram[inside]++;
+  const n=encode(a,b,c,d,inside);oracle[n>>3]|=1<<(n&7);
+ }
+ for(let n=0;n<100000;n++){
+  const [a,b,c,d,e]=Array.from(String(n).padStart(5,"0"),Number);
+  const keep=direct(a,b,c,d,e);
+  if(Number(keep)!==bit(oracle,n))throw Error("Pick member mismatch");
+  if(keep){K++;mask[n>>3]|=1<<(n&7)}
+  memberChecks++;
+ }
+ for(let n=0;n<100000;n++){
+  const [a,b,c,d,e]=Array.from(String(n).padStart(5,"0"),Number),t=bit(mask,n);
+  if(t!==bit(mask,encode(b,a,d,c,e)))throw Error("Pick coordinate exchange");
+  if(t!==bit(mask,encode(c,d,a,b,e)))throw Error("Pick vertex exchange");
+  coordinateChecks++;vertexChecks++;
+ }
+ const controls=[["30331",true],["03301",true],["04403",true],["30332",false],["30330",false],["03302",false],["03300",false],["00000",false],["11111",false],["20420",false],["12345",false],["90909",false],["04409",false],["90099",false]];
+ for(const [s,t] of controls)if(Boolean(bit(mask,Number(s)))!==t||Boolean(bit(oracle,Number(s)))!==t)throw Error("Pick control "+s);
+ if(K!==4218||triangles!==10000||degenerate!==570||zero!==1460||above9!==3752||triangles!==K+degenerate+zero+above9||
+ JSON.stringify(histogram)!==JSON.stringify([0,536,446,690,588,226,598,412,268,454])||
+ memberChecks!==100000||coordinateChecks!==100000||vertexChecks!==100000)throw Error("Pick census");
+ return {mask,K,triangles,degenerate,zero,above9,histogram,memberChecks,coordinateChecks,vertexChecks,controls:controls.length};
+}
+
+
+const pick027Verified=verifyPick027();
+if(digest(pick027Verified.mask)!=="89383f8206448ff00868b445e13e2698864ad029271016a038813a55edadf0fe")throw Error("Pick frozen digest");
+if(research95.length!==95||new Set(research95.map(r=>r.id)).size!==95||research95.some(r=>r.id==="V410_027")||hardRules.length!==87)throw Error("Pick scope");
+const pick027Expanded=cycle23Audit(research95,pick027Verified);
+const pick027Conditional=conditionalNovelty(research95,pick027Verified.mask,100000);
+const pick027Replacement=boundedReplacement(research95,{id:"V410_027",mask:pick027Verified.mask},100000);
+if(pick027Expanded.atoms<99490||pick027Expanded.minErrors>443||
+ pick027Conditional.targetMinErrors!==pick027Expanded.minErrors||
+ pick027Conditional.qualified!==pick027Expanded.nonemptyAtMost100.length||
+ pick027Replacement.pairs!==4465||pick027Replacement.two.loss<pick027Expanded.minErrors||
+ pick027Conditional.qualifying.some(r=>!pick027Expanded.nonemptyAtMost100.some(p=>p.id===r.id&&p.K===r.both&&p.targetMarginal===r.onlyReference&&p.referenceMarginal===r.onlyTarget)))throw Error("Pick cross-audit");
+const {mask:pick027Mask,...pick027Counts}=pick027Verified;
+const pick027Gate=pick027Expanded.aliases.length===0&&pick027Expanded.complements.length===0&&pick027Conditional.strictNew>0;
+console.log(JSON.stringify({classification:"INTERNAL/AI_AUTHORED",candidate:"V410_027",rule:"positive interior lattice-point count",...pick027Counts,maskSha256:digest(pick027Mask),pick027Expanded,pick027Conditional:{...pick027Conditional,qualifying:pick027Conditional.qualifying.map(({witness,...row})=>row)},pick027Replacement,staticGate:pick027Gate,decision:"research-only pending frozen full-library and platform evidence"}));
+/* STATE: R1/R2 partial; R5 unchanged; R3/R4 not measured.
+ * Internal five-function self-review: exact Pick formula, distinct
+ * prior encoding, independent strict interior oracle, degeneracy and
+ * boundary negatives, scope/gate preservation. No external review.
+ * V3 isolated membership, N1, E1; full-library and CI pending.
+ * Mission alignment: conforms; single explainable candidate, no
+ * archive repetition, no lowered gate or claim of historical coverage.
+ * Cross-project overlap not independently verified. Next sole task:
+ * verify frozen 027 full-library screening and required platform CI,
+ * retain negatives or package only if unchanged gate passes.
+ */
