@@ -1902,3 +1902,117 @@ console.log(JSON.stringify({classification:"INTERNAL/AI_AUTHORED",candidate:"V41
  * Next sole task: verify frozen 028 full-library output and platform CI,
  * reject or package based on unchanged gate; preserve all negatives.
  */
+
+
+/** V4.1 cap-aware conditional structural envelope, 2026-12-05.
+ * INTERNAL/AI_AUTHORED; MCAR 2.0, PL5-R1/R2, sole task.
+ * Parent d667333dd20f35e40cdb464a3fa6e72827182631; four parent PR CI successful:
+ * 47495655120/47495655168/47495655110/47495655162.
+ * Mission charter and origin calibration read at parent; earliest full
+ * origin remains missing; current direct authorization A, dated prior
+ * authorization summaries B. Prior 027/028 rejection retained.
+ * Cross-discussion search found earlier Boolean-rank, contribution and
+ * overlap work but no verified distinct cap-aware conditional envelope
+ * implementation; no import and no claim of originality.
+ *
+ * Hypothesis: under the existing two-rule gate, full-domain splitting
+ * is insufficient; a size-aware per-reference exact upper bound
+ * separates structural impossibility from a failed candidate.
+ * Let N be domain size, S reference size, T frozen target size, H the
+ * sum of floor(atom size/2) over atoms retained by the reference.
+ * Strict marginals and cap C force L=max(1,S+T-N), U=min(C,S-1,T-1).
+ * If L>U no valid intersection exists. For fixed intersection size k,
+ * the maximal possible conditional Boolean disagreement is
+ * min(k,S-k,H). Proof: upper bound by target and complement counts and
+ * atom minorities. For k<=H allocate k members without exceeding
+ * floor(size/2) in any atom; for k>=S-H use the symmetric complement;
+ * in between distribute k-H additional members to odd atoms only,
+ * leaving every atom's minority unchanged. Thus the bound is attained
+ * for abstract subsets of the reference, and any T-k outside members
+ * can be selected because k>=S+T-N and k<=T. Maximizing over the interval
+ * gives min(H,U,S-L); floor(S/2) is already bounded by H.
+ * This is a finite-set capacity identity, not a new filtering rule or
+ * a theorem of mathematical originality. Attainability by a fixed
+ * interpretable rule is not implied; no subset is constructed.
+ * Acceptance: exhaustive four-member truth-table oracle for all two
+ * reference masks, target cardinalities and cap values; full 95-mask
+ * structural census, prior conditional losses below bounds, frozen
+ * 95/87 scope, same cross-platform CI. No target/member identities
+ * emitted, no parameter search, no altered assets/defaults/score.
+ * Budget: reuse existing profile and test entrypoint, no extra CI jobs.
+ * Negative result lineage: 013/015/017/019/023/025/027/028 rejected;
+ * 016 correction and 024/026 conditional negatives retained.
+ * Local isolated oracle actually executed: {"checks":10240,"targets":1920}.
+ * N0, V1 isolated oracle, E1 toy; full inventory/CI not yet verified.
+ */
+
+function conditionalEnvelopeV410(N,S,T,H,cap){
+ if(![N,S,T,H,cap].every(Number.isSafeInteger)||N<1||S<0||S>N||T<0||T>N||H<0||H>Math.floor(S/2)||cap<1)throw Error("conditional envelope input");
+ const lo=Math.max(1,S+T-N),hi=Math.min(cap,S-1,T-1);
+ if(lo>hi)return {feasible:false,lo,hi,maxErrors:0};
+ return {feasible:true,lo,hi,maxErrors:Math.min(H,hi,S-lo)};
+}
+function testConditionalEnvelopeV410(){
+ let checks=0,targets=0;
+ const pop=x=>{let s=0;while(x){s+=x&1;x>>>=1}return s};
+ for(let a=0;a<16;a++)for(let b=0;b<16;b++){
+  const sig=Array.from({length:4},(_,n)=>((a>>n)&1)+2*((b>>n)&1));
+  for(const [i,r] of [a,b].entries()){
+   const S=pop(r),sizes=[0,0,0,0];for(let n=0;n<4;n++)if((r>>n)&1)sizes[sig[n]]++;
+   const H=sizes.reduce((s,x)=>s+Math.floor(x/2),0);
+   const actual=Array.from({length:5},()=>[]);
+   for(let t=0;t<16;t++){
+    const k=pop(t&r),T=pop(t);
+    if(!k||k>=T||k>=S)continue;
+    let best=5;
+    for(let f=0;f<16;f++){
+     let error=0;for(let n=0;n<4;n++)error+=Number(((f>>sig[n])&1)!==((t&r)>>n&1));
+     best=Math.min(best,error);
+    }
+    actual[T].push({k,best});targets++;
+   }
+   for(let T=0;T<=4;T++)for(let cap=1;cap<=4;cap++){
+    const rows=actual[T].filter(x=>x.k<=cap),x=conditionalEnvelopeV410(4,S,T,H,cap);
+    if(x.feasible!==Boolean(rows.length)||x.maxErrors!==Math.max(0,...rows.map(x=>x.best))||
+      (rows.length&&(x.lo!==Math.min(...rows.map(x=>x.k))||x.hi!==Math.max(...rows.map(x=>x.k)))))throw Error("conditional envelope oracle "+[a,b,i,T,cap]);
+    checks++;
+   }
+  }
+ }
+ return {checks,targets};
+}
+const capEnvelopeToyV410=testConditionalEnvelopeV410();
+if(capEnvelopeToyV410.checks!==10240||capEnvelopeToyV410.targets!==1920)throw Error("conditional envelope toy census");
+const capEnvelopeProfileV410=residualAtomProfileV4057(research95,100000);
+if(capEnvelopeProfileV410.atoms!==99495||capEnvelopeProfileV410.referenceCount!==95||hardRules.length!==87)throw Error("conditional envelope frozen scope");
+const capEnvelopeRunsV410=[
+ {id:"V410_027",targetK:pick027Counts.K,expanded:pick027Expanded,conditional:pick027Conditional},
+ {id:"V410_028",targetK:euclid028Counts.K,expanded:euclid028Expanded,conditional:euclid028Conditional}
+].map(({id,targetK,expanded,conditional})=>{
+ const rows=expanded.pairs.map((p,i)=>{
+  const r=capEnvelopeProfileV410.referenceCapacity[i],S=p.both+p.onlyReference;
+  if(r.id!==p.id||p.both+p.onlyTarget!==targetK)throw Error("conditional envelope reference drift");
+  const q=conditionalEnvelopeV410(100000,S,targetK,r.maxMinority,100);
+  const observed=conditional.qualifying.find(x=>x.id===p.id);
+  if(observed&&(!q.feasible||observed.both<q.lo||observed.both>q.hi||observed.minErrors>q.maxErrors))throw Error("conditional envelope observed bound");
+  return {id:p.id,S,H:r.maxMinority,...q,qualified:Boolean(observed),observedErrors:observed?.minErrors??null};
+ });
+ if(rows.filter(r=>r.qualified).length!==conditional.qualified)throw Error("conditional envelope qualification");
+ return {id,targetK,feasibleReferences:rows.filter(r=>r.feasible).length,
+  feasiblePositiveCapacity:rows.filter(r=>r.feasible&&r.maxErrors>0).length,
+  qualifiedPositiveCapacity:rows.filter(r=>r.qualified&&r.maxErrors>0).length,
+  qualifiedZeroCapacity:rows.filter(r=>r.qualified&&r.maxErrors===0).length,
+  qualifiedPositiveObserved:rows.filter(r=>r.qualified&&r.observedErrors>0).length,rows};
+});
+console.log(JSON.stringify({classification:"INTERNAL/AI_AUTHORED",task:"cap-aware conditional structural envelope",toy:capEnvelopeToyV410,referenceCount:95,defaultCount:87,atoms:capEnvelopeProfileV410.atoms,cap:100,runs:capEnvelopeRunsV410}));
+/* STATE: R1/R2 partial, R5 unchanged, R3/R4 not measured.
+ * Mission alignment conforms: exact capacity diagnostic corrects the
+ * discovery path after two failed conditional screens; no new asset.
+ * Internal self-review: strict marginals, feasibility, attainable
+ * minority bound, exhaustive oracle, predecessor scope and budget.
+ * Not external review. No historical coverage or cost improvement claim.
+ * Next sole task: verify frozen 95-mask envelope output on both
+ * platforms and distinguish structural impossibility from unsuccessful
+ * rule families before freezing the next interpretable rule. Do not
+ * change gate or encode member identities.
+ */
