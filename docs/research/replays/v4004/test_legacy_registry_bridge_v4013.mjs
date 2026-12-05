@@ -2378,3 +2378,155 @@ console.log(JSON.stringify({classification:"INTERNAL/AI_AUTHORED",candidate:"V41
  * preserved. Next sole task: inspect actual 032 full-library results and
  * new-SHA CI, preserve rejection or package only if gate and CI pass.
  */
+
+
+/** V4.1 residual orbit witness audit, 2026-12-05. INTERNAL/AI_AUTHORED.
+ * PL5-R1/R2, single task, no candidate tuning. Parent 680a1d97c7c65138ea455bf1b29caf867ab241d6:
+ * PR CI 47537893149/47537893084/47537893208/47537893213 and push
+ * 47537889174 successful. Read MCAR2_PL5_CHARTER_STATE_20261202.md,
+ * PROJECT_ORIGIN_CALIBRATION_20261201.md, 026 and 032 evidence.
+ * Current direct authorization A, dated 2026-11-01/23/30 summaries B;
+ * earliest full origin missing. Reuse calibrated baseline. No new
+ * cross-discussion implementation established, no external originality claim.
+ * 027–032 rejection lineage retained. Prior cap-envelope is unrestricted;
+ * this diagnostic adds a symmetry restriction, rather than redoing it.
+ * Freeze four family restrictions: none, reversal, digit reflection,
+ * joint reversal and reflection. For each old reference R and same-signature
+ * pair u,v in R, ask whether ANY union of symmetry orbits can distinguish
+ * the pair and yield 1..100 intersection with both strict marginals.
+ * The target cardinality is not fixed; no union is actually constructed.
+ * Necessity: if both lie in one orbit, impossible. Otherwise orient the
+ * pair: include orbit A, exclude orbit B. The reference-only margin is
+ * already witnessed by the excluded member. If A has an outside member,
+ * it alone suffices provided its intersection is <= cap. Otherwise some
+ * distinct orbit with an outside member must be included; selecting just
+ * A and this one orbit suffices, if their intersection sum <= cap.
+ * This proves exact pair-level feasibility for arbitrary invariant sets,
+ * not simultaneous feasibility for all pairs or a rule's quality.
+ * Primary uses explicit residual pairs and two smallest outside-orbit
+ * intersection counts. Oracle uses orbit multiplicities and a cumulative
+ * count of outside orbits, excluding B. Direct signature and successive
+ * partition refinement agree on every domain member. Exhaustive oracle
+ * independently enumerates invariant subsets on four-member toy domains.
+ * Local toy checks 8192 passed; full-domain orbit counts 100000/50500/
+ * 50000/25250 checked in isolation. Full 95-mask run/CI still pending.
+ * Output aggregate counts only, no member IDs, witnesses, candidate masks
+ * or parameters selected from individual residual members. Exact pair
+ * counts are not simultaneous independent exclusions or minimum error.
+ * Budget existing CI jobs only; R3/R4 not measured, R5 unchanged.
+ * N0/V2 proof plus V1 isolated finite oracle/E1, no external review.
+ */
+function partitionForWitness(ref,N){
+ const bit=(m,n)=>(m[n>>3]>>(n&7))&1;
+ const by=new Map(),lab=new Uint32Array(N);
+ for(let n=0;n<N;n++){let s="";for(const r of ref)s+=bit(r.mask,n);let g=by.get(s);if(!g){g=[];by.set(s,g)}g.push(n)}
+ for(const r of ref){const next=new Map();for(let n=0;n<N;n++){const k=2*lab[n]+bit(r.mask,n);if(!next.has(k))next.set(k,next.size);lab[n]=next.get(k)}}
+ const seen=new Set(),groups=[];let members=0,pairs=0,minority=0;
+ for(const g of by.values()){const k=lab[g[0]];if(seen.has(k)||g.some(n=>lab[n]!==k))throw Error("independent partition mismatch");seen.add(k);if(g.length>1){groups.push(g);members+=g.length;pairs+=g.length*(g.length-1)/2;minority+=Math.floor(g.length/2)}}
+ if(seen.size!==by.size||members-groups.length!==N-by.size)throw Error("partition conservation");
+ return {atoms:by.size,groups,members,pairs,minority};
+}
+function witnessProfile(ref,N,orbit,cap,partition){
+ const bit=(m,n)=>(m[n>>3]>>(n&7))&1;
+ const all=new Uint32Array(N);let max=0,orbitCount=0;
+ for(let n=0;n<N;n++){const o=orbit[n];if(!Number.isInteger(o)||o<0||o>=N||orbit[o]!==o)throw Error("orbit mapping");all[o]++}
+ for(const a of all)if(a){max=Math.max(max,a);orbitCount++}
+ const rows=[];
+ for(const r of ref){
+  const inside=new Uint32Array(N);let S=0;
+  for(let n=0;n<N;n++)if(bit(r.mask,n)){inside[orbit[n]]++;S++}
+  let first=-1,second=-1;const hist=new Uint32Array(max+1);
+  for(let o=0;o<N;o++)if(all[o]>inside[o]){
+   hist[inside[o]]++;
+   if(first<0||inside[o]<inside[first]){second=first;first=o}
+   else if(second<0||inside[o]<inside[second])second=o;
+  }
+  const pref=Array.from(hist);for(let i=1;i<pref.length;i++)pref[i]+=pref[i-1];
+  const primary=(a,b)=>{
+   if(a===b||inside[a]>cap)return false;
+   if(all[a]>inside[a])return true;
+   const o=first===b?second:first;
+   return o>=0&&inside[a]+inside[o]<=cap;
+  };
+  const oracle=(a,b)=>{
+   if(a===b||inside[a]>cap)return false;
+   if(all[a]>inside[a])return true;
+   const lim=Math.min(max,cap-inside[a]);
+   return pref[lim]-Number(all[b]>inside[b]&&inside[b]<=lim)>0;
+  };
+  let pairs=0,separated=0,eligible=0,minority=0,altPairs=0,altSeparated=0,altEligible=0;
+  for(const g of partition.groups){
+   if(!bit(r.mask,g[0]))continue;
+   if(g.some(n=>!bit(r.mask,n)))throw Error("reference not constant in atom");
+   minority+=Math.floor(g.length/2);
+   for(let i=0;i<g.length;i++)for(let j=i+1;j<g.length;j++){
+    const a=orbit[g[i]],b=orbit[g[j]];pairs++;
+    if(a!==b){separated++;if(primary(a,b)||primary(b,a))eligible++}
+   }
+   const cnt=new Map();for(const n of g)cnt.set(orbit[n],(cnt.get(orbit[n])??0)+1);
+   const cells=[...cnt];altPairs+=g.length*(g.length-1)/2;
+   for(let i=0;i<cells.length;i++)for(let j=i+1;j<cells.length;j++){
+    const [a,x]=cells[i],[b,y]=cells[j];altSeparated+=x*y;if(oracle(a,b)||oracle(b,a))altEligible+=x*y;
+   }
+  }
+  if(pairs!==altPairs||separated!==altSeparated||eligible!==altEligible||eligible>separated||separated>pairs)throw Error("orbit witness oracle mismatch");
+  rows.push({id:r.id,S,minority,pairs,separated,eligible});
+ }
+ return {orbitCount,maxOrbitSize:max,positiveReferences:rows.filter(x=>x.eligible>0).length,rows};
+}
+function testWitnessProfile(){
+ let checks=0;const N=4;
+ for(const orbit of [[0,1,2,3],[0,0,2,2],[0,0,0,0],[0,1,1,3]])for(let a=0;a<16;a++)for(let b=0;b<16;b++){
+  const ref=[a,b].map((x,i)=>({id:String(i),mask:Uint8Array.of(x)}));const p=partitionForWitness(ref,N);
+  const pop=x=>{let s=0;for(;x;x>>>=1)s+=x&1;return s};
+  for(let cap=1;cap<=4;cap++){
+   const q=witnessProfile(ref,N,orbit,cap,p);
+   for(const [i,r] of [a,b].entries()){
+    let eligible=0,pairs=0,separated=0;
+    for(let u=0;u<N;u++)for(let v=u+1;v<N;v++){
+     if(!((r>>u)&1)||!((r>>v)&1)||[a,b].some(m=>((m>>u)&1)!==((m>>v)&1)))continue;
+     pairs++;if(orbit[u]!==orbit[v])separated++;
+     let yes=false;
+     for(let t=0;t<16;t++){
+      if(orbit.some((o,j)=>((t>>o)&1)!==((t>>j)&1)))continue;
+      const k=pop(r&t);if(k<1||k>cap||k>=pop(r)||k>=pop(t))continue;
+      if(((t>>u)&1)!==((t>>v)&1)){yes=true;break}
+     }
+     if(yes)eligible++;
+    }
+    const x=q.rows[i];if(x.eligible!==eligible||x.pairs!==pairs||x.separated!==separated||x.S!==pop(r))throw Error("exhaustive orbit subset oracle");
+    checks++;
+   }
+  }
+ }
+ return checks;
+}
+{
+ const N=100000,cap=100, p=partitionForWitness(research95,N);
+ if(research95.length!==95||hardRules.length!==87||p.atoms!==99495||p.minority!==capEnvelopeProfileV410.maxMinority||
+ p.pairs!==capEnvelopeProfileV410.pairCount||p.members!==capEnvelopeProfileV410.residualMembers)throw Error("orbit audit frozen scope");
+ const checks=testWitnessProfile();if(checks!==8192)throw Error("orbit toy census");
+ const modes=["identity","reverse","reflect","reverse_reflect"];
+ const profiles=modes.map((mode,i)=>{
+  const o=Array.from({length:N},(_,n)=>{
+   const rev=Number(String(n).padStart(5,"0").split("").reverse().join(""));
+   return i===0?n:i===1?Math.min(n,rev):i===2?Math.min(n,99999-n):Math.min(n,rev,99999-n,99999-rev);
+  });
+  const q=witnessProfile(research95,N,o,cap,p);
+  if(q.orbitCount!==[100000,50500,50000,25250][i]||q.rows.some((r,j)=>r.id!==capEnvelopeProfileV410.referenceCapacity[j].id||r.minority!==capEnvelopeProfileV410.referenceCapacity[j].maxMinority))throw Error("orbit census");
+  return {mode,...q};
+ });
+ for(let i=0;i<95;i++){
+  const [a,b,c,d]=profiles.map(x=>x.rows[i]);
+  if([b,c,d].some(x=>x.pairs!==a.pairs||x.S!==a.S||x.eligible>a.eligible)||d.eligible>b.eligible||d.eligible>c.eligible)throw Error("symmetry monotonicity");
+ }
+ console.log(JSON.stringify({classification:"INTERNAL/AI_AUTHORED",task:"residual orbit witness feasibility",N,cap,checks,atoms:p.atoms,residualMembers:p.members,residualPairs:p.pairs,profiles}));
+}
+/* STATE: mission conforms. R1/R2 partial, no new asset; R5 unchanged.
+ * Internal review: cap, two strict margins, zero outside orbit, constant
+ * masks, symmetry monotonicity, independent toy subsets, frozen scope.
+ * No historical coverage, runtime improvement, or mathematical originality
+ * claim. Next sole task: compare full 95-mask aggregate profiles and
+ * actual cross-platform CI; reject unsupported family restrictions,
+ * do not use individual residual identities for a new filter.
+ */
