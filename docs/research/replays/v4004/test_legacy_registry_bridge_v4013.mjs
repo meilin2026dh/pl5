@@ -1,3 +1,4 @@
+import {verifyCyclicLanding031} from './cyclic_landing_031.mjs';
 import {perronAsset,perronKeep,compilePerronMask,testPerronAsset} from './integral_perron_root_asset_v4059.mjs';
 import {faceCountAsset,faceCountKeep,compileFaceCountMask,testFaceCountAsset} from './simplicial_face_count_asset_v4056.mjs';
 import {unitFractionAsset,unitFractionKeep,compileUnitFractionMask,testUnitFractionAsset} from './exact_unit_fraction_asset_v4054.mjs';
@@ -2231,3 +2232,49 @@ console.log(JSON.stringify({classification:"INTERNAL/AI_AUTHORED",candidate:"V41
  * Next sole task: inspect frozen 030 full-library and all required CI;
  * retain negative evidence or package only if frozen gate passes.
  */
+
+// V410_031 uses the frozen 95-rule profile and the same eligibility test as 030.
+{
+ const id = 'V410_031', domain = 100000, cap = 100;
+ const {mask, K, ...checks} = verifyCyclicLanding031();
+ if (digest(mask) !== 'b663d762b7675a0bd8f95b9b9496c3ab424e4fcfbc6da64ab20edd8b68c49d87')
+  throw Error('cyclic landing frozen fingerprint');
+ if (K !== 3840 || research95.length !== 95 || research95.some(r => r.id === id) || hardRules.length !== 87)
+  throw Error('cyclic landing frozen scope or count');
+ const expanded = cycle23Audit(research95, {mask, K});
+ // Rule 012 restricts the same landing permutation to cycle type (2,3).
+ const cycle23Pair = expanded.pairs.find(p => p.id === 'V410_012');
+ if (!cycle23Pair || cycle23Pair.both !== 640 || cycle23Pair.onlyReference !== 0)
+  throw Error('cyclic landing must contain all 640 members of rule 012');
+ if (expanded.atoms !== 99495 || expanded.minErrors > capEnvelopeProfileV410.maxMinority)
+  throw Error('cyclic landing residual profile');
+ let earlyReject = earlyReject030(expanded), conditional = null, replacement = null;
+ if (earlyReject === null) {
+  conditional = conditionalNovelty(research95, mask, domain, cap);
+  if (conditional.targetMinErrors !== expanded.minErrors || conditional.qualified !== expanded.nonemptyAtMost100.length)
+   throw Error('cyclic landing conditional census');
+  for (const row of conditional.qualifying) {
+   const pair = expanded.nonemptyAtMost100.find(p => p.id === row.id);
+   if (!pair || pair.K !== row.both || pair.targetMarginal !== row.onlyReference || pair.referenceMarginal !== row.onlyTarget)
+    throw Error('cyclic landing pair mismatch: ' + row.id);
+   const capacity = capEnvelopeProfileV410.referenceCapacity.find(r => r.id === row.id);
+   const bounds = conditionalEnvelopeV410(domain, row.both + row.onlyReference, K, capacity.maxMinority, cap);
+   if (!bounds.feasible || row.minErrors > bounds.maxErrors || row.both < bounds.lo || row.both > bounds.hi)
+    throw Error('cyclic landing conditional bound: ' + row.id);
+  }
+  if (conditional.strictNew === 0) earlyReject = 'zero_conditional_difference';
+ }
+ if (earlyReject === null) {
+  replacement = boundedReplacement(research95, {id, mask}, domain);
+  if (replacement.pairs !== 4465 || replacement.two.loss < expanded.minErrors)
+   throw Error('cyclic landing bounded replacement');
+ }
+ // Frozen full-domain outcome, checked only after both audits compute their result.
+ if (expanded.splitAtoms !== 29 || expanded.minErrors !== 29 || conditional?.qualified !== 7 ||
+     earlyReject !== 'zero_conditional_difference' || replacement !== null)
+  throw Error('cyclic landing frozen 95-rule screening result changed');
+ console.log(JSON.stringify({classification: 'INTERNAL/AI_AUTHORED', candidate: id, rule: 'cyclic landing permutation',
+  K, ...checks, maskSha256: digest(mask), expanded, conditional, replacement,
+  strictNew: conditional?.strictNew ?? null, earlyReject, staticGate: earlyReject === null,
+  decision: earlyReject === null ? 'passed static screen' : 'rejected by static screen'}));
+}
