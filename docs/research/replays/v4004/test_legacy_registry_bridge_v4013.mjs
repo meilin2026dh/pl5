@@ -316,16 +316,43 @@ const nineMasks=nineRows.map((x,i)=>{
  if(crypto.createHash("sha256").update(mask).digest("hex")!==x.sha256||x.K!==nineExpected[i])throw Error("nine-space count or fingerprint");
  return {id:x.id,family:"nine_space_predefined",mask};
 });
+// Replay the V2.4 fixture in its published order. Two rule IDs were renamed.
+const nineFixture=JSON.parse(fs.readFileSync(new URL('../../../../pl5-cumulative/examples/v24_demo_report.json',import.meta.url),'utf8'));
+const nineAliases=new Map([['all_odd_even','all_odd_or_even'],['low_span_tail','sum_tail_and_low_span']]);
+if(nineFixture.version!=='nine-spaces-v24'||nineFixture.base!==100000||nineFixture.audit.length!==nineIds.length)
+ throw Error('V2.4 ordered replay scope');
+const nineOrderedReplay=nineFixture.audit.map((row,i)=>{
+ const currentId=nineAliases.get(row.rule)??row.rule;
+ if(currentId!==nineIds[i])throw Error('V2.4 replay rule order: '+row.rule);
+ return {rule:row.rule,currentId,raw_excluded:0,marginal_excluded:0,overlap_prior:0};
+});
 let nineChecks=0,nineJoint=0;
 for(let n=0;n<100000;n++){
  const expected=nineOracle(String(n).padStart(5,"0").split("").map(Number));
- for(let i=0;i<5;i++){if(Boolean(nineMasks[i].mask[n>>3]&(1<<(n&7)))!==expected[i])throw Error("nine-space member parity");nineChecks++;}
- nineJoint+=Number(expected.every(Boolean));
+ let retained=true;
+ for(let i=0;i<nineMasks.length;i++){
+  const keep=Boolean(nineMasks[i].mask[n>>3]&(1<<(n&7)));
+  if(keep!==expected[i])throw Error("nine-space member parity");
+  nineChecks++;
+  if(!keep){
+   const row=nineOrderedReplay[i];
+   row.raw_excluded++;
+   if(retained)row.marginal_excluded++;else row.overlap_prior++;
+   retained=false;
+  }
+ }
+ nineJoint+=Number(retained);
 }
 if(nineChecks!==500000||nineJoint!==51540)throw Error("nine-space independent census");
+for(const [i,row] of nineOrderedReplay.entries()){
+ for(const key of ['raw_excluded','marginal_excluded','overlap_prior']){
+  if(row[key]!==nineFixture.audit[i][key])throw Error('V2.4 ordered replay: '+row.rule+' '+key);
+ }
+}
+if(nineJoint!==nineFixture.strict_remaining)throw Error('V2.4 ordered replay final count');
 const expandedUnified=aggregateLibrary([...allStatic,...nineMasks],100000);
 if(expandedUnified.namedConfigurations!==87||expandedUnified.pairCounts.pairs!==3741||expandedUnified.finalK!==0||expandedUnified.families.find(x=>x.family==="nine_space_predefined").intersectionK!==nineJoint||catalog.frozenBaselineConfigurations!==87)throw Error("extended inventory scope");
-console.log(JSON.stringify({classification:"INTERNAL/AI_AUTHORED",nineChecks,nineJoint,expandedUnified}));
+console.log(JSON.stringify({classification:"INTERNAL/AI_AUTHORED",nineChecks,nineJoint,nineOrderedReplay,expandedUnified}));
 
 /** Reuse the original reversible execution engine, not a new rule or ranking path. */
 const hardRules=[...allStatic,...nineMasks];

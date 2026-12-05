@@ -1,7 +1,7 @@
 {
   "classification": "INTERNAL/AI_AUTHORED",
   "sourceHead": "cc4565d9bbcf1a71d8bca85577616566297c6b7c",
-  "declaredModuleCount": 103,
+  "declaredModuleCount": 104,
   "modules": [
     {
       "name": "basic_filters",
@@ -201,6 +201,14 @@
       "staticAdapter": false,
       "contextualAdapter": false,
       "status": "OPTIMIZER_CONTRACT"
+    },
+    {
+      "name": "cafast_covering_bridge_v3741",
+      "role": "combination_optimizers",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "OPTIMIZER_CONTRACT",
+      "sourceCommit": "34ad3d1695b14d5ecf80d972418e46e393887149"
     },
     {
       "name": "dynamic_budget_v3713",
