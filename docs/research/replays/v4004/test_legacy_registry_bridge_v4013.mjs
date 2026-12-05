@@ -2530,3 +2530,98 @@ function testWitnessProfile(){
  * actual cross-platform CI; reject unsupported family restrictions,
  * do not use individual residual identities for a new filter.
  */
+
+/** V410_033: induced five-cycle in the prime-gap graph. INTERNAL/AI_AUTHORED.
+ * PL5-R1/R2; single task; 2026-12-05 UTC; frozen parent 07a4602e2430b13ab5faadafed947d88dcaddb5b.
+ * Read MCAR2_PL5_CHARTER_STATE_20261202.md, PROJECT_ORIGIN_CALIBRATION_20261201.md
+ * and parent residual-orbit audit; current direct authorization A,
+ * earlier dated summaries B, earliest complete origin still missing.
+ * PR34 draft; PR11/13 open draft, Issue12 open; main and named branches
+ * found. Parent four PR runs 47549551261/47549551174/47549551139/47549551230
+ * and push 47549545971 succeeded. Main recent query returns c0e38040...
+ * Keep 027-032 negative evidence. No new equivalent cross-discussion
+ * implementation established by search; not exhaustive.
+ * Fixed graph: five distinct digit values are vertices; an undirected
+ * edge exists exactly for absolute difference in {2,3,5,7}. Retain
+ * iff the induced graph is C5. All five degrees equal two iff C5:
+ * each component of a finite simple 2-regular graph is a cycle of
+ * length >=3, and 5 cannot split into such lengths. Repeated values
+ * rejected explicitly. Digit reflection and all permutations preserve it.
+ * Classical elementary graph facts, N0; no originality claim.
+ * Nearest project rule 018 encodes ordered edges of K5; here digit
+ * values are vertices, edges determined by arithmetic differences.
+ * 012 uses position-to-residue permutation; different definition does
+ * not establish independent contribution. No residual-member tuning.
+ * Hypothesis: positive conditional Boolean difference on at least
+ * one strict two-sided 1..100 intersection; same frozen gate as 032.
+ * Independently executed Python degree test vs subset/cycle oracle
+ * on all 100000 members; K=2160, 18 sets, SHA256 below. Isolated JS
+ * member/reflection/rotation checks 100000 each; passed. No historical
+ * records, parameters, default rule changes, or extra CI jobs.
+ * V3 isolated/N0/E1 only; full-library and dual-platform pending.
+ */
+function verifyPrimeCycle033(){
+ const N=100000,mask=new Uint8Array(N/8);
+ const prime=x=>x===2||x===3||x===5||x===7;
+ const keep=d=>new Set(d).size===5&&d.every(x=>d.reduce((s,y)=>s+Number(prime(Math.abs(x-y))),0)===2);
+ // Independent oracle: enumerate increasing five-element sets, all cyclic
+ // vertex arrangements with fixed first vertex, and test edges and chords.
+ const accepted=new Set(),primeGaps=new Set([2,3,5,7]);
+ const adjacent=(a,b)=>primeGaps.has(Math.abs(a-b));
+ function cycle(p,left){
+  if(!left.length)return p.every((x,i)=>adjacent(x,p[(i+1)%5])&&!adjacent(x,p[(i+2)%5]));
+  return left.some(x=>cycle([...p,x],left.filter(y=>y!==x)));
+ }
+ function subsets(s,start){
+  if(s.length===5){if(cycle([s[0]],s.slice(1)))accepted.add(s.join(""));return}
+  for(let x=start;x<10;x++)subsets([...s,x],x+1);
+ }
+ subsets([],0);
+ let K=0,memberChecks=0,reflectionChecks=0,rotationChecks=0;
+ for(let n=0;n<N;n++){
+  const d=Array.from(String(n).padStart(5,"0"),Number),v=keep(d);
+  if(v!==accepted.has(d.slice().sort((a,b)=>a-b).join("")))throw Error("prime cycle oracle");
+  if(v!==keep(d.map(x=>9-x)))throw Error("prime cycle reflection");
+  if(v!==keep([...d.slice(1),d[0]]))throw Error("prime cycle rotation");
+  if(v){mask[n>>3]|=1<<(n&7);K++}
+  memberChecks++;reflectionChecks++;rotationChecks++;
+ }
+ if(accepted.size!==18||K!==2160||K!==120*accepted.size||memberChecks!==N||reflectionChecks!==N||rotationChecks!==N)throw Error("prime cycle census");
+ return {mask,K,memberChecks,reflectionChecks,rotationChecks,acceptedSets:accepted.size};
+}
+{
+ const id="V410_033",domain=100000,cap=100;
+ const verified=verifyPrimeCycle033();
+ if(digest(verified.mask)!=="608bc97da18cf94b7c75fa917aca719521c0140459f762a5ac1d28a0d25ac48f")throw Error("prime cycle frozen fingerprint");
+ if(research95.length!==95||research95.some(r=>r.id===id)||hardRules.length!==87)throw Error("prime cycle scope");
+ const expanded=cycle23Audit(research95,verified);
+ if(expanded.atoms!==99495||expanded.minErrors>capEnvelopeProfileV410.maxMinority)throw Error("prime cycle structural bound");
+ let earlyReject=earlyReject030(expanded),conditional=null,replacement=null;
+ if(earlyReject===null){
+  conditional=conditionalNovelty(research95,verified.mask,domain,cap);
+  if(conditional.targetMinErrors!==expanded.minErrors||conditional.qualified!==expanded.nonemptyAtMost100.length)throw Error("prime cycle conditional census");
+  for(const row of conditional.qualifying){
+   const p=expanded.nonemptyAtMost100.find(x=>x.id===row.id);
+   if(!p||p.K!==row.both||p.targetMarginal!==row.onlyReference||p.referenceMarginal!==row.onlyTarget)throw Error("prime cycle pair mismatch");
+   const r=capEnvelopeProfileV410.referenceCapacity.find(x=>x.id===row.id);
+   const b=conditionalEnvelopeV410(domain,row.both+row.onlyReference,verified.K,r.maxMinority,cap);
+   if(!b.feasible||row.minErrors>b.maxErrors||row.both<b.lo||row.both>b.hi)throw Error("prime cycle bound");
+  }
+  if(conditional.strictNew===0)earlyReject="zero_conditional_difference";
+ }
+ if(earlyReject===null){
+  replacement=boundedReplacement(research95,{id,mask:verified.mask},domain);
+  if(replacement.pairs!==4465||replacement.two.loss<expanded.minErrors)throw Error("prime cycle bounded replacement");
+ }
+ const {mask,...checks}=verified;
+ console.log(JSON.stringify({classification:"INTERNAL/AI_AUTHORED",candidate:id,rule:"induced prime-gap five-cycle",...checks,maskSha256:digest(mask),expanded,conditional,replacement,earlyReject,staticGate:earlyReject===null,decision:"research-only pending cross-platform evidence"}));
+}
+/* STATE: mission conforms; R1/R2 partial, R5 unchanged, R3/R4 not measured.
+ * Internal five-function review: graph equivalence, zero/duplicate and
+ * permutation handling, independent oracle, near-neighbor comparison,
+ * frozen scope and exact conditional gate. No external review.
+ * Static compression 97.84% is not independent contribution or
+ * historical coverage. Next sole task: retrieve full 033 screening
+ * and actual new-SHA CI; retain negative evidence or package only if
+ * all frozen requirements pass. No change to main or default 87.
+ */
