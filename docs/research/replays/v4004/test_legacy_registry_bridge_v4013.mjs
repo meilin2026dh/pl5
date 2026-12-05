@@ -2625,3 +2625,103 @@ function verifyPrimeCycle033(){
  * and actual new-SHA CI; retain negative evidence or package only if
  * all frozen requirements pass. No change to main or default 87.
  */
+
+
+/** V410_034: integer tridiagonal unimodularity filter, INTERNAL/AI_AUTHORED.
+ * PL5-R1/R2; one candidate, frozen parent da451a7310343bc90c59587466a4fc6966528d0e.
+ * Reused verified origin calibration and MCAR2 charter; read 026 asset
+ * acceptance and 033 rejection evidence. Current authorization A,
+ * earlier dated summaries B, earliest full original still missing.
+ * Parent PR34 draft, PR11/13 draft, Issue12 open. Main recent-query
+ * c0e38040ec5f389d6444e64b90e7adc42adfca62. Parent associated PR runs
+ * 47560936527/47560936478/47560936724/47560936477 and push
+ * 47560930418 all success. Preserve prior negative evidence.
+ * Frozen definition: five ordered digits form the diagonal of an integer
+ * symmetric tridiagonal matrix with adjacent off-diagonal entries 1,
+ * all other entries 0. Retain iff |det|=1. No fitted parameters.
+ * Cofactor recurrence D0=1,D1=d0,Dj=d[j-1]*D[j-1]-D[j-2].
+ * Independent determinant expansion is the signed sum over path
+ * matchings (only fixed points and adjacent transpositions can occur).
+ * Integer unimodularity is equivalent to existence of an integer
+ * inverse. Reversal preserves determinant by simultaneous row/column
+ * permutation, whereas arbitrary position swaps need not preserve it.
+ * Nearest 014 uses a product of SL2(F5) matrices with central-value
+ * condition; here integer scalar determinant ±1, no mod-5 reduction.
+ * 026 tests an integral Perron-root certificate, not unimodularity.
+ * Classical determinant facts N0; no mathematical originality claim.
+ * Cross-discussion search did not establish an equivalent implementation
+ * or fingerprint, including shared 2026-12-05 index; not exhaustive.
+ * No residual-member tuning. Hypothesis and failure rule: positive
+ * conditional Boolean difference on at least one strict two-sided
+ * 1..100 intersection under the unchanged 95-reference screen; reject
+ * semantic equivalence or zero conditional difference.
+ * Executed Python explicit expansion across 100000 members and reversal;
+ * isolated JavaScript recurrence vs independent expansion on 100000
+ * determinants and reversals. Both counts K=1144 (878 positive,266
+ * negative), first-two-position swap changes membership on 1244 inputs.
+ * Python packed SHA256 below. 98.856% static compression only.
+ * V3 isolated/N0/E1; full-library and cross-platform results pending.
+ * No historical window access, parameter fitting, default or data edits.
+ */
+function verifyTridiagonal034(){
+ const N=100000,mask=new Uint8Array(N/8);
+ function det(d){
+  let p=1,q=d[0];
+  for(let i=1;i<5;i++)[p,q]=[q,d[i]*q-p];
+  return q;
+ }
+ function oracle(d){
+  const [a,b,c,e,f]=d;
+  return a*b*c*e*f-c*e*f-a*e*f-a*b*f-a*b*c+a+c+f;
+ }
+ let K=0,positive=0,negative=0,swapDiff=0,detChecks=0,reverseChecks=0;
+ for(let n=0;n<N;n++){
+  const d=Array.from(String(n).padStart(5,"0"),Number),v=det(d);
+  if(v!==oracle(d))throw Error("tridiagonal determinant oracle");
+  detChecks++;
+  if(v!==det(d.slice().reverse()))throw Error("tridiagonal reversal");
+  reverseChecks++;
+  const k=Math.abs(v)===1;
+  if(k){mask[n>>3]|=1<<(n&7);K++}
+  positive+=Number(v===1);negative+=Number(v===-1);
+  swapDiff+=Number(k!==(Math.abs(det([d[1],d[0],...d.slice(2)]))===1));
+ }
+ if(K!==1144||positive!==878||negative!==266||positive+negative!==K||
+ swapDiff!==1244||detChecks!==N||reverseChecks!==N)throw Error("tridiagonal frozen census");
+ return {mask,K,positive,negative,swapDiff,detChecks,reverseChecks};
+}
+{
+ const id="V410_034",domain=100000,cap=100;
+ const verified=verifyTridiagonal034();
+ if(digest(verified.mask)!=="4f3e75fb6556e0c6390e3cd345938345650f632ce583f0398b93eee5b591137a")throw Error("tridiagonal fingerprint");
+ if(research95.length!==95||research95.some(r=>r.id===id)||hardRules.length!==87)throw Error("tridiagonal scope");
+ const expanded=cycle23Audit(research95,verified);
+ if(expanded.atoms!==99495||expanded.minErrors>capEnvelopeProfileV410.maxMinority)throw Error("tridiagonal structural bound");
+ let earlyReject=earlyReject030(expanded),conditional=null,replacement=null;
+ if(earlyReject===null){
+  conditional=conditionalNovelty(research95,verified.mask,domain,cap);
+  if(conditional.targetMinErrors!==expanded.minErrors||conditional.qualified!==expanded.nonemptyAtMost100.length)throw Error("tridiagonal conditional census");
+  for(const row of conditional.qualifying){
+   const p=expanded.nonemptyAtMost100.find(x=>x.id===row.id);
+   if(!p||p.K!==row.both||p.targetMarginal!==row.onlyReference||p.referenceMarginal!==row.onlyTarget)throw Error("tridiagonal pair mismatch");
+   const r=capEnvelopeProfileV410.referenceCapacity.find(x=>x.id===row.id);
+   const b=conditionalEnvelopeV410(domain,row.both+row.onlyReference,verified.K,r.maxMinority,cap);
+   if(!b.feasible||row.minErrors>b.maxErrors||row.both<b.lo||row.both>b.hi)throw Error("tridiagonal bound");
+  }
+  if(conditional.strictNew===0)earlyReject="zero_conditional_difference";
+ }
+ if(earlyReject===null){
+  replacement=boundedReplacement(research95,{id,mask:verified.mask},domain);
+  if(replacement.pairs!==4465||replacement.two.loss<expanded.minErrors)throw Error("tridiagonal bounded replacement");
+ }
+ const {mask,...checks}=verified;
+ console.log(JSON.stringify({classification:"INTERNAL/AI_AUTHORED",candidate:id,rule:"integer tridiagonal unimodularity",...checks,maskSha256:digest(mask),expanded,conditional:conditional===null?null:{...conditional,qualifying:conditional.qualifying.map(({witness,...row})=>row)},replacement,earlyReject,staticGate:earlyReject===null,decision:"research-only pending cross-platform evidence"}));
+}
+/* STATE: mission conforms; R1/R2 partial, R5 unchanged, R3/R4 unmeasured.
+ * Internal five-function self-review: integer arithmetic, determinant
+ * expansion equivalence, reversal, position sensitivity, frozen scope,
+ * conditional gate and explicit skipped replacement. No external review.
+ * No new registered asset, no change to main or default 87.
+ * Next sole task: compare actual full 034 95-reference records and
+ * cross-platform CI; retain rejection or package only if gate passes.
+ */
