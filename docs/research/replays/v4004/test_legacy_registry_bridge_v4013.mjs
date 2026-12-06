@@ -4122,6 +4122,89 @@ function latticeQuotientOrderOracleV410(a,b,c,d){
   family:counts.map((K,L)=>({L,candidate:L>0,K,maskSha256:digest(masks[L]),splitAtoms:splits[L],globalMinErrors:loss[L]})),
   priorFingerprintsUnchanged:true,
   decision:splits.slice(1).some(Boolean)?'static discovery only; frozen combination gate required after CI':'archive negative; no registration'}));
+ /* 2026-12-07 / PL5-R1,R2,R5 / INTERNAL/AI_AUTHORED
+  * Single task: frozen combination gate, exact pair ledger for F11.
+  * Source a16cae7957932dabaf667daea7e4dfd7de6a7b27: all nine CI runs
+  * successful; static run 47692848180 jobs 146219055256 and
+  * 146219055465 match every field. 97 configurations, 99500 atoms,
+  * 418 residual atoms, 918 members; split counts 0,0,68,72,4,0;
+  * minority errors 0,0,71,75,4,0. Fixed labels 2/3/4 only;
+  * archive 0/1/5, no further search on them. Cap 100, strict
+  * marginals and positive conditional difference, unchanged.
+  * All 291 pair outcomes recorded; fail on any mismatch with shared
+  * residual family gate. No parameter fitting, no registration.
+  * Exact ledger function checked separately on 32768 small-domain
+  * pair/cap cases against exhaustive Boolean truth tables.
+  * Full integrated run pending. No historical inputs, cost or
+  * historical coverage advantage claimed.
+  * Mission baseline: explainable filtering library, 2026-12-01
+  * project ledger corroborates latest authorization; earliest original
+  * source wording unverified. Cross-area lookup 2026-12-07 no verified
+  * duplicate, not exhaustive; classical recurrence synthesis, no
+  * mathematical originality claim. Main c0e38040, PR11 b5687f5e and
+  * PR13 53425be6 still drafts, corresponding branches match;
+  * Issue12 open. Prior negative and timeout ledgers untouched.
+  */
+ if(residual.length!==418||residual.reduce((s,g)=>s+g.length,0)!==918||
+    JSON.stringify(splits)!=='[0,0,68,72,4,0]'||
+    JSON.stringify(loss)!=='[0,0,71,75,4,0]')
+  throw Error('F11 source evidence drift');
+ function exactGateLedger(ref, values, residual, selected, cap) {
+ const bit=(mask,n)=>(mask[n>>3]>>(n&7))&1, N=values.length;
+ const k=selected.map(L=>values.reduce((s,v)=>s+Number(v===L),0));
+ const rows=selected.map(()=>[]);
+ for(const r of ref){
+  let size=0;
+  const both=selected.map(()=>0), err=selected.map(()=>0);
+  for(let n=0;n<N;n++)if(bit(r.mask,n)){
+   size++;const i=selected.indexOf(values[n]);if(i>=0)both[i]++;
+  }
+  for(const g of residual){
+   if(!bit(r.mask,g[0]))continue;
+   for(let i=0;i<selected.length;i++){
+    const c=g.reduce((s,n)=>s+Number(values[n]===selected[i]),0);
+    err[i]+=Math.min(c,g.length-c);
+   }
+  }
+  for(let i=0;i<selected.length;i++){
+   const a=both[i], b=k[i]-a, c=size-a, e=err[i];
+   if(e>Math.min(a,c))throw Error('F11 ledger loss bound');
+   rows[i].push({id:r.id,both:a,onlyTarget:b,onlyReference:c,minErrors:e,pass:e>0&&a>0&&a<=cap&&b>0&&c>0});
+  }
+ }
+ return rows;
+}
+ const selected=[2,3,4],cap=100;
+ const audit=residualFamilyDiscovery(ref,values,6,cap);
+ const ledgers=exactGateLedger(ref,values,residual,selected,cap);
+ if(audit.atoms!==99500||audit.residualAtoms!==418||audit.residualMembers!==918||
+    audit.referenceCount!==97||audit.family.some((r,L)=>r.K!==counts[L]||r.globalMinErrors!==loss[L])||
+    [0,1,5].some(L=>audit.family[L].positiveReferences||audit.family[L].qualifying.length))
+  throw Error('F11 frozen family gate drift');
+ const family=selected.map((L,i)=>{
+  const ledger=ledgers[i],row=audit.family[L];
+  const qualifying=ledger.filter(x=>x.pass).map(({pass,...x})=>x);
+  if(ledger.length!==97||ledger.some(x=>x.both+x.onlyTarget!==counts[L]||x.minErrors>loss[L])||
+    ledger.filter(x=>x.minErrors>0).length!==row.positiveReferences||
+    JSON.stringify(qualifying)!==JSON.stringify(row.qualifying))
+   throw Error('F11 frozen combination gate disagreement '+L);
+  return {L,K:counts[L],globalMinErrors:loss[L],positiveReferences:row.positiveReferences,
+   qualifying,ledger};
+ });
+ if(before.some((x,i)=>x.sha!==digest(ref[i].mask)||x.sha!==digest(assetRegistry.get(x.id))))
+  throw Error('F11 prior fingerprint changed');
+ console.log(JSON.stringify({classification:'INTERNAL/AI_AUTHORED',
+  task:'F11 frozen combination gate, exact pair ledger',
+  source:'a16cae7957932dabaf667daea7e4dfd7de6a7b27',
+  referenceCount:97,defaultCount:87,atoms:99500,residualAtoms:418,residualMembers:918,
+  cap,excludedLabels:[0,1,5],pairChecks:291,family,priorFingerprintsUnchanged:true,
+  decision:family.some(x=>x.qualifying.length)?'remaining entry checks required; no registration':'archive negative; no registration'}));
+ /* STATE / 初心符合性审查: 符合. R1/R2 partial, R3/R4 unmeasured, R5 unchanged.
+  * V3 source membership and partition, exact ledger small-domain verified;
+  * integrated gate pending CI, N1 inventory, E1 static development.
+  * Next sole task: compare exact dual-platform gate results; only positive
+  * labels qualify for remaining frozen entry checks, else archive.
+  */
 }
 /* STATE / 初心符合性审查: 符合. R1/R2 partial, R3/R4 unmeasured, R5 unchanged.
  * Local full-domain parity, V3 isolated implementation; integrated
