@@ -3660,3 +3660,132 @@ function latticeQuotientOrderOracleV410(a,b,c,d){
   registeredResearchConfigurations:96,deltaPairs:pairs.length,priorFingerprintsUnchanged:true,duplicateRejected,
   scope:"research-only; no default execution or scoring change"}));
 }
+
+/* 2026-12-06 / PL5-R1,R2,R5 / INTERNAL/AI_AUTHORED
+ * Sole task: frozen negative rational root multiplicity filtering family,
+ * against the accepted 96-configuration inventory. No parameter tuning.
+ * Digits are descending coefficients of a polynomial of degree <=4.
+ * Zero polynomial and constants receive label 0; ignore roots at zero.
+ * Label = maximum multiplicity of a strictly negative rational root,
+ * or 0 if absent. Fixed positive candidates 2,3,4; labels 0,1 controls.
+ * Rational root theorem: after removing leading/trailing zero coefficients,
+ * a reduced root -p/q has p | constant and q | leading coefficient.
+ * Thus 1<=p,q<=9, gcd(p,q)=1 exhaust all roots of interest. Exact
+ * derivative vanishing gives multiplicity; independent primitive linear
+ * factor division in Z[x] gives a certificate (Gauss lemma).
+ * Classical algebra; not mathematical priority. Unlike F5 irreducible
+ * factorization and F11 distinct roots this tests repeated Q-linear factors.
+ * No verified duplicate from cross-area search; search not exhaustive.
+ * Freeze classes before inspecting residual members; all labels retained.
+ * Acceptance here: exact full-domain independent parity, census, positive
+ * residual atom splitting for a candidate, no old fingerprint drift.
+ * If none split, archive negative; otherwise next round apply frozen full
+ * combination gate (strict marginals, cap 100, conditional difference).
+ * No registration, history, default execution, scoring, or cost change.
+ * Parent 45a6c8a: nine successful workflows; main c0e38040; PR11 b5687f5e,
+ * PR13 53425be6, both drafts; PR34 isolated draft; Issue12 open.
+ * Prior negative/timeout lineage preserved; no changes to workflow files.
+ * Mission: latest explicit authorization and prior acceptance ledger;
+ * cross-area task summary confirms growing explainable rule library;
+ * earliest complete original wording still not independently recovered.
+ */
+{
+ const N=100000;
+ const gcd=(a,b)=>b?gcd(b,a%b):a;
+ const pairs=[];
+ for(let p=1;p<=9;p++)for(let q=1;q<=9;q++)if(gcd(p,q)===1)pairs.push([p,q]);
+ function label(d){
+  let c=d.slice();while(c.length&&c[0]===0)c.shift();
+  while(c.length&&c[c.length-1]===0)c.pop();
+  if(c.length<2)return 0;
+  let best=0;
+  for(const [p,q] of pairs){
+   if(c[0]%q||c.at(-1)%p)continue;
+   let v=c.slice(),m=0;
+   while(v.length>1){
+    let z=0;for(let i=0;i<v.length;i++)z=z*(-p)+v[i]*q**i;
+    if(z!==0)break;m++;
+    v=v.slice(0,-1).map((x,i)=>x*(v.length-1-i));
+   }
+   best=Math.max(best,m);
+  }
+  return best;
+ }
+ function oracle(d){
+  let c=d.slice();while(c.length&&c[0]===0)c.shift();
+  if(c.length<2)return 0;
+  let best=0;
+  for(const [p,q] of pairs){
+   let v=c.slice(),m=0;
+   while(v.length>1){
+    let out=[],prev=0,ok=true;
+    for(let i=0;i<v.length-1;i++){
+     let t=v[i]-p*prev;
+     if(t%q){ok=false;break;}
+     prev=t/q;out.push(prev);
+    }
+    if(!ok||v.at(-1)!==p*prev)break;
+    m++;v=out;
+   }
+   best=Math.max(best,m);
+  }
+  return best;
+ }
+ const controls=[['00000',0],['00007',0],['10000',0],['00011',1],
+  ['00121',2],['00144',2],['01331',3],['14641',4],['01210',2],['00100',0]];
+ for(const [s,k] of controls){
+  const d=Array.from(s,Number);
+  if(label(d)!==k||oracle(d)!==k)throw Error('rational multiplicity controls');
+ }
+ const counts=Array(5).fill(0),values=new Uint8Array(N);
+ const masks=Array.from({length:5},()=>new Uint8Array(12500));
+ for(let n=0;n<N;n++){
+  const d=Array.from(String(n).padStart(5,'0'),Number),x=label(d),y=oracle(d);
+  if(x!==y)throw Error('rational multiplicity parity '+n);
+  values[n]=x;counts[x]++;masks[x][n>>3]|=1<<(n&7);
+ }
+ if(pairs.length!==55||JSON.stringify(counts)!=='[93267,6502,222,8,1]')
+  throw Error('rational multiplicity frozen census');
+ const ref=[...research95,{id:latticeAsset.id,mask:compileLatticeMask()}];
+ const before=ref.map(r=>({id:r.id,sha:digest(r.mask)}));
+ if(ref.length!==96||new Set(before.map(x=>x.id)).size!==96||
+    before.some(x=>x.sha!==digest(assetRegistry.get(x.id)))||hardRules.length!==87)
+  throw Error('rational multiplicity frozen scope');
+ const groups=new Map();
+ for(let n=0;n<N;n++){
+  let sig='';for(const r of ref)sig+=((r.mask[n>>3]>>(n&7))&1);
+  if(!groups.has(sig))groups.set(sig,[]);groups.get(sig).push(n);
+ }
+ const residual=Array.from(groups.values()).filter(g=>g.length>1);
+ if(groups.size!==99499)throw Error('96 configuration partition drift');
+ const splits=Array(5).fill(0),errors=Array(5).fill(0),check=Array(5).fill(0);
+ for(const g of residual){
+  const h=Array(5).fill(0);for(const n of g)h[values[n]]++;
+  for(let r=0;r<5;r++){
+   const e=Math.min(h[r],g.length-h[r]);errors[r]+=e;splits[r]+=Number(e>0);
+  }
+ }
+ // Independently count membership by packed masks over the full partition.
+ for(const g of groups.values())for(let r=0;r<5;r++){
+  let a=0,b=0;for(const n of g){if((masks[r][n>>3]>>(n&7))&1)a++;else b++;}
+  check[r]+=Math.min(a,b);
+ }
+ if(JSON.stringify(errors)!==JSON.stringify(check)||
+    before.some((x,i)=>x.sha!==digest(ref[i].mask)||x.sha!==digest(assetRegistry.get(x.id))))
+  throw Error('rational multiplicity residual parity or baseline drift');
+ console.log(JSON.stringify({classification:'INTERNAL/AI_AUTHORED',
+  task:'negative rational root multiplicity filtering family',
+  fullMemberChecks:N,primitiveRationalPairs:pairs.length,controls:controls.length,
+  referenceCount:96,defaultCount:87,atoms:groups.size,residualAtoms:residual.length,
+  residualMembers:residual.reduce((s,g)=>s+g.length,0),
+  family:counts.map((K,r)=>({multiplicity:r,candidate:r>=2,K,maskSha256:digest(masks[r]),
+   splitAtoms:splits[r],globalMinErrors:errors[r]})),
+  decision:'static discovery only; no registration; review required platform CI before frozen combination gate'}));
+}
+/* STATE: alignment 符合. R1/R2 partial, R3/R4 unmeasured, R5 unchanged.
+ * Local isolated two-method enumeration passed 100000; full inventory
+ * and both platform checks pending. N1 inventory comparison only;
+ * no historical coverage, external originality review, or cost claim.
+ * Next sole task: verify both platform residual rows and exact SHA CI;
+ * apply the existing frozen combination gate only for positive splits.
+ */
