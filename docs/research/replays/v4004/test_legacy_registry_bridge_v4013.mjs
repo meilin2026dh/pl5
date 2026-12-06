@@ -4215,3 +4215,125 @@ function latticeQuotientOrderOracleV410(a,b,c,d){
  * marginals, cap 100, positive conditional difference) only to positive
  * candidates, otherwise archive negative and resume discovery.
  */
+
+
+/* 2026-12-07 / PL5-R1,R2,R5 / INTERNAL/AI_AUTHORED
+ * Single task: RSK insertion-shape filtering family, full-domain discovery.
+ * Source cf36b1f4f3a72ab8d478d4c3b27b61d6baf4511d: 9/9 workflows successful; prior F11
+ * family closed under frozen pair gate, all 291 negative rows retained.
+ * Main c0e38040, PR11/13 open drafts at b5687f5e/53425be6, matching
+ * baseline branch heads; Issue12 open. PR34 isolated draft.
+ * Mission: growing explainable filtering library, static novelty before
+ * any combination gate. Prior calibrated baseline reused; earliest
+ * complete original wording remains unverified. Cross-area index and
+ * context lookup found no verified same implementation, not exhaustive.
+ * Classical near-neighbor: C. Greene, An extension of Schensted's theorem,
+ * Adv. Math. 14 (1974) 254-265:
+ * https://scholarship.haverford.edu/mathematics_facpubs/172/
+ * Same row insertion/chain-union invariants; no mathematical originality
+ * claim. Engineering question is whether the seven fixed shapes split
+ * existing Boolean atoms, not whether the classical theorem is new.
+ * Fixed seven partitions of 5, all included, no fit to residual members.
+ * Ties: weakly increasing chains, bump first strictly larger entry.
+ * Accept discovery only if independent membership parity and at least
+ * one positive residual split; archive every zero result. No registration.
+ * Local full domain: Python bisect insertion and subset-chain oracle
+ * agree; independent JS run of the function below agrees on all 100000
+ * members, 541 weak order types and seven counts. Python packed-mask
+ * SHA256 values fixed below. Full integrated run pending.
+ */
+{
+ function rskFullDomainV410() {
+ const N=100000,shapes=['5','4,1','3,2','3,1,1','2,2,1','2,1,1,1','1,1,1,1,1'];
+ const counts=Array(7).fill(0),values=new Uint8Array(N),masks=Array.from({length:7},()=>new Uint8Array(12500)),cache=new Map();
+ function insertion(w) {
+  const rows=[];
+  for(let x of w){
+   let i=0;
+   while(i<rows.length){
+    const row=rows[i],j=row.findIndex(v=>v>x);
+    if(j<0){row.push(x);break;}
+    const y=row[j];row[j]=x;x=y;i++;
+   }
+   if(i===rows.length)rows.push([x]);
+  }
+  return rows.map(r=>r.length).join(',');
+ }
+ function chainCover(w) {
+  const key=Array.from(w,x=>Array.from(new Set(w)).sort((a,b)=>a-b).indexOf(x)).join('');
+  if(cache.has(key))return cache.get(key);
+  const valid=[],sizes=Array.from({length:32},(_,m)=>{let c=0;while(m){m&=m-1;c++;}return c;});
+  for(let m=1;m<32;m++){
+   let last=-1,ok=true;
+   for(let i=0;i<5;i++)if(m&(1<<i)){if(w[i]<last){ok=false;break;}last=w[i];}
+   if(ok)valid.push(m);
+  }
+  let reach=new Set([0]),previous=0;const shape=[];
+  for(let k=1;k<=5&&previous<5;k++){
+   const next=new Set(reach);
+   for(const m of reach)for(const v of valid)if(!(m&v))next.add(m|v);
+   reach=next;
+   const best=Math.max(...Array.from(reach,m=>sizes[m]));
+   shape.push(best-previous);previous=best;
+  }
+  if(previous!==5)throw Error('chain cover not complete');
+  const out=shape.join(',');cache.set(key,out);return out;
+ }
+ for(let n=0;n<N;n++){
+  const w=Array.from(String(n).padStart(5,'0'),Number),a=insertion(w),b=chainCover(w),j=shapes.indexOf(a);
+  if(a!==b||j<0)throw Error('RSK chain cover disagreement '+n);
+  values[n]=j;counts[j]++;masks[j][n>>3]|=1<<(n&7);
+ }
+ const expected=[2002,20592,24750,28512,16500,7392,252];
+ if(JSON.stringify(counts)!==JSON.stringify(expected)||cache.size!==541)throw Error('RSK full domain census drift');
+ return {shapes,counts,values,masks,orderTypes:cache.size};
+}
+ const N=100000,{shapes,counts,values,masks,orderTypes}=rskFullDomainV410();
+ const hashes=[
+ 'f48fb27e9cea3776f37556d4cd289ffb836916bf98f31ceb0c8d61c055ae4b6d',
+ '92f29dc0c0ec174b0f57926479ec57deb75733a6fb004df49e406b4975260e13',
+ 'ce7c518cb5074f34e3975fcfc954e72a3a4b9154f2cbc9f1223be1fe51281430',
+ 'ee30c813382b8f95b1963069f1c28cfc04973d866683fb0f50639bdff93bb5bf',
+ '6f8d55b5bdc8363bb515cfea8c83c00ad83fdeda4c7db5caccdc2564f0c68115',
+ '8e01f48ef57d5be27a9706532145978fc298781c827e63355dd39a9529f5d175',
+ 'f821dda9bded4475846ad2c472b757520dff494e502453a8a5c99aadaf3c6e25'];
+ if(masks.some((m,i)=>digest(m)!==hashes[i]))throw Error('RSK frozen mask drift');
+ const ref=[...research95,{id:latticeAsset.id,mask:compileLatticeMask()},
+  {id:rationalMultiplicityTwoAsset.id,mask:compileRationalMultiplicityTwoMask()}];
+ const before=ref.map(r=>({id:r.id,sha:digest(r.mask)}));
+ if(ref.length!==97||new Set(before.map(x=>x.id)).size!==97||
+  before.some(x=>x.sha!==digest(assetRegistry.get(x.id)))||hardRules.length!==87||scoreActual.namedRules!==87)
+  throw Error('RSK reference drift');
+ const groups=new Map();
+ for(let n=0;n<N;n++){
+  let key='';for(const r of ref)key+=(r.mask[n>>3]>>(n&7))&1;
+  if(!groups.has(key))groups.set(key,[]);groups.get(key).push(n);
+ }
+ const residual=Array.from(groups.values()).filter(g=>g.length>1);
+ if(groups.size!==99500||residual.length!==418||residual.reduce((s,g)=>s+g.length,0)!==918)
+  throw Error('RSK residual baseline drift');
+ const splits=Array(7).fill(0),loss=Array(7).fill(0),check=Array(7).fill(0),checkSplits=Array(7).fill(0);
+ for(const g of residual){
+  const h=Array(7).fill(0);for(const n of g)h[values[n]]++;
+  for(let j=0;j<7;j++){const e=Math.min(h[j],g.length-h[j]);loss[j]+=e;splits[j]+=Number(e>0);}
+ }
+ for(const g of groups.values())for(let j=0;j<7;j++){
+  let a=0;for(const n of g)a+=(masks[j][n>>3]>>(n&7))&1;
+  const e=Math.min(a,g.length-a);check[j]+=e;checkSplits[j]+=Number(e>0);
+ }
+ if(JSON.stringify(loss)!==JSON.stringify(check)||JSON.stringify(splits)!==JSON.stringify(checkSplits)||
+  before.some((x,i)=>x.sha!==digest(ref[i].mask)||x.sha!==digest(assetRegistry.get(x.id))))
+  throw Error('RSK independent residual count or fingerprint mismatch');
+ console.log(JSON.stringify({classification:'INTERNAL/AI_AUTHORED',task:'RSK insertion shape filtering family',
+  fullMemberChecks:N,orderTypes,referenceCount:97,defaultCount:87,atoms:groups.size,
+  residualAtoms:residual.length,residualMembers:918,
+  family:counts.map((K,j)=>({shape:shapes[j],K,maskSha256:digest(masks[j]),splitAtoms:splits[j],globalMinErrors:loss[j]})),
+  priorFingerprintsUnchanged:true,decision:splits.some(Boolean)?'static discovery only; frozen combination gate required after CI':'archive negative; no registration'}));
+}
+/* STATE / 初心符合性审查: 符合. R1/R2 partial; R3/R4 unmeasured; R5 unchanged.
+ * V3 isolated full-domain membership; integrated residual audit and
+ * platform CI pending. N1 classical source and inventory comparison,
+ * E1 static development. No historical data or cost claim.
+ * Next sole task: verify exact dual-platform residual results; apply
+ * unchanged frozen pair gate only to labels with positive splits.
+ */
