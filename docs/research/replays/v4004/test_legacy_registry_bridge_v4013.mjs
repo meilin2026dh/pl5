@@ -3308,3 +3308,95 @@ function graphDegreeFamilyV410(){
  * under the unchanged remaining entry requirements, otherwise archive
  * all negative results and return to new mathematical structure discovery.
  */
+
+/* V4.1 finite-field distinct-root filtering family, 2026-12-06.
+ * INTERNAL/AI_AUTHORED; PL5-R1/R2; parent 432173c2a04a027939d9083e111efcb90416099e.
+ * Mission baseline: explainable filtering library, independent Boolean
+ * structure, combination optimization. Earliest complete origin unavailable;
+ * reuse approved 2026-12-05 baseline. Cross-discussion lookup found no
+ * verified F11 root-count duplicate, not exhaustive. Candidate 010 instead
+ * tests a factorization into distinct irreducible quadratics over F5
+ * (quartic_factorization_v4025.mjs); no mathematical novelty claimed.
+ * Freeze F11 before inspecting residual members; all nonzero polynomials
+ * classified by distinct field roots 0..4, zero polynomial is control 5.
+ * Degree drops allowed; no member-specific fitting. A nonzero polynomial
+ * over a field has at most its degree many distinct roots (factor theorem).
+ * Gate unchanged: positive conditional minimum Boolean error, nonempty
+ * intersection <=100, both strict marginals. Zero contributions archived.
+ * First inspect residual cells; only if any candidate splits a cell invoke
+ * the full gate. No registration or historical coverage claim in this run.
+ * Isolated local JS Horner/direct expansion: 100000 checks, census below.
+ * Parent 8 PR + 1 push checks success. main c0e38040, PR11 b5687f5e,
+ * PR13 53425be6, both open drafts; Issue12 open. Prior graph and residual
+ * family failures remain recorded. Full repository not rerun locally.
+ */
+function f11DistinctRootLabelV410(n, direct=false){
+ const d=Array.from(String(n).padStart(5,'0'),Number);
+ let count=0;
+ for(let x=0;x<11;x++){
+  const v=direct?(d[0]*x**4+d[1]*x**3+d[2]*x*x+d[3]*x+d[4])%11:
+    d.reduce((a,c)=>(a*x+c)%11,0);
+  count+=Number(v===0);
+ }
+ if(count===11&&n===0)return 5;
+ if(count>4)throw Error('nonzero polynomial root bound');
+ return count;
+}
+{
+ const N=100000;
+ if(research95.length!==95||hardRules.length!==87)throw Error('F11 frozen scope');
+ const groups=new Map();
+ for(let n=0;n<N;n++){
+  let key='';
+  for(const r of research95)key+=((r.mask[n>>3]>>(n&7))&1);
+  if(!groups.has(key))groups.set(key,[]);
+  groups.get(key).push(n);
+ }
+ const residual=Array.from(groups.values()).filter(g=>g.length>1);
+ if(groups.size!==99495||residual.length!==422||residual.reduce((s,g)=>s+g.length,0)!==927)
+  throw Error('F11 residual partition drift');
+ const splits=Array(6).fill(0), errors=Array(6).fill(0);
+ let residualChecks=0;
+ for(const g of residual){
+  const h=Array(6).fill(0);
+  for(const n of g){
+   const a=f11DistinctRootLabelV410(n);
+   if(a!==f11DistinctRootLabelV410(n,true))throw Error('F11 residual oracle');
+   h[a]++;residualChecks++;
+  }
+  for(let r=0;r<6;r++){
+   const e=Math.min(h[r],g.length-h[r]);
+   errors[r]+=e;splits[r]+=Number(e>0);
+  }
+ }
+ let full=null;
+ if(errors.slice(0,5).some(e=>e>0)){
+  const labels=new Uint8Array(N), census=Array(6).fill(0);
+  for(let n=0;n<N;n++){
+   const a=f11DistinctRootLabelV410(n);
+   if(a!==f11DistinctRootLabelV410(n,true))throw Error('F11 full oracle');
+   labels[n]=a;census[a]++;
+  }
+  if(JSON.stringify(census)!==JSON.stringify([34829,37840,21016,4233,2081,1]))
+   throw Error('F11 frozen census');
+  const gate=residualFamilyDiscovery(research95,labels,6,100);
+  if(gate.atoms!==groups.size||gate.residualMembers!==residualChecks||
+     gate.family.some((row,r)=>row.globalMinErrors!==errors[r]||row.K!==census[r]))
+   throw Error('F11 residual/full discrepancy');
+  full={checks:N,census,family:gate.family.map(row=>({...row,candidate:row.residue!==5})),
+    candidatePairs:gate.family.slice(0,5).reduce((s,row)=>s+row.qualifying.length,0)};
+ }
+ console.log(JSON.stringify({classification:'INTERNAL/AI_AUTHORED',task:'F11 distinct polynomial root filtering family',
+  referenceCount:95,atoms:groups.size,residualAtoms:residual.length,residualChecks,splits,errors,full,
+  decision:'research-only; cross-platform gate evidence pending; no registration'}));
+}
+/* STATE / 初心符合性审查: 符合。R1/R2 partial; R3/R4 unmeasured; R5 unchanged.
+ * Increment: frozen algebraic filtering family, two all-domain local
+ * membership methods, explicit residual-first split gate. V3 isolated
+ * membership; N1 local inventory and classical factor theorem; E1 static.
+ * No external review; cross-discussion lookup not exhaustive. No new
+ * historical coverage evidence. Cross-platform and full gate not yet
+ * confirmed. Next single task: verify CI and adjudicate fixed family;
+ * if any candidate passes, audit lowest passing root count on remaining
+ * frozen gates; otherwise archive negative results. No main changes.
+ */
