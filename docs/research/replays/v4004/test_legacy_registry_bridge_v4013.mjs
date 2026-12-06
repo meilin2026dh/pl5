@@ -3099,3 +3099,127 @@ function testResidualFamilyDiscovery(){
  * then retain negative evidence or audit one qualifying operator with
  * bounded replacement before any registration. No member-ID exceptions.
  */
+
+/* V4.1 fused partition/census versus residual-first, 2026-12-06.
+ * INTERNAL/AI_AUTHORED; PL5-R1/R2. Frozen parent 7c7a8e8e3717777e0d50e5ead9937f7850ed0e36.
+ * Current mission authorization A; reuse prior calibration and cross-discussion index;
+ * earliest full original remains unavailable. Single task: close the cost comparator
+ * gap before returning to explainable filter discovery. No inventory or cap changes.
+ * Hypothesis: residual-first may reduce marginal cost for a reusable partition,
+ * but may not beat a fused first construction. Failure criterion: any disagreement
+ * in conditional losses, exact eligible counts, cap certificates or gate results.
+ * Same frozen references, labels and cap. Cold = partition construction included
+ * (not fresh process); warm = partition reused, labels fixed, no result cache.
+ * Three alternating repetitions per strategy; elapsed time is descriptive only.
+ * Full warm census is a scan comparator, not an optimal bitmap or cached-answer baseline.
+ * No timing gate, memory claim, historical coverage or new mathematical claim.
+ * Previous head 8 PR + 1 push workflows successful. PR11/13 draft, Issue12 open.
+ * Local isolated JS truth-table validation: 16384 cases / 8640 eligible pairs.
+ * Full frozen domain and cross-platform CI pending.
+ */
+function residualFusedComparison(ref,values,m,cap,mode,cached=null){
+ const N=values.length,R=ref.length,zero=()=>Array.from({length:R},()=>Array(m).fill(0));
+ const bit=(j,n)=>(ref[j].mask[n>>3]>>(n&7))&1;
+ const K=Array(m).fill(0);for(const v of values)K[v]++;
+ let buildReads=0,scanReads=0,groups=cached?.groups,S=cached?.S;
+ const counts=zero(),loss=zero(),global=Array(m).fill(0);
+ if(!cached){
+  groups=new Map();S=Array(R).fill(0);
+  for(let n=0;n<N;n++){
+   let sig='';const r=values[n];
+   for(let j=0;j<R;j++){const b=bit(j,n);buildReads++;sig+=b;S[j]+=b;if(mode==='fused'&&b)counts[j][r]++}
+   let g=groups.get(sig);if(g===undefined){g=[];groups.set(sig,g)}g.push(n);
+  }
+ }
+ if(mode==='cache')return {groups,S,buildReads};
+ let residualAtoms=0,residualMembers=0;
+ for(const [sig,g] of groups){
+  if(g.length===1)continue;
+  residualAtoms++;residualMembers+=g.length;
+  const h=Array(m).fill(0);for(const n of g)h[values[n]]++;
+  for(let r=0;r<m;r++){const l=Math.min(h[r],g.length-h[r]);if(!l)continue;global[r]+=l;for(let j=0;j<R;j++)if(sig[j]==='1')loss[j][r]+=l}
+ }
+ if(mode==='full'){
+  if(!cached)throw Error('full requires cache');
+  for(let n=0;n<N;n++)for(let j=0;j<R;j++){scanReads++;if(bit(j,n))counts[j][values[n]]++}
+ }else if(mode==='residual'){
+  for(let j=0;j<R;j++){
+   let active=loss[j].filter(x=>x>0).length;
+   for(let n=0;n<N&&active;n++){
+    scanReads++;if(!bit(j,n))continue;
+    const r=values[n];if(loss[j][r]&&counts[j][r]<=cap){counts[j][r]++;if(counts[j][r]===cap+1)active--}
+   }
+  }
+ }else if(mode!=='fused'||cached)throw Error('invalid comparison mode');
+ const disposition=zero(),qualified=[];
+ for(let j=0;j<R;j++)for(let r=0;r<m;r++){
+  const l=loss[j][r],c=counts[j][r];
+  disposition[j][r]=!l?'zero':c>cap?'cap':c;
+  if(l&&c>0&&c<=cap&&c<K[r]&&c<S[j])qualified.push([j,r,c,l,K[r]-c,S[j]-c]);
+ }
+ return {domain:N,references:R,atoms:groups.size,residualAtoms,residualMembers,K,S,loss,global,disposition,qualified,buildReads,scanReads,exactCounts:mode==='residual'?null:counts};
+}
+function residualFusedToy(){
+ let cases=0,eligible=0;
+ const key=x=>JSON.stringify([x.K,x.S,x.loss,x.global,x.disposition,x.qualified,x.atoms,x.residualAtoms,x.residualMembers]);
+ for(let a=0;a<16;a++)for(let b=0;b<16;b++)for(let t=0;t<16;t++){
+  const ref=[{mask:Uint8Array.of(a)},{mask:Uint8Array.of(b)}],v=Uint8Array.from({length:4},(_,i)=>(t>>i)&1);
+  const cache=residualFusedComparison(ref,v,2,1,'cache');
+  for(let cap=1;cap<=4;cap++){
+   const f=residualFusedComparison(ref,v,2,cap,'fused'),c=residualFusedComparison(ref,v,2,cap,'residual'),w=residualFusedComparison(ref,v,2,cap,'full',cache),z=residualFusedComparison(ref,v,2,cap,'residual',cache);
+   if([c,w,z].some(x=>key(x)!==key(f))||JSON.stringify(f.exactCounts)!==JSON.stringify(w.exactCounts))throw Error('toy comparison mismatch');
+   for(let j=0;j<2;j++)for(let r=0;r<2;r++){
+    const q=j?b:a,target=r?t:15^t,inter=q&target;
+    let min=5,count=0;for(let i=0;i<4;i++)count+=(inter>>i)&1;
+    for(let g=0;g<16;g++){let err=0;for(let i=0;i<4;i++){const sig=((a>>i)&1)+2*((b>>i)&1);err+=Number(((g>>sig)&1)!==((inter>>i)&1))}min=Math.min(min,err)}
+    const pass=min>0&&count>0&&count<=cap&&(target&~q)!==0&&(q&~target)!==0;
+    const got=f.qualified.find(x=>x[0]===j&&x[1]===r);
+    if(f.loss[j][r]!==min||f.exactCounts[j][r]!==count||Boolean(got)!==pass)throw Error('toy independent truth table mismatch');
+    if(pass)eligible++;
+   }
+   cases++;
+  }
+ }
+ if(cases!==16384||eligible!==8640)throw Error('toy scope drift');
+ return {cases,eligible};
+}
+{
+ const toy=residualFusedToy();
+ const values=Uint8Array.from({length:100000},(_,n)=>{
+  const d=Array.from(String(n).padStart(5,'0'),Number);
+  return d.slice(0,3).reduce((s,x,i)=>s+(x-2*d[i+1]+d[i+2])**2,0)%11;
+ });
+ const t0=performance.now(),cache=residualFusedComparison(research95,values,11,100,'cache'),cacheMs=performance.now()-t0;
+ const modes=['coldFused','coldResidual','warmFull','warmResidual'];
+ const samples=Object.fromEntries(modes.map(x=>[x,[]]));
+ const readLedger={};let expected=null,exact=null,summary=null;
+ for(let rep=0;rep<3;rep++){
+  const order=modes.slice(rep).concat(modes.slice(0,rep));
+  for(const label of order){
+   const warm=label.startsWith('warm'),mode=label.endsWith('Residual')?'residual':warm?'full':'fused';
+   const start=performance.now();
+   const x=residualFusedComparison(research95,values,11,100,mode,warm?cache:null);
+   samples[label].push(performance.now()-start);
+   const semantic=JSON.stringify([x.K,x.S,x.loss,x.global,x.disposition,x.qualified,x.atoms,x.residualAtoms,x.residualMembers]);
+   const digest=crypto.createHash('sha256').update(semantic).digest('hex');
+   if(expected===null)expected=digest;else if(digest!==expected)throw Error('fused residual frozen semantic mismatch');
+   if(x.exactCounts){const hash=crypto.createHash('sha256').update(JSON.stringify(x.exactCounts)).digest('hex');if(exact===null)exact=hash;else if(hash!==exact)throw Error('exact full census mismatch')}
+   const reads=[x.buildReads,x.scanReads];
+   if(readLedger[label]&&JSON.stringify(readLedger[label])!==JSON.stringify(reads))throw Error('read ledger drift');
+   readLedger[label]=reads;
+   summary={atoms:x.atoms,residualAtoms:x.residualAtoms,residualMembers:x.residualMembers,qualified:x.qualified.length,positive:x.loss.flat().filter(v=>v>0).length,capped:x.disposition.flat().filter(v=>v==='cap').length};
+  }
+ }
+ if(summary.atoms!==99495||summary.residualAtoms!==422||summary.residualMembers!==927||summary.qualified!==0||summary.positive!==896||summary.capped!==896||research95.length!==95||hardRules.length!==87)throw Error('frozen comparator scope drift');
+ const expectedReads={coldFused:[9500000,0],coldResidual:[9500000,346567],warmFull:[0,9500000],warmResidual:[0,346567]};
+ for(const label of modes)if(JSON.stringify(readLedger[label])!==JSON.stringify(expectedReads[label]))throw Error('frozen comparator read drift');
+ console.log(JSON.stringify({classification:'INTERNAL/AI_AUTHORED',task:'fused residual cold warm comparison',toy,summary,semanticSha256:expected,exactCensusSha256:exact,readLedger,cacheBuildReads:cache.buildReads,cacheMs,samples,scope:'static development; no timing gate; no registration'}));
+}
+/* STATE / 初心符合性审查: 符合（收敛辅助路线）。R1/R2 partial; R3/R4
+ * not measured; R5 unchanged. Increment: fused exact count and equal-input
+ * cold/warm cost comparator, independently checked on exhaustive small cases.
+ * Internal self-review only; V3 toy, N0 comparison design, E1 toy;
+ * frozen domain/platform result pending. No claims of elapsed-time advantage.
+ * Next sole task: read the new CI comparison evidence and close this auxiliary
+ * branch; resume novel mathematical filter discovery on unchanged gates.
+ */
