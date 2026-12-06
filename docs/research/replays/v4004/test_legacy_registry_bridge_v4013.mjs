@@ -4006,3 +4006,129 @@ function latticeQuotientOrderOracleV410(a,b,c,d){
  * Next sole task: verify both platform residual rows and exact SHA CI;
  * apply the existing frozen combination gate only for positive splits.
  */
+
+
+/* 2026-12-07 / PL5-R1,R2,R5 / INTERNAL/AI_AUTHORED
+ * Sole task: F11 finite-sequence minimum linear recurrence order family.
+ * Parent 8d356869e80b0fee349d4d0e24ee8268573268b4: nine workflows successful;
+ * accepted research inventory 97, default 87. Main c0e38040; PR11 b5687f5e
+ * and PR13 53425be6 still drafts, corresponding branches match; Issue12 open.
+ * Prior timeout and negative ledgers preserved. No workflow changes.
+ * Definition frozen before reading any residual class: field prime 11
+ * (smallest prime greater than 9); five ordered digits s0,...,s4.
+ * L is least 0<=L<=5 for which fixed field coefficients satisfy
+ * s_i=sum_{j=1}^L c_j s_{i-j} for every L<=i<5. L=0 iff all zero;
+ * L=5 is vacuously feasible, not a special rejection. All six labels
+ * retained; L=0 control, L=1..5 fixed candidates, no fitting/tuning.
+ * Hypothesis: at least one nonconstant class splits an old Boolean atom.
+ * Fail if none split; archive all labels regardless. Membership parity
+ * between Berlekamp-Massey and direct equation consistency; no claims
+ * about extension beyond the five input digits.
+ * Classical near-neighbor: Massey, IEEE TIT 15(1), 122-127 (1969),
+ * doi:10.1109/TIT.1969.1054260, finite shortest shift-register synthesis.
+ * Same minimum-order principle; engineering increment only, no math
+ * priority claim. Distinct from existing Hankel rank-two and F11
+ * polynomial-root labels; inventory and cross-area lookup found no
+ * verified equivalent implementation, not exhaustive. Cross-area
+ * index and task ledger support latest mission; earliest full original
+ * wording remains unverified. Reuse calibrated baseline.
+ * Independent local full-domain Python BM and Gaussian elimination
+ * agreed on all 100000 labels and generated the six frozen mask hashes.
+ * JS BM and multiplication-only elimination also agreed on 100000
+ * labels and census, isolated execution; full bridge CI pending.
+ * Acceptance: same six hashes, exact parity and residual split/minority
+ * counts, all 97 prior fingerprints unchanged, default 87 unchanged.
+ * No registration, historical inputs, scoring or cost advantage claim.
+ */
+{
+ const N=100000;
+ function lcBm(s){
+ const mod=x=>(x%11+11)%11,inv=[0,1,6,4,3,9,2,8,7,5,10];
+ let c=[1,0,0,0,0,0],b=c.slice(),L=0,m=1,last=1;
+ for(let n=0;n<5;n++){
+  let d=s[n];for(let j=1;j<=L;j++)d+=c[j]*s[n-j];
+  d=mod(d);
+  if(!d){m++;continue}
+  const old=c.slice(),f=mod(d*inv[last]);
+  for(let j=0;j+m<6;j++)c[j+m]=mod(c[j+m]-f*b[j]);
+  if(2*L<=n){L=n+1-L;b=old;last=d;m=1}else m++;
+ }
+ return L;
+}
+ function lcGauss(s){
+ const mod=x=>(x%11+11)%11;
+ for(let L=0;L<=5;L++){
+  const a=Array.from({length:5-L},(_,r)=>Array.from({length:L+1},(_,j)=>j===L?s[L+r]:s[L+r-j-1]));
+  let k=0;
+  for(let j=0;j<L;j++){
+   let t=k;while(t<a.length&&a[t][j]===0)t++;
+   if(t===a.length)continue;
+   [a[k],a[t]]=[a[t],a[k]];
+   // Multiplication-only elimination, independent of inverse table.
+   const p=a[k][j];
+   for(let i=k+1;i<a.length;i++){const q=a[i][j];if(q)a[i]=a[i].map((v,h)=>mod(p*v-q*a[k][h]));}
+   k++;
+  }
+  if(a.every(row=>row.slice(0,L).some(Boolean)||row[L]===0))return L;
+ }
+ throw Error('linear recurrence solvability');
+}
+ const expected=[1,66,8238,90922,764,9];
+ const hashes=[
+  '886433078a62ca969d0da89a144720e16ddf6f642da67a8668e7c182f30e9429',
+  '32f3d646885ec59814a629c3b859e9134ba307e54494ce99a8c60096f6da3fc4',
+  '07f94706490509ade38d6ee8de7d9f17f2b136fe6c636ed9d574704b0ca996d4',
+  'bd68e471119cf147530648d0afb9ccc3b2ef7e38f38e4a6dcb6b81a62b8c3fd4',
+  '600cdce0f840e8911ee761bae9de66806cadf2348e0fc5c1f97f904c994c889a',
+  '9088803974d19b963f2440eef79c34a6ae94c1a3b94d9b81a2f3a4f07897bd2c'
+ ];
+ const values=new Uint8Array(N),counts=Array(6).fill(0),masks=Array.from({length:6},()=>new Uint8Array(12500));
+ for(let n=0;n<N;n++){
+  const s=Array.from(String(n).padStart(5,'0'),Number),a=lcBm(s),b=lcGauss(s);
+  if(a!==b)throw Error('F11 recurrence oracle disagreement '+n);
+  values[n]=a;counts[a]++;masks[a][n>>3]|=1<<(n&7);
+ }
+ if(JSON.stringify(counts)!==JSON.stringify(expected)||masks.some((m,i)=>digest(m)!==hashes[i]))
+  throw Error('F11 recurrence frozen fingerprint');
+ const ref=[...research95,{id:latticeAsset.id,mask:compileLatticeMask()},
+  {id:rationalMultiplicityTwoAsset.id,mask:compileRationalMultiplicityTwoMask()}];
+ const before=ref.map(r=>({id:r.id,sha:digest(r.mask)}));
+ if(ref.length!==97||new Set(before.map(x=>x.id)).size!==97||
+  before.some(x=>x.sha!==digest(assetRegistry.get(x.id)))||hardRules.length!==87||scoreActual.namedRules!==87)
+  throw Error('F11 recurrence baseline drift');
+ const groups=new Map();
+ for(let n=0;n<N;n++){
+  let sig='';for(const r of ref)sig+=((r.mask[n>>3]>>(n&7))&1);
+  if(!groups.has(sig))groups.set(sig,[]);groups.get(sig).push(n);
+ }
+ if(groups.size!==99500)throw Error('97 configuration partition drift');
+ const residual=Array.from(groups.values()).filter(g=>g.length>1);
+ const splits=Array(6).fill(0),loss=Array(6).fill(0),check=Array(6).fill(0),checkSplits=Array(6).fill(0);
+ for(const g of residual){
+  const h=Array(6).fill(0);for(const n of g)h[values[n]]++;
+  for(let r=0;r<6;r++){const e=Math.min(h[r],g.length-h[r]);loss[r]+=e;splits[r]+=Number(e>0)}
+ }
+ for(const g of groups.values())for(let r=0;r<6;r++){
+  let a=0,b=0;for(const n of g){if((masks[r][n>>3]>>(n&7))&1)a++;else b++}
+  const e=Math.min(a,b);check[r]+=e;checkSplits[r]+=Number(e>0);
+ }
+ if(JSON.stringify(loss)!==JSON.stringify(check)||JSON.stringify(splits)!==JSON.stringify(checkSplits)||
+  before.some((x,i)=>x.sha!==digest(ref[i].mask)||x.sha!==digest(assetRegistry.get(x.id))))
+  throw Error('F11 recurrence residual parity or prior fingerprint drift');
+ console.log(JSON.stringify({classification:'INTERNAL/AI_AUTHORED',
+  task:'F11 finite-sequence linear complexity filtering family',field:11,
+  fullMemberChecks:N,referenceCount:97,defaultCount:87,atoms:groups.size,
+  residualAtoms:residual.length,residualMembers:residual.reduce((s,g)=>s+g.length,0),
+  family:counts.map((K,L)=>({L,candidate:L>0,K,maskSha256:digest(masks[L]),splitAtoms:splits[L],globalMinErrors:loss[L]})),
+  priorFingerprintsUnchanged:true,
+  decision:splits.slice(1).some(Boolean)?'static discovery only; frozen combination gate required after CI':'archive negative; no registration'}));
+}
+/* STATE / 初心符合性审查: 符合. R1/R2 partial, R3/R4 unmeasured, R5 unchanged.
+ * Local full-domain parity, V3 isolated implementation; integrated
+ * residual contribution and platform CI pending; N1 inventory and
+ * classical source comparison, E1 static development. No external review.
+ * No new historical coverage, no cost claim. Next sole task: verify
+ * exact dual-platform results; apply frozen combination gate (strict
+ * marginals, cap 100, positive conditional difference) only to positive
+ * candidates, otherwise archive negative and resume discovery.
+ */
