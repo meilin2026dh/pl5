@@ -736,7 +736,7 @@
       "status": "INFRASTRUCTURE_CONTRACT"
     }
   ],
-  "knownStaticConfigurations": 96,
+  "knownStaticConfigurations": 97,
   "contextualConfigurations": {
     "pattern": 6,
     "fixedBudget": 6,
@@ -756,7 +756,7 @@
   "staticScope": {
     "baseConfigurations": 82,
     "nineSpacePredefined": 5,
-    "researchAssetExtensions": 9
+    "researchAssetExtensions": 10
   },
   "reversibleHardExecution": {
     "configurations": 87,
@@ -907,6 +907,22 @@
       "maskSha256": "949aae477c9d6be96bd270a353e052f88d9c3ec3211e37dff9701ca642930ca8",
       "decisionCommit": "ec96b491274895cdcf087cb4af83d43412c0bb36",
       "module": "integer_lattice_order_one_asset_v410_037.mjs",
+      "acceptance": "REGISTERED_RESEARCH_CI_PENDING",
+      "executionScope": "opt-in only; frozen 87-configuration execution and score baseline unchanged"
+    },
+    {
+      "id": "V410_038",
+      "version": "1.0.0",
+      "classification": "INTERNAL/AI_AUTHORED",
+      "family": "research_candidate",
+      "scope": "RESEARCH_ONLY",
+      "domain": 100000,
+      "encoding": "little-endian-bit-index",
+      "definition": "Five digits are descending coefficients of a polynomial of degree at most four; keep iff the maximum multiplicity of a strictly negative rational root is exactly two. Zero polynomial and constants have label zero; zero roots are excluded.",
+      "K": 222,
+      "maskSha256": "432c6f5bcb47c8b898506938890ee78a2b844a9538a2425c652a73cf56fedfb4",
+      "decisionCommit": "6404297aab36c406b83b34b151cadc848c037433",
+      "module": "negative_rational_root_multiplicity_two_asset_v410_038.mjs",
       "acceptance": "REGISTERED_RESEARCH_CI_PENDING",
       "executionScope": "opt-in only; frozen 87-configuration execution and score baseline unchanged"
     }
