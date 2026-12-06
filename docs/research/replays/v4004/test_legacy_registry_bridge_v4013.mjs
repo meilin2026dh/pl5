@@ -3781,6 +3781,78 @@ function latticeQuotientOrderOracleV410(a,b,c,d){
   family:counts.map((K,r)=>({multiplicity:r,candidate:r>=2,K,maskSha256:digest(masks[r]),
    splitAtoms:splits[r],globalMinErrors:errors[r]})),
   decision:'static discovery only; no registration; review required platform CI before frozen combination gate'}));
+
+ /* 2026-12-06 / PL5-R1,R2,R5 / INTERNAL/AI_AUTHORED
+  * Single task: frozen structural combination gate for multiplicity 2.
+  * Source cc4117827eaf9e590f7892b9975d99cde7ad5e52, 8 PR + 1 push
+  * workflows successful. Static workflow 47662078242 jobs 146121658435
+  * (Ubuntu) and 146121658741 (Windows) match field-for-field.
+  * Residual partition 99499 atoms, 419 nonsingletons, 920 members.
+  * Fixed candidates 2/3/4: split counts 1/0/0 and min errors 1/0/0.
+  * Archive 3 and 4 as Boolean-expressible; no further combination search.
+  * For 2 require nonempty intersection <=100, both strict marginals,
+  * positive conditional min error. Reuse the existing comparator and
+  * independently verify its positive pairs with conditionalNovelty.
+  * Preserve all 96 pair outcomes, no parameter adjustment or registration.
+  * Mission baseline: approved explainable filtering library; prior
+  * 2026-11-30 user authorization and shared index confirmed by context
+  * search. Earliest complete source wording still not independently verified.
+  * Cross-area search no verified duplicate, not exhaustive. Classical
+  * algebra, no mathematical originality claim. Main c0e38040 unchanged;
+  * PR11/13 open drafts at b5687f5e/53425be6, 5/5 and 10/10 PR workflows;
+  * Issue12 open; PR34 isolated draft. Prior timeout and negative lineage
+  * retained in existing records. No historical input or default change.
+  */
+ if(residual.length!==419||residual.reduce((s,g)=>s+g.length,0)!==920||
+    JSON.stringify(splits)!=='[18,17,1,0,0]'||JSON.stringify(errors)!=='[19,18,1,0,0]'||
+    digest(masks[2])!=='432c6f5bcb47c8b898506938890ee78a2b844a9538a2425c652a73cf56fedfb4')
+  throw Error('rational multiplicity source evidence drift');
+ const binary=Uint8Array.from(values,v=>Number(v===2));
+ const audit=residualFamilyDiscovery(ref,binary,2,100);
+ const row=audit.family[1];
+ const legacy=conditionalNovelty(ref,masks[2],N,100);
+ const positive=legacy.qualifying.filter(y=>y.minErrors>0)
+   .map(({id,both,onlyTarget,onlyReference,minErrors})=>({id,both,onlyTarget,onlyReference,minErrors}));
+ if(audit.atoms!==99499||audit.residualAtoms!==419||audit.residualMembers!==920||
+    row.K!==222||row.globalMinErrors!==1||legacy.targetMinErrors!==1||
+    JSON.stringify(positive)!==JSON.stringify(row.qualifying))
+  throw Error('rational multiplicity independent frozen gate mismatch');
+ const bit=(mask,n)=>(mask[n>>3]>>(n&7))&1;
+ const ledger=ref.map(r=>{
+  let both=0,onlyTarget=0,onlyReference=0,loss=0;
+  for(let n=0;n<N;n++){
+   const a=binary[n],b=bit(r.mask,n);
+   if(a&&b)both++;else if(a)onlyTarget++;else if(b)onlyReference++;
+  }
+  for(const g of residual){
+   if(!bit(r.mask,g[0]))continue;
+   const k=g.reduce((s,n)=>s+binary[n],0);
+   loss+=Math.min(k,g.length-k);
+  }
+  const pass=loss>0&&both>0&&both<=100&&onlyTarget>0&&onlyReference>0;
+  return {id:r.id,both,onlyTarget,onlyReference,minErrors:loss,pass};
+ });
+ const actual=ledger.filter(x=>x.pass).map(({pass,...x})=>x);
+ if(ledger.length!==96||ledger.some(x=>x.both+x.onlyTarget!==222||x.minErrors>1)||
+    ledger.filter(x=>x.minErrors>0).length!==row.positiveReferences||
+    JSON.stringify(actual)!==JSON.stringify(row.qualifying)||
+    before.some((x,i)=>x.sha!==digest(ref[i].mask)||x.sha!==digest(assetRegistry.get(x.id))))
+  throw Error('rational multiplicity exact pair ledger mismatch');
+ console.log(JSON.stringify({classification:'INTERNAL/AI_AUTHORED',
+   task:'negative rational root multiplicity frozen combination gate',
+   source:'cc4117827eaf9e590f7892b9975d99cde7ad5e52',
+   referenceCount:96,defaultCount:87,atoms:99499,residualAtoms:419,residualMembers:920,
+   excludedMultiplicities:[{multiplicity:3,K:8,minErrors:0},{multiplicity:4,K:1,minErrors:0}],
+   candidateMultiplicity:2,K:222,globalMinErrors:1,positiveReferences:row.positiveReferences,
+   qualifying:row.qualifying,ledger,priorFingerprintsUnchanged:true,
+   decision:row.qualifying.length?'remaining entry checks required; no registration':'archive negative combination result; no registration'}));
+ /* STATE: alignment 符合. R1/R2 partial, R3/R4 unmeasured, R5 unchanged.
+  * V3 source membership and cross-platform partition; new exact pair
+  * gate pending CI, N1 inventory comparison, E1 static development.
+  * Next sole task: verify new gate on both platforms; if any pair
+  * qualifies, remaining frozen entry checks for multiplicity 2;
+  * otherwise archive negative and resume new filter discovery.
+  */
 }
 /* STATE: alignment 符合. R1/R2 partial, R3/R4 unmeasured, R5 unchanged.
  * Local isolated two-method enumeration passed 100000; full inventory
