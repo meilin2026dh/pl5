@@ -3223,3 +3223,88 @@ function residualFusedToy(){
  * Next sole task: read the new CI comparison evidence and close this auxiliary
  * branch; resume novel mathematical filter discovery on unchanged gates.
  */
+
+/* V4.1 degree-realization multiplicity filtering family (2026-12-06).
+ * INTERNAL/AI_AUTHORED; PL5-R1/R2; frozen parent b443455a0932b06199cc6e6c8ece77e779a6ee02.
+ * Mission: expand the explainable filtering library; reuse the authorized
+ * mission baseline and 2026-12-05 cross-discussion index. Earliest complete
+ * origin remains missing. Cross-discussion lookup found no verified duplicate
+ * of this construction; not exhaustive. Prior 035/036 and residual family
+ * negative results retained. Parent 8 PR + 1 push checks passed; PR11/13
+ * draft with 5/5 and 10/10 PR checks; Issue12 open; main base unchanged.
+ * Single frozen family: five digits are ordered degrees of five labeled
+ * vertices in a simple undirected graph. All attainable strictly positive
+ * realization counts define the family; zero class is a negative control,
+ * excluded from candidate qualification. No member-specific fitting.
+ * Classical counting, not a mathematical novelty claim. Near neighbor:
+ * Kaygun, Enumerating Labeled Graphs that Realize a Fixed Degree Sequence
+ * (2021), https://arxiv.org/abs/2101.02299, exact recurrence; our task
+ * is static filtering and conditional Boolean contribution against frozen
+ * 95 configurations, not a new graph counting theorem.
+ * Predeclared gate: nonempty intersection at most 100, both strict
+ * marginals, positive conditional minimum Boolean error. Reject or retain
+ * negative results if none qualify. No new registration this round.
+ * Two count implementations and graph complement check; all 100000
+ * inputs verified in isolated JS; full reference gate and CI pending.
+ */
+function graphDegreeFamilyV410(){
+ const N=100000, counts=new Uint16Array(N), edges=[];
+ for(let i=0;i<5;i++)for(let j=i+1;j<5;j++)edges.push([i,j]);
+ for(let b=0;b<1024;b++){
+  const d=[0,0,0,0,0];
+  for(let k=0;k<10;k++)if((b>>k)&1){const [i,j]=edges[k];d[i]++;d[j]++}
+  counts[d.reduce((a,v)=>10*a+v,0)]++;
+ }
+ // Independent vertex-removal recurrence: each possible neighborhood is
+ // selected once, and the remaining labeled graph has the reduced degrees.
+ function countByRemoval(d){
+  const n=d.length;if(!n)return 1;
+  if(d.some(v=>v<0||v>=n)||d.reduce((a,b)=>a+b,0)%2)return 0;
+  let result=0;
+  for(let b=0;b<(1<<(n-1));b++){
+   let size=0;for(let k=0;k<n-1;k++)size+=(b>>k)&1;
+   if(size!==d[0])continue;
+   result+=countByRemoval(d.slice(1).map((v,k)=>v-((b>>k)&1)));
+  }
+  return result;
+ }
+ const multiplicities=[0,1,2,3,6,7,12],labels=new Uint8Array(N),K=Array(7).fill(0);
+ let total=0,complementChecks=0;
+ for(let i=0;i<N;i++){
+  const d=Array.from(String(i).padStart(5,'0'),Number),c=counts[i],label=multiplicities.indexOf(c);
+  if(label<0||c!==countByRemoval(d))throw Error('degree realization oracle mismatch');
+  if(d.every(v=>v<=4)){
+   if(c!==counts[d.reduce((a,v)=>10*a+4-v,0)])throw Error('graph complement mismatch');
+   complementChecks++;
+  }
+  labels[i]=label;K[label]++;total+=c;
+ }
+ if(total!==1024||complementChecks!==3125||JSON.stringify(K)!==JSON.stringify([99467,332,90,60,30,20,1]))throw Error('degree realization frozen census');
+ return {labels,multiplicities,K,total,complementChecks,checks:N};
+}
+{
+ const x=graphDegreeFamilyV410();
+ if(research95.length!==95||hardRules.length!==87)throw Error('degree family frozen scope');
+ const gate=residualFamilyDiscovery(research95,x.labels,x.multiplicities.length,100);
+ if(gate.atoms!==99495||gate.residualAtoms!==422||gate.residualMembers!==927)throw Error('degree family partition drift');
+ // Independent original conditional audit for predeclared count 1.
+ const mask=new Uint8Array(12500);
+ for(let n=0;n<100000;n++)if(x.labels[n]===1)mask[n>>3]|=1<<(n&7);
+ const old=conditionalNovelty(research95,mask,100000,100);
+ const positive=old.qualifying.filter(y=>y.minErrors>0).map(({id,both,onlyTarget,onlyReference,minErrors})=>({id,both,onlyTarget,onlyReference,minErrors}));
+ if(old.targetMinErrors!==gate.family[1].globalMinErrors||JSON.stringify(positive)!==JSON.stringify(gate.family[1].qualifying))throw Error('degree family old gate mismatch');
+ const family=gate.family.map(y=>({...y,realizations:x.multiplicities[y.residue],candidate:y.residue!==0}));
+ const candidatePairs=family.slice(1).reduce((s,y)=>s+y.qualifying.length,0);
+ console.log(JSON.stringify({classification:'INTERNAL/AI_AUTHORED',task:'frozen graph degree realization multiplicity filtering family',checks:x.checks,totalGraphs:x.total,complementChecks:x.complementChecks,counts:x.K,atoms:gate.atoms,residualAtoms:gate.residualAtoms,residualMembers:gate.residualMembers,referenceCount:95,candidatePairs,oldGateControlMultiplicity:1,family,decision:'research-only; full gate evidence pending review; no registration'}));
+}
+/* STATE / 初心符合性审查: 符合。R1/R2 partial; R3/R4 not measured;
+ * R5 unchanged. Increment: explainable graph realization count filtering
+ * family and independent all-domain count checks. Internal review, V3
+ * isolated membership, N1 classical comparator, E1 static domain only.
+ * No external review, no complete cross-discussion census. Full 95-rule
+ * gate and cross-platform CI pending. No historical coverage evidence.
+ * Next sole task: inspect the frozen full gate and both platforms; if
+ * any positive class passes, audit one fixed lowest passing multiplicity
+ * under the unchanged remaining entry requirements, otherwise archive
+ * all negative results and return to new mathematical structure discovery.
+ */
