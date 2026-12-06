@@ -3400,3 +3400,116 @@ function f11DistinctRootLabelV410(n, direct=false){
  * if any candidate passes, audit lowest passing root count on remaining
  * frozen gates; otherwise archive negative results. No main changes.
  */
+
+/* V4.1 integer lattice quotient order filtering family, 2026-12-06.
+ * INTERNAL/AI_AUTHORED; PL5-R1/R2; frozen parent 784d8c47bab59c2828823c4e75783d116bc9bfe4.
+ * Mission: explainable filtering library, independent Boolean structure and
+ * combination optimization. Reuse approved 2026-12-05 mission baseline;
+ * earliest complete original still missing. Cross-discussion and index
+ * lookup found no verified matching asset, not exhaustive. Nearest inventory
+ * includes 026 integral Perron root and 027 interior lattice point count,
+ * different certificates. Classical integer lattice order, no mathematical
+ * originality claim. Freeze all nine positive order certificates, no
+ * residual-member fitting. A=(a,b;c,d), e=last digit, det(A)!=0. Keep
+ * iff e is the additive order of (1,1) in Z^2/A Z^2. By Cramer's rule,
+ * k(1,1) lies in A Z^2 iff det divides both k(d-b), k(a-c), so the
+ * least positive k is |det|/gcd(|det|,d-b,a-c). Singular matrices and
+ * order outside 1..9 or mismatching e belong to control label zero.
+ * Independent bounded integer witness enumeration: if k<=9, the unique
+ * solution has |x|<=81 by Cramer and |det|>=1; solve y by a nonzero
+ * second-column coefficient, then verify both integer equations directly.
+ * Local isolated checks: 10000 matrices, 100000 memberships, two independent
+ * implementations; census fixed below. Also 200000 row/column swap checks.
+ * Gate unchanged: positive conditional Boolean minimum error, nonempty
+ * intersection <=100, both strict marginals. First residual split test;
+ * any positive global loss excludes exact aliases and complements of the
+ * frozen reference masks. Then full gate for all fixed classes. No
+ * registration or historical coverage evidence yet. Retain negatives.
+ * Parent eight PR workflows and one push workflow succeeded; main
+ * c0e38040, PR11 b5687f5e, PR13 53425be6, both open drafts; Issue12 open.
+ * PR34 research branch only. No historical inputs changed.
+ */
+function latticeQuotientOrderV410(a,b,c,d){
+ const gcd=(x,y)=>{x=Math.abs(x);y=Math.abs(y);while(y){[x,y]=[y,x%y]}return x};
+ const D=Math.abs(a*d-b*c);
+ if(!D)return 0;
+ const k=D/gcd(gcd(D,d-b),a-c);
+ return k<=9?k:0;
+}
+function latticeQuotientOrderOracleV410(a,b,c,d){
+ if(a*d===b*c)return 0;
+ for(let k=1;k<=9;k++)for(let x=-81;x<=81;x++){
+  const p=b?k-a*x:k-c*x,q=b||d;
+  if(p%q)continue;
+  const y=p/q;
+  if(a*x+b*y===k&&c*x+d*y===k)return k;
+ }
+ return 0;
+}
+{
+ const N=100000,m=10,orders=new Uint8Array(10000),oracle=new Uint8Array(10000);
+ const label=n=>{const e=n%10;return e===orders[Math.floor(n/10)]?e:0};
+ const census=Array(m).fill(0);
+ let matrixChecks=0,swapChecks=0,memberChecks=0;
+ for(let a=0;a<10;a++)for(let b=0;b<10;b++)for(let c=0;c<10;c++)for(let d=0;d<10;d++){
+  const i=((a*10+b)*10+c)*10+d,o=latticeQuotientOrderV410(a,b,c,d);
+  const p=latticeQuotientOrderOracleV410(a,b,c,d);
+  if(o!==p)throw Error('lattice order matrix oracle');
+  if(o!==latticeQuotientOrderV410(c,d,a,b)||o!==latticeQuotientOrderV410(b,a,d,c))
+    throw Error('lattice order swap invariant');
+  orders[i]=o;oracle[i]=p;matrixChecks++;swapChecks+=2;
+ }
+ for(let n=0;n<N;n++){
+  const r=label(n),e=n%10,p=oracle[Math.floor(n/10)];
+  if(r!==(e===p?e:0))throw Error('lattice order member oracle');
+  census[r]++;memberChecks++;
+ }
+ if(JSON.stringify(census)!==JSON.stringify([95586,550,486,524,460,430,470,452,492,550])||
+    matrixChecks!==10000||memberChecks!==N||swapChecks!==20000||
+    research95.length!==95||hardRules.length!==87)throw Error('lattice order frozen scope');
+ const groups=new Map();
+ for(let n=0;n<N;n++){
+  let key='';
+  for(const r of research95)key+=((r.mask[n>>3]>>(n&7))&1);
+  if(!groups.has(key))groups.set(key,[]);
+  groups.get(key).push(n);
+ }
+ const residual=Array.from(groups.values()).filter(g=>g.length>1);
+ if(groups.size!==99495||residual.length!==422||residual.reduce((s,g)=>s+g.length,0)!==927)
+  throw Error('lattice order residual partition drift');
+ const splits=Array(m).fill(0),errors=Array(m).fill(0);
+ for(const g of residual){
+  const h=Array(m).fill(0);
+  for(const n of g)h[label(n)]++;
+  for(let r=0;r<m;r++){const z=Math.min(h[r],g.length-h[r]);errors[r]+=z;splits[r]+=Number(z>0)}
+ }
+ let full=null;
+ if(errors.slice(1).some(x=>x>0)){
+  const labels=Uint8Array.from({length:N},(_,n)=>label(n));
+  const gate=residualFamilyDiscovery(research95,labels,m,100);
+  if(gate.atoms!==groups.size||gate.residualMembers!==927||
+     gate.family.some((row,r)=>row.globalMinErrors!==errors[r]||row.K!==census[r]))
+   throw Error('lattice order residual/full discrepancy');
+  full={family:gate.family.map(row=>({...row,candidate:row.residue!==0})),
+    candidatePairs:gate.family.slice(1).reduce((s,row)=>s+row.qualifying.length,0)};
+ }
+ const maskSha256=Array.from({length:m},(_,r)=>{
+  const mask=new Uint8Array(12500);
+  for(let n=0;n<N;n++)if(label(n)===r)mask[n>>3]|=1<<(n&7);
+  return crypto.createHash('sha256').update(mask).digest('hex');
+ });
+ console.log(JSON.stringify({classification:'INTERNAL/AI_AUTHORED',
+   task:'integer lattice quotient order filtering family',matrixChecks,memberChecks,swapChecks,
+   census,maskSha256,referenceCount:95,atoms:groups.size,residualAtoms:residual.length,
+   residualMembers:927,splits,errors,full,decision:'research-only; frozen gate and cross-platform evidence pending; no registration'}));
+}
+/* STATE / 初心符合性审查: 符合。R1/R2 partial; R3/R4 unmeasured; R5 unchanged.
+ * Increment: one explainable integer lattice filtering family with exact
+ * all-domain membership and independent integer witness checks. V3 isolated
+ * membership, N1 inventory/near-neighbor check, E1 static development.
+ * No mathematical originality or external review claim. Cross-discussion
+ * check not exhaustive. No new historical coverage evidence. Full gate
+ * and cross-platform CI pending. Next sole task: read frozen gate and CI;
+ * if positive classes qualify, audit lowest qualifying order on remaining
+ * entry gates, otherwise retain all negative results. No main changes.
+ */
