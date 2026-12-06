@@ -3513,3 +3513,108 @@ function latticeQuotientOrderOracleV410(a,b,c,d){
  * if positive classes qualify, audit lowest qualifying order on remaining
  * entry gates, otherwise retain all negative results. No main changes.
  */
+
+/* 2026-12-06 / PL5-R1/R2 / INTERNAL/AI_AUTHORED
+ * Sole task: remaining entry checks for the lowest qualifying positive
+ * lattice order (1), frozen by audit 1b57fb52e272a45055f93abf59931d4fb8c1d723.
+ * Prior 95 research / 87 default configurations stay frozen.
+ * No new parameter, no selection by intersection size, no history input.
+ * Reuse cycle23Audit, conditionalNovelty, conditionalEnvelopeV410 and
+ * boundedReplacement (same checks as prior asset 026 and candidate 030).
+ * Verify frozen pair evidence, semantic non-equivalence, capacity bounds,
+ * bounded replacement lower bound, packed registry pair parity, copy
+ * isolation, duplicate-ID refusal, and unchanged existing fingerprints.
+ * Any failed assertion blocks entry; passing this block alone is not
+ * registration. Required platform CI and explicit next entry decision remain.
+ * Parent eight PR workflows successful. Main c0e38040, PR11 b5687f5e,
+ * PR13 53425be6, open drafts; Issue12 open; PR34 isolated research draft.
+ * Cross-discussion lookup 2026-12-06 found no verified matching order-one
+ * asset in the shared index or adjacent discussion results; not exhaustive.
+ * Earliest complete original wording still missing; latest approved
+ * mission baseline reused. No mathematical originality claim.
+ * Local independent Python exact integer solution verified 10000 matrices,
+ * K=550 and the frozen SHA-256; full bridge not executed locally.
+ */
+{
+ const id='lattice-order-1-audit', N=100000, K=550;
+ const expectedSha='949aae477c9d6be96bd270a353e052f88d9c3ec3211e37dff9701ca642930ca8';
+ const before=research95.map(r=>({id:r.id,sha:digest(r.mask)}));
+ if(before.length!==95||new Set(before.map(x=>x.id)).size!==95||
+    before.some(x=>x.id===id||x.sha!==digest(assetRegistry.get(x.id)))||
+    hardRules.length!==87||scoreActual.namedRules!==87)
+  throw Error('lattice order one frozen baseline');
+ const mask=compilePredicate(([a,b,c,d,e])=>e===1&&latticeQuotientOrderV410(a,b,c,d)===1);
+ // Separate exact integer certificate, including singular and wrong-label rejection.
+ const exact=compilePredicate(([a,b,c,d,e])=>{
+  const D=a*d-b*c;
+  if(e!==1||D===0||(d-b)%D!==0||(a-c)%D!==0)return false;
+  const x=(d-b)/D,y=(a-c)/D;
+  return a*x+b*y===1&&c*x+d*y===1;
+ });
+ if(!mask.every((v,i)=>v===exact[i])||digest(mask)!==expectedSha)
+  throw Error('lattice order one certificate parity');
+ const expanded=cycle23Audit(research95,{mask,K});
+ const c=conditionalNovelty(research95,mask,N);
+ const expected=[
+  {id:'V410_003',both:94,onlyTarget:456,onlyReference:19446,minErrors:2},
+  {id:'V410_005',both:84,onlyTarget:466,onlyReference:17196,minErrors:1},
+  {id:'V410_008',both:83,onlyTarget:467,onlyReference:28717,minErrors:2}
+ ];
+ const positive=c.qualifying.filter(r=>r.minErrors>0)
+   .map(({id,both,onlyTarget,onlyReference,minErrors})=>({id,both,onlyTarget,onlyReference,minErrors}));
+ if(expanded.atoms!==99495||expanded.minErrors!==4||expanded.splitAtoms!==4||
+    expanded.aliases.length||expanded.complements.length||
+    c.targetMinErrors!==expanded.minErrors||c.strictNew!==3||
+    c.qualified!==expanded.nonemptyAtMost100.length||
+    JSON.stringify(positive)!==JSON.stringify(expected))
+  throw Error('lattice order one frozen structural parity');
+ for(const r of c.qualifying){
+  const p=expanded.pairs.find(x=>x.id===r.id);
+  const h=capEnvelopeProfileV410.referenceCapacity.find(x=>x.id===r.id);
+  if(!p||!h||p.both!==r.both||p.onlyTarget!==r.onlyTarget||p.onlyReference!==r.onlyReference)
+   throw Error('lattice order one qualifying count parity');
+  const b=conditionalEnvelopeV410(N,p.both+p.onlyReference,K,h.maxMinority,100);
+  if(!b.feasible||r.minErrors>b.maxErrors||r.both<b.lo||r.both>b.hi)
+   throw Error('lattice order one capacity envelope');
+ }
+ const replacement=boundedReplacement(research95,{id,mask},N);
+ if(replacement.K!==K||replacement.pairs!==4465||
+    replacement.two.loss<expanded.minErrors||replacement.one.loss<replacement.two.loss||
+    replacement.zero.loss!==K)throw Error('lattice order one replacement bound');
+ // Test only an isolated registry; the existing assetRegistry is read-only here.
+ const scratch=createRegistry(N),row=scratch.register(id,mask);
+ if(row.K!==K||row.degenerate||row.matches.length)throw Error('lattice order one isolated registry');
+ const comparisons=expanded.pairs.map((p,i)=>{
+  const x=scratch.compare(scratch.get(id),assetRegistry.get(p.id));
+  if(p.id!==before[i].id||x.equal||x.complement||x.both!==p.both||
+     x.onlyA!==p.onlyTarget||x.onlyB!==p.onlyReference||x.neither!==p.neither||
+     x.both+x.onlyA+x.onlyB+x.neither!==N)throw Error('lattice order one pair parity');
+  const q=c.qualifying.find(r=>r.id===p.id);
+  return {id:p.id,both:p.both,onlyTarget:p.onlyTarget,onlyReference:p.onlyReference,
+   neither:p.neither,eligible:!!q,conditionalMinErrors:q?.minErrors??null,
+   disposition:q?(q.minErrors>0?'structural_pass':'zero_conditional_difference'):
+    (p.both===0?'empty_intersection':p.both>100?'over_cap':'non_strict_marginal')};
+ });
+ const copy=scratch.get(id);copy[0]^=255;
+ let duplicateRejected=false;try{scratch.register(id,mask)}catch{duplicateRejected=true}
+ if(!duplicateRejected||digest(scratch.get(id))!==expectedSha||
+    before.some((x,i)=>x.id!==research95[i].id||x.sha!==digest(research95[i].mask)||
+      x.sha!==digest(assetRegistry.get(x.id)))||
+    research95.length!==95||hardRules.length!==87||scoreActual.namedRules!==87)
+  throw Error('lattice order one registry integrity');
+ console.log(JSON.stringify({classification:'INTERNAL/AI_AUTHORED',
+  task:'lattice order one remaining entry audit',K,maskSha256:expectedSha,
+  referenceCount:95,defaultCount:87,atoms:expanded.atoms,splitAtoms:expanded.splitAtoms,
+  minErrors:expanded.minErrors,aliases:expanded.aliases,complements:expanded.complements,
+  qualifying:c.qualifying.map(({witness,...r})=>r),strictNew:c.strictNew,
+  replacement,comparisons,registryPairChecks:comparisons.length,duplicateRejected,
+  priorFingerprintsUnchanged:true,decision:'research-only; entry audit CI pending; no registration'}));
+}
+/* STATE / mission alignment: conforms. R1/R2 partial; R3/R4 unmeasured,
+ * R5 unchanged. One fixed candidate entry audit, not another rule family.
+ * V3 isolated member verification; N1 inherited comparison; E1 local static.
+ * Full bridge and cross-platform new-SHA checks pending; no historical
+ * coverage evidence or external review. Preserve all pair dispositions.
+ * Next sole task: inspect this exact commit's platform outputs and required
+ * CI; only then package the candidate if all existing gates pass.
+ */
