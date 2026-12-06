@@ -1,0 +1,112 @@
+{
+  "schema": "pl5-v4007-cross-platform-evidence-1",
+  "classification": "INTERNAL/AI_AUTHORED",
+  "tested_commit": "146bb8cb6e2f788f8623744cafbf40263d6f4d21",
+  "command": "node docs/research/replays/v4004/test_static_plan_certificate_v4007.mjs",
+  "verified_date": "2026-11-30",
+  "archived_expected_blob": "2db7e307e7248e15f5d8afca7e8f59a63f933d4b",
+  "workflow": {
+    "id": 46375186877,
+    "conclusion": "success",
+    "jobs": [
+      {
+        "id": 141700938406,
+        "platform": "windows-latest",
+        "step": "Independent static plan optimality certificate",
+        "conclusion": "success",
+        "output": {
+          "classification": "INTERNAL/AI_AUTHORED",
+          "domain": 100000,
+          "ruleCount": 12,
+          "cap": 100,
+          "subsetCountsChecked": 4096,
+          "submaskVisits": 3859428,
+          "membershipChecks": 1200000,
+          "exactCapSubsets": 7,
+          "nonemptyAtCap": 1780,
+          "emptySubsets": 460,
+          "toyCases": 219,
+          "toyOrders": 2715,
+          "zeroCases": 30,
+          "tiedCases": 44,
+          "goal": 100,
+          "best": 108393,
+          "solutions": [
+            {
+              "mask": 56,
+              "order": [
+                5,
+                4,
+                3
+              ]
+            }
+          ],
+          "nodes": 855410,
+          "pruneSize": 687887,
+          "pruneCost": 2114
+        }
+      },
+      {
+        "id": 141700938781,
+        "platform": "ubuntu-latest",
+        "step": "Independent static plan optimality certificate",
+        "conclusion": "success",
+        "output": {
+          "classification": "INTERNAL/AI_AUTHORED",
+          "domain": 100000,
+          "ruleCount": 12,
+          "cap": 100,
+          "subsetCountsChecked": 4096,
+          "submaskVisits": 3859428,
+          "membershipChecks": 1200000,
+          "exactCapSubsets": 7,
+          "nonemptyAtCap": 1780,
+          "emptySubsets": 460,
+          "toyCases": 219,
+          "toyOrders": 2715,
+          "zeroCases": 30,
+          "tiedCases": 44,
+          "goal": 100,
+          "best": 108393,
+          "solutions": [
+            {
+              "mask": 56,
+              "order": [
+                5,
+                4,
+                3
+              ]
+            }
+          ],
+          "nodes": 855410,
+          "pruneSize": 687887,
+          "pruneCost": 2114
+        }
+      }
+    ]
+  },
+  "other_workflows": [
+    {
+      "id": 46375186845,
+      "conclusion": "success"
+    },
+    {
+      "id": 46375186839,
+      "conclusion": "success"
+    }
+  ],
+  "identical_parsed_outputs": true,
+  "matched_archived_output": true,
+  "limitations": [
+    "Acceptance applies to tested commit only.",
+    "Independent intersection counting and order search share the frozen mathematical rule generator.",
+    "Optimality restricted to 12 fixed positive rules, candidate cap 100 and unit scalar check cost; no measured runtime advantage or additional historical coverage evidence.",
+    "No additional experiments or changes to rules or historical data."
+  ],
+  "repository_state": {
+    "main": "c0e38040ec5f389d6444e64b90e7adc42adfca62",
+    "draft_pr11": "b5687f5e848d1fab567fcd15d8b1eb51d9e3b651",
+    "draft_pr13": "53425be6a80533c219f097e023209776b3330f24",
+    "issue12": "open"
+  }
+}
