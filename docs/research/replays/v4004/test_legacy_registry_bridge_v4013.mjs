@@ -4329,6 +4329,91 @@ function latticeQuotientOrderOracleV410(a,b,c,d){
   residualAtoms:residual.length,residualMembers:918,
   family:counts.map((K,j)=>({shape:shapes[j],K,maskSha256:digest(masks[j]),splitAtoms:splits[j],globalMinErrors:loss[j]})),
   priorFingerprintsUnchanged:true,decision:splits.some(Boolean)?'static discovery only; frozen combination gate required after CI':'archive negative; no registration'}));
+
+ /* 2026-12-07 / PL5-R1,R2,R5 / INTERNAL/AI_AUTHORED
+  * Single task: RSK frozen combination gate, exact pair ledger.
+  * Source 121f893d3ad57a695f5e4712afda57be8f9c5ab7: 8 PR + 1 push workflows successful.
+  * Static run 47711636901, Ubuntu job 146278444926 and Windows
+  * job 146278445189 match field-for-field, 100000 members, 97 rules,
+  * 99500 atoms, 418 residual atoms, 918 members.
+  * Fixed positive labels 1..5 only; archive 0 and 6 as Boolean-expressible.
+  * Cap 100, nonempty intersection, strict marginals, positive conditional
+  * difference, unchanged. Preserve all 485 pair outcomes; no registration.
+  * Independent packed mask census and residual loss compared to shared
+  * gate. Isolated exact ledger passed 65536 small-domain pair/cap
+  * truth-table comparisons; integrated run pending.
+  * Mission: explainable filtering library, 2026-12-01 ledger corroborates
+  * current authorization; earliest primary wording remains unverified.
+  * Cross-area context lookup found no verified duplicate RSK implementation;
+  * nonexhaustive. Classical Greene structure, no mathematical originality
+  * claim. Main c0e38040, PR11/13 draft heads b5687f5e/53425be6 and named
+  * branches match; Issue12 open; PR34 isolated draft. Prior F11 291-row
+  * negative and earlier timeout records retained. No historical input.
+  */
+ if(JSON.stringify(splits)!=='[0,106,141,147,96,44,0]'||
+    JSON.stringify(loss)!=='[0,110,143,153,99,44,0]')
+  throw Error('RSK source evidence drift');
+ function exactRskGateLedger(ref,masks,counts,residual,selected,cap,N) {
+ const pop=new Uint8Array(256);
+ for(let i=1;i<256;i++)pop[i]=pop[i>>1]+(i&1);
+ const bit=(mask,n)=>(mask[n>>3]>>(n&7))&1;
+ const rows=selected.map(()=>[]);
+ const bytes=Math.ceil(N/8);
+ if(ref.some(r=>r.mask.length!==bytes)||masks.some(m=>m.length!==bytes))throw Error('RSK ledger mask length');
+ const tail=N%8?(1<<(N%8))-1:255;
+ for(const r of ref){
+  let size=0;
+  for(let b=0;b<bytes;b++)size+=pop[r.mask[b]&(b===bytes-1?tail:255)];
+  for(let i=0;i<selected.length;i++){
+   const L=selected[i], m=masks[L];
+   let both=0, minErrors=0;
+   for(let b=0;b<bytes;b++)both+=pop[r.mask[b]&m[b]&(b===bytes-1?tail:255)];
+   for(const g of residual){
+    if(!bit(r.mask,g[0]))continue;
+    let k=0;
+    for(const n of g)k+=bit(m,n);
+    minErrors+=Math.min(k,g.length-k);
+   }
+   const onlyTarget=counts[L]-both,onlyReference=size-both;
+   if(onlyTarget<0||onlyReference<0||minErrors>Math.min(both,onlyReference))throw Error('RSK ledger bound');
+   rows[i].push({id:r.id,both,onlyTarget,onlyReference,minErrors,pass:minErrors>0&&both>0&&both<=cap&&onlyTarget>0&&onlyReference>0});
+  }
+ }
+ return rows;
+}
+ const selected=[1,2,3,4,5],cap=100;
+ const audit=residualFamilyDiscovery(ref,values,7,cap);
+ const ledgers=exactRskGateLedger(ref,masks,counts,residual,selected,cap,N);
+ if(audit.atoms!==99500||audit.residualAtoms!==418||audit.residualMembers!==918||
+    audit.referenceCount!==97||audit.family.some((r,L)=>r.K!==counts[L]||r.globalMinErrors!==loss[L])||
+    [0,6].some(L=>audit.family[L].positiveReferences||audit.family[L].qualifying.length))
+  throw Error('RSK frozen family gate drift');
+ const gateFamily=selected.map((L,i)=>{
+  const ledger=ledgers[i],row=audit.family[L];
+  const qualifying=ledger.filter(x=>x.pass).map(({pass,...x})=>x);
+  if(ledger.length!==97||ledger.some(x=>x.both+x.onlyTarget!==counts[L]||x.minErrors>loss[L])||
+     ledger.filter(x=>x.minErrors>0).length!==row.positiveReferences||
+     JSON.stringify(qualifying)!==JSON.stringify(row.qualifying))
+   throw Error('RSK frozen pair ledger disagreement '+L);
+  return {shape:shapes[L],L,K:counts[L],globalMinErrors:loss[L],positiveReferences:row.positiveReferences,
+   capacityAndMarginals:ledger.filter(x=>x.both>0&&x.both<=cap&&x.onlyTarget>0&&x.onlyReference>0).length,
+   qualifying,ledger};
+ });
+ if(before.some((x,i)=>x.sha!==digest(ref[i].mask)||x.sha!==digest(assetRegistry.get(x.id))))
+  throw Error('RSK prior fingerprint changed');
+ console.log(JSON.stringify({classification:'INTERNAL/AI_AUTHORED',task:'RSK frozen combination gate, exact pair ledger',
+  source:'121f893d3ad57a695f5e4712afda57be8f9c5ab7',referenceCount:97,defaultCount:87,atoms:99500,residualAtoms:418,residualMembers:918,
+  cap,excludedLabels:[0,6],pairChecks:485,family:gateFamily,priorFingerprintsUnchanged:true,
+  decision:gateFamily.some(x=>x.qualifying.length)?'remaining entry checks required; no registration':'archive negative; no registration'}));
+ /* STATE / 初心符合性审查: 符合. R1/R2 partial; R3/R4 unmeasured; R5 unchanged.
+  * V3 source membership and partition; isolated exact ledger tested,
+  * integrated gate pending CI; N1 inventory, E1 static development.
+  * No historical coverage or computational cost advantage evidence.
+  * Next sole task: verify full 485-row gate across both platforms;
+  * only qualifying shapes enter remaining frozen entry checks, otherwise
+  * archive negative and resume discovery.
+  */
+
 }
 /* STATE / 初心符合性审查: 符合. R1/R2 partial; R3/R4 unmeasured; R5 unchanged.
  * V3 isolated full-domain membership; integrated residual audit and
