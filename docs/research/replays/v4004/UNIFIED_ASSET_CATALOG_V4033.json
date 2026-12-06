@@ -736,7 +736,7 @@
       "status": "INFRASTRUCTURE_CONTRACT"
     }
   ],
-  "knownStaticConfigurations": 95,
+  "knownStaticConfigurations": 96,
   "contextualConfigurations": {
     "pattern": 6,
     "fixedBudget": 6,
@@ -756,7 +756,7 @@
   "staticScope": {
     "baseConfigurations": 82,
     "nineSpacePredefined": 5,
-    "researchAssetExtensions": 8
+    "researchAssetExtensions": 9
   },
   "reversibleHardExecution": {
     "configurations": 87,
@@ -891,6 +891,22 @@
       "maskSha256": "14070cb7c3d4bec324d885b7f0b17a2d9f99d45b075eaf6844e8aeed0fbf5b10",
       "decisionCommit": "a65f531a440f88449239aaad4dc403b12dbe366e",
       "module": "integral_perron_root_asset_v4059.mjs",
+      "acceptance": "REGISTERED_RESEARCH_CI_PENDING",
+      "executionScope": "opt-in only; frozen 87-configuration execution and score baseline unchanged"
+    },
+    {
+      "id": "V410_037",
+      "version": "1.0.0",
+      "classification": "INTERNAL/AI_AUTHORED",
+      "family": "research_candidate",
+      "scope": "RESEARCH_ONLY",
+      "domain": 100000,
+      "encoding": "little-endian-bit-index",
+      "definition": "Digits a,b,c,d encode a nonsingular integer matrix A=[a,b;c,d]; e=1 and (1,1) belongs to A Z^2 (additive order one in the quotient).",
+      "K": 550,
+      "maskSha256": "949aae477c9d6be96bd270a353e052f88d9c3ec3211e37dff9701ca642930ca8",
+      "decisionCommit": "ec96b491274895cdcf087cb4af83d43412c0bb36",
+      "module": "integer_lattice_order_one_asset_v410_037.mjs",
       "acceptance": "REGISTERED_RESEARCH_CI_PENDING",
       "executionScope": "opt-in only; frozen 87-configuration execution and score baseline unchanged"
     }
