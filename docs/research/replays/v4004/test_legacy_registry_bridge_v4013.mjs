@@ -2928,3 +2928,174 @@ function verifyDigitAddition036() {
  * Next sole task: obtain full 036 static output and new-SHA platform CI;
  * retain negative result or package only on the unchanged gate.
  */
+
+/** V410 residual-first discovery experiment, 2026-12-06. INTERNAL/AI_AUTHORED.
+ * PL5-R1/R2; frozen parent b815589e7b3ff33242e1bd8cb9e01a0524ae60fe.
+ * Mission calibration: current explicit authorization A; 2026-11-02 V3.7
+ * user approval and 2026-12-01 filter-library confirmation are historical
+ * context; earliest full original unavailable. Cross-discussion V3.8.1
+ * Boolean atom theory and 2026-12-05 index reused, no verified duplicate
+ * of this exact protocol found (not exhaustive). Existing capacity and
+ * early-reject audits are not replaced. No new mathematical claim.
+ * Hypothesis: residual-first discovery can eliminate reference/candidate
+ * pairs before exact intersections without changing the frozen gate.
+ * Freeze a single 11-member family before evaluating the reference masks:
+ * E(d)=sum_{i=0..2}(d_i-2*d_{i+1}+d_{i+2})^2 mod 11; keep iff E=r.
+ * All r=0..10, leading zero retained; no fitted weights or member IDs.
+ * One shared partition for both methods, same family and exact gate.
+ * Baseline: batched full-domain intersection census, exact for all pairs.
+ * New route: only scan references that contain a split atom for a residue;
+ * stop scanning a reference once every active residue exceeds the cap.
+ * Full family outcomes, exact conditional loss and qualified positive pairs
+ * must agree; record actual logical reference-bit reads separately from
+ * common partition/feature setup; no wall-clock or memory claim.
+ * Rejection is retained; no new rule promoted, no default or data changes.
+ * Parent CI 8 PR + 1 push all success; PR11/13 draft, Issue12 open.
+ * Prior negatives 034/035/036 retained. New CI pending on commit.
+ */
+function residualFamilyDiscovery(ref, values, m, cap) {
+ const N=values.length, R=ref.length;
+ const bit=(mask,n)=>(mask[n>>3]>>(n&7))&1;
+ if(!N||!R||!Number.isInteger(m)||m<2||!Number.isInteger(cap)||cap<1||
+    new Set(ref.map(x=>x.id)).size!==R||ref.some(x=>x.mask.length!==Math.ceil(N/8))||
+    Array.from(values).some(v=>!Number.isInteger(v)||v<0||v>=m))throw Error('residual family input');
+ const K=Array(m).fill(0), S=Array(R).fill(0), groups=new Map();
+ for(let n=0;n<N;n++){
+  K[values[n]]++;
+  let sig='';
+  for(let j=0;j<R;j++){const b=bit(ref[j].mask,n);S[j]+=b;sig+=b}
+  let g=groups.get(sig);
+  if(g===undefined){g=[];groups.set(sig,g)}
+  g.push(n);
+ }
+ const zero=()=>Array.from({length:R},()=>Array(m).fill(0));
+ const losses=zero(), global=Array(m).fill(0);
+ let residualMembers=0, residualAtoms=0;
+ for(const [sig,g] of groups){
+  if(g.length===1)continue;
+  residualAtoms++;residualMembers+=g.length;
+  const h=Array(m).fill(0);for(const n of g)h[values[n]]++;
+  for(let r=0;r<m;r++){
+   const l=Math.min(h[r],g.length-h[r]);if(!l)continue;
+   global[r]+=l;
+   for(let j=0;j<R;j++)if(sig[j]==='1')losses[j][r]+=l;
+  }
+ }
+ // Independent baseline conditional census includes singleton groups and
+ // uses full-domain membership counts rather than sparse candidate masks.
+ const base=zero(), baseLoss=zero(), baseGlobal=Array(m).fill(0);
+ let baselineReads=0;
+ for(let n=0;n<N;n++)for(let j=0;j<R;j++){
+  baselineReads++;if(bit(ref[j].mask,n))base[j][values[n]]++;
+ }
+ for(const [sig,g] of groups)for(let r=0;r<m;r++){
+  let a=0,b=0;for(const n of g){if(values[n]===r)a++;else b++}
+  const e=Math.min(a,b);baseGlobal[r]+=e;
+  for(let j=0;j<R;j++)if(sig[j]==='1')baseLoss[j][r]+=e;
+ }
+ const fast=zero(), tested=zero();
+ let fastReads=0, positivePairs=0, activeReferences=0, cappedPairs=0;
+ for(let j=0;j<R;j++){
+  let active=0;
+  for(let r=0;r<m;r++)if(losses[j][r]>0){tested[j][r]=1;active++;positivePairs++}
+  if(!active)continue;activeReferences++;
+  for(let n=0;n<N&&active;n++){
+   fastReads++;
+   if(!bit(ref[j].mask,n))continue;
+   const r=values[n];
+   if(tested[j][r]===1){
+    fast[j][r]++;
+    if(fast[j][r]>cap){tested[j][r]=2;active--;cappedPairs++}
+   }
+  }
+ }
+ const qualify=(j,r,both,l)=>l>0&&both>0&&both<=cap&&both<K[r]&&both<S[j];
+ const baselinePass=[],fastPass=[], family=[];
+ for(let r=0;r<m;r++){
+  if(global[r]!==baseGlobal[r])throw Error('global residual mismatch');
+  const row={residue:r,K:K[r],globalMinErrors:global[r],positiveReferences:0,qualifying:[]};
+  for(let j=0;j<R;j++){
+   if(losses[j][r]!==baseLoss[j][r])throw Error('conditional residual mismatch');
+   if(losses[j][r]>0)row.positiveReferences++;
+   if(tested[j][r]===1&&fast[j][r]!==base[j][r])throw Error('exact intersection mismatch');
+   if(tested[j][r]===2&&(fast[j][r]!==cap+1||base[j][r]<=cap))throw Error('cap certificate mismatch');
+   if(qualify(j,r,base[j][r],baseLoss[j][r]))baselinePass.push([r,ref[j].id,base[j][r],baseLoss[j][r]]);
+   if(tested[j][r]===1&&qualify(j,r,fast[j][r],losses[j][r])){
+    fastPass.push([r,ref[j].id,fast[j][r],losses[j][r]]);
+    row.qualifying.push({id:ref[j].id,both:fast[j][r],onlyTarget:K[r]-fast[j][r],onlyReference:S[j]-fast[j][r],minErrors:losses[j][r]});
+   }
+  }
+  family.push(row);
+ }
+ if(JSON.stringify(fastPass)!==JSON.stringify(baselinePass)||fastReads>baselineReads||
+    K.reduce((a,b)=>a+b,0)!==N)throw Error('family gate mismatch');
+ // A positive conditional loss precludes an exact alias or complement
+ // of ANY old mask: both are Boolean functions of the frozen partition.
+ return {domain:N,referenceCount:R,atoms:groups.size,residualAtoms,residualMembers,
+  featureEvaluations:N,sharedPartitionBitReads:N*R,baselineReads,fastReads,
+  positivePairs,zeroLossPairs:R*m-positivePairs,activeReferences,cappedPairs,
+  qualifyingPairs:fastPass.length,qualifyingResidues:family.filter(x=>x.qualifying.length).length,family};
+}
+function testResidualFamilyDiscovery(){
+ let cases=0,passes=0;
+ // Complete 4-member, 2-reference, binary-family enumeration, cap 1..4.
+ for(let a=0;a<16;a++)for(let b=0;b<16;b++)for(let t=0;t<16;t++){
+  const ref=[{id:'a',mask:Uint8Array.of(a)},{id:'b',mask:Uint8Array.of(b)}];
+  const values=Uint8Array.from({length:4},(_,i)=>(t>>i)&1);
+  for(let cap=1;cap<=4;cap++){
+   const x=residualFamilyDiscovery(ref,values,2,cap);
+   // Exhaustive arbitrary old Boolean functions, not just atom counting.
+   for(let r=0;r<2;r++)for(let j=0;j<2;j++){
+    const q=j===0?a:b, target=r===1?t:(15^t), intersection=q&target;
+    let best=5;
+    for(let f=0;f<16;f++){
+     let error=0;
+     for(let i=0;i<4;i++){
+      const sig=((a>>i)&1)+2*((b>>i)&1);
+      error+=Number(((f>>sig)&1)!==((intersection>>i)&1));
+     }
+     best=Math.min(best,error);
+    }
+    const count=Array.from({length:4},(_,i)=>(intersection>>i)&1).reduce((u,v)=>u+v,0);
+    const eligible=best>0&&count>0&&count<=cap&&(target&~q)!==0&&(q&~target)!==0;
+    const row=x.family[r].qualifying.find(y=>y.id===ref[j].id);
+    if(Boolean(row)!==eligible||(row&&row.minErrors!==best))throw Error('truth table oracle');
+    if(eligible)passes++;
+   }
+   cases++;
+  }
+ }
+ return {cases,passes};
+}
+
+{
+ const toy=testResidualFamilyDiscovery();
+ if(toy.cases!==16384||toy.passes!==8640)throw Error('residual family frozen toy');
+ const values=Uint8Array.from({length:100000},(_,n)=>{
+  const d=Array.from(String(n).padStart(5,'0'),Number);
+  return d.slice(0,3).reduce((s,x,i)=>s+(x-2*d[i+1]+d[i+2])**2,0)%11;
+ });
+ const result=residualFamilyDiscovery(research95,values,11,100);
+ if(result.atoms!==99495||result.referenceCount!==95||hardRules.length!==87)throw Error('residual family frozen scope');
+ // One independent full original audit, fixed residue 0, cross-checks
+ // the same gate on the exact existing 95-rule inventory.
+ const mask=new Uint8Array(12500);
+ for(let n=0;n<100000;n++)if(values[n]===0)mask[n>>3]|=1<<(n&7);
+ const old=conditionalNovelty(research95,mask,100000,100);
+ const positive=old.qualifying.filter(x=>x.minErrors>0).map(({id,both,onlyTarget,onlyReference,minErrors})=>({id,both,onlyTarget,onlyReference,minErrors}));
+ if(old.targetMinErrors!==result.family[0].globalMinErrors||
+    JSON.stringify(positive)!==JSON.stringify(result.family[0].qualifying))throw Error('original gate mismatch');
+ console.log(JSON.stringify({classification:'INTERNAL/AI_AUTHORED',task:'residual-first frozen second-difference-energy family',toy,...result,
+  oldGateControlResidue:0,decision:'research-only; no registration or historical coverage; pending platform CI'}));
+}
+/* STATE / 初心符合性审查: 符合。R1/R2 partial; R3/R4 not measured;
+ * R5 unchanged. New method: exact residual-first paired qualification,
+ * cap-stopping and batched equal-family comparator; not a new theorem.
+ * Internal review only: conditional necessity, exact cap certificate,
+ * strict marginals, brute Boolean oracle and frozen scope. Local isolated
+ * 16384 toy cases actually passed; full 95-rule output and CI not yet
+ * verified. No wall-clock, historical coverage, or originality claim.
+ * Next sole task: compare full frozen family results and both platforms,
+ * then retain negative evidence or audit one qualifying operator with
+ * bounded replacement before any registration. No member-ID exceptions.
+ */
