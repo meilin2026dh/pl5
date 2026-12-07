@@ -5946,6 +5946,43 @@ function alphabeticTreeDomainV410(){
   referenceCount:98,defaultCount:87,atoms:groups.size,residualAtoms:residual.length,residualMembers:900,family,priorFingerprintsUnchanged:true,
   decision:family.some(x=>!x.degenerate&&x.splitAtoms>0&&!x.equalReferences.length&&!x.complementReferences.length)?
    'static discovery only; frozen combination gate required after CI':'archive negative; no registration'}));
+
+ /* 2026-12-08 / PL5-R1,R2,R5 / INTERNAL/AI_AUTHORED
+  * Sole task: frozen pair gate for alphabetic tree multiplicity.
+  * Source f6dcb6135a3df4f4106f5461be1fd50633fb047f: 8 PR + 1 push
+  * workflows successful. Static run 47937742579, Windows job
+  * 147042780116, Ubuntu job 147042780859: exact JSON equality.
+  * Nonempty labels 1..6 split [87,80,6,1,0,0] atoms, with
+  * global errors [89,82,6,1,0,0]; labels 7..14 are empty.
+  * Labels 5,6 are Boolean redundant despite distinct fingerprints;
+  * labels 7..14 are degenerate. Preserve all static negative rows.
+  * Test hypothesis: at least one of labels 1..4 meets the unchanged
+  * positive conditional loss, nonempty <=100 intersection, strict
+  * two-sided marginal gate against 98 frozen references.
+  * Reuse existing exact packed/scalar/family cross-check unchanged.
+  * Independently ran retrieved helper on all 4-member two-reference
+  * binary patterns, caps 1..4, with empty endpoint labels:
+  * 16384 fixtures, 65536 scalar row checks, no disagreement.
+  * No new historical inputs, registry/default/gate changes.
+  */
+ if(JSON.stringify(splits)!==JSON.stringify([0,87,80,6,1,0,0,...Array(8).fill(0)])||
+    JSON.stringify(loss)!==JSON.stringify([0,89,82,6,1,0,0,...Array(8).fill(0)])||
+    family.slice(0,6).some(x=>x.degenerate||x.equalReferences.length||x.complementReferences.length)||
+    family.slice(6).some(x=>!x.degenerate))
+  throw Error('alphabetic source evidence drift');
+ const selected=[1,2,3,4],cap=100;
+ const {audit,records,scalarRowChecks}=verifyQuadraticPairRowsV410(ref,masks,counts,residual,values,selected,cap);
+ const gateFamily=records.map(({uniformErrorCeiling,...r})=>({optimalTreeCount:uniformErrorCeiling,...r}));
+ if(audit.atoms!==99509||audit.residualAtoms!==409||audit.residualMembers!==900||
+    audit.referenceCount!==98||audit.family.some((r,L)=>r.K!==counts[L]||r.globalMinErrors!==loss[L])||
+    audit.family.some((r,L)=>!selected.includes(L)&&(r.positiveReferences||r.qualifying.length))||
+    scalarRowChecks!==392||before.some((x,i)=>x.sha!==digest(ref[i].mask)||x.sha!==digest(assetRegistry.get(x.id))))
+  throw Error('alphabetic frozen family gate drift');
+ console.log(JSON.stringify({classification:'INTERNAL/AI_AUTHORED',task:'optimal alphabetic tree multiplicity frozen combination gate, exact pair ledger',
+  source:'f6dcb6135a3df4f4106f5461be1fd50633fb047f',referenceCount:98,defaultCount:87,atoms:99509,residualAtoms:409,residualMembers:900,
+  cap,excludedLabels:[5,6,7,8,9,10,11,12,13,14],pairChecks:392,scalarRowChecks,family:gateFamily,priorFingerprintsUnchanged:true,
+  decision:gateFamily.some(x=>x.qualifying.length)?'remaining entry checks required; no registration':'archive negative; no registration'}));
+
 }
 /* STATE / 初心符合性审查: 符合.
  * Original authorized goal: explainable filtering library, constrained
@@ -5966,4 +6003,24 @@ function alphabeticTreeDomainV410(){
  * No external review, mathematical priority, historical coverage or cost
  * claim. Next sole task: compare exact dual-platform static output and CI;
  * apply unchanged pair gate only to nondegenerate independent fixed labels.
+ */
+
+/* 2026-12-08 / STATE / 初心符合性审查: 符合.
+ * R1/R2 partial: four nonredundant fixed labels enter the 392-row
+ * frozen pair gate; two nonempty redundant and eight degenerate
+ * labels retained as negative evidence. R3/R4 unmeasured; R5 unchanged.
+ * V3 source dual-platform exact output and isolated 65536 row checks,
+ * N1 inherited scoped inventory/classical basis, E1 static only.
+ * Reuse 2026-12-05 calibration and prior 2026-11-01 trace; earliest
+ * original wording unavailable. No new mathematical priority claim.
+ * main c0e38040ec5f389d6444e64b90e7adc42adfca62; PR11/13 draft open,
+ * heads b5687f5e848d1fab567fcd15d8b1eb51d9e3b651 /
+ * 53425be6a80533c219f097e023209776b3330f24; Issue12 open.
+ * PR33 timeout lineage 45358260089/45386515677/45416765482 retained.
+ * Source CI 9/9; new integrated run pending. No local full-repo run.
+ * Unchanged gate helper reused with renamed output field only.
+ * No new historical coverage or cost advantage evidence; no changes
+ * to main, frozen data, registry, defaults, thresholds or workflows.
+ * Next sole task: compare complete 392-row output on both platforms
+ * and all CI; only qualifying fixed labels enter remaining checks.
  */
