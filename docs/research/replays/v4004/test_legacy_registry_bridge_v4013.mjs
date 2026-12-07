@@ -4422,3 +4422,90 @@ function latticeQuotientOrderOracleV410(a,b,c,d){
  * Next sole task: verify exact dual-platform residual results; apply
  * unchanged frozen pair gate only to labels with positive splits.
  */
+
+/* 2026-12-07 / PL5-R1,R2,R5 / INTERNAL/AI_AUTHORED
+ * Single task: full-domain stable-rank permutation cycle-type discovery.
+ * Source c5effb6a0dc9c6d47dd035736ef145c4ff1d7f98: 8 PR and 1 push
+ * workflow successes observed. Prior RSK 485-row and F11 291-row negative
+ * ledgers retained. Current scope: 97 research configurations, 87 default.
+ * Mission: growing explainable filtering library; original wording still
+ * incomplete; 2026-12-05 cross-area index and current authorization align.
+ * No verified duplicate stable-rank operator found in scoped lookup;
+ * comparison not exhaustive. V410_012 uses i+d[i] mod 5 instead.
+ * Classical standard permutation cycle structure: Gessel/Reutenauer,
+ * JCTA 64 (1993), 189-215,
+ * https://www.mat.univie.ac.at/~slc/s/s21reut.html
+ * No mathematical originality claim. Seven partitions frozen before
+ * registry comparison. Tie order is ascending original position.
+ * Independent sort+orbit and pairwise rank+power fixed point checks;
+ * independently enumerated Python masks and 120 permutation census:
+ * for a sorted-index permutation q with d descents, choose(14-d,5)
+ * digit assignments, since strict rises are forced at those descents.
+ * Full-domain isolated JS and Python checks passed. No historical input.
+ * Failure: any membership, count, digest, baseline or partition discrepancy.
+ * No registration; no combination gate until cross-platform evidence.
+ * Main c0e38040, PR11/13 draft b5687f5e/53425be6, Issue12 open;
+ * PR34 isolated draft. Prior timeout lineage retained.
+ */
+{
+function stableRankCycleDiscoveryV410(){
+ const shapes=['5','4,1','3,2','3,1,1','2,2,1','2,1,1,1','1,1,1,1,1'];
+ function bySort(w){const order=[0,1,2,3,4].sort((i,j)=>w[i]-w[j]||i-j),seen=Array(5).fill(false),lens=[];for(let i=0;i<5;i++){if(seen[i])continue;let t=i,l=0;do{seen[t]=true;t=order[t];l++}while(t!==i);lens.push(l)}return lens.sort((a,b)=>b-a).join(',')}
+ function byPowers(w){const p=w.map((x,i)=>w.reduce((s,y,j)=>s+Number(y<x||(y===x&&j<i)),0));const mult=[0,0,0,0,0,0],lens=[];for(let k=1;k<=5;k++){let f=0;for(let i=0;i<5;i++){let t=i;for(let j=0;j<k;j++)t=p[t];f+=Number(t===i)}for(let d=1;d<k;d++)if(k%d===0)f-=d*mult[d];if(f<0||f%k)throw Error('stable rank power census');mult[k]=f/k;for(let j=0;j<mult[k];j++)lens.push(k)}return lens.reverse().join(',')}
+ const counts=Array(7).fill(0),values=new Uint8Array(100000),masks=Array.from({length:7},()=>new Uint8Array(12500));
+ for(let n=0;n<100000;n++){const w=Array.from(String(n).padStart(5,'0'),Number),a=bySort(w),b=byPowers(w),j=shapes.indexOf(a);if(a!==b||j<0)throw Error('stable rank cycle disagreement '+n);counts[j]++;values[n]=j;masks[j][n>>3]|=1<<(n&7)}
+ if(JSON.stringify(counts)!=='[19998,24750,14850,18150,10350,9900,2002]')throw Error('stable rank counts');
+ return {shapes,counts,values,masks};
+}
+ const {shapes,counts,values,masks}=stableRankCycleDiscoveryV410();
+ const expected=[
+ 'b7197e73fece41fbcb38c9f246e7531ed9005ef8dc1e07572615f8471d963675',
+ 'b8e3e0b25b026b948e78a64d8142d2df3030dc2737f8a4ef708261e1ad9c05ff',
+ '54e3955a04ed90349319f6c6f3f016fcd73bfff6a7a90403b2fde354d5f60ebe',
+ 'a13ef97db5c99ddd0fb9af58e915d962adc4bad53a97695998e5f0e3458153c2',
+ 'ef77772e4407a5d29cacb2ec3534468b248521073e26cea3368da4c9b017eacd',
+ '8089beca2e6a4169ea32bf711cafb64329f3818534929a1e89eef28cb85c80eb',
+ 'f48fb27e9cea3776f37556d4cd289ffb836916bf98f31ceb0c8d61c055ae4b6d'];
+ if(masks.some((m,j)=>digest(m)!==expected[j]))throw Error('stable rank independent Python digest disagreement');
+ // The identity permutation is precisely weakly ascending digits, already
+ // equal to the RSK single-row filter (same frozen mask). Preserve negative.
+ const ref=[...research95,{id:latticeAsset.id,mask:compileLatticeMask()},
+  {id:rationalMultiplicityTwoAsset.id,mask:compileRationalMultiplicityTwoMask()}];
+ const before=ref.map(r=>({id:r.id,sha:digest(r.mask)}));
+ if(ref.length!==97||new Set(before.map(x=>x.id)).size!==97||
+  before.some(x=>x.sha!==digest(assetRegistry.get(x.id)))||hardRules.length!==87||scoreActual.namedRules!==87)
+  throw Error('stable rank reference drift');
+ const groups=new Map();
+ for(let n=0;n<100000;n++){
+  let key='';for(const r of ref)key+=(r.mask[n>>3]>>(n&7))&1;
+  if(!groups.has(key))groups.set(key,[]);groups.get(key).push(n);
+ }
+ const residual=Array.from(groups.values()).filter(g=>g.length>1);
+ if(groups.size!==99500||residual.length!==418||residual.reduce((s,g)=>s+g.length,0)!==918)
+  throw Error('stable rank residual baseline drift');
+ const splits=Array(7).fill(0),loss=Array(7).fill(0),check=Array(7).fill(0),checkSplits=Array(7).fill(0);
+ for(const g of residual){
+  const h=Array(7).fill(0);for(const n of g)h[values[n]]++;
+  for(let j=0;j<7;j++){const e=Math.min(h[j],g.length-h[j]);loss[j]+=e;splits[j]+=Number(e>0);}
+ }
+ for(const g of groups.values())for(let j=0;j<7;j++){
+  let a=0;for(const n of g)a+=(masks[j][n>>3]>>(n&7))&1;
+  const e=Math.min(a,g.length-a);check[j]+=e;checkSplits[j]+=Number(e>0);
+ }
+ if(JSON.stringify(loss)!==JSON.stringify(check)||JSON.stringify(splits)!==JSON.stringify(checkSplits)||
+  splits[6]!==0||before.some((x,i)=>x.sha!==digest(ref[i].mask)||x.sha!==digest(assetRegistry.get(x.id))))
+  throw Error('stable rank residual/digest disagreement');
+ console.log(JSON.stringify({classification:'INTERNAL/AI_AUTHORED',task:'stable rank permutation cycle-type filtering family',
+  fullMemberChecks:100000,referenceCount:97,defaultCount:87,atoms:groups.size,
+  residualAtoms:residual.length,residualMembers:918,
+  family:counts.map((K,j)=>({shape:shapes[j],K,maskSha256:digest(masks[j]),splitAtoms:splits[j],globalMinErrors:loss[j]})),
+  knownDuplicate:{label:6,source:'RSK single row'},priorFingerprintsUnchanged:true,
+  decision:splits.some(Boolean)?'static discovery only; frozen combination gate required after CI':'archive negative; no registration'}));
+}
+/* STATE / 初心符合性审查: 符合. R1/R2 partial, R3/R4 unmeasured, R5 unchanged.
+ * Classical cycle classification; no mathematical novelty claim; V3
+ * isolated implementations, N1 scoped inventory/source comparison, E1 static.
+ * No integrated local execution, historical coverage or cost evidence.
+ * Next sole task: cross-platform residual audit; apply unchanged frozen
+ * gate only to positive independent structural contributions.
+ */
