@@ -5439,6 +5439,22 @@ function pathStableOracleV410(d){
  if(answer<0)throw Error('path no stable state');return answer;
 }
 function pathStableCountV410(m){let c=0;for(;m;m>>=1)c+=m&1;return c;}
+/* Shared exact packed pair counter; implementation unchanged from the terminal occupation gate. */
+function exactStablePairLedger(ref,masks,counts,residual,selected,cap,N){
+ const pop=new Uint8Array(256);for(let i=1;i<256;i++)pop[i]=pop[i>>1]+(i&1);
+ const bit=(m,n)=>(m[n>>3]>>(n&7))&1;
+ const bytes=Math.ceil(N/8),tail=N%8?(1<<(N%8))-1:255;
+ if(ref.some(r=>r.mask.length!==bytes)||masks.some(m=>m.length!==bytes))throw Error('stable gate mask length');
+ return selected.map(L=>ref.map(r=>{
+  let size=0,both=0,minErrors=0;
+  for(let b=0;b<bytes;b++){const x=r.mask[b]&(b===bytes-1?tail:255);size+=pop[x];both+=pop[x&masks[L][b]]}
+  for(const g of residual){if(!bit(r.mask,g[0]))continue;let k=0;for(const n of g)k+=bit(masks[L],n);minErrors+=Math.min(k,g.length-k)}
+  const onlyTarget=counts[L]-both,onlyReference=size-both;
+  if(onlyTarget<0||onlyReference<0||minErrors>Math.min(both,onlyReference))throw Error('stable gate bounds');
+  return {id:r.id,both,onlyTarget,onlyReference,minErrors,pass:minErrors>0&&both>0&&both<=cap&&onlyTarget>0&&onlyReference>0};
+ }));
+}
+
 {
  const N=100000,labels=6,counts=Array(labels).fill(0),values=new Uint8Array(N),
   masks=Array.from({length:labels},()=>new Uint8Array(N/8));
@@ -5507,21 +5523,7 @@ function pathStableCountV410(m){let c=0;for(;m;m>>=1)c+=m&1;return c;}
     JSON.stringify(splits)!=='[0,0,0,0,113,113]'||JSON.stringify(loss)!=='[0,0,0,0,116,116]'||
     family.some(x=>x.equalReferences.length||x.complementReferences.length))
   throw Error('stable source evidence drift');
- function exactStablePairLedger(ref,masks,counts,residual,selected,cap,N){
- const pop=new Uint8Array(256);for(let i=1;i<256;i++)pop[i]=pop[i>>1]+(i&1);
- const bit=(m,n)=>(m[n>>3]>>(n&7))&1;
- const bytes=Math.ceil(N/8),tail=N%8?(1<<(N%8))-1:255;
- if(ref.some(r=>r.mask.length!==bytes)||masks.some(m=>m.length!==bytes))throw Error('stable gate mask length');
- return selected.map(L=>ref.map(r=>{
-  let size=0,both=0,minErrors=0;
-  for(let b=0;b<bytes;b++){const x=r.mask[b]&(b===bytes-1?tail:255);size+=pop[x];both+=pop[x&masks[L][b]]}
-  for(const g of residual){if(!bit(r.mask,g[0]))continue;let k=0;for(const n of g)k+=bit(masks[L],n);minErrors+=Math.min(k,g.length-k)}
-  const onlyTarget=counts[L]-both,onlyReference=size-both;
-  if(onlyTarget<0||onlyReference<0||minErrors>Math.min(both,onlyReference))throw Error('stable gate bounds');
-  return {id:r.id,both,onlyTarget,onlyReference,minErrors,pass:minErrors>0&&both>0&&both<=cap&&onlyTarget>0&&onlyReference>0};
- }));
-}
- function testExactStablePairLedger(){
+  function testExactStablePairLedger(){
  let checks=0;
  const pc=x=>Array.from({length:4},(_,i)=>(x>>i)&1).reduce((u,v)=>u+v,0);
  for(let a=0;a<16;a++)for(let b=0;b<16;b++)for(let t=0;t<16;t++){
@@ -5655,6 +5657,42 @@ function pathStableCountV410(m){let c=0;for(;m;m>>=1)c+=m&1;return c;}
  * Source archival CI: 8 PR + 1 push workflows all succeeded.
  * No historical input, registration, default, frozen data or gate changes.
  */
+function verifyQuadraticPairRowsV410(ref,masks,counts,residual,values,selected,cap){
+ const N=values.length,labels=counts.length;
+ const audit=residualFamilyDiscovery(ref,values,labels,cap);
+ const ledgers=exactStablePairLedger(ref,masks,counts,residual,selected,cap,N);
+ const records=selected.map((L,i)=>{
+  const ledger=ledgers[i],row=audit.family[L],qualifying=ledger.filter(x=>x.pass).map(({pass,...x})=>x);
+  if(ledger.length!==ref.length||ledger.some(x=>x.both+x.onlyTarget!==counts[L]||x.minErrors>row.globalMinErrors)||
+     ledger.filter(x=>x.minErrors>0).length!==row.positiveReferences||
+     JSON.stringify(qualifying)!==JSON.stringify(row.qualifying))
+   throw Error('quadratic frozen pair ledger disagreement '+L);
+  return {uniformErrorCeiling:L,K:counts[L],globalMinErrors:row.globalMinErrors,positiveReferences:row.positiveReferences,
+   capacityAndMarginals:ledger.filter(x=>x.both>0&&x.both<=cap&&x.onlyTarget>0&&x.onlyReference>0).length,
+   qualifying,ledger};
+ });
+ let scalarRowChecks=0;
+ for(let j=0;j<ref.length;j++){
+  const rr=ref[j],hist=Array(labels).fill(0),errors=Array(labels).fill(0);
+  let size=0;
+  for(let n=0;n<N;n++)if((rr.mask[n>>3]>>(n&7))&1){size++;hist[values[n]]++;}
+  for(const g of residual){
+   if(!((rr.mask[g[0]>>3]>>(g[0]&7))&1))continue;
+   const h=Array(labels).fill(0);for(const n of g)h[values[n]]++;
+   for(const L of selected)errors[L]+=Math.min(h[L],g.length-h[L]);
+  }
+  for(let i=0;i<selected.length;i++){
+   const L=selected[i],a=ledgers[i][j];
+   const both=hist[L],onlyReference=size-both,onlyTarget=counts[L]-both,minErrors=errors[L];
+   const pass=minErrors>0&&both>0&&both<=cap&&onlyTarget>0&&onlyReference>0;
+   if(a.both!==both||a.onlyReference!==onlyReference||a.minErrors!==minErrors||
+      a.onlyTarget!==onlyTarget||a.pass!==pass)throw Error('quadratic exact scalar ledger disagreement');
+   scalarRowChecks++;
+  }
+ }
+ if(scalarRowChecks!==selected.length*ref.length)throw Error('quadratic pair count');
+ return {audit,records,scalarRowChecks};
+}
 function quadraticUniform72V410(d){
  const t=-d[0]+3*d[1]-3*d[2]+d[3],u=-d[1]+3*d[2]-3*d[3]+d[4];
  return Math.max(9*Math.abs(t),9*Math.abs(u),4*Math.abs(t+3*u),12*Math.abs(t+u),4*Math.abs(3*t+u));
@@ -5723,6 +5761,34 @@ function quadraticUniformPrimalV410(d){
   atoms:groups.size,residualAtoms:residual.length,residualMembers:900,family,priorFingerprintsUnchanged:true,
   decision:family.some(x=>x.splitAtoms>0&&!x.equalReferences.length&&!x.complementReferences.length)?
    'static discovery only; frozen combination gate required after CI':'archive negative; no registration'}));
+ /* 2026-12-07 UTC / PL5-R1,R2,R5 / INTERNAL/AI_AUTHORED
+  * Sole task: frozen pair screening for nonredundant quadratic uniform error labels.
+  * Source 581b040d8a76f3c3d6d35eb3dcdf8bc95b7b3812: eight PR and one push workflow runs passed.
+  * Static run 47904347268, Windows 146925025267, Ubuntu 146925025986:
+  * full JSON results equal; splits [0,61,152,118,23,2],
+  * losses [0,65,161,123,25,2]; no exact/complement aliases.
+  * Label 0 has no new Boolean structure despite a distinct fingerprint.
+  * Freeze labels 1..5 against all 98 references, 490 rows, cap 100,
+  * nonempty intersection, both strict marginals, positive conditional loss.
+  * Reuse unchanged packed counter and compare every row to scalar census
+  * and the existing family gate. No historical input or registration.
+  */
+ if(JSON.stringify(splits)!=='[0,61,152,118,23,2]'||
+    JSON.stringify(loss)!=='[0,65,161,123,25,2]'||
+    family.some(x=>x.equalReferences.length||x.complementReferences.length))
+  throw Error('quadratic source evidence drift');
+ const selected=[1,2,3,4,5],cap=100;
+ const {audit,records:gateFamily,scalarRowChecks}=verifyQuadraticPairRowsV410(ref,masks,counts,residual,values,selected,cap);
+ if(audit.atoms!==99509||audit.residualAtoms!==409||audit.residualMembers!==900||
+    audit.referenceCount!==98||audit.family.some((r,L)=>r.K!==counts[L]||r.globalMinErrors!==loss[L])||
+    audit.family[0].positiveReferences||audit.family[0].qualifying.length||
+    scalarRowChecks!==490||before.some((x,i)=>x.sha!==digest(ref[i].mask)||x.sha!==digest(assetRegistry.get(x.id))))
+  throw Error('quadratic frozen family gate drift');
+ console.log(JSON.stringify({classification:'INTERNAL/AI_AUTHORED',task:'quadratic uniform approximation frozen combination gate, exact pair ledger',
+  source:'581b040d8a76f3c3d6d35eb3dcdf8bc95b7b3812',referenceCount:98,defaultCount:87,atoms:99509,residualAtoms:409,residualMembers:900,
+  cap,excludedLabels:[0],pairChecks:490,scalarRowChecks,family:gateFamily,priorFingerprintsUnchanged:true,
+  decision:gateFamily.some(x=>x.qualifying.length)?'remaining entry checks required; no registration':'archive negative; no registration'}));
+
 }
 /* STATE / 初心符合性审查: 符合.
  * R1/R2 partial: new explainable approximation-error operator with exact
@@ -5739,4 +5805,22 @@ function quadraticUniformPrimalV410(d){
  * registry, workflow, history, main or default configuration change.
  * Next sole task: compare dual-platform exact residual evidence and all CI,
  * then freeze pair screening only for nonredundant fixed labels.
+ */
+
+/* 2026-12-07 UTC / STATE / 初心符合性审查: 符合.
+ * R1/R2 partial: five nonredundant fixed labels enter frozen 490-row
+ * combination gate, label zero retained as structural negative.
+ * Source 581b040d8a76f3c3d6d35eb3dcdf8bc95b7b3812 CI 9/9; exact dual-platform results verified.
+ * R3/R4 unmeasured; R5 unchanged. V3 source verification and isolated
+ * counter/row tests, N1 inherited scoped inventory and classical basis,
+ * E1 static only; no mathematical priority or historical coverage claim.
+ * Reuse 2026-12-05 calibration, earliest original wording unavailable.
+ * main c0e38040ec5f389d6444e64b90e7adc42adfca62; PR11/13 open draft,
+ * heads b5687f5e848d1fab567fcd15d8b1eb51d9e3b651 /
+ * 53425be6a80533c219f097e023209776b3330f24; Issue12 open.
+ * Shared packed counter moved unchanged to module scope; prior tests and
+ * 196 negative rows retained. No main, frozen data, workflow, gate,
+ * registry or default changes. Full integrated run pending CI.
+ * Next sole task: compare both platforms' complete 490-row ledger
+ * and all CI; only qualifying fixed labels enter remaining entry checks.
  */
