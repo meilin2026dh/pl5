@@ -736,7 +736,7 @@
       "status": "INFRASTRUCTURE_CONTRACT"
     }
   ],
-  "knownStaticConfigurations": 97,
+  "knownStaticConfigurations": 98,
   "contextualConfigurations": {
     "pattern": 6,
     "fixedBudget": 6,
@@ -756,7 +756,7 @@
   "staticScope": {
     "baseConfigurations": 82,
     "nineSpacePredefined": 5,
-    "researchAssetExtensions": 10
+    "researchAssetExtensions": 11
   },
   "reversibleHardExecution": {
     "configurations": 87,
@@ -923,6 +923,22 @@
       "maskSha256": "432c6f5bcb47c8b898506938890ee78a2b844a9538a2425c652a73cf56fedfb4",
       "decisionCommit": "6404297aab36c406b83b34b151cadc848c037433",
       "module": "negative_rational_root_multiplicity_two_asset_v410_038.mjs",
+      "acceptance": "REGISTERED_RESEARCH_CI_PENDING",
+      "executionScope": "opt-in only; frozen 87-configuration execution and score baseline unchanged"
+    },
+    {
+      "id": "V410_039",
+      "version": "1.0.0",
+      "classification": "INTERNAL/AI_AUTHORED",
+      "family": "research_candidate",
+      "scope": "RESEARCH_ONLY",
+      "domain": 100000,
+      "encoding": "little-endian-bit-index",
+      "definition": "Keep iff the maximum finite lifetime of the lower-level connected components on the five-digit path is exactly eight; equivalently max over i<j of max(d[i..j])-max(d[i],d[j]) equals eight.",
+      "K": 2976,
+      "maskSha256": "459a7ea872b4a6415ae6421a1934560d3c413fe710ee73ddf8f67a31bb978278",
+      "decisionCommit": "745b880b2664e89face886a89e0c829c68ffb8a0",
+      "module": "digit_path_lifetime_eight_asset_v410_039.mjs",
       "acceptance": "REGISTERED_RESEARCH_CI_PENDING",
       "executionScope": "opt-in only; frozen 87-configuration execution and score baseline unchanged"
     }
