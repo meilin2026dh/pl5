@@ -4577,3 +4577,95 @@ function stableRankCycleDiscoveryV410(){
  * Next sole task: cross-platform residual audit; apply unchanged frozen
  * gate only to positive independent structural contributions.
  */
+
+
+/* 2026-12-07 / PL5-R1,R2,R5 / INTERNAL/AI_AUTHORED
+ * Sole task: contiguous minimum-palindromic-factorization filtering family.
+ * Prior negative ledger: stable_rank_cycle_gate_negative_20261207.json;
+ * source 27cc0675addb640d04918c82c36e12ba87d03aad: 8 PR + 1 push workflows successful.
+ * Hypothesis: at least one fixed length class splits a remaining Boolean atom.
+ * Freeze all five classes (length 1..5), no threshold tuning, no history.
+ * Require full-domain independent agreement, counts, hashes, unchanged
+ * 97-reference/87-default inventory, independent residual tally. Zero splits
+ * means archive as Boolean redundant; positive splits are not entry approval.
+ * Classical near neighbor: Fici, Gagie, Karkkainen, Kempa, JDA 28 (2014)
+ * 41-48, doi:10.1016/j.jda.2014.08.001. Their minimum factorization algorithm
+ * addresses string length, not the fixed Boolean reference partition.
+ * Here only engineering application; no mathematical originality claim.
+ * Cross-area retrieval (Nov 1/23/26, Dec 1) confirms filtering-library scope;
+ * no verified equivalent implementation found; non-exhaustive, earliest
+ * full original wording unavailable. Current mandate and Dec 5 index retained.
+ * Local standalone Node 22 DP/recursive oracle and Python 16-cut enumeration
+ * agreed in all 100000 members by disjoint-class SHA256, counts below.
+ * No integrated local execution; no new historical coverage or cost evidence.
+ */
+function palindromeLengthDiscoveryV410(){
+ const counts=Array(5).fill(0),values=new Uint8Array(100000),masks=Array.from({length:5},()=>new Uint8Array(12500));
+ for(let n=0;n<100000;n++){
+  const w=String(n).padStart(5,'0'),d=[0,6,6,6,6,6];
+  for(let i=1;i<=5;i++)for(let j=0;j<i;j++){
+   let ok=true;for(let l=j,r=i-1;l<r;l++,r--)if(w[l]!==w[r]){ok=false;break;}
+   if(ok)d[i]=Math.min(d[i],d[j]+1);
+  }
+  function oracle(s){if(!s.length)return 0;let best=s.length;for(let k=1;k<=s.length;k++){
+   const p=s.slice(0,k);if(p===Array.from(p).reverse().join(''))best=Math.min(best,1+oracle(s.slice(k)));
+  }return best;}
+  const L=d[5]-1;if(L<0||L>4||d[5]!==oracle(w))throw Error('palindrome length member disagreement '+n);
+  counts[L]++;values[n]=L;masks[L][n>>3]|=1<<(n&7);
+ }
+ return {counts,values,masks};
+}
+{
+ const {counts,values,masks}=palindromeLengthDiscoveryV410();
+ const expected=[
+  'b207f0bc4c27c8e5d80cf5d8d5b76b51601624f44bd53b00e1ff6a75c78a4e0e',
+  '4fb5e15fa4793db0694fefc784991932b5b72c86ae0614968d206ddbc7b4ce38',
+  '35e6e4b75a934b1f7d58fe3e6c23335f0f251dc5ed56a0134e6f96a64985ce48',
+  '8ce1889048b3a745ed099c688cd3fcd76b1966d7971f5742b98c51d5541cca40',
+  'abebf82d7dca350e5e94c71377cde66412b0879f5dd310c2c4394c9774267e6c'];
+ if(JSON.stringify(counts)!=='[1000,3960,25920,23040,46080]'||masks.some((m,j)=>digest(m)!==expected[j]))
+  throw Error('palindrome length independent enumeration mismatch');
+ const ref=[...research95,{id:latticeAsset.id,mask:compileLatticeMask()},
+  {id:rationalMultiplicityTwoAsset.id,mask:compileRationalMultiplicityTwoMask()}];
+ const before=ref.map(r=>({id:r.id,sha:digest(r.mask)}));
+ if(ref.length!==97||new Set(before.map(x=>x.id)).size!==97||
+    before.some(x=>x.sha!==digest(assetRegistry.get(x.id)))||hardRules.length!==87||scoreActual.namedRules!==87)
+  throw Error('palindrome length reference drift');
+ const groups=new Map();
+ for(let n=0;n<100000;n++){
+  let key='';for(const r of ref)key+=(r.mask[n>>3]>>(n&7))&1;
+  if(!groups.has(key))groups.set(key,[]);groups.get(key).push(n);
+ }
+ const residual=Array.from(groups.values()).filter(g=>g.length>1);
+ if(groups.size!==99500||residual.length!==418||residual.reduce((s,g)=>s+g.length,0)!==918)
+  throw Error('palindrome length residual baseline drift');
+ const splits=Array(5).fill(0),loss=Array(5).fill(0),check=Array(5).fill(0),checkSplits=Array(5).fill(0);
+ for(const g of residual){
+  const h=Array(5).fill(0);for(const n of g)h[values[n]]++;
+  for(let j=0;j<5;j++){const e=Math.min(h[j],g.length-h[j]);loss[j]+=e;splits[j]+=Number(e>0);}
+ }
+ for(const g of groups.values())for(let j=0;j<5;j++){
+  let a=0;for(const n of g)a+=(masks[j][n>>3]>>(n&7))&1;
+  const e=Math.min(a,g.length-a);check[j]+=e;checkSplits[j]+=Number(e>0);
+ }
+ if(JSON.stringify(loss)!==JSON.stringify(check)||JSON.stringify(splits)!==JSON.stringify(checkSplits)||
+    before.some((x,i)=>x.sha!==digest(ref[i].mask)||x.sha!==digest(assetRegistry.get(x.id))))
+  throw Error('palindrome length residual/digest disagreement');
+ console.log(JSON.stringify({classification:'INTERNAL/AI_AUTHORED',task:'minimum contiguous palindromic factorization filtering family',
+  source:'27cc0675addb640d04918c82c36e12ba87d03aad',fullMemberChecks:100000,referenceCount:97,defaultCount:87,atoms:groups.size,
+  residualAtoms:residual.length,residualMembers:918,
+  family:counts.map((K,j)=>({length:j+1,K,maskSha256:digest(masks[j]),splitAtoms:splits[j],globalMinErrors:loss[j],
+   equalReferences:before.filter(x=>x.sha===expected[j]).map(x=>x.id)})),
+  priorFingerprintsUnchanged:true,
+  decision:splits.some(Boolean)?'static discovery only; frozen combination gate required after CI':'archive negative; no registration'}));
+}
+/* STATE / 初心符合性审查: 符合. R1/R2 partial, R3/R4 unmeasured, R5 unchanged.
+ * New contribution: fixed classical string-factorization filtering family
+ * and independent membership verification; residual result pending CI.
+ * V3 isolated membership, N1 scoped source and inventory check, E1 static.
+ * PR11/13 open draft, Issue12 open; main c0e38040ec5f389d6444e64b90e7adc42adfca62 read only.
+ * No production, history, gate, or workflow changes; previous negative ledgers retained.
+ * Next sole task: verify exact dual-platform residual output and all CI,
+ * then only positive distinct classes enter unchanged frozen combination gate;
+ * if none, archive negative. No new registrations in this commit.
+ */
