@@ -5488,6 +5488,106 @@ function pathStableCountV410(m){let c=0;for(;m;m>>=1)c+=m&1;return c;}
   residualMembers:residual.reduce((s,g)=>s+g.length,0),family,priorFingerprintsUnchanged:true,
   decision:family.some(x=>x.splitAtoms>0&&!x.equalReferences.length&&!x.complementReferences.length)?
    'static discovery only; frozen combination gate required after CI':'archive negative; no registration'}));
+ /* 2026-12-07 UTC / PL5-R1,R2,R5 / INTERNAL/AI_AUTHORED
+  * Sole task: frozen combination audit for the two independent fixed
+  * terminal occupation labels. Source 6831e211695978ac197ff0bcc742143de8a22850: eight PR
+  * workflow runs and one push workflow run completed successfully.
+  * Static run 47870142065, Ubuntu 146807096943, Windows 146807097473:
+  * identical full-domain outputs; splits [0,0,0,0,113,113],
+  * losses [0,0,0,0,116,116]; no exact/complement mask alias.
+  * Labels 0..3 are Boolean-redundant despite distinct fingerprints.
+  * Labels 4,5 enter 196 exact pair rows under the unchanged cap=100,
+  * nonempty intersection, strict marginals and positive conditional loss.
+  * Isolated packed counter passed 65536 exhaustive oracle rows,
+  * including nonzero unused tail bits. Reuse the existing frozen
+  * family gate and independently compare all packed rows to scalar counts.
+  * No historical input, registry change or cost advantage claim.
+  */
+ if(groups.size!==99509||residual.length!==409||residual.reduce((s,g)=>s+g.length,0)!==900||
+    JSON.stringify(splits)!=='[0,0,0,0,113,113]'||JSON.stringify(loss)!=='[0,0,0,0,116,116]'||
+    family.some(x=>x.equalReferences.length||x.complementReferences.length))
+  throw Error('stable source evidence drift');
+ function exactStablePairLedger(ref,masks,counts,residual,selected,cap,N){
+ const pop=new Uint8Array(256);for(let i=1;i<256;i++)pop[i]=pop[i>>1]+(i&1);
+ const bit=(m,n)=>(m[n>>3]>>(n&7))&1;
+ const bytes=Math.ceil(N/8),tail=N%8?(1<<(N%8))-1:255;
+ if(ref.some(r=>r.mask.length!==bytes)||masks.some(m=>m.length!==bytes))throw Error('stable gate mask length');
+ return selected.map(L=>ref.map(r=>{
+  let size=0,both=0,minErrors=0;
+  for(let b=0;b<bytes;b++){const x=r.mask[b]&(b===bytes-1?tail:255);size+=pop[x];both+=pop[x&masks[L][b]]}
+  for(const g of residual){if(!bit(r.mask,g[0]))continue;let k=0;for(const n of g)k+=bit(masks[L],n);minErrors+=Math.min(k,g.length-k)}
+  const onlyTarget=counts[L]-both,onlyReference=size-both;
+  if(onlyTarget<0||onlyReference<0||minErrors>Math.min(both,onlyReference))throw Error('stable gate bounds');
+  return {id:r.id,both,onlyTarget,onlyReference,minErrors,pass:minErrors>0&&both>0&&both<=cap&&onlyTarget>0&&onlyReference>0};
+ }));
+}
+ function testExactStablePairLedger(){
+ let checks=0;
+ const pc=x=>Array.from({length:4},(_,i)=>(x>>i)&1).reduce((u,v)=>u+v,0);
+ for(let a=0;a<16;a++)for(let b=0;b<16;b++)for(let t=0;t<16;t++){
+  const ref=[{id:'a',mask:Uint8Array.of(a|240)},{id:'b',mask:Uint8Array.of(b|240)}],masks=[Uint8Array.of(t|240),Uint8Array.of((15^t)|240)];
+  const counts=[pc(t),pc(15^t)],groups=Array.from({length:4},()=>[]);
+  for(let i=0;i<4;i++)groups[((a>>i)&1)+2*((b>>i)&1)].push(i);
+  const residual=groups.filter(g=>g.length>1);
+  for(let cap=1;cap<=4;cap++){
+   const ledger=exactStablePairLedger(ref,masks,counts,residual,[0,1],cap,4);
+   for(let L=0;L<2;L++)for(let j=0;j<2;j++){
+    const q=j?b:a,target=L?(15^t):t,both=pc(q&target),onlyTarget=pc(target&~q),onlyReference=pc(q&~target);
+    let minErrors=5;
+    for(let f=0;f<16;f++){
+     let e=0;for(let i=0;i<4;i++){const sig=((a>>i)&1)+2*((b>>i)&1);e+=Number(((f>>sig)&1)!==(((q&target)>>i)&1))}
+     minErrors=Math.min(minErrors,e);
+    }
+    const pass=minErrors>0&&both>0&&both<=cap&&onlyTarget>0&&onlyReference>0;
+    if(JSON.stringify(ledger[L][j])!==JSON.stringify({id:ref[j].id,both,onlyTarget,onlyReference,minErrors,pass}))throw Error('stable oracle mismatch');
+    checks++;
+   }
+  }
+ }
+ if(checks!==65536)throw Error('stable oracle count');
+ return checks;
+}
+ const oracleChecks=testExactStablePairLedger(),selected=[4,5],cap=100;
+ const audit=residualFamilyDiscovery(ref,values,labels,cap);
+ const ledgers=exactStablePairLedger(ref,masks,counts,residual,selected,cap,N);
+ if(audit.atoms!==99509||audit.residualAtoms!==409||audit.residualMembers!==900||
+    audit.referenceCount!==98||audit.family.some((r,L)=>r.K!==counts[L]||r.globalMinErrors!==loss[L])||
+    audit.family.slice(0,4).some(r=>r.positiveReferences||r.qualifying.length))
+  throw Error('stable frozen family gate drift');
+ const gateFamily=selected.map((L,i)=>{
+  const ledger=ledgers[i],row=audit.family[L],qualifying=ledger.filter(x=>x.pass).map(({pass,...x})=>x);
+  if(ledger.length!==98||ledger.some(x=>x.both+x.onlyTarget!==counts[L]||x.minErrors>loss[L])||
+     ledger.filter(x=>x.minErrors>0).length!==row.positiveReferences||
+     JSON.stringify(qualifying)!==JSON.stringify(row.qualifying))
+   throw Error('stable frozen pair ledger disagreement '+L);
+  return {terminalOccupation:L,K:counts[L],globalMinErrors:loss[L],positiveReferences:row.positiveReferences,
+   capacityAndMarginals:ledger.filter(x=>x.both>0&&x.both<=cap&&x.onlyTarget>0&&x.onlyReference>0).length,
+   qualifying,ledger};
+ });
+ let scalarRowChecks=0;
+ for(let j=0;j<ref.length;j++){
+  const rr=ref[j],hist=Array(labels).fill(0),errors=Array(labels).fill(0);
+  let size=0;
+  for(let n=0;n<N;n++)if((rr.mask[n>>3]>>(n&7))&1){size++;hist[values[n]]++;}
+  for(const g of residual){
+   if(!((rr.mask[g[0]>>3]>>(g[0]&7))&1))continue;
+   const h=Array(labels).fill(0);for(const n of g)h[values[n]]++;
+   for(const L of selected)errors[L]+=Math.min(h[L],g.length-h[L]);
+  }
+  for(let i=0;i<selected.length;i++){
+   const L=selected[i],a=ledgers[i][j];
+   if(a.both!==hist[L]||a.onlyReference!==size-hist[L]||a.minErrors!==errors[L]||
+      a.onlyTarget!==counts[L]-hist[L])throw Error('stable exact scalar ledger disagreement');
+   scalarRowChecks++;
+  }
+ }
+ if(scalarRowChecks!==196||before.some((x,i)=>x.sha!==digest(ref[i].mask)||x.sha!==digest(assetRegistry.get(x.id))))
+  throw Error('stable prior fingerprint changed or row count');
+ console.log(JSON.stringify({classification:'INTERNAL/AI_AUTHORED',task:'dissipative path terminal occupation frozen combination gate, exact pair ledger',
+  source:'6831e211695978ac197ff0bcc742143de8a22850',referenceCount:98,defaultCount:87,atoms:99509,residualAtoms:409,residualMembers:900,
+  cap,excludedLabels:[0,1,2,3],pairChecks:196,oracleChecks,scalarRowChecks,family:gateFamily,priorFingerprintsUnchanged:true,
+  decision:gateFamily.some(x=>x.qualifying.length)?'remaining entry checks required; no registration':'archive negative; no registration'}));
+
 }
 /* STATE / 初心符合性审查: 符合.
  * Original goal: explainable filtering library, constrained combination
@@ -5504,4 +5604,23 @@ function pathStableCountV410(m){let c=0;for(;m;m>>=1)c+=m&1;return c;}
  * No registry, workflow, threshold, main, frozen data or default change.
  * Next sole task: read exact dual-platform residual outputs and CI,
  * only nonredundant fixed labels enter unchanged frozen combination gate.
+ */
+
+/* 2026-12-07 UTC / STATE / 初心符合性审查: 符合.
+ * Goal baseline: explainable filtering library and constrained candidate
+ * compression with frozen verification. Reuse 2026-12-05 calibration,
+ * exact earliest original wording still unavailable.
+ * R1/R2 partial: two independent fixed labels enter frozen pair gate;
+ * four redundant labels retained as negatives. R3/R4 unmeasured.
+ * R5 unchanged. V3 source dual-platform and isolated exhaustive counter
+ * oracle; N1 prior scoped inventory/literature, E1 static only.
+ * main c0e38040ec5f389d6444e64b90e7adc42adfca62; PR11/13 open draft,
+ * heads b5687f5e848d1fab567fcd15d8b1eb51d9e3b651 /
+ * 53425be6a80533c219f097e023209776b3330f24; Issue12 open.
+ * Prior failure lineage retained; no changes to main, registry, workflows,
+ * frozen criteria/data or defaults. No mathematical priority claim.
+ * Full repo not run locally; integrated 196-row result pending CI.
+ * Next sole task: verify exact dual-platform 196-row results and all CI;
+ * only qualifying labels enter remaining frozen entry checks, otherwise
+ * retain negatives and return to mathematical operator discovery.
  */
