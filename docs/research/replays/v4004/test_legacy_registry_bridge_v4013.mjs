@@ -5389,3 +5389,119 @@ function pathBarrierOracleV410(d){
  * Next sole task: verify exact dual-platform packaging result and all CI;
  * accept configuration 98 only if all checks pass, then return to discovery.
  */
+
+
+/* 2026-12-07 UTC / PL5-R1,R2,R5 / INTERNAL/AI_AUTHORED
+ * Sole task: fixed terminal occupation count for a dissipative
+ * five-position path. Freeze all six labels 0..5 before any reference
+ * comparison. Start with the five input weights; a site with at least
+ * two units transfers one to each neighbor, boundary outflow discarded.
+ * Hypothesis: at least one fixed label splits a residual Boolean atom
+ * without exact/complement equivalence; otherwise archive negative.
+ * Classical basis: Fey, Levine, Peres, Growth rates and explosions in
+ * sandpiles, lemma 2.3, https://lionellevine.github.io/growthrates.pdf
+ * (least action). No mathematical priority claim. Scoped source search
+ * for sandpile/chip-firing found no match, not exhaustive cross-area.
+ * This is a discrete stabilization operator, not filtration lifetime.
+ * Termination: dot(a,[5,8,9,8,5]) drops by 2 for every legal toppling;
+ * initial potential at most 315. Least action: for any nonnegative
+ * integer u with stable d-Lu, a legal sequence cannot first exceed u
+ * at a site, because its other toppling counts are <=u and that site
+ * would then have <2 units. Thus the legal stabilizing count vector
+ * is coordinatewise minimal, unique, and minimizes sum(u).
+ * Independent oracle enumerates the 32 stable binary states, solves
+ * L u=d-s by the boundary recurrence with u_0=u_6=0, and takes the
+ * least total nonnegative integer solution. All member checks agree
+ * in isolated JS; independent Python recurrence yielded frozen hashes.
+ * No historical input, no change to accepted masks, defaults or gates.
+ */
+function pathStableV410(d, reverse=false){
+ const a=d.slice(),u=[0,0,0,0,0];let total=0;
+ for(;;){
+  let i=reverse?4:0;while(i>=0&&i<5&&a[i]<2)i+=reverse?-1:1;
+  if(i<0||i>=5)break;
+  const q=Math.floor(a[i]/2);a[i]-=2*q;if(i>0)a[i-1]+=q;if(i<4)a[i+1]+=q;u[i]+=q;total+=q;
+  if(total>157)throw Error('path stabilization potential bound');
+ }
+ if(a.some(x=>x!==0&&x!==1)||a.some((x,i)=>x!==d[i]-2*u[i]+(u[i-1]??0)+(u[i+1]??0)))throw Error('path stabilization conservation');
+ return a.reduce((s,x,i)=>s+(x<<i),0);
+}
+function pathStableOracleV410(d){
+ const w=d.reduce((s,x,i)=>s+(5-i)*x,0);let best=Infinity,answer=-1;
+ for(let m=0;m<32;m++){
+  let v=0;for(let i=0;i<5;i++)v+=(5-i)*((m>>i)&1);
+  if((w-v)%6)continue;
+  let a=0,b=(w-v)/6,total=0,valid=true;
+  for(let i=0;i<5;i++){if(b<0){valid=false;break;}total+=b;[a,b]=[b,2*b-a-d[i]+((m>>i)&1)];}
+  if(!valid||b!==0)continue;
+  if(total<best){best=total;answer=m;}else if(total===best)throw Error('path least action tie');
+ }
+ if(answer<0)throw Error('path no stable state');return answer;
+}
+function pathStableCountV410(m){let c=0;for(;m;m>>=1)c+=m&1;return c;}
+{
+ const N=100000,labels=6,counts=Array(labels).fill(0),values=new Uint8Array(N),
+  masks=Array.from({length:labels},()=>new Uint8Array(N/8));
+ const expectedCounts=[1,7,32,128,83213,16619];
+ const expected=["886433078a62ca969d0da89a144720e16ddf6f642da67a8668e7c182f30e9429","fe86ddf4e01abf052f6911ee2f39cd62274e26b16cdb31e961a4c59dc2dea1b2","e64f16088ebc22ef341576382aa8f030f210311130888f626e358a7bac53b06c","45e7db47ccbd3b527f2b367d60361588c912324647bbc7937021f2e046f59adc","9e95d41af800042b44da52bfb12939f573464fcd3ce06fe47482225f1329e1af","a19a93d7d0571677fdd33c943bfe07275232f32e4c8ef8d26f8a3c1a584bf765"];
+ for(let n=0;n<N;n++){
+  const d=Array.from(String(n).padStart(5,'0'),Number),m=pathStableV410(d),k=pathStableCountV410(m);
+  if(m!==pathStableV410(d,true)||m!==pathStableOracleV410(d)||
+   k!==pathStableCountV410(pathStableV410(d.slice().reverse())))throw Error('path stable membership '+n);
+  counts[k]++;values[n]=k;masks[k][n>>3]|=1<<(n&7);
+ }
+ if(JSON.stringify(counts)!==JSON.stringify(expectedCounts)||masks.some((m,i)=>digest(m)!==expected[i]))
+  throw Error('path stable Python fingerprint mismatch');
+ const ref=[...research95,{id:latticeAsset.id,mask:compileLatticeMask()},
+  {id:rationalMultiplicityTwoAsset.id,mask:compileRationalMultiplicityTwoMask()},
+  {id:pathLifetimeEightAsset.id,mask:compilePathLifetimeEightMask()}];
+ const before=ref.map(r=>({id:r.id,sha:digest(r.mask)}));
+ if(ref.length!==98||new Set(before.map(x=>x.id)).size!==98||
+  before.some(x=>x.sha!==digest(assetRegistry.get(x.id)))||hardRules.length!==87||scoreActual.namedRules!==87)
+  throw Error('path stable reference drift');
+ const groups=new Map();
+ for(let n=0;n<N;n++){
+  let key='';for(const r of ref)key+=(r.mask[n>>3]>>(n&7))&1;
+  if(!groups.has(key))groups.set(key,[]);groups.get(key).push(n);
+ }
+ const residual=Array.from(groups.values()).filter(g=>g.length>1);
+ if(groups.size!==99509)throw Error('path stable residual reference drift');
+ const loss=Array(labels).fill(0),splits=Array(labels).fill(0),check=Array(labels).fill(0),checkSplits=Array(labels).fill(0);
+ for(const g of residual){
+  const h=Array(labels).fill(0);for(const n of g)h[values[n]]++;
+  for(let j=0;j<labels;j++){const e=Math.min(h[j],g.length-h[j]);loss[j]+=e;splits[j]+=Number(e>0);}
+ }
+ for(const g of groups.values())for(let j=0;j<labels;j++){
+  let a=0;for(const n of g)a+=(masks[j][n>>3]>>(n&7))&1;
+  const e=Math.min(a,g.length-a);check[j]+=e;checkSplits[j]+=Number(e>0);
+ }
+ if(JSON.stringify(loss)!==JSON.stringify(check)||JSON.stringify(splits)!==JSON.stringify(checkSplits)||
+  before.some((x,i)=>x.sha!==digest(ref[i].mask)||x.sha!==digest(assetRegistry.get(x.id))))
+  throw Error('path stable residual/fingerprint disagreement');
+ const family=counts.map((K,j)=>({terminalOccupation:j,K,maskSha256:digest(masks[j]),
+  splitAtoms:splits[j],globalMinErrors:loss[j],
+  equalReferences:ref.filter(r=>masks[j].every((v,i)=>v===r.mask[i])).map(r=>r.id),
+  complementReferences:ref.filter(r=>masks[j].every((v,i)=>(v^255)===r.mask[i])).map(r=>r.id)}));
+ console.log(JSON.stringify({classification:'INTERNAL/AI_AUTHORED',task:'dissipative path terminal occupation filtering family',
+  source:'f05deb7db7ac79e41ae11856aaf58d98cd9ef628',fullMemberChecks:N,orderChecks:N,reflectionChecks:N,oracleChecks:N,
+  referenceCount:98,defaultCount:87,atoms:groups.size,residualAtoms:residual.length,
+  residualMembers:residual.reduce((s,g)=>s+g.length,0),family,priorFingerprintsUnchanged:true,
+  decision:family.some(x=>x.splitAtoms>0&&!x.equalReferences.length&&!x.complementReferences.length)?
+   'static discovery only; frozen combination gate required after CI':'archive negative; no registration'}));
+}
+/* STATE / 初心符合性审查: 符合.
+ * Original goal: explainable filtering library, constrained combination
+ * optimization, candidate compression, frozen reproducibility. Reuse
+ * 2026-12-05 calibration and V410_039 acceptance; earliest complete
+ * original wording unavailable. Source archival CI 9/9 successful,
+ * main c0e38040ec5f389d6444e64b90e7adc42adfca62; PR11/13 draft,
+ * heads b5687f5e848d1fab567fcd15d8b1eb51d9e3b651 /
+ * 53425be6a80533c219f097e023209776b3330f24; Issue12 open.
+ * R1/R2 partial: new fixed operator and independent full-domain checks;
+ * R3/R4 unmeasured; R5 unchanged. V3 isolated implementations, N1
+ * scoped inventory and classical literature, E1 static only.
+ * No external review, historical coverage or cost advantage claim.
+ * No registry, workflow, threshold, main, frozen data or default change.
+ * Next sole task: read exact dual-platform residual outputs and CI,
+ * only nonredundant fixed labels enter unchanged frozen combination gate.
+ */
