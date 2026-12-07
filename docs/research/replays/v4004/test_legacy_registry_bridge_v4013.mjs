@@ -5088,6 +5088,105 @@ function pathBarrierOracleV410(d){
   referenceCount:97,defaultCount:87,atoms:groups.size,residualAtoms:residual.length,residualMembers:918,
   family,priorFingerprintsUnchanged:true,
   decision:family.some(x=>x.splitAtoms>0&&!x.equalReferences.length)?'static discovery only; frozen combination gate required after CI':'archive negative; no registration'}));
+ /* 2026-12-07 / PL5-R1,R2,R5 / INTERNAL/AI_AUTHORED
+  * Sole task: frozen combination gate for the nine independent fixed
+  * lifetime labels. Source 73d9a16a7238e6112d0c902f7a4f814c4c5d5ba2: 9/9 workflows passed.
+  * Static run 47803550641, Ubuntu 146575497827, Windows 146575498235:
+  * identical full-domain output; split counts [81,87,78,111,120,80,52,19,9,0],
+  * losses [82,87,81,115,124,80,53,19,9,0]. No exact mask aliases.
+  * Label 9 has zero independent Boolean contribution; retain negative.
+  * Labels 0..8, 873 exact pair rows; frozen cap=100 and positive
+  * conditional loss, nonempty intersection, strict marginals unchanged.
+  * Packed counter checked locally on 65536 complete four-member cases
+  * against arbitrary Boolean functions, with nonzero unused tail bits.
+  * Reuse prior frozen gate; independently compare every exact row's
+  * intersection, reference size and conditional loss to scalar census.
+  * No historical input, registration or cost advantage claim.
+  */
+ if(JSON.stringify(splits)!=='[81,87,78,111,120,80,52,19,9,0]'||
+    JSON.stringify(loss)!=='[82,87,81,115,124,80,53,19,9,0]'||
+    family.some(x=>x.equalReferences.length))throw Error('path source evidence drift');
+ function exactPathPairLedger(ref,masks,counts,residual,selected,cap,N){
+ const pop=new Uint8Array(256);for(let i=1;i<256;i++)pop[i]=pop[i>>1]+(i&1);
+ const bit=(m,n)=>(m[n>>3]>>(n&7))&1;
+ const bytes=Math.ceil(N/8),tail=N%8?(1<<(N%8))-1:255;
+ if(ref.some(r=>r.mask.length!==bytes)||masks.some(m=>m.length!==bytes))throw Error('path gate mask length');
+ return selected.map(L=>ref.map(r=>{
+  let size=0,both=0,minErrors=0;
+  for(let b=0;b<bytes;b++){const x=r.mask[b]&(b===bytes-1?tail:255);size+=pop[x];both+=pop[x&masks[L][b]]}
+  for(const g of residual){if(!bit(r.mask,g[0]))continue;let k=0;for(const n of g)k+=bit(masks[L],n);minErrors+=Math.min(k,g.length-k)}
+  const onlyTarget=counts[L]-both,onlyReference=size-both;
+  if(onlyTarget<0||onlyReference<0||minErrors>Math.min(both,onlyReference))throw Error('path gate bounds');
+  return {id:r.id,both,onlyTarget,onlyReference,minErrors,pass:minErrors>0&&both>0&&both<=cap&&onlyTarget>0&&onlyReference>0};
+ }));
+}
+ function testExactPathPairLedger(){
+ let checks=0;
+ const pc=x=>Array.from({length:4},(_,i)=>(x>>i)&1).reduce((u,v)=>u+v,0);
+ for(let a=0;a<16;a++)for(let b=0;b<16;b++)for(let t=0;t<16;t++){
+  const ref=[{id:'a',mask:Uint8Array.of(a|240)},{id:'b',mask:Uint8Array.of(b|240)}],masks=[Uint8Array.of(t|240),Uint8Array.of((15^t)|240)];
+  const counts=[pc(t),pc(15^t)],groups=Array.from({length:4},()=>[]);
+  for(let i=0;i<4;i++)groups[((a>>i)&1)+2*((b>>i)&1)].push(i);
+  const residual=groups.filter(g=>g.length>1);
+  for(let cap=1;cap<=4;cap++){
+   const ledger=exactPathPairLedger(ref,masks,counts,residual,[0,1],cap,4);
+   for(let L=0;L<2;L++)for(let j=0;j<2;j++){
+    const q=j?b:a,target=L?(15^t):t,both=pc(q&target),onlyTarget=pc(target&~q),onlyReference=pc(q&~target);
+    let minErrors=5;
+    for(let f=0;f<16;f++){
+     let e=0;for(let i=0;i<4;i++){const sig=((a>>i)&1)+2*((b>>i)&1);e+=Number(((f>>sig)&1)!==(((q&target)>>i)&1))}
+     minErrors=Math.min(minErrors,e);
+    }
+    const pass=minErrors>0&&both>0&&both<=cap&&onlyTarget>0&&onlyReference>0;
+    const expected={id:ref[j].id,both,onlyTarget,onlyReference,minErrors,pass};
+    if(JSON.stringify(ledger[L][j])!==JSON.stringify(expected))throw Error('path oracle mismatch');
+    checks++;
+   }
+  }
+ }
+ if(checks!==65536)throw Error('path oracle count');
+ return checks;
+}
+ const oracleChecks=testExactPathPairLedger(),selected=[0,1,2,3,4,5,6,7,8],cap=100;
+ const audit=residualFamilyDiscovery(ref,values,m,cap);
+ const ledgers=exactPathPairLedger(ref,masks,counts,residual,selected,cap,N);
+ if(audit.atoms!==99500||audit.residualAtoms!==418||audit.residualMembers!==918||
+    audit.referenceCount!==97||audit.family.some((r,L)=>r.K!==counts[L]||r.globalMinErrors!==loss[L])||
+    audit.family[9].positiveReferences||audit.family[9].qualifying.length)
+  throw Error('path frozen family gate drift');
+ const gateFamily=selected.map((L,i)=>{
+  const ledger=ledgers[i],row=audit.family[L],qualifying=ledger.filter(x=>x.pass).map(({pass,...x})=>x);
+  if(ledger.length!==97||ledger.some(x=>x.both+x.onlyTarget!==counts[L]||x.minErrors>loss[L])||
+     ledger.filter(x=>x.minErrors>0).length!==row.positiveReferences||
+     JSON.stringify(qualifying)!==JSON.stringify(row.qualifying))
+   throw Error('path frozen pair ledger disagreement '+L);
+  return {maxFiniteLifetime:L,K:counts[L],globalMinErrors:loss[L],positiveReferences:row.positiveReferences,
+   capacityAndMarginals:ledger.filter(x=>x.both>0&&x.both<=cap&&x.onlyTarget>0&&x.onlyReference>0).length,
+   qualifying,ledger};
+ });
+ // Scalar counts share the frozen domain but use no packed popcount.
+ for(let j=0;j<ref.length;j++){
+  const rr=ref[j],hist=Array(m).fill(0),errors=Array(m).fill(0);
+  let size=0;
+  for(let n=0;n<N;n++)if((rr.mask[n>>3]>>(n&7))&1){size++;hist[values[n]]++;}
+  for(const g of residual){
+   if(!((rr.mask[g[0]>>3]>>(g[0]&7))&1))continue;
+   const h=Array(m).fill(0);for(const n of g)h[values[n]]++;
+   for(let L=0;L<m;L++)errors[L]+=Math.min(h[L],g.length-h[L]);
+  }
+  for(let i=0;i<selected.length;i++){
+   const L=selected[i],a=ledgers[i][j];
+   if(a.both!==hist[L]||a.onlyReference!==size-hist[L]||a.minErrors!==errors[L]||
+      a.onlyTarget!==counts[L]-hist[L])throw Error('path exact scalar ledger disagreement');
+  }
+ }
+ if(before.some((x,i)=>x.sha!==digest(ref[i].mask)||x.sha!==digest(assetRegistry.get(x.id))))
+  throw Error('path prior fingerprint changed');
+ console.log(JSON.stringify({classification:'INTERNAL/AI_AUTHORED',task:'digit path lifetime frozen combination gate, exact pair ledger',
+  source:'73d9a16a7238e6112d0c902f7a4f814c4c5d5ba2',referenceCount:97,defaultCount:87,atoms:99500,residualAtoms:418,residualMembers:918,
+  cap,excludedLabels:[9],pairChecks:873,oracleChecks,scalarRowChecks:873,family:gateFamily,priorFingerprintsUnchanged:true,
+  decision:gateFamily.some(x=>x.qualifying.length)?'remaining entry checks required; no registration':'archive negative; no registration'}));
+
 }
 /* STATE / 初心符合性审查: 符合. R1/R2 partial; R3/R4 unmeasured; R5 unchanged.
  * Current explicit authorization, 2026-12-05 cross-area calibration,
@@ -5103,4 +5202,21 @@ function pathBarrierOracleV410(d){
  * 53425be6a80533c219f097e023209776b3330f24; Issue12 open; read only.
  * Next sole task: verify dual-platform residual results and CI;
  * only positive nonduplicate fixed labels enter frozen combination gate.
+ */
+
+/* 2026-12-07 / STATE / 初心符合性审查: 符合.
+ * R1/R2 partial: nine distinct positive structural labels enter frozen
+ * combination screening; label 9 retained as negative. R3/R4 unmeasured;
+ * R5 unchanged. V3 source cross-platform and isolated oracle, N1 inherited
+ * scoped inventory/classical source, E1 static only. No mathematical
+ * originality or historical coverage or cost advantage claim. Integrated
+ * gate and full scalar row comparison pending CI. Reuse prior cross-area
+ * calibration; earliest complete original wording still unavailable.
+ * main c0e38040ec5f389d6444e64b90e7adc42adfca62; PR11/13 open draft,
+ * heads b5687f5e848d1fab567fcd15d8b1eb51d9e3b651 /
+ * 53425be6a80533c219f097e023209776b3330f24; Issue12 open, read only.
+ * No frozen data, registry, threshold, workflow or main changes.
+ * Next sole task: verify all 873 rows across both platforms and all CI.
+ * Preserve negative results; qualifying labels enter remaining frozen
+ * entry checks only. No registration here.
  */
