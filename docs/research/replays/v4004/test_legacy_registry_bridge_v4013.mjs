@@ -4773,3 +4773,116 @@ function palindromeLengthDiscoveryV410(){
  * all CI; only qualifying classes enter remaining frozen entry checks,
  * otherwise archive negative results and resume discovery.
  */
+
+/* 2026-12-07 / PL5-R1,R2,R5 / INTERNAL/AI_AUTHORED
+ * Sole task: fixed nonincreasing Lyndon factor-count filtering family.
+ * Prior negative ledger: palindromic_factorization_gate_negative_20261207.json.
+ * Head 15a9bafcb529cf10fb3d813d5ffa5219436445d7: all 9 workflows successful.
+ * Hypothesis: at least one of five fixed count classes splits a residual
+ * Boolean atom of the 97-reference inventory. Freeze count 1..5 before
+ * inspecting residual results; no tuning. Zero split = Boolean redundant.
+ * Positive split is a necessary structural check, NOT entry approval.
+ * Classical basis: J.-P. Duval, Factorizing Words over an Ordered Alphabet,
+ * J. Algorithms 4 (1983), 363-381, doi:10.1016/0196-6774(83)90017-2.
+ * Bibliographic record verified; mathematical originality not claimed.
+ * The classical result is unique nonincreasing Lyndon factorization;
+ * this engineering test concerns its fixed count classes versus the
+ * frozen Boolean inventory, not a new word-factorization theorem.
+ * Independent local Node 22: Duval scan vs all 16 cut partitions using
+ * strict rotation comparisons, exactly one valid partition per member.
+ * Independent local Python 3.13: successive smallest nonempty suffixes.
+ * All 100000 members agree by five fixed mask hashes/counts.
+ * Cross-area check: Nov 1 V1.1 accepted reversible constraint filtering;
+ * Dec 1 calibration and Dec 5 index; no verified Lyndon count implementation
+ * found in accessible records. Nonexhaustive, earliest full wording missing.
+ * main c0e38040ec5f389d6444e64b90e7adc42adfca62; draft PR11/13 heads
+ * b5687f5e848d1fab567fcd15d8b1eb51d9e3b651 / 53425be6a80533c219f097e023209776b3330f24;
+ * Issue12 open; all read only. No historical inputs or registry changes.
+ */
+function duvalFactorCountV410(w){
+ let i=0,count=0;
+ while(i<w.length){
+  let j=i+1,k=i;
+  while(j<w.length&&w[k]<=w[j]){
+   k=w[k]<w[j]?i:k+1;
+   j++;
+  }
+  const step=j-k;
+  while(i<=k){i+=step;count++;}
+ }
+ return count;
+}
+function exhaustiveLyndonFactorCountV410(w){
+ let count=0,solutions=0;
+ for(let cut=0;cut<(1<<(w.length-1));cut++){
+  let start=0,previous=null,n=0,valid=true;
+  for(let end=1;end<=w.length;end++)if(end===w.length||(cut&(1<<(end-1)))){
+   const u=w.slice(start,end);
+   if(previous!==null&&previous<u){valid=false;break;}
+   for(let i=1;i<u.length;i++)if(u>=u.slice(i)+u.slice(0,i)){valid=false;break;}
+   if(!valid)break;
+   previous=u;start=end;n++;
+  }
+  if(valid){count=n;solutions++;}
+ }
+ if(solutions!==1)throw Error('Lyndon factorization uniqueness '+w);
+ return count;
+}
+{
+ const counts=Array(5).fill(0),values=new Uint8Array(100000),masks=Array.from({length:5},()=>new Uint8Array(12500));
+ for(let n=0;n<100000;n++){
+  const w=String(n).padStart(5,'0'),c=duvalFactorCountV410(w);
+  if(c!==exhaustiveLyndonFactorCountV410(w)||c<1||c>5)throw Error('Lyndon member disagreement '+n);
+  counts[c-1]++;values[n]=c-1;masks[c-1][n>>3]|=1<<(n&7);
+ }
+ const expected=[
+  'b2d8db58e3797ef2a658d076fcfcb2f046305a966abca01278423f00d71958ca',
+  'ae7043ad602f4e6bbffa4add3cdd7e931b3e86fd9c74ce6f12afe8dc72e5ee06',
+  '725b6c4cc05d61e88a8cced778218d3b729fc69926c3e5e1014c29a8ac4ea6c3',
+  '624c3868a8e8cb9ed9f250b7fb7c576e00167c2219df9135cd66263a012cbc1e',
+  'e8c557d6781fcd15a681a58ba02533fda988103112fc034259c42a38f50256e3'];
+ if(JSON.stringify(counts)!=='[19998,39600,28500,9900,2002]'||masks.some((m,j)=>digest(m)!==expected[j]))
+  throw Error('Lyndon independent enumeration mismatch');
+ const ref=[...research95,{id:latticeAsset.id,mask:compileLatticeMask()},
+  {id:rationalMultiplicityTwoAsset.id,mask:compileRationalMultiplicityTwoMask()}];
+ const before=ref.map(r=>({id:r.id,sha:digest(r.mask)}));
+ if(ref.length!==97||new Set(before.map(x=>x.id)).size!==97||
+    before.some(x=>x.sha!==digest(assetRegistry.get(x.id)))||hardRules.length!==87||scoreActual.namedRules!==87)
+  throw Error('Lyndon reference drift');
+ const groups=new Map();
+ for(let n=0;n<100000;n++){
+  let key='';for(const r of ref)key+=(r.mask[n>>3]>>(n&7))&1;
+  if(!groups.has(key))groups.set(key,[]);groups.get(key).push(n);
+ }
+ const residual=Array.from(groups.values()).filter(g=>g.length>1);
+ if(groups.size!==99500||residual.length!==418||residual.reduce((s,g)=>s+g.length,0)!==918)
+  throw Error('Lyndon residual baseline drift');
+ const splits=Array(5).fill(0),loss=Array(5).fill(0),check=Array(5).fill(0),checkSplits=Array(5).fill(0);
+ for(const g of residual){
+  const h=Array(5).fill(0);for(const n of g)h[values[n]]++;
+  for(let j=0;j<5;j++){const e=Math.min(h[j],g.length-h[j]);loss[j]+=e;splits[j]+=Number(e>0);}
+ }
+ for(const g of groups.values())for(let j=0;j<5;j++){
+  let a=0;for(const n of g)a+=(masks[j][n>>3]>>(n&7))&1;
+  const e=Math.min(a,g.length-a);check[j]+=e;checkSplits[j]+=Number(e>0);
+ }
+ if(JSON.stringify(loss)!==JSON.stringify(check)||JSON.stringify(splits)!==JSON.stringify(checkSplits)||
+    before.some((x,i)=>x.sha!==digest(ref[i].mask)||x.sha!==digest(assetRegistry.get(x.id))))
+  throw Error('Lyndon residual/digest disagreement');
+ console.log(JSON.stringify({classification:'INTERNAL/AI_AUTHORED',task:'nonincreasing Lyndon factor-count filtering family',
+  source:'15a9bafcb529cf10fb3d813d5ffa5219436445d7',fullMemberChecks:100000,referenceCount:97,defaultCount:87,atoms:groups.size,
+  residualAtoms:residual.length,residualMembers:918,
+  family:counts.map((K,j)=>({factorCount:j+1,K,maskSha256:digest(masks[j]),splitAtoms:splits[j],globalMinErrors:loss[j],
+   equalReferences:before.filter(x=>x.sha===expected[j]).map(x=>x.id)})),
+  priorFingerprintsUnchanged:true,
+  decision:splits.some(Boolean)?'static discovery only; frozen combination gate required after CI':'archive negative; no registration'}));
+}
+/* STATE / 初心符合性审查: 符合. R1/R2 partial; R3/R4 unmeasured; R5 unchanged.
+ * New increment: fixed word-order filtering operator plus independent
+ * full-domain agreement; scoped cross-area overlap check. V3 standalone
+ * implementations, N1 bibliographic and scoped inventory check, E1 static.
+ * Integrated execution pending CI, no historical coverage or cost evidence.
+ * No mathematical originality claim and no registry or frozen data changes.
+ * Next sole task: verify residual results on both platforms, preserve zero
+ * contributions; only distinct positive classes enter frozen gate.
+ */
