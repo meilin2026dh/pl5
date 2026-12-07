@@ -5824,3 +5824,146 @@ function quadraticUniformPrimalV410(d){
  * Next sole task: compare both platforms' complete 490-row ledger
  * and all CI; only qualifying fixed labels enter remaining entry checks.
  */
+
+/* 2026-12-07 UTC / PL5-R1,R2,R5 / INTERNAL/AI_AUTHORED
+ * Sole task: optimal alphabetic full binary tree multiplicity filtering family.
+ * Input d in the entire 00000..99999 domain; fixed positive weights w_i=d_i+1.
+ * Let C(T)=sum_i w_i depth_T(i), with five leaves in original order.
+ * Label M(w)=number of distinct ordered full binary trees attaining min C.
+ * Freeze all labels 1..14 (Catalan C4=14), including empty labels.
+ * Hypothesis: at least one nonconstant label splits an existing Boolean atom
+ * without exact/complement equivalence. Otherwise retain the negative.
+ * Counts alone are not quality, admission or historical coverage evidence.
+ * Classical minimum weighted path length: Hu and Tucker, SIAM J. Appl.
+ * Math. 21(4), 514-532 (1971), https://doi.org/10.1137/0121057 .
+ * That work constructs a minimum-cost alphabetic tree; here the filtering
+ * feature counts all minimizers on a fixed five-leaf input. No claim of
+ * new mathematical theory or priority. Scoped source and cross-area
+ * searches found no verified equivalent operator, not exhaustive.
+ *
+ * DP: every full ordered tree has a unique root split k; subtrees must
+ * be optimal for their own consecutive interval, since lifting their
+ * depths by one adds the same interval weight. Sum products of child
+ * multiplicities over all tied optimal splits. Base cost 0, count 1.
+ * Independent oracle: enumerate all 4^5 ordered depth vectors (1..4);
+ * tile [0,16) in order by aligned dyadic intervals of length 2^(4-depth).
+ * Such a tiling corresponds bijectively to a full ordered tree: disjoint
+ * aligned intervals are leaves, complete coverage makes every internal
+ * node have two children. No leaf depth exceeds 4 for five leaves.
+ * Direct weighted dot products over the 14 legal vectors check cost and
+ * multiplicity, including ties. Reflection and positive scaling preserve
+ * minimizer count; scale doubles cost. All arithmetic exact integers.
+ * Full isolated JS census and Python dyadic oracle executed; independent
+ * Python packed masks frozen below (LSB-first, identity order).
+ * No historical data, hidden inputs, new registry or workflow changes.
+ */
+function alphabeticTreeOptV410(w){
+ const n=w.length,C=Array.from({length:n},()=>Array(n).fill(0)),M=Array.from({length:n},()=>Array(n).fill(0));
+ const prefix=[0];for(const x of w)prefix.push(prefix[prefix.length-1]+x);
+ for(let i=0;i<n;i++)M[i][i]=1;
+ for(let len=2;len<=n;len++)for(let i=0;i+len<=n;i++){
+  const j=i+len-1,total=prefix[j+1]-prefix[i];let best=Infinity,ways=0;
+  for(let k=i;k<j;k++){
+   const cost=total+C[i][k]+C[k+1][j],count=M[i][k]*M[k+1][j];
+   if(cost<best){best=cost;ways=count;}else if(cost===best)ways+=count;
+  }
+  C[i][j]=best;M[i][j]=ways;
+ }
+ return [C[0][n-1],M[0][n-1]];
+}
+function alphabeticDepthOracleV410(){
+ const out=[];
+ for(let code=0;code<1024;code++){
+  let x=code,p=0;const depth=[];
+  for(let i=0;i<5;i++){const d=1+(x&3),size=1<<(4-d);x>>=2;if(p%size||p+size>16)break;depth.push(d);p+=size;}
+  if(depth.length===5&&p===16)out.push(depth);
+ }
+ if(out.length!==14||new Set(out.map(x=>x.join(','))).size!==14)throw Error('alphabetic oracle shape census');
+ return out;
+}
+function alphabeticTreeOracleV410(w,depths){
+ let best=Infinity,ways=0;
+ for(const d of depths){
+  let c=0;for(let i=0;i<5;i++)c+=d[i]*w[i];
+  if(c<best){best=c;ways=1;}else if(c===best)ways++;
+ }
+ return [best,ways];
+}
+function alphabeticTreeDomainV410(){
+ const N=100000,labels=15,counts=Array(labels).fill(0),values=new Uint8Array(N),masks=Array.from({length:labels},()=>new Uint8Array(N/8)),depths=alphabeticDepthOracleV410();
+ for(let n=0;n<N;n++){
+  const w=Array.from(String(n).padStart(5,'0'),x=>Number(x)+1),[c,m]=alphabeticTreeOptV410(w);
+  const a=alphabeticTreeOracleV410(w,depths),b=alphabeticTreeOptV410(w.slice().reverse()),s=alphabeticTreeOptV410(w.map(x=>2*x));
+  if(c!==a[0]||m!==a[1]||c!==b[0]||m!==b[1]||s[0]!==2*c||s[1]!==m||m<1||m>14)throw Error('alphabetic tree exact disagreement '+n);
+  counts[m]++;values[n]=m;masks[m][n>>3]|=1<<(n&7);
+ }
+ if(JSON.stringify(counts)!=='[0,81500,15680,2240,480,80,20,0,0,0,0,0,0,0,0]')throw Error('alphabetic independent Python census drift');
+ return {N,labels,counts,values,masks,shapeCount:depths.length};
+}
+{
+ const {N,labels,counts,values,masks,shapeCount}=alphabeticTreeDomainV410();
+ const empty='cbb9cbe95ae2de59b3651c6285d8e5c18a54cc806df29ddef5b5faecb0b15976';
+ const expected=[empty,'ce70810f57a858379ecb452e476f8f596c59308cb2cee6d82ee0cd463c40190e',
+  'ef6a1e86f606b3a9bfbd0257fbcf6af592cad80be323b0d1f9dbba08fc08f624',
+  '2e7e38bcdfcc762989a651e68dd9d6b057f544a4edc19c92356f4ebda5ea0628',
+  '0efdd25557132b16fe1be157379c72ec6a03b90174cbc39a748c9e70b40d2f63',
+  'c051dc5c42915877b4ffab7b71225f4b7d99364ecb8fd1ad68a8d1e7a1991066',
+  'e8af0ce91574a861b7810b2cde10da3ad897d0755022422bb252dac91df7b651',...Array(8).fill(empty)];
+ if(masks.some((m,i)=>digest(m)!==expected[i]))throw Error('alphabetic independent Python mask drift');
+ const ref=[...research95,{id:latticeAsset.id,mask:compileLatticeMask()},
+  {id:rationalMultiplicityTwoAsset.id,mask:compileRationalMultiplicityTwoMask()},
+  {id:pathLifetimeEightAsset.id,mask:compilePathLifetimeEightMask()}];
+ const before=ref.map(r=>({id:r.id,sha:digest(r.mask)}));
+ if(ref.length!==98||new Set(before.map(x=>x.id)).size!==98||
+  before.some(x=>x.sha!==digest(assetRegistry.get(x.id)))||hardRules.length!==87||scoreActual.namedRules!==87)
+  throw Error('alphabetic reference drift');
+ const groups=new Map();
+ for(let n=0;n<N;n++){
+  let key='';for(const r of ref)key+=(r.mask[n>>3]>>(n&7))&1;
+  if(!groups.has(key))groups.set(key,[]);groups.get(key).push(n);
+ }
+ const residual=Array.from(groups.values()).filter(g=>g.length>1);
+ if(groups.size!==99509||residual.length!==409||residual.reduce((s,g)=>s+g.length,0)!==900)
+  throw Error('alphabetic frozen partition drift');
+ const loss=Array(labels).fill(0),splits=Array(labels).fill(0),check=Array(labels).fill(0),checkSplits=Array(labels).fill(0);
+ for(const g of residual){
+  const h=Array(labels).fill(0);for(const n of g)h[values[n]]++;
+  for(let j=1;j<labels;j++){const e=Math.min(h[j],g.length-h[j]);loss[j]+=e;splits[j]+=Number(e>0);}
+ }
+ for(const g of groups.values())for(let j=1;j<labels;j++){
+  let a=0;for(const n of g)a+=(masks[j][n>>3]>>(n&7))&1;
+  const e=Math.min(a,g.length-a);check[j]+=e;checkSplits[j]+=Number(e>0);
+ }
+ if(JSON.stringify(loss)!==JSON.stringify(check)||JSON.stringify(splits)!==JSON.stringify(checkSplits)||
+  before.some((x,i)=>x.sha!==digest(ref[i].mask)||x.sha!==digest(assetRegistry.get(x.id))))
+  throw Error('alphabetic residual/fingerprint disagreement');
+ const family=counts.slice(1).map((K,i)=>{const j=i+1;return {optimalTreeCount:j,K,maskSha256:digest(masks[j]),
+  splitAtoms:splits[j],globalMinErrors:loss[j],degenerate:K===0||K===N,
+  equalReferences:ref.filter(r=>masks[j].every((v,i)=>v===r.mask[i])).map(r=>r.id),
+  complementReferences:ref.filter(r=>masks[j].every((v,i)=>(v^255)===r.mask[i])).map(r=>r.id)};});
+ console.log(JSON.stringify({classification:'INTERNAL/AI_AUTHORED',task:'optimal alphabetic binary tree multiplicity filtering family',
+  source:'45baf2590b7483e131a85d16843630e6ed8fdf66',shapeCount,fullMemberChecks:N,reflectionChecks:N,scalingChecks:N,
+  referenceCount:98,defaultCount:87,atoms:groups.size,residualAtoms:residual.length,residualMembers:900,family,priorFingerprintsUnchanged:true,
+  decision:family.some(x=>!x.degenerate&&x.splitAtoms>0&&!x.equalReferences.length&&!x.complementReferences.length)?
+   'static discovery only; frozen combination gate required after CI':'archive negative; no registration'}));
+}
+/* STATE / 初心符合性审查: 符合.
+ * Original authorized goal: explainable filtering library, constrained
+ * candidate compression, combination optimization and frozen reproducibility.
+ * Reuse 2026-12-05 calibration. Cross-area trace: 2026-11-01 11:48 UTC
+ * user candidate-space sculpting/combination preference; earliest full
+ * original charter remains unavailable, not inferred from later work.
+ * R1/R2 partial: new fixed tree multiplicity operator, independent exact
+ * verification; R3/R4 unmeasured; R5 unchanged. V3 isolated checks,
+ * N1 scoped search and Hu-Tucker original abstract, E1 static only.
+ * Source archival CI 8 PR + 1 push success. PR11/13 remain drafts with
+ * heads b5687f5e848d1fab567fcd15d8b1eb51d9e3b651 /
+ * 53425be6a80533c219f097e023209776b3330f24; main unchanged at
+ * c0e38040ec5f389d6444e64b90e7adc42adfca62; Issue12 open.
+ * PR33 timeout lineage 45358260089/45386515677/45416765482 retained.
+ * All 490 quadratic negative rows preserved; no main, registry, workflow,
+ * threshold, frozen data, or defaults changed. Integrated CI pending.
+ * No external review, mathematical priority, historical coverage or cost
+ * claim. Next sole task: compare exact dual-platform static output and CI;
+ * apply unchanged pair gate only to nondegenerate independent fixed labels.
+ */
