@@ -5624,3 +5624,119 @@ function pathStableCountV410(m){let c=0;for(;m;m>>=1)c+=m&1;return c;}
  * only qualifying labels enter remaining frozen entry checks, otherwise
  * retain negatives and return to mathematical operator discovery.
  */
+
+/* 2026-12-07 UTC / PL5-R1,R2,R5 / INTERNAL/AI_AUTHORED
+ * Sole task: fixed quadratic uniform approximation error filtering family.
+ * E(d)=min_{deg p<=2} max_{i=0..4}|d_i-p(i)|. Freeze labels ceil(E)=0..5
+ * before comparison with existing rules. Constant p=4.5 gives E<=4.5.
+ * Hypothesis: at least one fixed label splits a remaining Boolean atom
+ * without exact/complement equivalence; otherwise retain the negative.
+ * Classical mathematical basis: Chebyshev alternation, Encyclopedia of
+ * Mathematics, https://encyclopediaofmath.org/wiki/Chebyshev_theorem .
+ * No mathematical originality claim. Source and cross-area searches for
+ * uniform approximation/minimax/third difference yielded no matching
+ * verified implementation; related degree-three exact interpolation
+ * negative retained, not the same operator. Search not exhaustive.
+ * Let D be the two third-difference rows. Kernel(D) is exactly the
+ * sampled quadratic space (rank 2). Feasibility iff Dd belongs to the
+ * planar zonotope D[-E,E]^5. Its facet normals are perpendicular to
+ * the five columns, up to sign: (1,0),(0,1),(1,3),(1,1),(3,1).
+ * Support inequalities yield the exact integer expression for 72E.
+ * Independent primal oracle enumerates four-node alternating residual
+ * certificates, derives integer scaled error from signed Vandermonde
+ * minors, reconstructs a quadratic by Lagrange interpolation, and
+ * checks the fifth node. Every feasible certificate is optimal since
+ * its signed weights annihilate quadratics and attain the dual bound.
+ * E=0 is included. No floating rounding: all intermediates are small
+ * exact integers and denominators divide 72 or 24 as appropriate.
+ * Full-domain isolated JS exact equality and reflection, complement,
+ * quadratic-shift invariance passed; Python vectorized difference
+ * implementation computed frozen counts and packed mask SHA256.
+ * Source archival CI: 8 PR + 1 push workflows all succeeded.
+ * No historical input, registration, default, frozen data or gate changes.
+ */
+function quadraticUniform72V410(d){
+ const t=-d[0]+3*d[1]-3*d[2]+d[3],u=-d[1]+3*d[2]-3*d[3]+d[4];
+ return Math.max(9*Math.abs(t),9*Math.abs(u),4*Math.abs(t+3*u),12*Math.abs(t+u),4*Math.abs(3*t+u));
+}
+function quadraticUniformPrimalV410(d){
+ for(let omit=0;omit<5;omit++){
+  const x=[0,1,2,3,4].filter(i=>i!==omit);
+  const w=x.map((_,j)=>{const y=x.filter((_,k)=>k!==j);return (j%2?-1:1)*(y[1]-y[0])*(y[2]-y[0])*(y[2]-y[1]);});
+  const den=w.reduce((s,a)=>s+Math.abs(a),0),e=w.reduce((s,a,j)=>s+72*a*d[x[j]],0)/den;
+  if(!Number.isInteger(e))throw Error('quadratic uniform rational scale');
+  const p=x.slice(0,3).map((i,j)=>72*d[i]-Math.sign(w[j])*e);
+  const q=k=>p.reduce((s,a,j)=>{const y=x.slice(0,3).filter((_,l)=>l!==j);return s+a*(k-y[0])*(k-y[1])*(24/((x[j]-y[0])*(x[j]-y[1])));},0);
+  if(q(x[3])!==24*(72*d[x[3]]-Math.sign(w[3])*e))throw Error('quadratic uniform interpolation');
+  if(Math.abs(q(omit)-24*72*d[omit])<=24*Math.abs(e))return Math.abs(e);
+ }
+ throw Error('quadratic uniform no primal certificate');
+}
+{
+ const N=100000,labels=6,counts=Array(labels).fill(0),values=new Uint8Array(N),
+  masks=Array.from({length:labels},()=>new Uint8Array(N/8));
+ const expectedCounts=[122,17040,35616,32290,13762,1170];
+ const expected=["5e4f85034210d083fce2869fffc117da947f7c038609e2a6bca1790eacc3af1c","0d95806a626fd0c3ca0ce006d72547580cf8322cc82a9ab560cdc6ec3fe47c6d","5f1edd5baa2236977b670afb5a85044c22359561748be840934016900d3eea71","67533ccb53f297856c87f6179cc26f958388b538d147d82e6d82703accc7868a","fc1cf5c491347cc4d3b1bd0834c8c3c7aaaab4c42b45db5da2275643c16ddfa0","ec1e8249f63d3455a4a229edd903940f8fe7bdad0fcc07d149c3464ea34c603f"];
+ for(let n=0;n<N;n++){
+  const d=Array.from(String(n).padStart(5,'0'),Number),v=quadraticUniform72V410(d);
+  if(v!==quadraticUniformPrimalV410(d)||v!==quadraticUniform72V410(d.slice().reverse())||
+     v!==quadraticUniform72V410(d.map(x=>9-x))||v!==quadraticUniform72V410(d.map((x,i)=>x+1+i*i)))
+   throw Error('quadratic uniform member disagreement '+n);
+  const k=Math.ceil(v/72);counts[k]++;values[n]=k;masks[k][n>>3]|=1<<(n&7);
+ }
+ if(JSON.stringify(counts)!==JSON.stringify(expectedCounts)||masks.some((m,i)=>digest(m)!==expected[i]))
+  throw Error('quadratic uniform independent Python fingerprint drift');
+ const ref=[...research95,{id:latticeAsset.id,mask:compileLatticeMask()},
+  {id:rationalMultiplicityTwoAsset.id,mask:compileRationalMultiplicityTwoMask()},
+  {id:pathLifetimeEightAsset.id,mask:compilePathLifetimeEightMask()}];
+ const before=ref.map(r=>({id:r.id,sha:digest(r.mask)}));
+ if(ref.length!==98||new Set(before.map(x=>x.id)).size!==98||
+  before.some(x=>x.sha!==digest(assetRegistry.get(x.id)))||hardRules.length!==87||scoreActual.namedRules!==87)
+  throw Error('quadratic uniform reference drift');
+ const groups=new Map();
+ for(let n=0;n<N;n++){
+  let key='';for(const r of ref)key+=(r.mask[n>>3]>>(n&7))&1;
+  if(!groups.has(key))groups.set(key,[]);groups.get(key).push(n);
+ }
+ const residual=Array.from(groups.values()).filter(g=>g.length>1);
+ if(groups.size!==99509||residual.length!==409||residual.reduce((s,g)=>s+g.length,0)!==900)
+  throw Error('quadratic uniform frozen partition drift');
+ const loss=Array(labels).fill(0),splits=Array(labels).fill(0),check=Array(labels).fill(0),checkSplits=Array(labels).fill(0);
+ for(const g of residual){
+  const h=Array(labels).fill(0);for(const n of g)h[values[n]]++;
+  for(let j=0;j<labels;j++){const e=Math.min(h[j],g.length-h[j]);loss[j]+=e;splits[j]+=Number(e>0);}
+ }
+ for(const g of groups.values())for(let j=0;j<labels;j++){
+  let a=0;for(const n of g)a+=(masks[j][n>>3]>>(n&7))&1;
+  const e=Math.min(a,g.length-a);check[j]+=e;checkSplits[j]+=Number(e>0);
+ }
+ if(JSON.stringify(loss)!==JSON.stringify(check)||JSON.stringify(splits)!==JSON.stringify(checkSplits)||
+  before.some((x,i)=>x.sha!==digest(ref[i].mask)||x.sha!==digest(assetRegistry.get(x.id))))
+  throw Error('quadratic uniform residual/fingerprint disagreement');
+ const family=counts.map((K,j)=>({uniformErrorCeiling:j,K,maskSha256:digest(masks[j]),
+  splitAtoms:splits[j],globalMinErrors:loss[j],
+  equalReferences:ref.filter(r=>masks[j].every((v,i)=>v===r.mask[i])).map(r=>r.id),
+  complementReferences:ref.filter(r=>masks[j].every((v,i)=>(v^255)===r.mask[i])).map(r=>r.id)}));
+ console.log(JSON.stringify({classification:'INTERNAL/AI_AUTHORED',task:'quadratic uniform approximation error filtering family',
+  source:'695d8bbef4047c59e2a910f754ad6c0fc5c74999',fullMemberChecks:N,primalCertificateChecks:N,
+  reflectionChecks:N,complementChecks:N,quadraticShiftChecks:N,referenceCount:98,defaultCount:87,
+  atoms:groups.size,residualAtoms:residual.length,residualMembers:900,family,priorFingerprintsUnchanged:true,
+  decision:family.some(x=>x.splitAtoms>0&&!x.equalReferences.length&&!x.complementReferences.length)?
+   'static discovery only; frozen combination gate required after CI':'archive negative; no registration'}));
+}
+/* STATE / 初心符合性审查: 符合.
+ * R1/R2 partial: new explainable approximation-error operator with exact
+ * primal and dual certificates; R3/R4 unmeasured; R5 unchanged.
+ * Reuse 2026-12-05 calibration, earliest full original wording unavailable.
+ * Scoped cross-area/source search found no verified equal implementation,
+ * no mathematical priority claim. V3 isolated two implementations, N1,
+ * E1 static only. No external review, historical coverage or cost advantage.
+ * Source archive CI 9/9 completed; new integrated CI not verified.
+ * main c0e38040ec5f389d6444e64b90e7adc42adfca62; PR11/13 open draft,
+ * heads b5687f5e848d1fab567fcd15d8b1eb51d9e3b651 /
+ * 53425be6a80533c219f097e023209776b3330f24; Issue12 open.
+ * All 196 terminal occupation pair negatives retained; no frozen threshold,
+ * registry, workflow, history, main or default configuration change.
+ * Next sole task: compare dual-platform exact residual evidence and all CI,
+ * then freeze pair screening only for nonredundant fixed labels.
+ */
