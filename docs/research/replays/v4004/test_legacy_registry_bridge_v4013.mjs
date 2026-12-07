@@ -4658,6 +4658,94 @@ function palindromeLengthDiscoveryV410(){
    equalReferences:before.filter(x=>x.sha===expected[j]).map(x=>x.id)})),
   priorFingerprintsUnchanged:true,
   decision:splits.some(Boolean)?'static discovery only; frozen combination gate required after CI':'archive negative; no registration'}));
+ /* 2026-12-07 / PL5-R1,R2,R5 / INTERNAL/AI_AUTHORED
+  * Sole task: minimum contiguous palindromic factorization filtering family,
+  * exact frozen pair-gate ledger. No new filtering parameter or data input.
+  * Source 6fc725b0195f512329868f5dfb829699581b4d64: 8 PR + 1 push workflows successful.
+  * Static run 47750651094, Windows 146402451947, Ubuntu 146402452341:
+  * equal full-domain output, 97 references / 87 default, 99500 atoms,
+  * 418 residual atoms / 918 members; split counts [0,26,98,137,135].
+  * Exclude length 1 for zero independent Boolean contribution; keep its
+  * negative evidence above. Lengths 2..5 fixed, 388 exact pair outcomes.
+  * Reuse frozen capacity 100, positive conditional loss, nonempty
+  * intersection and strict marginal conditions without adjustment.
+  * Independent packed ledger tested locally on 65536 complete
+  * four-member/two-reference/binary-family/cap cases against arbitrary
+  * Boolean-function enumeration. Integrated execution pending CI.
+  * No historical input, registration, cost advantage or new mathematical
+  * originality claim. Reuse previous source and cross-area calibration;
+  * earliest full original wording still unavailable.
+  */
+ if(JSON.stringify(splits)!=='[0,26,98,137,135]'||
+    JSON.stringify(loss)!=='[0,26,105,141,142]'||
+    before.some((x,i)=>x.sha!==digest(ref[i].mask)||x.sha!==digest(assetRegistry.get(x.id))))
+  throw Error('palindrome source evidence drift');
+ function exactPalindromePairLedger(ref,masks,counts,residual,selected,cap,N){
+ const pop=new Uint8Array(256);for(let i=1;i<256;i++)pop[i]=pop[i>>1]+(i&1);
+ const bit=(m,n)=>(m[n>>3]>>(n&7))&1;
+ const bytes=Math.ceil(N/8),tail=N%8?(1<<(N%8))-1:255;
+ if(ref.some(r=>r.mask.length!==bytes)||masks.some(m=>m.length!==bytes))throw Error('palindrome gate mask length');
+ return selected.map(L=>ref.map(r=>{
+  let size=0,both=0,minErrors=0;
+  for(let b=0;b<bytes;b++){const x=r.mask[b]&(b===bytes-1?tail:255);size+=pop[x];both+=pop[x&masks[L][b]]}
+  for(const g of residual){if(!bit(r.mask,g[0]))continue;let k=0;for(const n of g)k+=bit(masks[L],n);minErrors+=Math.min(k,g.length-k)}
+  const onlyTarget=counts[L]-both,onlyReference=size-both;
+  if(onlyTarget<0||onlyReference<0||minErrors>Math.min(both,onlyReference))throw Error('palindrome gate bounds');
+  return {id:r.id,both,onlyTarget,onlyReference,minErrors,pass:minErrors>0&&both>0&&both<=cap&&onlyTarget>0&&onlyReference>0};
+ }));
+}
+ function testExactPalindromePairLedger(){
+ let checks=0;
+ for(let a=0;a<16;a++)for(let b=0;b<16;b++)for(let t=0;t<16;t++){
+  const ref=[{id:'a',mask:Uint8Array.of(a)},{id:'b',mask:Uint8Array.of(b)}],masks=[Uint8Array.of(t),Uint8Array.of(15^t)];
+  const pc=x=>Array.from({length:4},(_,i)=>(x>>i)&1).reduce((u,v)=>u+v,0);
+  const counts=[pc(t),pc(15^t)],groups=Array.from({length:4},()=>[]);
+  for(let i=0;i<4;i++)groups[((a>>i)&1)+2*((b>>i)&1)].push(i);
+  const residual=groups.filter(g=>g.length>1);
+  for(let cap=1;cap<=4;cap++){
+   const ledger=exactPalindromePairLedger(ref,masks,counts,residual,[0,1],cap,4);
+   for(let L=0;L<2;L++)for(let j=0;j<2;j++){
+    const q=j?b:a,target=L?(15^t):t,both=pc(q&target),onlyTarget=pc(target&~q),onlyReference=pc(q&~target);
+    let minErrors=5;
+    for(let f=0;f<16;f++){
+     let e=0;for(let i=0;i<4;i++){const sig=((a>>i)&1)+2*((b>>i)&1);e+=Number(((f>>sig)&1)!==(((q&target)>>i)&1))}
+     minErrors=Math.min(minErrors,e);
+    }
+    const pass=minErrors>0&&both>0&&both<=cap&&onlyTarget>0&&onlyReference>0;
+    const expected={id:ref[j].id,both,onlyTarget,onlyReference,minErrors,pass};
+    if(JSON.stringify(ledger[L][j])!==JSON.stringify(expected))throw Error('palindrome oracle mismatch');
+    checks++;
+   }
+  }
+ }
+ if(checks!==65536)throw Error('palindrome oracle case count');
+ return checks;
+}
+ const oracleChecks=testExactPalindromePairLedger();
+ const selected=[1,2,3,4],cap=100;
+ const audit=residualFamilyDiscovery(ref,values,5,cap);
+ const ledgers=exactPalindromePairLedger(ref,masks,counts,residual,selected,cap,100000);
+ if(audit.atoms!==99500||audit.residualAtoms!==418||audit.residualMembers!==918||
+    audit.referenceCount!==97||audit.family.some((r,L)=>r.K!==counts[L]||r.globalMinErrors!==loss[L])||
+    audit.family[0].positiveReferences||audit.family[0].qualifying.length)
+  throw Error('palindrome frozen family gate drift');
+ const gateFamily=selected.map((L,i)=>{
+  const ledger=ledgers[i],row=audit.family[L],qualifying=ledger.filter(x=>x.pass).map(({pass,...x})=>x);
+  if(ledger.length!==97||ledger.some(x=>x.both+x.onlyTarget!==counts[L]||x.minErrors>loss[L])||
+     ledger.filter(x=>x.minErrors>0).length!==row.positiveReferences||
+     JSON.stringify(qualifying)!==JSON.stringify(row.qualifying))
+    throw Error('palindrome frozen pair ledger disagreement '+L);
+  return {length:L+1,L,K:counts[L],globalMinErrors:loss[L],positiveReferences:row.positiveReferences,
+   capacityAndMarginals:ledger.filter(x=>x.both>0&&x.both<=cap&&x.onlyTarget>0&&x.onlyReference>0).length,
+   qualifying,ledger};
+ });
+ if(before.some((x,i)=>x.sha!==digest(ref[i].mask)||x.sha!==digest(assetRegistry.get(x.id))))
+  throw Error('palindrome prior fingerprint changed');
+ console.log(JSON.stringify({classification:'INTERNAL/AI_AUTHORED',task:'palindromic factorization frozen combination gate, exact pair ledger',
+  source:'6fc725b0195f512329868f5dfb829699581b4d64',referenceCount:97,defaultCount:87,atoms:99500,residualAtoms:418,residualMembers:918,
+  cap,excludedLabels:[0],pairChecks:388,oracleChecks,family:gateFamily,priorFingerprintsUnchanged:true,
+  decision:gateFamily.some(x=>x.qualifying.length)?'remaining entry checks required; no registration':'archive negative; no registration'}));
+
 }
 /* STATE / 初心符合性审查: 符合. R1/R2 partial, R3/R4 unmeasured, R5 unchanged.
  * New contribution: fixed classical string-factorization filtering family
@@ -4668,4 +4756,20 @@ function palindromeLengthDiscoveryV410(){
  * Next sole task: verify exact dual-platform residual output and all CI,
  * then only positive distinct classes enter unchanged frozen combination gate;
  * if none, archive negative. No new registrations in this commit.
+ */
+
+/* 2026-12-07 / STATE / 初心符合性审查: 符合.
+ * R1/R2 partial: four independently contributing fixed filtering classes
+ * enter exact frozen combination audit; zero-contribution class retained
+ * as negative. R3/R4 unmeasured; R5 unchanged. No duplicate registration.
+ * V3 source dual-platform and isolated exact oracle; N1 inherited scoped
+ * source/inventory; E1 static only. Integrated gate pending CI.
+ * PR11/13 open draft; Issue12 open. main c0e38040ec5f389d6444e64b90e7adc42adfca62,
+ * independent-prep b5687f5e848d1fab567fcd15d8b1eb51d9e3b651,
+ * prequential audit 53425be6a80533c219f097e023209776b3330f24, read only.
+ * No historical coverage or runtime advantage evidence; no changes to
+ * default/research registry, data, frozen criteria or workflows.
+ * Next sole task: verify all 388 exact rows across both platforms and
+ * all CI; only qualifying classes enter remaining frozen entry checks,
+ * otherwise archive negative results and resume discovery.
  */
