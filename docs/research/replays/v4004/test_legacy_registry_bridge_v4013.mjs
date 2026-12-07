@@ -5187,6 +5187,107 @@ function pathBarrierOracleV410(d){
   cap,excludedLabels:[9],pairChecks:873,oracleChecks,scalarRowChecks:873,family:gateFamily,priorFingerprintsUnchanged:true,
   decision:gateFamily.some(x=>x.qualifying.length)?'remaining entry checks required; no registration':'archive negative; no registration'}));
 
+ /* 2026-12-07 / PL5-R1,R2,R5 / INTERNAL/AI_AUTHORED
+  * Sole task: remaining frozen entry checks for fixed path lifetime 8.
+  * Parent 904fdfbbb96c55cac802567a2a180c14aab773ae: nine workflows passed.
+  * Frozen pair ledger source 9acb99c49c980d1d366e3b5ae98719838e0d1322,
+  * run 47812246486; 873 equal dual-platform rows, one structural pass.
+  * Reuse cycle23Audit, conditionalNovelty, conditionalEnvelopeV410,
+  * boundedReplacement and isolated registry checks, as for assets 037/038.
+  * No history input, no parameter change, no registration in this commit.
+  * Independent local Python: interval enumeration versus level-set block
+  * tracking, 100000 member checks, K=2976 and frozen SHA matched.
+  * Negative implementation test: at simultaneous multi-component merges
+  * use second smallest birth, not largest birth (first version disagreed);
+  * corrected implementation passed all members. This is an oracle correction
+  * only, not a change to the filtering predicate.
+  * Source STATE and 2026-12-05 cross-area calibration reused. Earliest
+  * complete original wording still unavailable. No mathematical originality
+  * claim, no historical coverage or runtime advantage claim.
+  */
+ {
+  const id='digit-path-lifetime-8-audit',K=2976,expectedSha=expected[8];
+  const target=masks[8],row=gateFamily.find(r=>r.maxFiniteLifetime===8);
+  const fixed=[{id:'nine.step_ge7',both:90,onlyTarget:2886,onlyReference:62858,minErrors:2}];
+  if(!row||row.K!==K||row.globalMinErrors!==9||row.capacityAndMarginals!==11||
+     row.positiveReferences!==71||JSON.stringify(row.qualifying)!==JSON.stringify(fixed)||
+     gateFamily.reduce((s,r)=>s+r.qualifying.length,0)!==1||
+     digest(target)!==expectedSha||expectedSha!=='459a7ea872b4a6415ae6421a1934560d3c413fe710ee73ddf8f67a31bb978278')
+    throw Error('path lifetime 8 frozen entry scope');
+  // Level-set blocks, independent of union-find and interval barriers.
+  function levelBlockLifetime(d){
+   let previous=[],best=0;
+   for(let h=0;h<=9;h++){
+    const next=[];
+    for(let i=0;i<5;){
+     if(d[i]>h){i++;continue;}
+     let j=i+1;while(j<5&&d[j]<=h)j++;
+     const births=previous.filter(b=>i<=b.lo&&b.hi<=j).map(b=>b.birth).sort((a,b)=>a-b);
+     if(births.length>1)best=Math.max(best,h-births[1]);
+     next.push({lo:i,hi:j,birth:Math.min(...d.slice(i,j))});i=j;
+    }
+    previous=next;
+   }
+   return best;
+  }
+  for(let n=0;n<N;n++){
+   const d=Array.from(String(n).padStart(5,'0'),Number);
+   if(levelBlockLifetime(d)!==values[n])throw Error('path level block oracle disagreement');
+  }
+  const expanded=cycle23Audit(ref,{mask:target,K});
+  const c=conditionalNovelty(ref,target,N,cap);
+  const positive=c.qualifying.filter(r=>r.minErrors>0)
+   .map(({id,both,onlyTarget,onlyReference,minErrors})=>({id,both,onlyTarget,onlyReference,minErrors}));
+  if(expanded.referenceCount!==97||expanded.atoms!==99500||expanded.minErrors!==9||
+     expanded.splitAtoms!==9||expanded.aliases.length||expanded.complements.length||
+     c.targetMinErrors!==9||c.qualified!==11||c.strictNew!==1||
+     expanded.nonemptyAtMost100.length!==11||JSON.stringify(positive)!==JSON.stringify(fixed))
+   throw Error('path lifetime 8 structural parity');
+  const capacities=ref.map(r=>residual.reduce((s,g)=>s+
+    (((r.mask[g[0]>>3]>>(g[0]&7))&1)?Math.floor(g.length/2):0),0));
+  const scratch=createRegistry(N),registered=scratch.register(id,target);
+  if(registered.K!==K||registered.degenerate||registered.matches.length)
+    throw Error('path lifetime 8 isolated identity');
+  const comparisons=expanded.pairs.map((p,i)=>{
+   const l=row.ledger[i],x=scratch.compare(scratch.get(id),assetRegistry.get(p.id));
+   if(!l||p.id!==before[i].id||p.id!==l.id||x.equal||x.complement||
+      x.both!==p.both||x.onlyA!==p.onlyTarget||x.onlyB!==p.onlyReference||x.neither!==p.neither||
+      x.both+x.onlyA+x.onlyB+x.neither!==N||l.both!==p.both||
+      l.onlyTarget!==p.onlyTarget||l.onlyReference!==p.onlyReference)
+    throw Error('path lifetime 8 registry pair parity');
+   const q=c.qualifying.find(r=>r.id===p.id),H=capacities[i],S=p.both+p.onlyReference;
+   const envelope=conditionalEnvelopeV410(N,S,K,H,cap);
+   const eligible=p.both>0&&p.both<=cap&&p.onlyTarget>0&&p.onlyReference>0;
+   if(Boolean(q)!==eligible||l.minErrors>H||
+      (q&&(!envelope.feasible||p.both<envelope.lo||p.both>envelope.hi||
+      q.minErrors!==l.minErrors||q.minErrors>envelope.maxErrors))||
+      l.pass!==Boolean(q&&q.minErrors>0))
+    throw Error('path lifetime 8 capacity and disposition');
+   return {id:p.id,both:p.both,onlyTarget:p.onlyTarget,onlyReference:p.onlyReference,
+    neither:p.neither,eligible,conditionalMinErrors:l.minErrors,capacity:H,envelope,
+    disposition:eligible?(l.pass?'structural_pass':'zero_conditional_difference'):
+      (p.both===0?'empty_intersection':p.both>cap?'over_cap':'non_strict_marginal')};
+  });
+  const replacement=boundedReplacement(ref,{id,mask:target},N);
+  if(replacement.K!==K||replacement.referenceCount!==97||replacement.pairs!==4656||
+     replacement.two.loss<expanded.minErrors||replacement.one.loss<replacement.two.loss||
+     replacement.zero.loss!==K)throw Error('path lifetime 8 bounded replacement');
+  const copy=scratch.get(id);copy[0]^=255;
+  let duplicateRejected=false;try{scratch.register(id,target)}catch{duplicateRejected=true}
+  if(!duplicateRejected||digest(scratch.get(id))!==expectedSha||
+     before.some((x,i)=>x.id!==ref[i].id||x.sha!==digest(ref[i].mask)||
+      x.sha!==digest(assetRegistry.get(x.id)))||
+     ref.length!==97||hardRules.length!==87||scoreActual.namedRules!==87)
+    throw Error('path lifetime 8 registry isolation');
+  console.log(JSON.stringify({classification:'INTERNAL/AI_AUTHORED',
+   task:'digit path lifetime 8 remaining entry audit',K,maskSha256:expectedSha,
+   referenceCount:97,defaultCount:87,atoms:expanded.atoms,splitAtoms:expanded.splitAtoms,
+   minErrors:expanded.minErrors,aliases:expanded.aliases,complements:expanded.complements,
+   qualifying:fixed,strictNew:c.strictNew,levelBlockChecks:N,replacement,comparisons,
+   registryPairChecks:comparisons.length,duplicateRejected,priorFingerprintsUnchanged:true,
+   decision:'research-only; entry audit CI pending; no registration'}));
+ }
+
 }
 /* STATE / 初心符合性审查: 符合. R1/R2 partial; R3/R4 unmeasured; R5 unchanged.
  * Current explicit authorization, 2026-12-05 cross-area calibration,
@@ -5219,4 +5320,18 @@ function pathBarrierOracleV410(d){
  * Next sole task: verify all 873 rows across both platforms and all CI.
  * Preserve negative results; qualifying labels enter remaining frozen
  * entry checks only. No registration here.
+ */
+
+/* 2026-12-07 / STATE / 初心符合性审查: 符合.
+ * R1/R2 partial: only fixed qualifying label enters unchanged remaining
+ * entry checks; R3/R4 unmeasured; R5 unchanged. V3 isolated independent
+ * verification and prior dual-platform evidence, N1 inherited, E1 static.
+ * Full integrated audit not executed locally; new CI pending.
+ * No registration, history data, main, default, workflow or threshold changes.
+ * main c0e38040ec5f389d6444e64b90e7adc42adfca62; PR11/13 open draft,
+ * heads b5687f5e848d1fab567fcd15d8b1eb51d9e3b651 /
+ * 53425be6a80533c219f097e023209776b3330f24; Issue12 open.
+ * Previous 872 negative pair rows and label 9 retained. Next sole task:
+ * compare dual-platform complete remaining entry output and all new CI,
+ * then decide research-only registration under the frozen standard.
  */
