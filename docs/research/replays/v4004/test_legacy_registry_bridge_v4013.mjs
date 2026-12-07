@@ -4988,3 +4988,119 @@ function exhaustiveLyndonFactorCountV410(w){
  * only qualifying classes enter remaining frozen entry checks,
  * otherwise retain negatives and return to discovery.
  */
+
+/* 2026-12-07 / PL5-R1,R2,R5 / INTERNAL/AI_AUTHORED
+ * Sole task: maximum finite lifetime of connected components in the
+ * lower-star filtration of the five-position digit path. Freeze labels
+ * 0..9 before measuring any reference interaction; zero means no
+ * positive finite component lifetime. No historical input.
+ * Hypothesis: some fixed label splits a residual Boolean atom; if none,
+ * preserve negative evidence. No rule registration before frozen gates.
+ * Classical basis: Edelsbrunner, Letscher, Zomorodian (2002),
+ * Topological Persistence and Simplification, DOI 10.1007/s00454-002-2885-2.
+ * No mathematical originality claim. Scoped inventory at source and
+ * cross-area lookup: no verified same implementation; not exhaustive.
+ * Unlike prior graph degree or polynomial operators, the digit path
+ * uses both connectivity and integer filtration heights.
+ *
+ * Oracle identity: maximum finite lifetime equals maximum over i<j
+ * of max(d[i..j]) - max(d[i],d[j]), or zero. At the interval barrier
+ * the two endpoint components first meet; the younger birth is no
+ * higher than max(d[i],d[j]). Conversely, at each positive merge,
+ * choose one oldest vertex per merging component. Their path has
+ * maximum equal to the merge height, so their pair attains the death
+ * minus younger birth. Equal-height merge order can only add zero
+ * bars or exchange equal births, not change maximum lifetime.
+ * Local JS: all 100000 members agree by union-find and interval
+ * enumeration; reflection and uniform shift-to-minimum checked on
+ * every member. Independent Python interval enumeration supplied the
+ * ten packed SHA256 fingerprints below. Integrated CI pending.
+ * Source 48f823cc78c760ee7e90f689c6516c10a27a1a8a: 9/9 workflows passed.
+ * Previous Lyndon family closed: 388 complete negative gate outcomes.
+ */
+function pathPersistenceMaxV410(d){
+ const parent=Array(5).fill(-1),birth=Array(5).fill(-1);
+ function root(i){while(parent[i]!==i)i=parent[i];return i;}
+ let best=0;
+ for(let h=0;h<=9;h++){
+  for(let i=0;i<5;i++)if(d[i]===h){parent[i]=i;birth[i]=h;}
+  for(let i=0;i<4;i++){
+   if(parent[i]<0||parent[i+1]<0)continue;
+   let a=root(i),b=root(i+1);
+   if(a===b)continue;
+   if(birth[a]>birth[b]||(birth[a]===birth[b]&&a>b))[a,b]=[b,a];
+   best=Math.max(best,h-birth[b]);parent[b]=a;
+  }
+ }
+ return best;
+}
+function pathBarrierOracleV410(d){
+ let best=0;
+ for(let i=0;i<5;i++){
+  let h=d[i];
+  for(let j=i+1;j<5;j++){h=Math.max(h,d[j]);best=Math.max(best,h-Math.max(d[i],d[j]));}
+ }
+ return best;
+}
+{
+ const N=100000,m=10,counts=Array(m).fill(0),values=new Uint8Array(N),masks=Array.from({length:m},()=>new Uint8Array(N/8));
+ const expectedCounts=[18832,12216,13456,13636,12776,11000,8536,5716,2976,856];
+ const expected=["38270fd125862ad4031e1d29ea9db2ac2f968282c428ff7781b3a3e6a59d282e","4fbb57f032e9215d97a20052d12a65739916969627b9d31cd156f64425a3ac1e","9b5f2a74b8e51b0ac35f6a3a4bab6ecf82469103690601fc2b88983978de5d62","6c137cdae928e8a4e6d2537775f1031825206d73200e375d3fa85cf422b1a005","6ba81a1cace365d2bdbdb8dbfb815556adad916e1ddc1a652d8373713b2717e9","7c8ae0101b08c95e41455494575e0d0918cbba760ecee37dd6008dd2ea0fef74","b4969d160de1f582d9f2fcbf53a06dc9d7e5dff577f89f793f8a0a30fa6555c6","87185adca85ecb5f35c413717b2ef1b7241c77b208aa5f740a502f43423b8301","459a7ea872b4a6415ae6421a1934560d3c413fe710ee73ddf8f67a31bb978278","58bcb256ab9ec95faa5910d43f8c6b9771491c4dae59f1ce16b53624afbb9d88"];
+ for(let n=0;n<N;n++){
+  const d=Array.from(String(n).padStart(5,'0'),Number),k=pathPersistenceMaxV410(d);
+  if(k!==pathBarrierOracleV410(d)||k!==pathPersistenceMaxV410(d.slice().reverse())||
+     k!==pathPersistenceMaxV410(d.map(x=>x-Math.min(...d)))||k<0||k>=m)
+   throw Error('path persistence member/invariance mismatch '+n);
+  counts[k]++;values[n]=k;masks[k][n>>3]|=1<<(n&7);
+ }
+ if(JSON.stringify(counts)!==JSON.stringify(expectedCounts)||masks.some((v,j)=>digest(v)!==expected[j]))
+  throw Error('path persistence independent Python fingerprints disagree');
+ const ref=[...research95,{id:latticeAsset.id,mask:compileLatticeMask()},
+  {id:rationalMultiplicityTwoAsset.id,mask:compileRationalMultiplicityTwoMask()}];
+ const before=ref.map(r=>({id:r.id,sha:digest(r.mask)}));
+ if(ref.length!==97||new Set(before.map(x=>x.id)).size!==97||
+    before.some(x=>x.sha!==digest(assetRegistry.get(x.id)))||hardRules.length!==87||scoreActual.namedRules!==87)
+  throw Error('path persistence reference drift');
+ const groups=new Map();
+ for(let n=0;n<N;n++){
+  let key='';for(const r of ref)key+=(r.mask[n>>3]>>(n&7))&1;
+  if(!groups.has(key))groups.set(key,[]);groups.get(key).push(n);
+ }
+ const residual=Array.from(groups.values()).filter(g=>g.length>1);
+ if(groups.size!==99500||residual.length!==418||residual.reduce((s,g)=>s+g.length,0)!==918)
+  throw Error('path persistence residual baseline drift');
+ const splits=Array(m).fill(0),loss=Array(m).fill(0),check=Array(m).fill(0),checkSplits=Array(m).fill(0);
+ for(const g of residual){
+  const h=Array(m).fill(0);for(const n of g)h[values[n]]++;
+  for(let j=0;j<m;j++){const e=Math.min(h[j],g.length-h[j]);loss[j]+=e;splits[j]+=Number(e>0);}
+ }
+ for(const g of groups.values())for(let j=0;j<m;j++){
+  let a=0;for(const n of g)a+=(masks[j][n>>3]>>(n&7))&1;
+  const e=Math.min(a,g.length-a);check[j]+=e;checkSplits[j]+=Number(e>0);
+ }
+ if(JSON.stringify(loss)!==JSON.stringify(check)||JSON.stringify(splits)!==JSON.stringify(checkSplits)||
+    before.some((x,i)=>x.sha!==digest(ref[i].mask)||x.sha!==digest(assetRegistry.get(x.id))))
+  throw Error('path persistence residual/digest disagreement');
+ const family=counts.map((K,j)=>({maxFiniteLifetime:j,K,maskSha256:digest(masks[j]),splitAtoms:splits[j],
+  globalMinErrors:loss[j],equalReferences:before.filter(x=>x.sha===expected[j]).map(x=>x.id)}));
+ console.log(JSON.stringify({classification:'INTERNAL/AI_AUTHORED',task:'digit path maximum finite component lifetime filtering family',
+  source:'48f823cc78c760ee7e90f689c6516c10a27a1a8a',fullMemberChecks:N,reflectionChecks:N,translationChecks:N,
+  referenceCount:97,defaultCount:87,atoms:groups.size,residualAtoms:residual.length,residualMembers:918,
+  family,priorFingerprintsUnchanged:true,
+  decision:family.some(x=>x.splitAtoms>0&&!x.equalReferences.length)?'static discovery only; frozen combination gate required after CI':'archive negative; no registration'}));
+}
+/* STATE / 初心符合性审查: 符合. R1/R2 partial; R3/R4 unmeasured; R5 unchanged.
+ * Current explicit authorization, 2026-12-05 cross-area calibration,
+ * 2026-11-01 framework acceptance from retrieved summary, and prior
+ * source STATE; earliest full original wording not independently
+ * recovered. New increment: fixed filtration-height family plus
+ * full-domain standalone checks; N1 scoped inventory/classical source,
+ * V3 internal independent implementations, E1 static only.
+ * Integrated CI pending. No historical coverage or cost advantage
+ * evidence. No registry, frozen data, threshold, workflow or main changes.
+ * main c0e38040ec5f389d6444e64b90e7adc42adfca62;
+ * PR11/13 open draft, heads b5687f5e848d1fab567fcd15d8b1eb51d9e3b651 /
+ * 53425be6a80533c219f097e023209776b3330f24; Issue12 open; read only.
+ * Next sole task: verify dual-platform residual results and CI;
+ * only positive nonduplicate fixed labels enter frozen combination gate.
+ */
