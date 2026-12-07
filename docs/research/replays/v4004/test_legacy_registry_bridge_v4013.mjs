@@ -4501,6 +4501,74 @@ function stableRankCycleDiscoveryV410(){
   family:counts.map((K,j)=>({shape:shapes[j],K,maskSha256:digest(masks[j]),splitAtoms:splits[j],globalMinErrors:loss[j]})),
   knownDuplicate:{label:6,source:'RSK single row'},priorFingerprintsUnchanged:true,
   decision:splits.some(Boolean)?'static discovery only; frozen combination gate required after CI':'archive negative; no registration'}));
+ /* 2026-12-07 / PL5-R1,R2,R5 / INTERNAL/AI_AUTHORED
+  * Sole task: stable rank frozen combination gate, exact pair ledger.
+  * Source e10c2f062818e79c270b50b948d558a45864ced7: 8 PR and 1 push workflows completed successfully.
+  * Run 47731227575, Ubuntu 146340819652 and Windows 146340819657:
+  * matching full-domain evidence, 97 references, 99500 atoms,
+  * 418 residual atoms / 918 members, previous fingerprints unchanged.
+  * Fixed labels 0..5; label 6 is duplicate RSK single row.
+  * Preserve cap 100, nonempty intersection, strict marginals,
+  * positive conditional loss. Retain all 582 outcomes. No registration.
+  * Independent packed ledger passed 65536 small-domain pair/cap
+  * comparisons against exhaustive arbitrary Boolean-function oracle.
+  * Full integrated run pending. No historical input.
+  * Mission: growing explainable filtering library; earliest wording
+  * remains unverified; 2026-12-05 cross-area index and current mandate align.
+  * Reuse source inventory and classical cycle classification; N1 scoped,
+  * no mathematical originality claim; prior negative ledgers retained.
+  * PR11/13 open draft heads b5687f5e/53425be6; Issue12 open;
+  * PR34 isolated draft; main read only.
+  */
+ if(JSON.stringify(splits)!=='[133,150,98,129,66,67,0]'||
+    JSON.stringify(loss)!=='[135,154,101,133,68,68,0]')
+  throw Error('stable rank source evidence drift');
+ function exactStableRankLedger(ref,masks,counts,residual,selected,cap,N){
+ const pop=new Uint8Array(256);for(let i=1;i<256;i++)pop[i]=pop[i>>1]+(i&1);
+ const bit=(mask,n)=>(mask[n>>3]>>(n&7))&1;
+ const bytes=Math.ceil(N/8),tail=N%8?(1<<(N%8))-1:255;
+ if(ref.some(r=>r.mask.length!==bytes)||masks.some(m=>m.length!==bytes))throw Error('stable rank gate mask length');
+ return selected.map(L=>ref.map(r=>{
+  let size=0,both=0,minErrors=0;
+  for(let b=0;b<bytes;b++){const x=r.mask[b]&(b===bytes-1?tail:255);size+=pop[x];both+=pop[x&masks[L][b]]}
+  for(const g of residual){if(!bit(r.mask,g[0]))continue;let k=0;for(const n of g)k+=bit(masks[L],n);minErrors+=Math.min(k,g.length-k)}
+  const onlyTarget=counts[L]-both,onlyReference=size-both;
+  if(onlyTarget<0||onlyReference<0||minErrors>Math.min(both,onlyReference))throw Error('stable rank gate bounds');
+  return {id:r.id,both,onlyTarget,onlyReference,minErrors,pass:minErrors>0&&both>0&&both<=cap&&onlyTarget>0&&onlyReference>0};
+ }));
+}
+ const selected=[0,1,2,3,4,5],cap=100;
+ const audit=residualFamilyDiscovery(ref,values,7,cap);
+ const ledgers=exactStableRankLedger(ref,masks,counts,residual,selected,cap,100000);
+ if(audit.atoms!==99500||audit.residualAtoms!==418||audit.residualMembers!==918||
+    audit.referenceCount!==97||audit.family.some((r,L)=>r.K!==counts[L]||r.globalMinErrors!==loss[L])||
+    audit.family[6].positiveReferences||audit.family[6].qualifying.length)
+  throw Error('stable rank frozen family gate drift');
+ const gateFamily=selected.map((L,i)=>{
+  const ledger=ledgers[i],row=audit.family[L],qualifying=ledger.filter(x=>x.pass).map(({pass,...x})=>x);
+  if(ledger.length!==97||ledger.some(x=>x.both+x.onlyTarget!==counts[L]||x.minErrors>loss[L])||
+     ledger.filter(x=>x.minErrors>0).length!==row.positiveReferences||
+     JSON.stringify(qualifying)!==JSON.stringify(row.qualifying))
+   throw Error('stable rank frozen pair ledger disagreement '+L);
+  return {shape:shapes[L],L,K:counts[L],globalMinErrors:loss[L],positiveReferences:row.positiveReferences,
+   capacityAndMarginals:ledger.filter(x=>x.both>0&&x.both<=cap&&x.onlyTarget>0&&x.onlyReference>0).length,
+   qualifying,ledger};
+ });
+ if(before.some((x,i)=>x.sha!==digest(ref[i].mask)||x.sha!==digest(assetRegistry.get(x.id))))
+  throw Error('stable rank prior fingerprint changed');
+ console.log(JSON.stringify({classification:'INTERNAL/AI_AUTHORED',task:'stable rank frozen combination gate, exact pair ledger',
+  source:'e10c2f062818e79c270b50b948d558a45864ced7',referenceCount:97,defaultCount:87,atoms:99500,residualAtoms:418,residualMembers:918,
+  cap,excludedLabels:[6],pairChecks:582,family:gateFamily,priorFingerprintsUnchanged:true,
+  decision:gateFamily.some(x=>x.qualifying.length)?'remaining entry checks required; no registration':'archive negative; no registration'}));
+ /* STATE / 初心符合性审查: 符合. R1/R2 partial; R3/R4 unmeasured; R5 unchanged.
+  * V3 isolated exact oracle and source dual-platform partition; integrated
+  * gate pending CI. N1 scoped inventory, E1 static development.
+  * No historical coverage or cost advantage evidence.
+  * Next sole task: verify all 582 gate rows across both platforms;
+  * only qualifying shapes enter remaining frozen entry checks, otherwise
+  * archive negative and resume discovery.
+  */
+
 }
 /* STATE / 初心符合性审查: 符合. R1/R2 partial, R3/R4 unmeasured, R5 unchanged.
  * Classical cycle classification; no mathematical novelty claim; V3
