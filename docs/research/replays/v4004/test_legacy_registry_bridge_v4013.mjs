@@ -6200,6 +6200,62 @@ function alphabeticTreeDomainV410(){
      fullMemberChecks:domain,reversalChecks:domain,atoms:p.atoms,residualAtoms:p.groups.length,residualMembers:p.members,
      family,priorFingerprintsUnchanged:true,decision:family.some(x=>!x.degenerate&&x.splitAtoms>0&&!x.equalReferences.length&&!x.complementReferences.length)?
      'static discovery only; frozen combination gate required after CI':'archive negative; no registration'}));
+    /* 2026-12-08 / PL5-R1,R2,R5 / INTERNAL/AI_AUTHORED
+     * Sole task: frozen 792-row combination gate for the 3-adic family.
+     * Source ea7697a17b95bead1051a2e28cf9cc32c6ba1e78: 8 PR and 1 push
+     * workflows successful after isolated retry; static run 47988789183,
+     * Windows job 147215666589 and Ubuntu job 147215667035 identical family
+     * JSON. Retry run 47988789207: both jobs successful.
+     * Freeze labels 0..7 (positive independent split); label 8 remains
+     * negative (zero split). Hypothesis: at least one of 792 intersections
+     * satisfies the unchanged positive conditional loss, nonempty <=100,
+     * and strict two-sided marginal conditions. Otherwise retain all negatives.
+     * Exact existing packed/scalar/family verifier reused unmodified.
+     * Independently ran that retrieved verifier on every 4-member binary
+     * pattern of two references and a two-label partition, caps 1..4:
+     * 16384 fixtures, 65536 rows, exhaustive Boolean-function oracle agreement.
+     * No new historical inputs or changes to the registry, gate or defaults.
+     */
+    if(p.atoms!==99510||p.groups.length!==408||p.members!==898||
+       JSON.stringify(split)!=='[3,38,93,167,129,52,38,6,0]'||
+       JSON.stringify(loss)!=='[3,38,94,175,134,54,39,6,0]'||
+       family.some(x=>x.degenerate||x.equalReferences.length||x.complementReferences.length))
+     throw Error('ternary valuation frozen source evidence drift');
+    const selected=[0,1,2,3,4,5,6,7],cap=100;
+    const {audit,records,scalarRowChecks}=verifyQuadraticPairRowsV410(ref,masks,counts,p.groups,values,selected,cap);
+    const gateFamily=records.map(({uniformErrorCeiling,...r})=>({valuation:uniformErrorCeiling,...r}));
+    if(audit.domain!==domain||audit.atoms!==p.atoms||audit.residualAtoms!==p.groups.length||
+       audit.residualMembers!==p.members||audit.referenceCount!==99||audit.family.length!==L||
+       audit.family.some((r,i)=>r.K!==counts[i]||r.globalMinErrors!==loss[i])||
+       audit.family.some((r,i)=>!selected.includes(i)&&(r.positiveReferences||r.qualifying.length))||
+       gateFamily.length!==8||scalarRowChecks!==792||
+       before.some((x,i)=>x.sha!==digest(ref[i].mask)||x.sha!==digest(assetRegistry.get(x.id))))
+     throw Error('ternary valuation frozen combination gate drift');
+    console.log(JSON.stringify({classification:'INTERNAL/AI_AUTHORED',
+     task:'3-adic multinomial valuation frozen combination gate, exact pair ledger',
+     source:'ea7697a17b95bead1051a2e28cf9cc32c6ba1e78',referenceCount:99,defaultCount:87,
+     atoms:p.atoms,residualAtoms:p.groups.length,residualMembers:p.members,cap,
+     excludedLabels:[8],excludedStaticRows:[family[8]],pairChecks:792,scalarRowChecks,
+     family:gateFamily,priorFingerprintsUnchanged:true,
+     decision:gateFamily.some(x=>x.qualifying.length)?'remaining entry checks required; no registration':'archive negative; no registration'}));
+    /* STATE / 初心符合性审查: 符合.
+     * Reuse 2026-12-05 mission calibration and 2026-11-01 trace;
+     * earliest full original wording unavailable. R1/R2 partial: static
+     * source 9/9 CI and eight fixed labels enter the frozen combination
+     * gate. R3/R4 unmeasured, R5 unchanged. V3 source cross-platform
+     * evidence and isolated exact verifier oracle; N1 inherited scoped
+     * mathematical basis, E1 for new gate tests, E3 for source static only.
+     * main c0e38040ec5f389d6444e64b90e7adc42adfca62 unchanged;
+     * PR11/13 remain drafts, heads b5687f5e848d1fab567fcd15d8b1eb51d9e3b651
+     * and 53425be6a80533c219f097e023209776b3330f24; Issue12 open.
+     * Historical failures 45358260089/45386515677/45416765482 and
+     * 47980785928 rechecked. New integrated CI pending; no local full
+     * repository run, no new historical coverage or cost evidence,
+     * no mathematical priority claim. Next sole task: compare full 792-row
+     * ledgers on both platforms and all CI; retain every negative row and
+     * apply remaining entry checks only to unchanged gate passes.
+     */
+
    }
    /* STATE / 初心符合性审查: 符合. Single new fixed structural operator,
     * independent label checks completed in isolation; full-library CI
