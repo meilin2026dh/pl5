@@ -6725,6 +6725,80 @@ function alphabeticTreeDomainV410(){
             atoms,residualAtoms:residual.length,residualMembers,splitAtoms,minErrors,
             equalReferences,complementReferences,priorFingerprintsUnchanged:true,eligibleForPairGate:eligible,
             decision:eligible?"static discovery only; frozen pair gate required after CI":"archive negative; no registration"}));
+           /* 2026-12-09 / PL5-R1,R2 / INTERNAL/AI_AUTHORED.
+            * Sole task: frozen 101-pair gate for the fixed square-count operator.
+            * Source 907fabbc51aff772c97291f69b274c5726ac3989, 9/9 CI.
+            * Dual-platform run 48122505261: identical full static output,
+            * 74 split atoms, 75 minimum errors; no equal/complement references.
+            * Predeclared gate unchanged: positive strict intersection <=100,
+            * both nonempty marginals, positive conditional Boolean loss.
+            * Independent four-member exhaustive truth-table oracle: 4096
+            * configurations, 32768 gate rows checked in isolation.
+            * Reuse established residual partition to avoid prior heap failures.
+            */
+           {
+            const fixedCap=100,expected="b9cd582e2186841d2018fb8b8915e19c212f6a322d511bcff78ddd49ff85aa11";
+            if(!eligible||cap!==fixedCap||K!==19028||digest(candidate)!==expected||
+               atoms!==99566||residual.length!==362||residualMembers!==796||
+               splitAtoms!==74||minErrors!==75||research101.length!==101)
+             throw Error("bounded monotone frozen pair scope");
+            const ledger=exactStablePairLedger(research101,[candidate],[K],residual,[0],fixedCap,N)[0];
+            let scalarRowChecks=0;
+            const capacityRows=research101.map((r,i)=>{
+             let size=0,both=0,onlyReference=0,onlyTarget=0,neither=0,loss=0,H=0;
+             for(let n=0;n<N;n++){
+              const b=bit(r.mask,n),t=oracleKeep[n];
+              size+=b;
+              if(b&&t)both++;else if(b)onlyReference++;else if(t)onlyTarget++;else neither++;
+             }
+             for(const g of residual){
+              const b=bit(r.mask,g[0]);
+              if(g.some(n=>bit(r.mask,n)!==b))throw Error("bounded monotone reference atom disagreement");
+              if(!b)continue;
+              let yes=0,no=0;for(const n of g){if(oracleKeep[n])yes++;else no++;}
+              H+=Math.floor(g.length/2);loss+=Math.min(yes,no);
+             }
+             const row=ledger[i],strict=both>0&&both<=fixedCap&&onlyTarget>0&&onlyReference>0;
+             const envelope=conditionalEnvelopeV410(N,size,K,H,fixedCap);
+             const pass=strict&&loss>0;
+             if(row.id!==r.id||row.both!==both||row.onlyTarget!==onlyTarget||
+                row.onlyReference!==onlyReference||row.minErrors!==loss||row.pass!==pass||
+                both+onlyTarget!==K||both+onlyReference!==size||
+                both+onlyReference+onlyTarget+neither!==N||
+                loss>Math.min(both,onlyReference,H,minErrors)||
+                (strict&&(!envelope.feasible||both<envelope.lo||both>envelope.hi||loss>envelope.maxErrors)))
+              throw Error("bounded monotone frozen pair disagreement "+r.id);
+             scalarRowChecks++;
+             return {...row,neither,capacity:H,envelope,disposition:pass?"structural_pass":
+              both===0?"empty_intersection":both>fixedCap?"over_cap":
+              !strict?"non_strict_marginal":"zero_conditional_difference"};
+            });
+            if(ledger.length!==101||scalarRowChecks!==101||
+               snapshot.some((r,i)=>r.id!==research101[i].id||r.sha!==digest(research101[i].mask)||
+                 r.sha!==digest(assetRegistry.get(r.id)))||hardRules.length!==87||scoreActual.namedRules!==87)
+             throw Error("bounded monotone pair gate isolation");
+            const qualifying=capacityRows.filter(r=>r.pass);
+            console.log(JSON.stringify({classification:"INTERNAL/AI_AUTHORED",
+             task:"bounded monotone sequence square-count frozen combination gate",
+             source:"907fabbc51aff772c97291f69b274c5726ac3989",K,maskSha256:expected,
+             referenceCount:101,defaultCount:87,cap:fixedCap,atoms,splitAtoms,minErrors,
+             pairChecks:ledger.length,scalarRowChecks,qualifying,negativeRows:ledger.length-qualifying.length,
+             ledger:capacityRows,priorFingerprintsUnchanged:true,
+             decision:qualifying.length?"remaining entry checks required; no registration":"archive negative; no registration"}));
+           }
+           /* STATE / 初心符合性审查: 符合. PL5-R1/R2: fixed operator source
+            * dual-platform static output E3, new gate V1 isolated oracle/E1,
+            * N1 inherited classical basis. R3/R4 unmeasured; R5 unchanged.
+            * Reuse 2026-12-01 calibration and 12-05 index; earliest full original
+            * wording unavailable; cross-area dedup not exhaustive.
+            * Main, specified branches, draft PR11/13/34, Issue12 and four
+            * historical failure runs rechecked. No new mathematical priority
+            * claim. No main, frozen data, registry, defaults, thresholds or
+            * workflow changes. Full repository not run locally; gate CI pending.
+            * Next sole task: compare all 101 rows across both platforms and all
+            * CI; only a passing fixed operator enters remaining checks;
+            * otherwise preserve negatives and return to new operator discovery.
+            */
           }
           /* STATE / 初心符合性审查: 符合. PL5-R1/R2: new fixed operator,
            * independently enumerated all 100000 members; R3/R4 unmeasured,
