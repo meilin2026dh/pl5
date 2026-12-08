@@ -6631,6 +6631,138 @@ function alphabeticTreeDomainV410(){
            selection:{label:8,alternative:4,criterion:"larger unconditional Boolean residual loss",cross},
            scope:"research-only; no default execution or scoring change"}));
           /* 2026-12-09 / PL5-R1,R2 / INTERNAL/AI_AUTHORED.
+           * Sole task: fixed prime spanning-tree count filtering operator.
+           * Graph on five positions, edge iff |di-dj| <= |i-j|. Keep iff
+           * the number of spanning trees is prime. No label/size tuning.
+           * Classical theorem: Kirchhoff matrix-tree, 1847; proof in
+           * https://people.orie.cornell.edu/dpw/orie6334/lecture8.pdf
+           * and independent Pruefer enumeration. Not mathematical priority.
+           * Hypothesis: nonconstant mask, no equal/complement reference,
+           * positive residual Boolean loss. Failure retained, no registration.
+           * Even a pass requires frozen combination gate and remaining tests.
+           * Source: 5bb47f881c8c3e2a2078046cab82c4333273be69; eight PR and one push CI successful.
+           * Scope: static domain only; 101 reference and 87 default configurations.
+           * Scoped bridge/history search: degree-sequence realization counts
+           * differ from spanning-tree counts of this fixed positional graph;
+           * no verified same semantic rule found. Not exhaustive.
+           * Original basis: 2026-11-01 V2.4 intersection/overlap record,
+           * 2026-11-26 graph-structure authorization, 2026-11-30 filtering
+           * boundary, 2026-12-01 calibration and 2026-12-05 index.
+           * Earliest complete original wording remains unavailable.
+           */
+          {
+           function graphTreePrimeDiscovery(){
+            const edges=[];for(let i=0;i<5;i++)for(let j=i+1;j<5;j++)edges.push([i,j]);
+            const edgeBit=(a,b)=>1<<edges.findIndex(([i,j])=>i===Math.min(a,b)&&j===Math.max(a,b));
+            // Determinants of exact integer Laplacian cofactors; all intermediates small.
+            function det(A){
+             if(!A.length)return 1;
+             let v=0;for(let j=0;j<A.length;j++)v+=(j%2?-1:1)*A[0][j]*det(A.slice(1).map(r=>r.filter((_,k)=>k!==j)));
+             return v;
+            }
+            function countDet(g){
+             const L=Array.from({length:5},()=>Array(5).fill(0));
+             edges.forEach(([i,j],k)=>{if(g&(1<<k)){L[i][i]++;L[j][j]++;L[i][j]--;L[j][i]--;}});
+             return det(L.slice(0,4).map(r=>r.slice(0,4)));
+            }
+            // Independent oracle: all labeled trees from the 125 length-three Pruefer words.
+            const trees=[];
+            for(let w=0;w<125;w++){
+             const seq=[Math.floor(w/25),Math.floor(w/5)%5,w%5],degree=Array(5).fill(1);
+             for(const p of seq)degree[p]++;
+             let g=0;
+             for(const p of seq){const leaf=degree.indexOf(1);g|=edgeBit(leaf,p);degree[leaf]--;degree[p]--;}
+             const last=degree.map((d,i)=>d===1?i:-1).filter(i=>i>=0);
+             if(last.length!==2)throw Error("tree decode");
+             g|=edgeBit(last[0],last[1]);trees.push(g);
+            }
+            if(new Set(trees).size!==125)throw Error("tree oracle uniqueness");
+            const countOracle=g=>trees.reduce((s,t)=>s+Number((g&t)===t),0);
+            const aTable=[],bTable=[];
+            for(let g=0;g<1024;g++){
+             const a=countDet(g),b=countOracle(g);
+             if(a!==b||!Number.isInteger(a)||a<0||a>125)throw Error("tree graph parity");
+             aTable.push(a);bTable.push(b);
+            }
+            const path=edgeBit(0,1)|edgeBit(1,2)|edgeBit(2,3)|edgeBit(3,4);
+            if(aTable[0]!==0||aTable[1023]!==125||aTable[path]!==1||aTable[path|edgeBit(0,4)]!==5)throw Error("tree boundary");
+            const prime=x=>{if(x<2)return false;for(let d=2;d*d<=x;d++)if(x%d===0)return false;return true;};
+            const sieve=Array(126).fill(true);sieve[0]=sieve[1]=false;
+            for(let p=2;p<=125;p++)if(sieve[p])for(let j=p+p;j<=125;j+=p)sieve[j]=false;
+            const N=100000,candidate=new Uint8Array(N/8),oracleKeep=new Uint8Array(N),hist=Array(126).fill(0),graphs=new Set();
+            let K=0;
+            for(let n=0;n<N;n++){
+             const d=Array.from(String(n).padStart(5,"0"),Number);
+             let a=0,b=0;
+             edges.forEach(([i,j],k)=>{
+              if(Math.abs(d[i]-d[j])<=j-i)a|=1<<k;
+              if(d[j]-j<=d[i]-i&&d[j]+j>=d[i]+i)b|=1<<k;
+             });
+             if(a!==b||aTable[a]!==bTable[b])throw Error("tree member count parity");
+             graphs.add(a);hist[aTable[a]]++;
+             const keep=prime(aTable[a]),other=sieve[bTable[b]];
+             if(keep!==other)throw Error("tree prime parity");
+             oracleKeep[n]=Number(other);
+             if(keep){candidate[n>>3]|=1<<(n&7);K++;}
+            }
+            for(let n=0;n<N;n++){
+             const rev=Number(String(n).padStart(5,"0").split("").reverse().join(""));
+             const bit=k=>(candidate[k>>3]>>(k&7))&1;
+             if(bit(n)!==oracleKeep[n]||bit(n)!==bit(99999-n)||bit(n)!==bit(rev))throw Error("tree member symmetry");
+            }
+            if(hist.reduce((s,x)=>s+x,0)!==N)throw Error("tree count census");
+            return {candidate,oracleKeep,K,graphPatterns:graphs.size,graphChecks:1024,memberChecks:N,symmetryChecks:2*N,treeCountHistogram:hist.map((v,i)=>[i,v]).filter(x=>x[1]),emptyLabels:hist.map((v,i)=>v?null:i).filter(x=>x!==null)};
+           }
+           const t=graphTreePrimeDiscovery(),c=t.candidate,oracle=t.oracleKeep;
+           const expected={"K":9900,"graphPatterns":353,"graphChecks":1024,"memberChecks":100000,"symmetryChecks":200000,"treeCountHistogram":[[0,69492],[1,5680],[3,9044],[4,780],[8,4800],[9,812],[11,856],[16,2032],[20,144],[21,1580],[24,368],[40,2122],[45,370],[75,1256],[125,664]],"emptyLabels":[2,5,6,7,10,12,13,14,15,17,18,19,22,23,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,41,42,43,44,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120,121,122,123,124]};
+           const {candidate:_c,oracleKeep:_o,...actual}=t;
+           if(JSON.stringify(actual)!==JSON.stringify(expected))throw Error("tree static frozen census");
+           const snapshot=research101.map(r=>({id:r.id,sha:digest(r.mask)}));
+           const bit=(m,n)=>(m[n>>3]>>(n&7))&1;
+           const residual=[];let newSplits=0;
+           for(const g of part.groups){
+            const halves=[[],[]];for(const n of g)halves[bit(mask,n)].push(n);
+            newSplits+=Number(halves[0].length>0&&halves[1].length>0);
+            for(const h of halves)if(h.length>1)residual.push(h);
+           }
+           const atoms=part.atoms+newSplits,residualMembers=residual.reduce((s,g)=>s+g.length,0);
+           if(newSplits!==50||residualMembers-residual.length!==N-atoms||N!==100000)
+            throw Error("tree reference refinement");
+           let splitAtoms=0,minErrors=0,splitOracle=0,lossOracle=0;
+           for(const g of residual){
+            let a=0,b=0;for(const n of g){a+=bit(c,n);b+=oracle[n];}
+            splitAtoms+=Number(a>0&&a<g.length);minErrors+=Math.min(a,g.length-a);
+            splitOracle+=Number(b>0&&b<g.length);lossOracle+=Math.min(b,g.length-b);
+           }
+           if(splitAtoms!==splitOracle||minErrors!==lossOracle||minErrors>Math.min(t.K,N-t.K))
+            throw Error("tree residual parity");
+           const equalReferences=research101.filter(r=>c.every((v,i)=>v===r.mask[i])).map(r=>r.id);
+           const complementReferences=research101.filter(r=>c.every((v,i)=>(v^255)===r.mask[i])).map(r=>r.id);
+           const eligible=t.K>0&&t.K<N&&minErrors>0&&!equalReferences.length&&!complementReferences.length;
+           if(snapshot.some((r,i)=>r.id!==research101[i].id||r.sha!==digest(research101[i].mask)||
+             r.sha!==digest(assetRegistry.get(r.id)))||research101.length!==101||
+             hardRules.length!==87||scoreActual.namedRules!==87)
+            throw Error("tree fingerprint isolation");
+           console.log(JSON.stringify({classification:"INTERNAL/AI_AUTHORED",
+            task:"prime spanning-tree count filtering operator",...actual,maskSha256:digest(c),
+            referenceCount:101,defaultCount:87,atoms,residualAtoms:residual.length,residualMembers,
+            splitAtoms,minErrors,equalReferences,complementReferences,priorFingerprintsUnchanged:true,
+            eligibleForPairGate:eligible,decision:eligible?"static discovery only; frozen pair gate after CI":"archive negative; no registration"}));
+           /* STATE / 初心符合性审查: 符合.
+            * R1/R2 partial: exact new fixed positional graph operator, all
+            * 1024 graph masks and 100000 members checked by two methods.
+            * R3/R4 unmeasured; R5 unchanged. V3 isolated, N1 scoped, E1 static.
+            * Three prior timeout/failure runs 45358260089/45386515677/45416765482
+            * rechecked as failed; previous 101 negative rows retained.
+            * Main and specified branch heads unchanged, PR11/13/34 draft,
+            * Issue12 open. No main, history, registry, default, gate or workflow
+            * changes. No full local repository run or cost/coverage claim.
+            * Next sole task: verify exact dual-platform output and all CI;
+            * frozen pair gate only if eligible, otherwise retain negatives.
+            */
+          }
+
+          /* 2026-12-09 / PL5-R1,R2 / INTERNAL/AI_AUTHORED.
            * Sole task: fixed bounded monotone integer-sequence count square filter.
            * For d, count 0<=x0<=...<=x4<=9 with xi<=di. Keep iff count is a
            * positive square, including 1. No label/size tuning or historical input.
