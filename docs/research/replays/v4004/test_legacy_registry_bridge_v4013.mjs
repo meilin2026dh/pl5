@@ -6355,6 +6355,104 @@ function alphabeticTreeDomainV410(){
        ternaryAssetTest:tested,maskSha256:digest(mask),baselineConfigurations:87,priorResearchConfigurations:99,
        registeredResearchConfigurations:100,deltaPairs:pairs.length,priorFingerprintsUnchanged:true,
        duplicateRejected:rejectedDuplicate,scope:"research-only; no default execution or scoring change"}));
+      /* 2026-12-08 / PL5-R1,R2 / INTERNAL/AI_AUTHORED
+       * Single task: discover exact linear-extension count filtering family.
+       * Freeze poset i<j and d[i]<=d[j] on five distinct positions.
+       * All integer counts 1..120 considered; no parameter search.
+       * Classical downset DP and independent inversion-permutation enumeration.
+       * Kangas et al., IJCAI 2016, pp.603-608, https://ijcai.org/proceedings/2016/92
+       * Existing RSK uses shape, not count of total orders; no priority claim.
+       * Hypothesis: at least one nonconstant class splits a remaining atom of
+       * the 100-rule partition without being equal/complement to any reference.
+       * Zero split and empty labels retained; no combination gate in this round.
+       * Source receipt 066d2eb342316fe13f03f0361773f1a863bcecc3, 9/9 CI success.
+       */
+      {
+       function positionalOrderCensusV410(){
+ const N=100000,edges=[];
+ for(let i=0;i<5;i++)for(let j=i+1;j<5;j++)edges.push([i,j]);
+ // Independent exhaustive permutation oracle, using forbidden inversion masks.
+ const inversions=[];
+ function perm(a,rest){
+  if(!rest.length){
+   const loc=Array(5);a.forEach((v,k)=>loc[v]=k);
+   let m=0;for(let e=0;e<10;e++){const [i,j]=edges[e];if(loc[i]>loc[j])m|=1<<e}
+   inversions.push(m);return;
+  }
+  for(let i=0;i<rest.length;i++)perm([...a,rest[i]],rest.filter((_,j)=>j!==i));
+ }
+ perm([],[0,1,2,3,4]);
+ if(inversions.length!==120||new Set(inversions).size!==120)throw Error("positional order permutation oracle");
+ const lookup=Uint8Array.from({length:1024},(_,m)=>inversions.reduce((c,b)=>c+Number(!(b&m)),0));
+ const values=new Uint8Array(N),counts=new Uint32Array(121);
+ for(let n=0;n<N;n++){
+  const ds=Array.from(String(n).padStart(5,"0"),Number),pred=new Uint8Array(5);
+  for(let j=1;j<5;j++)for(let i=0;i<j;i++)if(ds[i]<=ds[j])pred[j]|=1<<i;
+  const ways=new Uint8Array(32);ways[0]=1;
+  for(let s=0;s<32;s++)for(let j=0;j<5;j++)if(!(s&(1<<j))&&(pred[j]&s)===pred[j])ways[s|(1<<j)]+=ways[s];
+  let rel=0;for(let e=0;e<10;e++){const [i,j]=edges[e];if(ds[i]<=ds[j])rel|=1<<e}
+  const k=ways[31];if(k<1||k>120||k!==lookup[rel])throw Error("positional order count disagreement");
+  values[n]=k;counts[k]++;
+ }
+ for(let n=0;n<N;n++){
+  const dual=99999-Number(String(n).padStart(5,"0").split("").reverse().join(""));
+  if(values[n]!==values[dual])throw Error("positional order dual disagreement");
+ }
+ if(counts[1]!==2002||counts[120]!==252||values[0]!==1||values[1234]!==1||values[98765]!==120||values[10234]!==2||counts.reduce((a,b)=>a+b,0)!==N)throw Error("positional order control");
+ const labels=Array.from({length:120},(_,i)=>i+1).filter(k=>counts[k]>0);
+ return {values,counts:Array.from(counts),labels,checks:N,dualChecks:N,oraclePermutations:inversions.length};
+}
+       const z=positionalOrderCensusV410(),N=100000,refs=research100;
+       const frozen=[[1,2002],[2,5148],[3,7722],[4,7524],[5,6732],[6,8118],[7,4158],[8,7920],[9,4158],[10,7326],[11,1584],[12,5676],[14,2508],[15,6336],[16,1584],[18,2508],[20,6468],[24,924],[25,2508],[30,4224],[40,2772],[60,1848],[120,252]];
+       if(JSON.stringify(z.labels.map(k=>[k,z.counts[k]]))!==JSON.stringify(frozen)||
+          refs.length!==100||hardRules.length!==87||scoreActual.namedRules!==87)
+        throw Error("positional order frozen scope");
+       const beforeNew=refs.map(r=>({id:r.id,sha:digest(r.mask)}));
+       const part=partitionForWitness(refs,N);
+       const family=z.labels.map(k=>{
+        const m=new Uint8Array(N/8);
+        for(let n=0;n<N;n++)if(z.values[n]===k)m[n>>3]|=1<<(n&7);
+        let splitAtoms=0,globalMinErrors=0,split2=0,loss2=0;
+        for(const g of part.groups){
+         let c=0,b=0;for(const n of g){c+=Number(z.values[n]===k);b+=(m[n>>3]>>(n&7))&1}
+         if(c>0&&c<g.length)splitAtoms++;
+         if(b>0&&b<g.length)split2++;
+         globalMinErrors+=Math.min(c,g.length-c);loss2+=Math.min(b,g.length-b);
+        }
+        if(splitAtoms!==split2||globalMinErrors!==loss2)throw Error("positional order split parity");
+        const equalReferences=refs.filter(r=>m.every((v,j)=>v===r.mask[j])).map(r=>r.id);
+        const complementReferences=refs.filter(r=>m.every((v,j)=>(v^255)===r.mask[j])).map(r=>r.id);
+        return {extensionCount:k,K:z.counts[k],maskSha256:digest(m),splitAtoms,globalMinErrors,
+         equalReferences,complementReferences,eligibleForPairGate:splitAtoms>0&&!equalReferences.length&&!complementReferences.length};
+       });
+       if(beforeNew.some((r,i)=>r.id!==refs[i].id||r.sha!==digest(refs[i].mask)||r.sha!==digest(assetRegistry.get(r.id))))
+        throw Error("positional order fingerprint drift");
+       console.log(JSON.stringify({classification:"INTERNAL/AI_AUTHORED",task:"positional partial-order linear-extension filtering family",
+        source:"066d2eb342316fe13f03f0361773f1a863bcecc3",referenceCount:100,defaultCount:87,
+        fullMemberChecks:z.checks,dualChecks:z.dualChecks,oraclePermutations:z.oraclePermutations,
+        atoms:part.atoms,residualAtoms:part.groups.length,residualMembers:part.members,
+        emptyLabels:Array.from({length:120},(_,i)=>i+1).filter(k=>!z.counts[k]),family,
+        priorFingerprintsUnchanged:true,decision:family.some(r=>r.eligibleForPairGate)?
+        "static discovery only; frozen combination gate required after CI":"archive negative; no registration"}));
+      }
+      /* STATE / 初心符合性审查: 符合. PL5-R1/R2 partial; R3/R4 unmeasured;
+       * R5 unchanged. Reuse December 5 baseline and November 1 trace.
+       * Earliest full original statement remains missing. Cross-discussion
+       * scoped lookup yielded no verified matching rule; not exhaustive.
+       * Internal self-review: ties retained by position, strict decreasing
+       * gives 120 orders, weak increasing gives 1, reverse complement dual.
+       * Isolated exact count and dual checks each 100000; 23 observed classes,
+       * 97 empty classes retained. V3 isolated oracle, N1 scoped classical
+       * reference, E1 static only. No external review or priority claim.
+       * Main and both specified branch heads unchanged; PR11/13/34 drafts,
+       * Issue12 open. Historical failed runs 45358260089/45386515677/
+       * 45416765482/47980785928 checked. No historical input, default,
+       * registry, gate, workflow or main change. No local full-repo run.
+       * New integrated CI pending. Next sole task: compare exact dual-platform
+       * static family records and all CI, then apply frozen pair gate only
+       * to nonduplicate positive-split classes; retain negative results.
+       */
+
      }
     }
     /* STATE / 初心符合性审查: 符合.
