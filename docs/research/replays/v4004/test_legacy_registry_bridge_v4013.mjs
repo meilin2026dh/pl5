@@ -5983,6 +5983,100 @@ function alphabeticTreeDomainV410(){
   cap,excludedLabels:[5,6,7,8,9,10,11,12,13,14],pairChecks:392,scalarRowChecks,family:gateFamily,priorFingerprintsUnchanged:true,
   decision:gateFamily.some(x=>x.qualifying.length)?'remaining entry checks required; no registration':'archive negative; no registration'}));
 
+ /* 2026-12-08 / PL5-R1,R2,R5 / INTERNAL/AI_AUTHORED
+  * Sole task: remaining frozen entry checks for multiplicity four.
+  * Source cff9427d14e488565b5ea0d7e0b966f44ae62444: 8 PR + 1 push
+  * workflows successful; static run 47947118211, Windows job
+  * 147075373438, Ubuntu job 147075374538, exact equality of 392 rows.
+  * All 391 negative rows preserved in the source-bound JSON ledger.
+  * Independent arithmetic reconciliation of every row and summary.
+  * Reuse unchanged entry helpers; no new historical input or registration.
+  * Isolated recursive tree enumeration vs interval DP: 100000 exact
+  * comparisons of cost and multiplicity, 14 legal shapes, same census.
+  */
+ {
+  const id='alphabetic-tree-multiplicity-four-audit',K=480,expectedSha=expected[4];
+  const target=masks[4],row=gateFamily.find(r=>r.optimalTreeCount===4);
+  const fixed=[{id:'V410_002',both:44,onlyTarget:436,onlyReference:37396,minErrors:1}];
+  if(!row||row.K!==K||row.globalMinErrors!==1||row.capacityAndMarginals!==25||
+     row.positiveReferences!==63||JSON.stringify(row.qualifying)!==JSON.stringify(fixed)||
+     gateFamily.reduce((s,r)=>s+r.qualifying.length,0)!==1||
+     digest(target)!==expectedSha||expectedSha!=='0efdd25557132b16fe1be157379c72ec6a03b90174cbc39a748c9e70b40d2f63')
+    throw Error('alphabetic multiplicity four frozen entry scope');
+  // Independent recursive tree construction, not the dyadic tiling oracle.
+  function depthShapes(n){
+   if(n===1)return [[0]];
+   const out=[];
+   for(let k=1;k<n;k++)for(const a of depthShapes(k))for(const b of depthShapes(n-k))
+    out.push([...a,...b].map(x=>x+1));
+   return out;
+  }
+  const shapes=depthShapes(5);
+  if(shapes.length!==14||new Set(shapes.map(x=>x.join(','))).size!==14)
+   throw Error('alphabetic recursive shape count');
+  for(let n=0;n<N;n++){
+   const w=Array.from(String(n).padStart(5,'0'),x=>Number(x)+1);
+   const costs=shapes.map(t=>t.reduce((s,d,i)=>s+d*w[i],0));
+   const best=Math.min(...costs),m=costs.filter(x=>x===best).length;
+   const q=alphabeticTreeOptV410(w);
+   if(q[0]!==best||q[1]!==m||m!==values[n]||Boolean((target[n>>3]>>(n&7))&1)!==(m===4))
+    throw Error('alphabetic recursive oracle disagreement');
+  }
+  const expanded=cycle23Audit(ref,{mask:target,K});
+  const c=conditionalNovelty(ref,target,N,cap);
+  const positive=c.qualifying.filter(r=>r.minErrors>0)
+   .map(({id,both,onlyTarget,onlyReference,minErrors})=>({id,both,onlyTarget,onlyReference,minErrors}));
+  if(expanded.referenceCount!==98||expanded.atoms!==99509||expanded.minErrors!==1||
+     expanded.splitAtoms!==1||expanded.aliases.length||expanded.complements.length||
+     c.targetMinErrors!==1||c.qualified!==25||c.strictNew!==1||
+     expanded.nonemptyAtMost100.length!==25||JSON.stringify(positive)!==JSON.stringify(fixed))
+   throw Error('alphabetic multiplicity four structural parity');
+  const capacities=ref.map(r=>residual.reduce((s,g)=>s+
+    (((r.mask[g[0]>>3]>>(g[0]&7))&1)?Math.floor(g.length/2):0),0));
+  const scratch=createRegistry(N),registered=scratch.register(id,target);
+  if(registered.K!==K||registered.degenerate||registered.matches.length)
+    throw Error('alphabetic multiplicity four isolated identity');
+  const comparisons=expanded.pairs.map((p,i)=>{
+   const l=row.ledger[i],x=scratch.compare(scratch.get(id),assetRegistry.get(p.id));
+   if(!l||p.id!==before[i].id||p.id!==l.id||x.equal||x.complement||
+      x.both!==p.both||x.onlyA!==p.onlyTarget||x.onlyB!==p.onlyReference||x.neither!==p.neither||
+      x.both+x.onlyA+x.onlyB+x.neither!==N||l.both!==p.both||
+      l.onlyTarget!==p.onlyTarget||l.onlyReference!==p.onlyReference)
+    throw Error('alphabetic registry pair parity');
+   const q=c.qualifying.find(r=>r.id===p.id),H=capacities[i],S=p.both+p.onlyReference;
+   const envelope=conditionalEnvelopeV410(N,S,K,H,cap);
+   const eligible=p.both>0&&p.both<=cap&&p.onlyTarget>0&&p.onlyReference>0;
+   if(Boolean(q)!==eligible||l.minErrors>H||
+      (q&&(!envelope.feasible||p.both<envelope.lo||p.both>envelope.hi||
+      q.minErrors!==l.minErrors||q.minErrors>envelope.maxErrors))||
+      l.pass!==Boolean(q&&q.minErrors>0))
+    throw Error('alphabetic capacity and disposition');
+   return {id:p.id,both:p.both,onlyTarget:p.onlyTarget,onlyReference:p.onlyReference,
+    neither:p.neither,eligible,conditionalMinErrors:l.minErrors,capacity:H,envelope,
+    disposition:eligible?(l.pass?'structural_pass':'zero_conditional_difference'):
+      (p.both===0?'empty_intersection':p.both>cap?'over_cap':'non_strict_marginal')};
+  });
+  const replacement=boundedReplacement(ref,{id,mask:target},N);
+  if(replacement.K!==K||replacement.referenceCount!==98||replacement.pairs!==4753||
+     replacement.two.loss<expanded.minErrors||replacement.one.loss<replacement.two.loss||
+     replacement.zero.loss!==K)throw Error('alphabetic bounded replacement');
+  const copy=scratch.get(id);copy[0]^=255;
+  let duplicateRejected=false;try{scratch.register(id,target)}catch{duplicateRejected=true}
+  if(!duplicateRejected||digest(scratch.get(id))!==expectedSha||
+     before.some((x,i)=>x.id!==ref[i].id||x.sha!==digest(ref[i].mask)||
+      x.sha!==digest(assetRegistry.get(x.id)))||
+     ref.length!==98||hardRules.length!==87||scoreActual.namedRules!==87)
+    throw Error('alphabetic registry isolation');
+  console.log(JSON.stringify({classification:'INTERNAL/AI_AUTHORED',
+   task:'optimal alphabetic tree multiplicity four remaining entry audit',K,maskSha256:expectedSha,
+   referenceCount:98,defaultCount:87,atoms:expanded.atoms,splitAtoms:expanded.splitAtoms,
+   minErrors:expanded.minErrors,aliases:expanded.aliases,complements:expanded.complements,
+   qualifying:fixed,strictNew:c.strictNew,recursiveTreeChecks:N,replacement,comparisons,
+   registryPairChecks:comparisons.length,duplicateRejected,priorFingerprintsUnchanged:true,
+   decision:'research-only; entry audit CI pending; no registration'}));
+ }
+
+
 }
 /* STATE / 初心符合性审查: 符合.
  * Original authorized goal: explainable filtering library, constrained
@@ -6023,4 +6117,22 @@ function alphabeticTreeDomainV410(){
  * to main, frozen data, registry, defaults, thresholds or workflows.
  * Next sole task: compare complete 392-row output on both platforms
  * and all CI; only qualifying fixed labels enter remaining checks.
+ */
+
+/* 2026-12-08 / STATE / 初心符合性审查: 符合.
+ * R1/R2 partial: frozen 392-row gate, exactly one structural pass;
+ * all negative rows retained; remaining entry tests submitted, not accepted.
+ * R3/R4 unmeasured; R5 unchanged. V3 source exact dual-platform evidence
+ * and isolated recursive oracle; N1 inherited scoped comparison; E1 static.
+ * Reuse 2026-12-05 calibration and 2026-11-01 trace; earliest full original
+ * wording remains unavailable. No mathematical priority claim.
+ * main c0e38040ec5f389d6444e64b90e7adc42adfca62; PR11/13 remain draft,
+ * heads b5687f5e848d1fab567fcd15d8b1eb51d9e3b651 /
+ * 53425be6a80533c219f097e023209776b3330f24; Issue12 open.
+ * Historical failed runs 45358260089/45386515677/45416765482 rechecked.
+ * No main, frozen data, registry, defaults, thresholds or workflows changed.
+ * No historical coverage or execution cost advantage evidence.
+ * Full repository run not performed locally; new CI pending.
+ * Next sole task: compare complete dual-platform remaining entry audit and
+ * all CI, then package only if the unchanged entry standard is satisfied.
  */
