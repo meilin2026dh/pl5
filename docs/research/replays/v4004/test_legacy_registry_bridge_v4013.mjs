@@ -6434,6 +6434,74 @@ function alphabeticTreeDomainV410(){
         emptyLabels:Array.from({length:120},(_,i)=>i+1).filter(k=>!z.counts[k]),family,
         priorFingerprintsUnchanged:true,decision:family.some(r=>r.eligibleForPairGate)?
         "static discovery only; frozen combination gate required after CI":"archive negative; no registration"}));
+       /* 2026-12-08 / PL5-R1,R2,R5 / INTERNAL/AI_AUTHORED
+        * Sole task: frozen 2000-row positional-order combination gate.
+        * Source 67c41caaeae4dab2118e272e419eefa68304a759: 9/9 workflows passed;
+        * run 48052592221, jobs 147429841827/147429842487 identical.
+        * Freeze 20 positive-split labels; retain 3 zero-split and 97 empty
+        * labels. Hypothesis: at least one row satisfies the existing gate
+        * (positive conditional loss, nonempty intersection <=100 and two
+        * strict marginals). Otherwise archive every negative row.
+        * Reuse unchanged packed/scalar/family verifier, compact label index
+        * avoids scanning the 97 empty labels. Independent local permutation
+        * oracle and compact bitmap checks on all 100000 members passed.
+        */
+       {
+        const sourceFrozen=[[1,2002,"f48fb27e9cea3776f37556d4cd289ffb836916bf98f31ceb0c8d61c055ae4b6d",0,0,false],[2,5148,"ba91b22b11560916ab3d16789f232386aa641f8016536fbb70c8109d844a214b",30,30,true],[3,7722,"82450f9779f863a16337d138fdd3571c0bf5ef9e8c8ae5e4b064c911d07ff688",65,65,true],[4,7524,"0b02d088e22c80c4f7136db7f98986bac2ff84868c86f84052cb471d12298886",40,41,true],[5,6732,"fdc8a3dfa553b7385c57a6266d1496e065de1a8db6c7675a099e2f5be9b289cc",46,46,true],[6,8118,"85db720fd462facad98a8302321f5388ec1f6fbf157afec3688f924735bf2ad5",68,68,true],[7,4158,"c0aa50164f1e0610ce8ac00503ae35ff33e0d84140fe45a1f8238de3044769ae",45,45,true],[8,7920,"46ff07c772f089753a232ba89d27ce15c78bddfee51a60a568752b4939ddeb10",50,51,true],[9,4158,"494debd4b67b79bd9adb8716ae40997c4c8b1efec98a3f42d790e501174d842f",32,33,true],[10,7326,"3d1862972078ba48cfe524a2a22fb375f3ac8d47a27f78a5b2013dea7ccfdd41",54,55,true],[11,1584,"a769fbd59e0f4756bdaf0c1b5b948f76f1c73626ad04ae6e7eb448281b3c95fd",16,16,true],[12,5676,"81af6ef4dcaef8d8cdaabbb636f499f74f385698ea6bea0ae08064183cef6842",28,28,true],[14,2508,"c45e28201eaabb53b36f81fff93adfc4a273c87f45f6969f7e0aa38e2124f0d5",20,20,true],[15,6336,"a0e7d48fdac3f8014a48d6c30d5cfaeb847c3d36d661c91d3f77361f8d0d3c61",60,61,true],[16,1584,"c0f5bd45b6ab4152f00fc0d79269b06282284c81ad4149cfc2ce50de4c67d95c",11,12,true],[18,2508,"1303323bf8f3daad6ad42ad54e6f23ae4d4919ee66e5d46d86414bfa691550f5",12,13,true],[20,6468,"db54650086969f0be15f75c52f66b97e489d2bb0f20c5ccafa1ab09006adb270",56,57,true],[24,924,"7c45f5e84fe45d9e6e73ab05af7d474ddef9b319b76fe0387a6d54b2bb5134c5",0,0,false],[25,2508,"e28a32d75577e9d1608fd8cfefe8314a1ecf9558c5816117e0271f0503d1fa7f",17,17,true],[30,4224,"0a7ff28819dfa7ffec23548469a1315f18a87d94227ebe3962862d2898a23a73",35,35,true],[40,2772,"a36280b0a7e28d244fc9357a6de87a35a09d8b6635efcb8a34445cc2d16bef12",21,21,true],[60,1848,"4fe022a61ff3a447878a24c756c62b34006cafb6fc731f54d13a6e51b9369210",8,8,true],[120,252,"f821dda9bded4475846ad2c472b757520dff494e502453a8a5c99aadaf3c6e25",0,0,false]];
+        const actual=family.map(x=>[x.extensionCount,x.K,x.maskSha256,x.splitAtoms,x.globalMinErrors,x.eligibleForPairGate]);
+        if(JSON.stringify(actual)!==JSON.stringify(sourceFrozen)||part.atoms!==99516||
+           part.groups.length!==402||part.members!==886||
+           family.some(x=>x.equalReferences.length||x.complementReferences.length))
+         throw Error("positional order frozen source drift");
+        const labels=sourceFrozen.map(x=>x[0]),index=new Map(labels.map((k,i)=>[k,i]));
+        const chosen=[2,3,4,5,6,7,8,9,10,11,12,14,15,16,18,20,25,30,40,60],selected=chosen.map(k=>index.get(k)),cap=100;
+        const counts=labels.map(()=>0),values=new Uint8Array(N),
+         masks=labels.map(()=>new Uint8Array(N/8));
+        for(let n=0;n<N;n++){
+         const i=index.get(z.values[n]);
+         if(i===undefined)throw Error("positional order compact label");
+         values[n]=i;counts[i]++;masks[i][n>>3]|=1<<(n&7);
+        }
+        if(counts.some((c,i)=>c!==sourceFrozen[i][1]||digest(masks[i])!==sourceFrozen[i][2]))
+         throw Error("positional order compact census");
+        const {audit,records,scalarRowChecks}=verifyQuadraticPairRowsV410(refs,masks,counts,part.groups,values,selected,cap);
+        const gateFamily=records.map(({uniformErrorCeiling,...r})=>({extensionCount:labels[uniformErrorCeiling],...r}));
+        if(audit.domain!==N||audit.referenceCount!==100||audit.atoms!==part.atoms||
+           audit.residualAtoms!==part.groups.length||audit.residualMembers!==part.members||
+           audit.family.length!==labels.length||audit.family.some((r,i)=>r.K!==counts[i]||r.globalMinErrors!==sourceFrozen[i][4])||
+           audit.family.some((r,i)=>!selected.includes(i)&&(r.positiveReferences||r.qualifying.length))||
+           gateFamily.length!==20||scalarRowChecks!==2000||
+           beforeNew.some((r,i)=>r.id!==refs[i].id||r.sha!==digest(refs[i].mask)||r.sha!==digest(assetRegistry.get(r.id)))||
+           refs.length!==100||hardRules.length!==87||scoreActual.namedRules!==87)
+         throw Error("positional order frozen gate drift");
+        console.log(JSON.stringify({classification:"INTERNAL/AI_AUTHORED",
+         task:"positional partial-order linear-extension frozen combination gate, exact pair ledger",
+         source:"67c41caaeae4dab2118e272e419eefa68304a759",referenceCount:100,defaultCount:87,
+         atoms:part.atoms,residualAtoms:part.groups.length,residualMembers:part.members,cap,
+         excludedLabels:family.filter(x=>!x.eligibleForPairGate).map(x=>x.extensionCount),
+         excludedStaticRows:family.filter(x=>!x.eligibleForPairGate),
+         emptyLabels:Array.from({length:120},(_,i)=>i+1).filter(k=>!z.counts[k]),
+         pairChecks:2000,scalarRowChecks,family:gateFamily,priorFingerprintsUnchanged:true,
+         decision:gateFamily.some(x=>x.qualifying.length)?"remaining entry checks required; no registration":"archive negative; no registration"}));
+       }
+       /* STATE / 初心符合性审查: 符合. PL5-R1/R2 partial; R3/R4 unmeasured;
+        * R5 unchanged. Mission/portfolio review: December 1 calibration
+        * f31fd262f5f47b989a49c40ec4225f1e8c31dba5 and December 5 index align
+        * with current authorization: explainable filtering library, Boolean
+        * structure, combination optimization, frozen historical coverage.
+        * Earliest full original statement still missing. Scoped cross-area
+        * lookup reconfirmed earlier V3.8 combination and execution-order
+        * records, not a verified duplicate of this positional-order family.
+        * No exhaustive cross-area or priority claim. Classical math, N1
+        * inherited, V3/E3 source static; isolated compact mapping V1/E1.
+        * New integrated gate pending. Main and named branches unchanged,
+        * PR11/13/34 drafts, Issue12 open; four earlier failure runs checked.
+        * No registry/default/gate/workflow/main or frozen data changes.
+        * No local full repository run or historical coverage/cost evidence.
+        * Next sole task: compare all 2000 rows and all CI across platforms;
+        * preserve negatives, admit only qualifying labels to remaining tests.
+        */
+
       }
       /* STATE / 初心符合性审查: 符合. PL5-R1/R2 partial; R3/R4 unmeasured;
        * R5 unchanged. Reuse December 5 baseline and November 1 trace.
