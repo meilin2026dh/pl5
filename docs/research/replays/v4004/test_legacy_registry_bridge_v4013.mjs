@@ -6630,6 +6630,117 @@ function alphabeticTreeDomainV410(){
            registeredResearchConfigurations:101,deltaPairs:pairs.length,priorFingerprintsUnchanged:true,duplicateRejected,
            selection:{label:8,alternative:4,criterion:"larger unconditional Boolean residual loss",cross},
            scope:"research-only; no default execution or scoring change"}));
+          /* 2026-12-09 / PL5-R1,R2 / INTERNAL/AI_AUTHORED.
+           * Sole task: fixed bounded monotone integer-sequence count square filter.
+           * For d, count 0<=x0<=...<=x4<=9 with xi<=di. Keep iff count is a
+           * positive square, including 1. No label/size tuning or historical input.
+           * Classical bounded partition/lattice path counting: NIST DLMF 26.9;
+           * https://www2.math.upenn.edu/~pemantle/papers/incr.pdf (Kreweras
+           * bounded sequence enumeration, p.2); no mathematical novelty claim.
+           * Hypothesis: nondegenerate mask, no equal/complement reference and
+           * positive residual loss against all 101 existing masks. Otherwise
+           * archive negative; no registration. Even if passed, frozen pair gate
+           * and remaining checks are necessary.
+           * Source acceptance 08862e72b12dab219c7dc92008cf9b657fdc6724,
+           * 9/9 workflows passed. Scoped repository/history inventory finds
+           * no verified same rule, not an exhaustive novelty search.
+           */
+          {
+           const snapshot=research101.map(r=>({id:r.id,sha:digest(r.mask)}));
+           const countDP=d=>{
+            let a=Array(10).fill(0);a[0]=1;
+            for(const cap of d){let s=0;a=a.map((v,i)=>{s+=v;return i<=cap?s:0;});}
+            return a.reduce((s,v)=>s+v,0);
+           };
+           // Any nondecreasing sequence bounded by d is bounded by its suffix
+           // minima and conversely. Cache exact recursive enumeration by shape.
+           const memo=new Map();
+           const countOracle=d=>{
+            const b=d.slice();for(let i=3;i>=0;i--)b[i]=Math.min(b[i],b[i+1]);
+            const key=b.join("");
+            if(!memo.has(key)){
+             let count=0;
+             function visit(i,lo){if(i===5){count++;return;}
+              for(let x=lo;x<=b[i];x++)visit(i+1,x);}
+             visit(0,0);memo.set(key,count);
+            }
+            return memo.get(key);
+           };
+           const hist=Array(2003).fill(0),squares=Array.from({length:44},(_,i)=>(i+1)**2),
+            squareSet=new Set(squares),candidate=new Uint8Array(N/8),oracleKeep=new Uint8Array(N);
+           let K=0,checks=0;
+           for(let n=0;n<N;n++){
+            const d=Array.from(String(n).padStart(5,"0"),Number),a=countDP(d),b=countOracle(d);
+            if(a!==b||!Number.isInteger(a)||a<1||a>2002)throw Error("bounded monotone count parity");
+            hist[a]++;
+            const keep=squareSet.has(a),independent=Number.isInteger(Math.sqrt(b));
+            if(keep!==independent)throw Error("bounded monotone square parity");
+            oracleKeep[n]=Number(independent);
+            if(keep){candidate[n>>3]|=1<<(n&7);K++;}
+            checks++;
+           }
+           const squareCounts=squares.map(k=>[k,hist[k]]);
+           const frozenSquareCounts=[[1,10000],[4,1810],[9,1361],[16,969],[25,395],[36,1591],[49,140],[64,80],[81,956],[100,63],[121,341],[144,0],[169,0],[196,895],[225,94],[256,73],[289,0],[324,8],[361,24],[400,14],[441,103],[484,0],[529,0],[576,0],[625,1],[676,10],[729,0],[784,38],[841,14],[900,2],[961,22],[1024,0],[1089,7],[1156,4],[1225,0],[1296,0],[1369,0],[1444,0],[1521,0],[1600,0],[1681,3],[1764,10],[1849,0],[1936,0]];
+           if(N!==100000||checks!==N||K!==19028||memo.size!==2002||
+            hist.filter(Boolean).length!==968||hist.reduce((s,v)=>s+v,0)!==N||
+            JSON.stringify(squareCounts)!==JSON.stringify(frozenSquareCounts)||
+            countDP([0,0,0,0,0])!==1||countDP([9,9,9,9,9])!==2002||
+            countDP([9,9,9,9,0])!==1||countDP([0,0,0,0,9])!==10)
+            throw Error("bounded monotone frozen census");
+           const bit=(m,n)=>(m[n>>3]>>(n&7))&1;
+           for(let n=0;n<N;n++)if(bit(candidate,n)!==oracleKeep[n])
+            throw Error("bounded monotone member parity");
+           // Refine only nonsingleton atoms of the independently checked 100-mask
+           // partition by V410_042. Singleton atoms can never contribute loss.
+           // No full-domain signature map retained, avoiding prior heap failure.
+           const residual=[];let newSplits=0;
+           for(const g of part.groups){
+            const halves=[[],[]];for(const n of g)halves[bit(mask,n)].push(n);
+            newSplits+=Number(halves[0].length>0&&halves[1].length>0);
+            for(const h of halves)if(h.length>1)residual.push(h);
+           }
+           const atoms=part.atoms+newSplits,residualMembers=residual.reduce((s,g)=>s+g.length,0);
+           if(newSplits!==50||residualMembers-residual.length!==N-atoms)
+            throw Error("bounded monotone reference refinement");
+           let splitAtoms=0,minErrors=0,splitOracle=0,lossOracle=0;
+           for(const g of residual){
+            let c=0,b=0;
+            for(const n of g){c+=bit(candidate,n);b+=oracleKeep[n];}
+            splitAtoms+=Number(c>0&&c<g.length);minErrors+=Math.min(c,g.length-c);
+            splitOracle+=Number(b>0&&b<g.length);lossOracle+=Math.min(b,g.length-b);
+           }
+           if(splitAtoms!==splitOracle||minErrors!==lossOracle||minErrors>Math.min(K,N-K))
+            throw Error("bounded monotone residual parity");
+           const equalReferences=research101.filter(r=>candidate.every((v,i)=>v===r.mask[i])).map(r=>r.id);
+           const complementReferences=research101.filter(r=>candidate.every((v,i)=>(v^255)===r.mask[i])).map(r=>r.id);
+           const eligible=K>0&&K<N&&minErrors>0&&!equalReferences.length&&!complementReferences.length;
+           if(snapshot.some((r,i)=>r.id!==research101[i].id||r.sha!==digest(research101[i].mask)||
+             r.sha!==digest(assetRegistry.get(r.id)))||research101.length!==101||
+             hardRules.length!==87||scoreActual.namedRules!==87)
+            throw Error("bounded monotone fingerprint isolation");
+           console.log(JSON.stringify({classification:"INTERNAL/AI_AUTHORED",
+            task:"bounded monotone sequence square-count filtering operator",K,
+            maskSha256:digest(candidate),fullMemberChecks:checks,oracleBarrierCount:memo.size,
+            distinctCounts:hist.filter(Boolean).length,squareCounts,referenceCount:101,defaultCount:87,
+            atoms,residualAtoms:residual.length,residualMembers,splitAtoms,minErrors,
+            equalReferences,complementReferences,priorFingerprintsUnchanged:true,eligibleForPairGate:eligible,
+            decision:eligible?"static discovery only; frozen pair gate required after CI":"archive negative; no registration"}));
+          }
+          /* STATE / 初心符合性审查: 符合. PL5-R1/R2: new fixed operator,
+           * independently enumerated all 100000 members; R3/R4 unmeasured,
+           * R5 unchanged. Reuse 2026-12-01 calibration, 12-05 index and current
+           * explicit authorization; earliest full original wording unavailable.
+           * Cross-discussion scoped search no verified same semantics; not
+           * exhaustive. Classical mathematics N1, isolated verification V3/E1.
+           * Prior acceptance receipt 9/9 CI; main, specified branches, draft
+           * PR11/13/34, Issue12 and four prior failure runs rechecked.
+           * No main, frozen data, registry, defaults, thresholds or workflow
+           * changes. Full repository not run locally; new integrated CI pending.
+           * No historical coverage or cost advantage claim. Next sole task:
+           * verify both platforms and all CI, run frozen 101-pair gate only
+           * if eligible; otherwise retain negative result and return to discovery.
+           */
+
          }
         }
         /* STATE / 初心符合性审查: 符合. PL5-R1/R2/R5: remaining frozen
