@@ -736,7 +736,7 @@
       "status": "INFRASTRUCTURE_CONTRACT"
     }
   ],
-  "knownStaticConfigurations": 100,
+  "knownStaticConfigurations": 101,
   "contextualConfigurations": {
     "pattern": 6,
     "fixedBudget": 6,
@@ -756,7 +756,7 @@
   "staticScope": {
     "baseConfigurations": 82,
     "nineSpacePredefined": 5,
-    "researchAssetExtensions": 13
+    "researchAssetExtensions": 14
   },
   "reversibleHardExecution": {
     "configurations": 87,
@@ -971,6 +971,22 @@
       "maskSha256": "58456fb80c77ac664471262e0566c8e69966642cbb830c8b870ef935117caec6",
       "decisionCommit": "30861d44caf710cb504db55c0aef550974e990bf",
       "module": "ternary_multinomial_valuation_seven_asset_v410_041.mjs",
+      "acceptance": "REGISTERED_RESEARCH_CI_PENDING",
+      "executionScope": "opt-in only; frozen 87-configuration execution and score baseline unchanged"
+    },
+    {
+      "id": "V410_042",
+      "version": "1.0.0",
+      "classification": "INTERNAL/AI_AUTHORED",
+      "family": "research_candidate",
+      "scope": "RESEARCH_ONLY",
+      "domain": 100000,
+      "encoding": "little-endian-bit-index",
+      "definition": "Keep iff the partial order on five positions with i<j and d[i]<=d[j] has exactly eight linear extensions.",
+      "K": 7920,
+      "maskSha256": "46ff07c772f089753a232ba89d27ce15c78bddfee51a60a568752b4939ddeb10",
+      "decisionCommit": "505e17d85a414d5f8474b819aa4073a97f50eaf1",
+      "module": "positional_order_count_eight_asset_v410_042.mjs",
       "acceptance": "REGISTERED_RESEARCH_CI_PENDING",
       "executionScope": "opt-in only; frozen 87-configuration execution and score baseline unchanged"
     }
