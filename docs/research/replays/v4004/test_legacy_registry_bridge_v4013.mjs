@@ -201,12 +201,29 @@ function verifyCycleType23(){
  return {mask,K,residueCount:residueWords.size,memberChecks:100000,rotationChecks,liftChecks};
 }
 
+// PL5-R5 / 2026-12-08 / INTERNAL/AI_AUTHORED: exact static signature representation.
+// Source 419257f3f2411cfe5db2b300e4300e0de908fe67: 8/9 workflows succeeded;
+// static CI run 47980785928 Windows passed, Ubuntu job 147189308619
+// exhausted JS heap (3882.9 MB after mark-compact, exit 134) before new family.
+// Replace retained concatenation chains with flat strings of identical bits.
+// Local Node 22.16.0, fixed synthetic 99-mask / 100000-member workload:
+// 100000 full-width + 2048 boundary exact signature comparisons passed;
+// separate forced-GC retained-map measurements 303648496 vs 34056544 bytes.
+// These measurements are synthetic representation-only, not integrated cost evidence.
+// Preserve group order, key contents, independent refinement oracle, masks,
+// frozen thresholds, historical data, defaults, workflow and timing-audit loops.
+// Root cause not fully isolated; full dual-platform CI required before gate.
+// Mission: explainable filtering library, reproducibility; reuse prior calibration;
+// earliest original wording unavailable. No new operator or registration.
+function flatBooleanSignatureV410(ref,n){
+ return ref.map(r=>(r.mask[n>>3]>>(n&7))&1).join("");
+}
 function cycle23Audit(ref,verified){
  const {mask,K}=verified,groups=new Map(),pairs=ref.map(x=>({id:x.id,both:0,onlyTarget:0,onlyReference:0,neither:0}));
  for(let n=0;n<100000;n++){
-  const t=(mask[n>>3]>>(n&7))&1;let signature="";
+  const t=(mask[n>>3]>>(n&7))&1;const signature=flatBooleanSignatureV410(ref,n);
   for(let i=0;i<ref.length;i++){
-   const b=(ref[i].mask[n>>3]>>(n&7))&1;signature+=b;
+   const b=(ref[i].mask[n>>3]>>(n&7))&1;
    const p=pairs[i];if(t&&b)p.both++;else if(t)p.onlyTarget++;else if(b)p.onlyReference++;else p.neither++;
   }
   if(!groups.has(signature))groups.set(signature,[0,0]);groups.get(signature)[t]++;
@@ -1523,7 +1540,7 @@ function residualAtomProfileV4057(ref,domain){
  // Oracle A: direct signatures. Oracle B: refine class labels one rule at a time.
  const groups=new Map(),labels=new Uint32Array(domain);
  for(let n=0;n<domain;n++){
-  let sig="";for(const r of ref)sig+=bit(r.mask,n);
+  const sig=flatBooleanSignatureV410(ref,n);
   if(!groups.has(sig))groups.set(sig,[]);
   groups.get(sig).push(n);
  }
@@ -2453,7 +2470,7 @@ console.log(JSON.stringify({classification:"INTERNAL/AI_AUTHORED",candidate:"V41
 function partitionForWitness(ref,N){
  const bit=(m,n)=>(m[n>>3]>>(n&7))&1;
  const by=new Map(),lab=new Uint32Array(N);
- for(let n=0;n<N;n++){let s="";for(const r of ref)s+=bit(r.mask,n);let g=by.get(s);if(!g){g=[];by.set(s,g)}g.push(n)}
+ for(let n=0;n<N;n++){const s=flatBooleanSignatureV410(ref,n);let g=by.get(s);if(!g){g=[];by.set(s,g)}g.push(n)}
  for(const r of ref){const next=new Map();for(let n=0;n<N;n++){const k=2*lab[n]+bit(r.mask,n);if(!next.has(k))next.set(k,next.size);lab[n]=next.get(k)}}
  const seen=new Set(),groups=[];let members=0,pairs=0,minority=0;
  for(const g of by.values()){const k=lab[g[0]];if(seen.has(k)||g.some(n=>lab[n]!==k))throw Error("independent partition mismatch");seen.add(k);if(g.length>1){groups.push(g);members+=g.length;pairs+=g.length*(g.length-1)/2;minority+=Math.floor(g.length/2)}}
@@ -3351,8 +3368,7 @@ function f11DistinctRootLabelV410(n, direct=false){
  if(research95.length!==95||hardRules.length!==87)throw Error('F11 frozen scope');
  const groups=new Map();
  for(let n=0;n<N;n++){
-  let key='';
-  for(const r of research95)key+=((r.mask[n>>3]>>(n&7))&1);
+  const key=flatBooleanSignatureV410(research95,n);
   if(!groups.has(key))groups.set(key,[]);
   groups.get(key).push(n);
  }
@@ -3473,8 +3489,7 @@ function latticeQuotientOrderOracleV410(a,b,c,d){
     research95.length!==95||hardRules.length!==87)throw Error('lattice order frozen scope');
  const groups=new Map();
  for(let n=0;n<N;n++){
-  let key='';
-  for(const r of research95)key+=((r.mask[n>>3]>>(n&7))&1);
+  const key=flatBooleanSignatureV410(research95,n);
   if(!groups.has(key))groups.set(key,[]);
   groups.get(key).push(n);
  }
@@ -3756,7 +3771,7 @@ function latticeQuotientOrderOracleV410(a,b,c,d){
   throw Error('rational multiplicity frozen scope');
  const groups=new Map();
  for(let n=0;n<N;n++){
-  let sig='';for(const r of ref)sig+=((r.mask[n>>3]>>(n&7))&1);
+  const sig=flatBooleanSignatureV410(ref,n);
   if(!groups.has(sig))groups.set(sig,[]);groups.get(sig).push(n);
  }
  const residual=Array.from(groups.values()).filter(g=>g.length>1);
@@ -4100,7 +4115,7 @@ function latticeQuotientOrderOracleV410(a,b,c,d){
   throw Error('F11 recurrence baseline drift');
  const groups=new Map();
  for(let n=0;n<N;n++){
-  let sig='';for(const r of ref)sig+=((r.mask[n>>3]>>(n&7))&1);
+  const sig=flatBooleanSignatureV410(ref,n);
   if(!groups.has(sig))groups.set(sig,[]);groups.get(sig).push(n);
  }
  if(groups.size!==99500)throw Error('97 configuration partition drift');
@@ -4308,7 +4323,7 @@ function latticeQuotientOrderOracleV410(a,b,c,d){
   throw Error('RSK reference drift');
  const groups=new Map();
  for(let n=0;n<N;n++){
-  let key='';for(const r of ref)key+=(r.mask[n>>3]>>(n&7))&1;
+  const key=flatBooleanSignatureV410(ref,n);
   if(!groups.has(key))groups.set(key,[]);groups.get(key).push(n);
  }
  const residual=Array.from(groups.values()).filter(g=>g.length>1);
@@ -4479,7 +4494,7 @@ function stableRankCycleDiscoveryV410(){
   throw Error('stable rank reference drift');
  const groups=new Map();
  for(let n=0;n<100000;n++){
-  let key='';for(const r of ref)key+=(r.mask[n>>3]>>(n&7))&1;
+  const key=flatBooleanSignatureV410(ref,n);
   if(!groups.has(key))groups.set(key,[]);groups.get(key).push(n);
  }
  const residual=Array.from(groups.values()).filter(g=>g.length>1);
@@ -4635,7 +4650,7 @@ function palindromeLengthDiscoveryV410(){
   throw Error('palindrome length reference drift');
  const groups=new Map();
  for(let n=0;n<100000;n++){
-  let key='';for(const r of ref)key+=(r.mask[n>>3]>>(n&7))&1;
+  const key=flatBooleanSignatureV410(ref,n);
   if(!groups.has(key))groups.set(key,[]);groups.get(key).push(n);
  }
  const residual=Array.from(groups.values()).filter(g=>g.length>1);
@@ -4853,7 +4868,7 @@ function exhaustiveLyndonFactorCountV410(w){
   throw Error('Lyndon reference drift');
  const groups=new Map();
  for(let n=0;n<100000;n++){
-  let key='';for(const r of ref)key+=(r.mask[n>>3]>>(n&7))&1;
+  const key=flatBooleanSignatureV410(ref,n);
   if(!groups.has(key))groups.set(key,[]);groups.get(key).push(n);
  }
  const residual=Array.from(groups.values()).filter(g=>g.length>1);
@@ -5065,7 +5080,7 @@ function pathBarrierOracleV410(d){
   throw Error('path persistence reference drift');
  const groups=new Map();
  for(let n=0;n<N;n++){
-  let key='';for(const r of ref)key+=(r.mask[n>>3]>>(n&7))&1;
+  const key=flatBooleanSignatureV410(ref,n);
   if(!groups.has(key))groups.set(key,[]);groups.get(key).push(n);
  }
  const residual=Array.from(groups.values()).filter(g=>g.length>1);
@@ -5478,7 +5493,7 @@ function exactStablePairLedger(ref,masks,counts,residual,selected,cap,N){
   throw Error('path stable reference drift');
  const groups=new Map();
  for(let n=0;n<N;n++){
-  let key='';for(const r of ref)key+=(r.mask[n>>3]>>(n&7))&1;
+  const key=flatBooleanSignatureV410(ref,n);
   if(!groups.has(key))groups.set(key,[]);groups.get(key).push(n);
  }
  const residual=Array.from(groups.values()).filter(g=>g.length>1);
@@ -5734,7 +5749,7 @@ function quadraticUniformPrimalV410(d){
   throw Error('quadratic uniform reference drift');
  const groups=new Map();
  for(let n=0;n<N;n++){
-  let key='';for(const r of ref)key+=(r.mask[n>>3]>>(n&7))&1;
+  const key=flatBooleanSignatureV410(ref,n);
   if(!groups.has(key))groups.set(key,[]);groups.get(key).push(n);
  }
  const residual=Array.from(groups.values()).filter(g=>g.length>1);
@@ -5920,7 +5935,7 @@ function alphabeticTreeDomainV410(){
   throw Error('alphabetic reference drift');
  const groups=new Map();
  for(let n=0;n<N;n++){
-  let key='';for(const r of ref)key+=(r.mask[n>>3]>>(n&7))&1;
+  const key=flatBooleanSignatureV410(ref,n);
   if(!groups.has(key))groups.set(key,[]);groups.get(key).push(n);
  }
  const residual=Array.from(groups.values()).filter(g=>g.length>1);
