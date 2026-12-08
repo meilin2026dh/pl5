@@ -6113,6 +6113,87 @@ function alphabeticTreeDomainV410(){
     alphabeticAssetTest:tested,maskSha256:digest(mask),baselineConfigurations:87,priorResearchConfigurations:98,
     registeredResearchConfigurations:99,deltaPairs:pairs.length,priorFingerprintsUnchanged:true,
     duplicateRejected,scope:"research-only; no default execution or scoring change"}));
+
+   /* 2026-12-08 / PL5-R1,R2,R5 / INTERNAL/AI_AUTHORED
+    * Sole task: fixed 3-adic multinomial valuation filtering family.
+    * Parent 67725e6cc675ca1c0e78d6a00750ce50e2559c72: 8 PR and 1 push
+    * associated workflows completed successfully. PR34 remains draft.
+    * Goal: at least one nondegenerate, nonduplicate label splits a
+    * remaining Boolean equivalence class of the frozen 99-rule scope.
+    * Freeze p=3 and every attainable valuation, no historical input or
+    * threshold fitting. Classical Legendre factorial valuation:
+    * https://www.nerini.org/infotheorylib/docs/Mathlib/NumberTheory/Padics/PadicVal/Basic.html
+    * For S=sum(d), e=v3(S!)-sum_i v3(d_i!). Each ternary column
+    * contributes the integer carry multiplicity, not merely a carry flag.
+    * Telescoping digit-sum identity proves equivalence; 0! = 1.
+    * Distinct from modular polynomial root/sequence families, but scoped
+    * name/definition search does not prove Boolean novelty or priority.
+    * Independent Python exact factorial quotient, divide by 3 repeatedly:
+    * 100000 labels, 9 frozen packed-mask SHA256s. Isolated JS floor-sum
+    * vs column carry and reversal: 100000 each, identical census.
+    * No new rule registration. Failure: zero split or duplicate/complement
+    * is negative. Positive split only permits unchanged later pair gate.
+    * Mission baseline: 2026-12-05 calibration, prior 2026-11-01 trace;
+    * earliest complete original wording remains missing. PR11/13 draft,
+    * Issue12 open, main unchanged; prior timeout and negative ledgers
+    * retained. R1/R2 partial, R3/R4 unmeasured, R5 unchanged.
+    * V3 isolated member construction, N1 limited reference, E1 static.
+    * No external review, new historical coverage, or cost advantage.
+    */
+   {
+    const domain=100000, ref=research99, L=9;
+    const before=ref.map(r=>({id:r.id,sha:digest(r.mask)}));
+    if(ref.length!==99||new Set(ref.map(r=>r.id)).size!==99||hardRules.length!==87)throw Error('ternary valuation frozen scope');
+    const expectedCounts=[2566,9548,26750,27071,21392,7132,4875,630,36];
+    const expectedSha=[
+     'be990964927d5b537dd9a0199497f5c2727d2fdac6c07bdd0421017544e1d0e0',
+     'aa2bf088661f9edfd4b876a47c2363a631445af69c3851ff06a9cc3b841a610e',
+     '224e25999feef0a91f4796e5ea2d0c4d90e16c7b7e5f2e8349d7419a2670452b',
+     'a2472e33363224a6972edfdfe83b05da6e30a9cfdce194079101e1b77e10eb6c',
+     'fbc10d5b2cdfa58029358ac62e2b69c0700604929ad5eee5c810934172457da7',
+     '155dfc2ceaef7f7f31651e434d01f572f713473033c120103a3656f2b528df52',
+     '4809540b874daa5a3c166fbe6921ef53f061130530c01b69be521b04e1969c0c',
+     '58456fb80c77ac664471262e0566c8e69966642cbb830c8b870ef935117caec6',
+     'af3cb60b4a9bdb5742ec9a884df5b08548f1e91346541386ead85078952d1dd8'];
+    function valuation3(ds){const sum=ds.reduce((s,d)=>s+d,0);let e=0;for(let q=3;q<=sum;q*=3)e+=Math.floor(sum/q)-ds.reduce((s,d)=>s+Math.floor(d/q),0);return e}
+    function carry3(ds){let x=ds.slice(),carry=0,total=0;while(carry||x.some(Boolean)){let s=carry;for(let i=0;i<x.length;i++){s+=x[i]%3;x[i]=Math.floor(x[i]/3)}carry=Math.floor(s/3);total+=carry}return total}
+    const counts=Array(L).fill(0),values=new Uint8Array(domain),masks=Array.from({length:L},()=>new Uint8Array(domain/8));
+    for(let n=0;n<domain;n++){
+     const ds=Array.from(String(n).padStart(5,'0'),Number),v=valuation3(ds);
+     if(v!==carry3(ds)||v!==valuation3(ds.slice().reverse())||!Number.isInteger(v)||v<0||v>=L)throw Error('ternary valuation member oracle');
+     counts[v]++;values[n]=v;masks[v][n>>3]|=1<<(n&7);
+    }
+    if(JSON.stringify(counts)!==JSON.stringify(expectedCounts)||masks.some((m,i)=>digest(m)!==expectedSha[i]))throw Error('ternary valuation frozen census');
+    // Existing two-implementation partition verifier; residual groups only.
+    const p=partitionForWitness(ref,domain),split=Array(L).fill(0),loss=Array(L).fill(0);
+    const split2=Array(L).fill(0),loss2=Array(L).fill(0);
+    for(const g of p.groups){
+     const hist=Array(L).fill(0);for(const n of g)hist[values[n]]++;
+     for(let i=0;i<L;i++){
+      const c=hist[i];if(c>0&&c<g.length)split[i]++;
+      loss[i]+=Math.min(c,g.length-c);
+      let b=0;for(const n of g)b+=(masks[i][n>>3]>>(n&7))&1;
+      if(b>0&&b<g.length)split2[i]++;loss2[i]+=Math.min(b,g.length-b);
+     }
+    }
+    if(JSON.stringify(split)!==JSON.stringify(split2)||JSON.stringify(loss)!==JSON.stringify(loss2)||before.some((x,i)=>x.sha!==digest(ref[i].mask)||x.sha!==digest(assetRegistry.get(x.id))))throw Error('ternary valuation structural parity');
+    const family=counts.map((K,i)=>({valuation:i,K,maskSha256:digest(masks[i]),splitAtoms:split[i],globalMinErrors:loss[i],degenerate:K===0||K===domain,
+     equalReferences:ref.filter(r=>masks[i].every((v,j)=>v===r.mask[j])).map(r=>r.id),
+     complementReferences:ref.filter(r=>masks[i].every((v,j)=>(v^255)===r.mask[j])).map(r=>r.id)}));
+    console.log(JSON.stringify({classification:'INTERNAL/AI_AUTHORED',task:'3-adic multinomial valuation filtering family',
+     source:'67725e6cc675ca1c0e78d6a00750ce50e2559c72',referenceCount:99,defaultCount:87,
+     fullMemberChecks:domain,reversalChecks:domain,atoms:p.atoms,residualAtoms:p.groups.length,residualMembers:p.members,
+     family,priorFingerprintsUnchanged:true,decision:family.some(x=>!x.degenerate&&x.splitAtoms>0&&!x.equalReferences.length&&!x.complementReferences.length)?
+     'static discovery only; frozen combination gate required after CI':'archive negative; no registration'}));
+   }
+   /* STATE / 初心符合性审查: 符合. Single new fixed structural operator,
+    * independent label checks completed in isolation; full-library CI
+    * pending. No registry, threshold, workflow, main, historical data or
+    * default changes. No mathematical priority claimed. Next sole task:
+    * compare both platform outputs and all CI; apply frozen combination
+    * gate only to nondegenerate, nonduplicate positive-split labels.
+    */
+
   }
  }
 
