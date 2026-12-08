@@ -6483,6 +6483,126 @@ function alphabeticTreeDomainV410(){
          emptyLabels:Array.from({length:120},(_,i)=>i+1).filter(k=>!z.counts[k]),
          pairChecks:2000,scalarRowChecks,family:gateFamily,priorFingerprintsUnchanged:true,
          decision:gateFamily.some(x=>x.qualifying.length)?"remaining entry checks required; no registration":"archive negative; no registration"}));
+
+        /* 2026-12-08 / PL5-R1,R2,R5 / INTERNAL/AI_AUTHORED.
+         * Sole task: remaining frozen entry checks for counts 4 and 8.
+         * Source ee943048f2711ed65877158d1d368d69bf680cf0, 9/9 CI success.
+         * Isolated insertion recursion versus downset DP, all 100000 members,
+         * and independent exact factorial quotient intersections 60/40 passed.
+         * Preserve 1998 negative rows. No registration or historical input.
+         */
+        {
+         function insertionCount(d){
+          let ways=0;
+          function walk(order,j){
+           if(j===5){ways++;return;}
+           let start=0;
+           for(let t=0;t<order.length;t++)if(d[order[t]]<=d[j])start=t+1;
+           for(let k=start;k<=order.length;k++)walk([...order.slice(0,k),j,...order.slice(k)],j+1);
+          }
+          walk([],0);return ways;
+         }
+         const specs=[
+          {label:4,K:7524,split:40,loss:41,eligible:14,positive:80,both:60,sha:"0b02d088e22c80c4f7136db7f98986bac2ff84868c86f84052cb471d12298886"},
+          {label:8,K:7920,split:50,loss:51,eligible:11,positive:83,both:40,sha:"46ff07c772f089753a232ba89d27ce15c78bddfee51a60a568752b4939ddeb10"}
+         ];
+         const oracle=new Uint8Array(N);
+         for(let n=0;n<N;n++){
+          oracle[n]=insertionCount(Array.from(String(n).padStart(5,"0"),Number));
+          if(oracle[n]!==z.values[n])throw Error("positional entry insertion disagreement");
+         }
+         const caps=refs.map(r=>part.groups.reduce((s,g)=>s+(((r.mask[g[0]>>3]>>(g[0]&7))&1)?Math.floor(g.length/2):0),0));
+         const scratch=createRegistry(N),results=[];
+         for(const f of specs){
+          const id="positional-order-count-"+f.label+"-audit",target=masks[index.get(f.label)];
+          const a=gateFamily.find(r=>r.extensionCount===f.label);
+          const fixed=[{id:"V410_041",both:f.both,onlyTarget:f.K-f.both,onlyReference:630-f.both,minErrors:1}];
+          if(!a||a.K!==f.K||a.globalMinErrors!==f.loss||a.capacityAndMarginals!==f.eligible||
+             a.positiveReferences!==f.positive||JSON.stringify(a.qualifying)!==JSON.stringify(fixed)||
+             digest(target)!==f.sha||gateFamily.reduce((s,r)=>s+r.qualifying.length,0)!==2)
+           throw Error("positional entry frozen scope");
+          let count=0;
+          for(let n=0;n<N;n++){
+           const b=(target[n>>3]>>(n&7))&1;
+           if(b!==Number(oracle[n]===f.label))throw Error("positional entry bitmap oracle");
+           count+=b;
+          }
+          const e=cycle23Audit(refs,{mask:target,K:f.K}),c=conditionalNovelty(refs,target,N,cap);
+          const positive=c.qualifying.filter(r=>r.minErrors>0).map(({id,both,onlyTarget,onlyReference,minErrors})=>({id,both,onlyTarget,onlyReference,minErrors}));
+          if(count!==f.K||e.referenceCount!==100||e.atoms!==99516||e.splitAtoms!==f.split||
+             e.minErrors!==f.loss||e.aliases.length||e.complements.length||c.targetMinErrors!==f.loss||
+             c.qualified!==f.eligible||c.strictNew!==1||e.nonemptyAtMost100.length!==f.eligible||
+             JSON.stringify(positive)!==JSON.stringify(fixed))throw Error("positional entry structural parity");
+          const reg=scratch.register(id,target);
+          if(reg.K!==f.K||reg.degenerate||reg.matches.length)throw Error("positional entry isolated identity");
+          const comparisons=e.pairs.map((p,i)=>{
+           const l=a.ledger[i],x=scratch.compare(scratch.get(id),assetRegistry.get(p.id));
+           if(!l||p.id!==beforeNew[i].id||p.id!==l.id||x.equal||x.complement||
+              x.both!==p.both||x.onlyA!==p.onlyTarget||x.onlyB!==p.onlyReference||x.neither!==p.neither||
+              p.both+p.onlyTarget+p.onlyReference+p.neither!==N||l.both!==p.both||
+              l.onlyTarget!==p.onlyTarget||l.onlyReference!==p.onlyReference)throw Error("positional entry registry parity");
+           const q=c.qualifying.find(r=>r.id===p.id),H=caps[i],S=p.both+p.onlyReference;
+           const envelope=conditionalEnvelopeV410(N,S,f.K,H,cap);
+           const eligible=p.both>0&&p.both<=cap&&p.onlyTarget>0&&p.onlyReference>0;
+           if(Boolean(q)!==eligible||l.minErrors>H||(q&&(!envelope.feasible||p.both<envelope.lo||
+              p.both>envelope.hi||q.minErrors!==l.minErrors||q.minErrors>envelope.maxErrors))||
+              l.pass!==Boolean(q&&q.minErrors>0))throw Error("positional entry envelope");
+           return {...p,eligible,conditionalMinErrors:l.minErrors,capacity:H,envelope,
+            disposition:eligible?(l.pass?"structural_pass":"zero_conditional_difference"):
+             (p.both===0?"empty_intersection":p.both>cap?"over_cap":"non_strict_marginal")};
+          });
+          const replacement=boundedReplacement(refs,{id,mask:target},N);
+          if(replacement.K!==f.K||replacement.referenceCount!==100||replacement.pairs!==4950||
+             replacement.two.loss<e.minErrors||replacement.one.loss<replacement.two.loss||
+             replacement.zero.loss!==f.K)throw Error("positional entry bounded replacement");
+          const copy=scratch.get(id);copy[0]^=255;
+          let duplicateRejected=false;try{scratch.register(id,target)}catch{duplicateRejected=true}
+          if(!duplicateRejected||digest(scratch.get(id))!==f.sha)throw Error("positional entry ownership");
+          results.push({label:f.label,K:f.K,maskSha256:f.sha,atoms:e.atoms,splitAtoms:e.splitAtoms,
+           minErrors:e.minErrors,aliases:e.aliases,complements:e.complements,qualifying:fixed,
+           comparisons,replacement,duplicateRejected});
+         }
+         // Diagnostic only: exact residual loss after adding the other fixed class.
+         const cross=specs.map(f=>{
+          const other=specs.find(x=>x.label!==f.label),r=refs.find(x=>x.id==="V410_041");
+          let minErrors=0,conditionalMinErrors=0;
+          if(!r)throw Error("positional cross reference");
+          for(const g of part.groups){
+           const h=g.filter(n=>oracle[n]!==other.label);
+           const k=h.reduce((s,n)=>s+Number(oracle[n]===f.label),0),loss=Math.min(k,h.length-k);
+           minErrors+=loss;
+           if((r.mask[g[0]>>3]>>(g[0]&7))&1)conditionalMinErrors+=loss;
+          }
+          if(minErrors>f.loss||conditionalMinErrors>1||conditionalMinErrors>minErrors)
+           throw Error("positional cross monotonicity");
+          return {label:f.label,conditionedOn:other.label,minErrors,conditionalMinErrors};
+         });
+         const pair=scratch.compare(scratch.get("positional-order-count-4-audit"),scratch.get("positional-order-count-8-audit"));
+         if(pair.both!==0||pair.equal||pair.complement||pair.onlyA!==7524||pair.onlyB!==7920||
+            pair.neither!==N-7524-7920||beforeNew.some((x,i)=>x.id!==refs[i].id||
+             x.sha!==digest(refs[i].mask)||x.sha!==digest(assetRegistry.get(x.id)))||
+            refs.length!==100||hardRules.length!==87||scoreActual.namedRules!==87)
+          throw Error("positional entry cross isolation");
+         console.log(JSON.stringify({classification:"INTERNAL/AI_AUTHORED",
+          task:"positional order counts four and eight remaining entry audit",referenceCount:100,
+          defaultCount:87,insertionOracleChecks:N,bitmapChecks:2*N,registryPairChecks:200,
+          boundedPairChecks:9900,negativeRowsPreserved:1998,results,cross,
+          priorFingerprintsUnchanged:true,decision:"research-only; entry audit CI pending; no registration"}));
+        }
+        /* STATE / 初心符合性审查: 符合. PL5-R1/R2/R5: remaining frozen
+         * checks for two labels only; no new registration, default or gate change.
+         * Reuse 2026-12-01 calibration and 2026-12-05 index; earliest full
+         * original statement unavailable. Cross-area dedup not exhaustive.
+         * Classical count, N1 inherited; V3 isolated insertion/DP and exact
+         * quotient intersection oracle; E1 static. Source archive CI E3.
+         * Main, named branches, PR11/13/34, Issue12 and four prior failures
+         * rechecked. R3/R4 unmeasured; no historical coverage or cost claim.
+         * No main, frozen history, registry, thresholds or workflow changes.
+         * Full repository not run locally; new integrated CI pending.
+         * Next sole task: compare full dual-platform entry and cross diagnostics
+         * plus all CI; register only a validated nonredundant fixed operator.
+         */
+
        }
        /* STATE / 初心符合性审查: 符合. PL5-R1/R2 partial; R3/R4 unmeasured;
         * R5 unchanged. Mission/portfolio review: December 1 calibration
