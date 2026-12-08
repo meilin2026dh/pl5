@@ -736,7 +736,7 @@
       "status": "INFRASTRUCTURE_CONTRACT"
     }
   ],
-  "knownStaticConfigurations": 99,
+  "knownStaticConfigurations": 100,
   "contextualConfigurations": {
     "pattern": 6,
     "fixedBudget": 6,
@@ -756,7 +756,7 @@
   "staticScope": {
     "baseConfigurations": 82,
     "nineSpacePredefined": 5,
-    "researchAssetExtensions": 12
+    "researchAssetExtensions": 13
   },
   "reversibleHardExecution": {
     "configurations": 87,
@@ -955,6 +955,22 @@
       "maskSha256": "0efdd25557132b16fe1be157379c72ec6a03b90174cbc39a748c9e70b40d2f63",
       "decisionCommit": "35a398eb6b38236352ace70f5039a1e87c6719c0",
       "module": "alphabetic_tree_multiplicity_four_asset_v410_040.mjs",
+      "acceptance": "REGISTERED_RESEARCH_CI_PENDING",
+      "executionScope": "opt-in only; frozen 87-configuration execution and score baseline unchanged"
+    },
+    {
+      "id": "V410_041",
+      "version": "1.0.0",
+      "classification": "INTERNAL/AI_AUTHORED",
+      "family": "research_candidate",
+      "scope": "RESEARCH_ONLY",
+      "domain": 100000,
+      "encoding": "little-endian-bit-index",
+      "definition": "Keep iff the 3-adic valuation of the integer multinomial coefficient (sum of five digits)! / product of their factorials is exactly seven.",
+      "K": 630,
+      "maskSha256": "58456fb80c77ac664471262e0566c8e69966642cbb830c8b870ef935117caec6",
+      "decisionCommit": "30861d44caf710cb504db55c0aef550974e990bf",
+      "module": "ternary_multinomial_valuation_seven_asset_v410_041.mjs",
       "acceptance": "REGISTERED_RESEARCH_CI_PENDING",
       "executionScope": "opt-in only; frozen 87-configuration execution and score baseline unchanged"
     }
