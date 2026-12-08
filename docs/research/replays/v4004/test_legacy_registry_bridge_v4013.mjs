@@ -6631,6 +6631,101 @@ function alphabeticTreeDomainV410(){
            selection:{label:8,alternative:4,criterion:"larger unconditional Boolean residual loss",cross},
            scope:"research-only; no default execution or scoring change"}));
           /* 2026-12-09 / PL5-R1,R2 / INTERNAL/AI_AUTHORED.
+           * Sole task: fixed Euler continuant square filtering operator.
+           * For a_i=d_i+1, C_0=1,C_1=a_1,C_j=a_j C_(j-1)+C_(j-2).
+           * Keep iff C_5 is a positive perfect square. Fixed transform and
+           * predicate before domain execution; no threshold or label search.
+           * Classical identity: Euler continuants, Fairon and Fernandez,
+           * section 1.1, recurrence (1.1), original Euler work cited there:
+           * https://publications.uni.lu/bitstream/10993/53993/1/euler-continuants-in-noncommutative-quasi-poisson-geometry%20%281%29.pdf
+           * Independent oracle enumerates all eight matchings on a five-path.
+           * Hypothesis: nondegenerate, no equal/complement reference,
+           * positive residual Boolean loss. Any failure preserved; no entry.
+           * Prior head 4ee80b2a22b2f0ebfaa4dabf31ea710fa970ee3f: 9/9 CI.
+           * Scoped inventory text check: no continuant/continued fraction
+           * rule found; not exhaustive, no mathematical priority claim.
+           */
+          {
+           function continuantSquareDiscovery(){
+ const N=100000,candidate=new Uint8Array(N/8),oracleKeep=new Uint8Array(N);
+ const max=104030,squares=new Set(),hist=new Map();
+ for(let i=1;i*i<=max;i++)squares.add(i*i);
+ function recurrence(a){let p=0,q=1;for(const x of a){const r=x*q+p;p=q;q=r;}return q;}
+ const matchings=[];
+ for(let m=0;m<16;m++)if((m&(m<<1))===0){let covered=0;for(let j=0;j<4;j++)if(m&(1<<j))covered|=3<<j;matchings.push(covered);}
+ if(matchings.length!==8||new Set(matchings).size!==8)throw Error("continuant matching census");
+ function oracle(a){let s=0;for(const m of matchings){let p=1;for(let j=0;j<5;j++)if(!(m&(1<<j)))p*=a[j];s+=p;}return s;}
+ if(recurrence([1,1,1,1,1])!==8||oracle([10,10,10,10,10])!==max)throw Error("continuant boundary");
+ let K=0,min=max,upper=0;
+ for(let n=0;n<N;n++){
+  const a=Array.from(String(n).padStart(5,"0"),x=>Number(x)+1);
+  const b=Array.from({length:5},(_,i)=>1+Math.floor(n/10**(4-i))%10);
+  const v=recurrence(a),w=oracle(b);
+  if(v!==w||v<1||v>max||!Number.isSafeInteger(v))throw Error("continuant count parity");
+  min=Math.min(min,v);upper=Math.max(upper,v);
+  const root=Math.floor(Math.sqrt(v)),keep=root*root===v,other=squares.has(w);
+  if(keep!==other)throw Error("continuant square parity");
+  oracleKeep[n]=Number(other);
+  if(keep){candidate[n>>3]|=1<<(n&7);K++;hist.set(v,(hist.get(v)||0)+1);}
+ }
+ for(let n=0;n<N;n++){
+  const r=Number(String(n).padStart(5,"0").split("").reverse().join(""));
+  const bit=k=>(candidate[k>>3]>>(k&7))&1;
+  if(bit(n)!==oracleKeep[n]||bit(n)!==bit(r))throw Error("continuant member/reversal parity");
+ }
+ const observed=[...hist].sort((a,b)=>a[0]-b[0]);
+ if(observed.reduce((s,x)=>s+x[1],0)!==K||min!==8||upper!==max)throw Error("continuant census");
+ return {candidate,oracleKeep,K,min,upper,memberChecks:N,reversalChecks:N,matchingCount:matchings.length,observedSquareCounts:observed,emptySquareLabels:[...squares].filter(v=>!hist.has(v))};
+}
+           const t=continuantSquareDiscovery(),{candidate:c,oracleKeep:oracle,...actual}=t;
+           const expected={"K":1422,"min":8,"upper":104030,"memberChecks":100000,"reversalChecks":100000,"matchingCount":8,"observedSquareCounts":[[16,1],[25,6],[36,5],[49,16],[64,10],[81,24],[100,16],[121,34],[144,11],[169,48],[196,20],[225,25],[256,22],[289,46],[324,24],[361,54],[400,17],[441,35],[484,30],[529,38],[576,18],[625,40],[676,18],[729,28],[784,18],[841,46],[900,12],[961,36],[1024,18],[1089,24],[1156,18],[1225,20],[1296,16],[1369,30],[1444,18],[1521,14],[1600,14],[1681,30],[1764,8],[1849,36],[1936,16],[2025,11],[2116,30],[2209,20],[2304,4],[2401,22],[2500,12],[2601,16],[2704,8],[2809,14],[2916,8],[3025,20],[3136,2],[3249,16],[3364,12],[3481,6],[3600,4],[3721,8],[3844,4],[3969,2],[4096,18],[4225,8],[4356,4],[4489,4],[4624,10],[4761,2],[4900,6],[5041,8],[5184,8],[5329,14],[5476,6],[5625,4],[5776,4],[5929,2],[6084,2],[6241,4],[6400,3],[6561,4],[6724,4],[6889,6],[7056,2],[7225,12],[7569,2],[7744,14],[7921,4],[8281,8],[8464,2],[8836,4],[9025,4],[9216,2],[9409,2],[10000,2],[10201,2],[10404,2],[10609,4],[11449,4],[11664,2],[11881,2],[12321,2],[12544,6],[12769,2],[13225,4],[13456,2],[16384,2],[16900,4],[17161,2],[17424,2],[20736,2],[21025,2],[21904,2],[22201,2],[24025,2],[24649,2],[25600,2],[27556,2],[27889,2],[33856,2],[38416,2]],"emptySquareLabels":[1,4,9,7396,8100,8649,9604,9801,10816,11025,11236,12100,12996,13689,13924,14161,14400,14641,14884,15129,15376,15625,15876,16129,16641,17689,17956,18225,18496,18769,19044,19321,19600,19881,20164,20449,21316,21609,22500,22801,23104,23409,23716,24336,24964,25281,25921,26244,26569,26896,27225,28224,28561,28900,29241,29584,29929,30276,30625,30976,31329,31684,32041,32400,32761,33124,33489,34225,34596,34969,35344,35721,36100,36481,36864,37249,37636,38025,38809,39204,39601,40000,40401,40804,41209,41616,42025,42436,42849,43264,43681,44100,44521,44944,45369,45796,46225,46656,47089,47524,47961,48400,48841,49284,49729,50176,50625,51076,51529,51984,52441,52900,53361,53824,54289,54756,55225,55696,56169,56644,57121,57600,58081,58564,59049,59536,60025,60516,61009,61504,62001,62500,63001,63504,64009,64516,65025,65536,66049,66564,67081,67600,68121,68644,69169,69696,70225,70756,71289,71824,72361,72900,73441,73984,74529,75076,75625,76176,76729,77284,77841,78400,78961,79524,80089,80656,81225,81796,82369,82944,83521,84100,84681,85264,85849,86436,87025,87616,88209,88804,89401,90000,90601,91204,91809,92416,93025,93636,94249,94864,95481,96100,96721,97344,97969,98596,99225,99856,100489,101124,101761,102400,103041,103684]};
+           if(JSON.stringify(actual)!==JSON.stringify(expected))throw Error("continuant frozen census");
+           const snapshot=research101.map(r=>({id:r.id,sha:digest(r.mask)}));
+           const bit=(m,n)=>(m[n>>3]>>(n&7))&1;
+           let newSplits=0,residualCount=0,residualMembers=0,splitAtoms=0,minErrors=0,splitOracle=0,lossOracle=0;
+           for(const g of part.groups){
+            const halves=[[],[]];for(const n of g)halves[bit(mask,n)].push(n);
+            newSplits+=Number(halves[0].length>0&&halves[1].length>0);
+            for(const h of halves)if(h.length>1){
+             residualCount++;residualMembers+=h.length;
+             let yes=0,other=0;for(const n of h){yes+=bit(c,n);other+=oracle[n];}
+             splitAtoms+=Number(yes>0&&yes<h.length);minErrors+=Math.min(yes,h.length-yes);
+             splitOracle+=Number(other>0&&other<h.length);lossOracle+=Math.min(other,h.length-other);
+            }
+           }
+           const atoms=part.atoms+newSplits;
+           if(newSplits!==50||atoms!==99566||residualCount!==362||residualMembers!==796||
+              residualMembers-residualCount!==N-atoms||N!==100000||
+              splitAtoms!==splitOracle||minErrors!==lossOracle||minErrors>Math.min(t.K,N-t.K))
+            throw Error("continuant residual parity");
+           const equalReferences=research101.filter(r=>c.every((v,i)=>v===r.mask[i])).map(r=>r.id);
+           const complementReferences=research101.filter(r=>c.every((v,i)=>(v^255)===r.mask[i])).map(r=>r.id);
+           const eligible=t.K>0&&t.K<N&&minErrors>0&&!equalReferences.length&&!complementReferences.length;
+           if(snapshot.some((r,i)=>r.id!==research101[i].id||r.sha!==digest(research101[i].mask)||
+             r.sha!==digest(assetRegistry.get(r.id)))||research101.length!==101||
+             hardRules.length!==87||scoreActual.namedRules!==87)
+            throw Error("continuant fingerprint isolation");
+           console.log(JSON.stringify({classification:"INTERNAL/AI_AUTHORED",
+            task:"Euler continuant square filtering operator",...actual,maskSha256:digest(c),
+            referenceCount:101,defaultCount:87,atoms,residualAtoms:residualCount,residualMembers,
+            splitAtoms,minErrors,equalReferences,complementReferences,priorFingerprintsUnchanged:true,
+            eligibleForPairGate:eligible,decision:eligible?"static discovery only; frozen pair gate after CI":"archive negative; no registration"}));
+           /* STATE / 初心符合性审查: 符合. PL5-R1/R2 partial: new fixed
+            * mathematical operator, isolated recurrence/matching parity
+            * on all 100000 members, exact reversal check; integrated CI
+            * pending. V3 isolated, N1 scoped classical basis, E1 static.
+            * R3/R4 unmeasured, R5 unchanged. Reuse December 1 calibration
+            * f31fd262f5f47b989a49c40ec4225f1e8c31dba5 and December 5 index;
+            * earliest complete original wording remains unavailable.
+            * Main and named branches, PR11/13/34 drafts, Issue12 and four
+            * prior failure runs rechecked. No main, frozen data, registry,
+            * defaults, gates or workflow changes; no local full-repo run.
+            * No historical coverage, cost advantage or priority claim.
+            * Next sole task: compare dual-platform static output and all
+            * CI; only if eligible apply frozen pair gate, else retain negative.
+            */
+          }
+          /* 2026-12-09 / PL5-R1,R2 / INTERNAL/AI_AUTHORED.
            * Sole task: fixed prime spanning-tree count filtering operator.
            * Graph on five positions, edge iff |di-dj| <= |i-j|. Keep iff
            * the number of spanning trees is prime. No label/size tuning.
