@@ -6238,6 +6238,101 @@ function alphabeticTreeDomainV410(){
      excludedLabels:[8],excludedStaticRows:[family[8]],pairChecks:792,scalarRowChecks,
      family:gateFamily,priorFingerprintsUnchanged:true,
      decision:gateFamily.some(x=>x.qualifying.length)?'remaining entry checks required; no registration':'archive negative; no registration'}));
+    /* 2026-12-08 / PL5-R1,R2,R5 / INTERNAL/AI_AUTHORED
+     * Sole task: remaining frozen entry checks for ternary valuation 7.
+     * Source ledger 4bc6c5c03da0d71d9a501c6a2b07b8eb46baa0f9:
+     * 8 PR + 1 push workflows completed successfully.
+     * Independent exact factorial quotient vs floor-sum: 100000 checks,
+     * nine census counts reproduced; 792 archived row dispositions checked.
+     * Reuse unchanged entry audit helpers. No registration or historical input.
+     */
+    {
+     const N=domain,id='ternary-valuation-seven-audit',K=630,expected=expectedSha[7];
+     const target=masks[7],row=gateFamily.find(r=>r.valuation===7);
+     const fixed=[
+      {id:'legacy:modular_recurrence.recurrence_d4_eq_d2_plus_d3_mod10',both:38,onlyTarget:592,onlyReference:9962,minErrors:1},
+      {id:'V410_001',both:90,onlyTarget:540,onlyReference:3960,minErrors:2}
+     ];
+     if(!row||row.K!==K||row.globalMinErrors!==6||row.capacityAndMarginals!==14||
+        row.positiveReferences!==72||JSON.stringify(row.qualifying)!==JSON.stringify(fixed)||
+        gateFamily.reduce((s,r)=>s+r.qualifying.length,0)!==2||
+        digest(target)!==expected||expected!=='58456fb80c77ac664471262e0566c8e69966642cbb830c8b870ef935117caec6')
+      throw Error('ternary seven frozen entry scope');
+     const fact=[1n];for(let i=1;i<=45;i++)fact.push(fact[i-1]*BigInt(i));
+     for(let n=0;n<N;n++){
+      const ds=Array.from(String(n).padStart(5,'0'),Number),sum=ds.reduce((s,d)=>s+d,0);
+      const denominator=ds.reduce((s,d)=>s*fact[d],1n);
+      if(fact[sum]%denominator!==0n)throw Error('ternary factorial integrality');
+      let q=fact[sum]/denominator,v=0;
+      while(q%3n===0n){q/=3n;v++}
+      if(v!==values[n]||Boolean((target[n>>3]>>(n&7))&1)!==(v===7))
+       throw Error('ternary factorial oracle disagreement');
+     }
+     const expanded=cycle23Audit(ref,{mask:target,K}), c=conditionalNovelty(ref,target,N,cap);
+     const positive=c.qualifying.filter(r=>r.minErrors>0)
+      .map(({id,both,onlyTarget,onlyReference,minErrors})=>({id,both,onlyTarget,onlyReference,minErrors}));
+     if(expanded.referenceCount!==99||expanded.atoms!==99510||expanded.minErrors!==6||
+        expanded.splitAtoms!==6||expanded.aliases.length||expanded.complements.length||
+        c.targetMinErrors!==6||c.qualified!==14||c.strictNew!==2||
+        expanded.nonemptyAtMost100.length!==14||JSON.stringify(positive)!==JSON.stringify(fixed))
+      throw Error('ternary seven structural parity');
+     const capacities=ref.map(r=>p.groups.reduce((s,g)=>s+
+      (((r.mask[g[0]>>3]>>(g[0]&7))&1)?Math.floor(g.length/2):0),0));
+     const scratch=createRegistry(N),registered=scratch.register(id,target);
+     if(registered.K!==K||registered.degenerate||registered.matches.length)
+      throw Error('ternary seven isolated identity');
+     const comparisons=expanded.pairs.map((pair,i)=>{
+      const l=row.ledger[i],x=scratch.compare(scratch.get(id),assetRegistry.get(pair.id));
+      if(!l||pair.id!==before[i].id||pair.id!==l.id||x.equal||x.complement||
+         x.both!==pair.both||x.onlyA!==pair.onlyTarget||x.onlyB!==pair.onlyReference||x.neither!==pair.neither||
+         x.both+x.onlyA+x.onlyB+x.neither!==N||l.both!==pair.both||
+         l.onlyTarget!==pair.onlyTarget||l.onlyReference!==pair.onlyReference)
+       throw Error('ternary seven registry pair parity');
+      const q=c.qualifying.find(r=>r.id===pair.id),H=capacities[i],S=pair.both+pair.onlyReference;
+      const envelope=conditionalEnvelopeV410(N,S,K,H,cap);
+      const eligible=pair.both>0&&pair.both<=cap&&pair.onlyTarget>0&&pair.onlyReference>0;
+      if(Boolean(q)!==eligible||l.minErrors>H||
+         (q&&(!envelope.feasible||pair.both<envelope.lo||pair.both>envelope.hi||
+         q.minErrors!==l.minErrors||q.minErrors>envelope.maxErrors))||
+         l.pass!==Boolean(q&&q.minErrors>0))
+       throw Error('ternary seven capacity and disposition');
+      return {id:pair.id,both:pair.both,onlyTarget:pair.onlyTarget,onlyReference:pair.onlyReference,
+       neither:pair.neither,eligible,conditionalMinErrors:l.minErrors,capacity:H,envelope,
+       disposition:eligible?(l.pass?'structural_pass':'zero_conditional_difference'):
+        (pair.both===0?'empty_intersection':pair.both>cap?'over_cap':'non_strict_marginal')};
+     });
+     const replacement=boundedReplacement(ref,{id,mask:target},N);
+     if(replacement.K!==K||replacement.referenceCount!==99||replacement.pairs!==4851||
+        replacement.two.loss<expanded.minErrors||replacement.one.loss<replacement.two.loss||
+        replacement.zero.loss!==K)throw Error('ternary seven bounded replacement');
+     const copy=scratch.get(id);copy[0]^=255;
+     let duplicateRejected=false;try{scratch.register(id,target)}catch{duplicateRejected=true}
+     if(!duplicateRejected||digest(scratch.get(id))!==expected||
+        before.some((x,i)=>x.id!==ref[i].id||x.sha!==digest(ref[i].mask)||
+         x.sha!==digest(assetRegistry.get(x.id)))||
+        ref.length!==99||hardRules.length!==87||scoreActual.namedRules!==87)
+      throw Error('ternary seven registry isolation');
+     console.log(JSON.stringify({classification:'INTERNAL/AI_AUTHORED',
+      task:'3-adic multinomial valuation seven remaining entry audit',K,maskSha256:expected,
+      referenceCount:99,defaultCount:87,atoms:expanded.atoms,splitAtoms:expanded.splitAtoms,
+      minErrors:expanded.minErrors,aliases:expanded.aliases,complements:expanded.complements,
+      qualifying:fixed,strictNew:c.strictNew,factorialOracleChecks:N,replacement,comparisons,
+      registryPairChecks:comparisons.length,duplicateRejected,priorFingerprintsUnchanged:true,
+      decision:'research-only; entry audit CI pending; no registration'}));
+    }
+    /* STATE / 初心符合性审查: 符合.
+     * Reuse 2026-12-05 calibration and prior 2026-11-01 trace; earliest
+     * full original wording remains missing. PL5-R1/R2: frozen remaining
+     * entry tests for one fixed operator; 790 negative rows preserved.
+     * R3/R4 unmeasured; R5 unchanged. N1 inherited, V3 independent
+     * member oracle, E1 isolated; source ledger E3 only. No new priority claim.
+     * Rechecked main, both specified branches, draft PR11/13/34, Issue12,
+     * and failure runs 45358260089/45386515677/45416765482/47980785928.
+     * No main, registry, defaults, threshold, historical data or workflow
+     * changes. Full local repository run not performed; integrated CI pending.
+     * Next sole task: compare complete dual-platform remaining entry
+     * outputs and all CI, package only if the frozen gate passes.
+     */
     /* STATE / 初心符合性审查: 符合.
      * Reuse 2026-12-05 mission calibration and 2026-11-01 trace;
      * earliest full original wording unavailable. R1/R2 partial: static
