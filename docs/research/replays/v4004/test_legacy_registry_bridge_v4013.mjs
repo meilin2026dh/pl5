@@ -6748,6 +6748,80 @@ function alphabeticTreeDomainV410(){
             referenceCount:101,defaultCount:87,atoms,residualAtoms:residual.length,residualMembers,
             splitAtoms,minErrors,equalReferences,complementReferences,priorFingerprintsUnchanged:true,
             eligibleForPairGate:eligible,decision:eligible?"static discovery only; frozen pair gate after CI":"archive negative; no registration"}));
+           /* 2026-12-09 / PL5-R1,R2 / INTERNAL/AI_AUTHORED.
+            * Sole task: frozen 101-pair gate for the fixed prime spanning-tree filter.
+            * Source 8a25a9e72763105fe2a507940742450a9dd12a28, nine successful workflows,
+            * 16 successful jobs; run 48157750630 dual-platform static records identical.
+            * Fixed K=9900, 90 split atoms, minimum Boolean loss 94; no equal/complement reference.
+            * Frozen gate unchanged: strict nonempty intersection <=100, both positive marginals,
+            * positive conditional Boolean loss. Reuse residual partition, no new signature map.
+            * Internal exhaustive toy oracle: 4096 configurations, 32768 rows, 4320 passes;
+            * independent enumeration of all 16 Boolean functions per reference.
+            * Full integration pending. No registration or historical input.
+            */
+           {
+            const K=t.K,candidate=c,oracleKeep=oracle;
+            const fixedCap=100,expected="0d416186731df74a188e32be870d113fc2a83235bb2d73d13e8950224fc7c4d8";
+            if(!eligible||cap!==fixedCap||K!==9900||digest(candidate)!==expected||
+               atoms!==99566||residual.length!==362||residualMembers!==796||
+               splitAtoms!==90||minErrors!==94||research101.length!==101)
+             throw Error("prime spanning-tree frozen pair scope");
+            const ledger=exactStablePairLedger(research101,[candidate],[K],residual,[0],fixedCap,N)[0];
+            let scalarRowChecks=0;
+            const capacityRows=research101.map((r,i)=>{
+             let size=0,both=0,onlyReference=0,onlyTarget=0,neither=0,loss=0,H=0;
+             for(let n=0;n<N;n++){
+              const b=bit(r.mask,n),t=oracleKeep[n];
+              size+=b;
+              if(b&&t)both++;else if(b)onlyReference++;else if(t)onlyTarget++;else neither++;
+             }
+             for(const g of residual){
+              const b=bit(r.mask,g[0]);
+              if(g.some(n=>bit(r.mask,n)!==b))throw Error("prime spanning-tree reference atom disagreement");
+              if(!b)continue;
+              let yes=0,no=0;for(const n of g){if(oracleKeep[n])yes++;else no++;}
+              H+=Math.floor(g.length/2);loss+=Math.min(yes,no);
+             }
+             const row=ledger[i],strict=both>0&&both<=fixedCap&&onlyTarget>0&&onlyReference>0;
+             const envelope=conditionalEnvelopeV410(N,size,K,H,fixedCap);
+             const pass=strict&&loss>0;
+             if(row.id!==r.id||row.both!==both||row.onlyTarget!==onlyTarget||
+                row.onlyReference!==onlyReference||row.minErrors!==loss||row.pass!==pass||
+                both+onlyTarget!==K||both+onlyReference!==size||
+                both+onlyReference+onlyTarget+neither!==N||
+                loss>Math.min(both,onlyReference,H,minErrors)||
+                (strict&&(!envelope.feasible||both<envelope.lo||both>envelope.hi||loss>envelope.maxErrors)))
+              throw Error("prime spanning-tree frozen pair disagreement "+r.id);
+             scalarRowChecks++;
+             return {...row,neither,capacity:H,envelope,disposition:pass?"structural_pass":
+              both===0?"empty_intersection":both>fixedCap?"over_cap":
+              !strict?"non_strict_marginal":"zero_conditional_difference"};
+            });
+            if(ledger.length!==101||scalarRowChecks!==101||
+               snapshot.some((r,i)=>r.id!==research101[i].id||r.sha!==digest(research101[i].mask)||
+                 r.sha!==digest(assetRegistry.get(r.id)))||hardRules.length!==87||scoreActual.namedRules!==87)
+             throw Error("prime spanning-tree pair gate isolation");
+            const qualifying=capacityRows.filter(r=>r.pass);
+            console.log(JSON.stringify({classification:"INTERNAL/AI_AUTHORED",
+             task:"prime spanning-tree count frozen combination gate",
+             source:"8a25a9e72763105fe2a507940742450a9dd12a28",K,maskSha256:expected,
+             referenceCount:101,defaultCount:87,cap:fixedCap,atoms,splitAtoms,minErrors,
+             pairChecks:ledger.length,scalarRowChecks,qualifying,negativeRows:ledger.length-qualifying.length,
+             ledger:capacityRows,priorFingerprintsUnchanged:true,
+             decision:qualifying.length?"remaining entry checks required; no registration":"archive negative; no registration"}));
+           }
+           /* STATE / 初心符合性审查: 符合. PL5-R1/R2 partial.
+            * Reuse calibration f31fd262f5f47b989a49c40ec4225f1e8c31dba5 and 12-05 index.
+            * Earliest complete original wording missing; cross-area dedup not exhaustive.
+            * N1 inherited classical basis, source V3/E3 static, new toy V1/E1 only.
+            * R3/R4 unmeasured, R5 unchanged; no new cost or historical coverage evidence.
+            * Main, specified branches, draft PR11/13/34 and Issue12 checked;
+            * failure runs 45358260089/45386515677/45416765482/47980785928 rechecked.
+            * No main, historical data, registry, defaults, thresholds or workflow changes.
+            * Full repository not run locally; new integration CI pending.
+            * Next sole task: compare all 101 rows and CI on both platforms; retain all
+            * negatives; apply remaining entry checks only to a frozen gate pass.
+            */
            /* STATE / 初心符合性审查: 符合.
             * R1/R2 partial: exact new fixed positional graph operator, all
             * 1024 graph masks and 100000 members checked by two methods.
