@@ -6631,6 +6631,132 @@ function alphabeticTreeDomainV410(){
            selection:{label:8,alternative:4,criterion:"larger unconditional Boolean residual loss",cross},
            scope:"research-only; no default execution or scoring change"}));
           /* 2026-12-09 / PL5-R1,R2 / INTERNAL/AI_AUTHORED.
+           * Sole task: F11 reciprocal polynomial common-factor filtering.
+           * Fix prime 11 (smallest prime above decimal alphabet); coefficients
+           * are the five digits in ascending polynomial degree. Both endpoints
+           * nonzero; keep iff monic gcd(f,x^4 f(1/x)) is irreducible of degree 2.
+           * Predeclared gate: nondegenerate, positive residual Boolean loss,
+           * no equal/complement reference. No threshold or label search.
+           * Classical reciprocal polynomial definition: Meyn and Goetz (1989),
+           * https://www.mat.univie.ac.at/~slc/opapers/s21meyn.html .
+           * Their study of irreducible reciprocal polynomials is not this
+           * common-factor membership predicate. V4.1_010 quartic factorization
+           * over F5 differs in field and criterion; exact mask comparison
+           * required. Scoped inventory and cross-area search nonexhaustive.
+           * Proof of oracle: monic gcd is self-reciprocal up to scaling; an
+           * irreducible quadratic must have constant 1, since constant -1
+           * would force middle coefficient 0 and yield x^2-1. Thus q=x^2+a*x+1.
+           * f=q*h, f*=q*h*, so exact gcd=q iff h,h* are coprime.
+           * Two quadratics have common factor iff proportional or share a
+           * field root. Discriminant nonsquare independently identifies q.
+           * Prior archive CI: eight PR and one push successful. 
+           */
+          {
+           function reciprocalAudit(){
+            const P=11,M=100000,mod=x=>((x%P)+P)%P;
+            const inv=[0,1,6,4,3,9,2,8,7,5,10];
+            const trim=a=>{while(a.length&&a[a.length-1]===0)a.pop();return a;};
+            function rem(a,b){
+             a=a.slice(); while(a.length>=b.length&&a.length){
+              const t=mod(a[a.length-1]*inv[b[b.length-1]]),k=a.length-b.length;
+              for(let j=0;j<b.length;j++)a[j+k]=mod(a[j+k]-t*b[j]);
+              trim(a);
+             } return a;
+            }
+            function gcd(a,b){
+             while(b.length){const r=rem(a,b);a=b;b=r;}
+             return a.map(v=>mod(v*inv[a[a.length-1]]));
+            }
+            const roots=a=>Array.from({length:P},(_,x)=>x).filter(x=>a.reduceRight((s,v)=>mod(s*x+v),0)===0);
+            const mask=new Uint8Array(M/8),oracle=new Uint8Array(M),hist=Array(6).fill(0),qs=[];
+            const squares=new Set(Array.from({length:P},(_,x)=>mod(x*x)));
+            // Independent oracle: enumerate monic irreducible reciprocal q, multiply
+            // by h with nonzero endpoints and gcd(h,h*)=1, using root and proportionality tests.
+            let synthChecks=0,K=0,memberChecks=0,symmetryChecks=0;
+            for(let a=0;a<P;a++)if(!squares.has(mod(a*a-4))){
+             qs.push(a);
+             for(let u=1;u<P;u++)for(let v=0;v<P;v++)for(let w=1;w<P;w++){
+              synthChecks++;
+              if(mod(u*u-w*w)===0&&mod(v*(u-w))===0)continue;
+              let common=false;for(let x=0;x<P;x++)if(mod(u+v*x+w*x*x)===0&&mod(w+v*x+u*x*x)===0){common=true;break;}
+              if(common)continue;
+              const d=[u,mod(v+a*u),mod(w+a*v+u),mod(a*w+v),w];
+              if(d.some(x=>x===10))continue;
+              const n=Number(d.join(""));
+              if(oracle[n])throw Error("reciprocal duplicate synthesis");
+              oracle[n]=1;
+             }
+            }
+            for(let n=0;n<M;n++){
+             const d=Array.from(String(n).padStart(5,"0"),Number);
+             let yes=false;
+             if(d[0]&&d[4]){
+              const g=gcd(d,d.slice().reverse());
+              hist[g.length]++;
+              yes=g.length===3&&roots(g).length===0;
+             }else hist[0]++;
+             if(Number(yes)!==oracle[n])throw Error("reciprocal member parity "+n);
+             if(yes){K++;mask[n>>3]|=1<<(n&7);}
+             memberChecks++;
+            }
+            for(let n=0;n<M;n++){
+             if(oracle[n]!==oracle[Number(String(n).padStart(5,"0").split("").reverse().join(""))])throw Error("reciprocal reversal "+n);
+             symmetryChecks++;
+            }
+            return {mask,oracle,hist,qs,K,synthChecks,memberChecks,symmetryChecks};
+           }
+           const {mask:candidate,oracle,hist,qs,K,synthChecks,memberChecks,symmetryChecks}=reciprocalAudit();
+           const M=100000,expectedSha="677da0974e7d5a5f2140a36ff95b31518228d016016bb1c644132799d387a21f";
+           if(K!==2452||JSON.stringify(hist)!=="[19000,61788,11294,5888,1058,972]"||
+              JSON.stringify(qs)!=="[0,1,5,6,10]"||synthChecks!==5500||
+              memberChecks!==M||symmetryChecks!==M||digest(candidate)!==expectedSha)
+            throw Error("reciprocal frozen census");
+           const snapshot=research101.map(r=>({id:r.id,sha:digest(r.mask)})),bit=(m,n)=>(m[n>>3]>>(n&7))&1;
+           let newSplits=0,residualAtoms=0,residualMembers=0,splitAtoms=0,minErrors=0,splitOracle=0,lossOracle=0;
+           for(const g of part.groups){
+            const halves=[[],[]];for(const n of g)halves[bit(mask,n)].push(n);
+            newSplits+=Number(halves[0].length>0&&halves[1].length>0);
+            for(const h of halves)if(h.length>1){
+             residualAtoms++;residualMembers+=h.length;
+             let yes=0,other=0;for(const n of h){yes+=bit(candidate,n);other+=oracle[n];}
+             splitAtoms+=Number(yes>0&&yes<h.length);minErrors+=Math.min(yes,h.length-yes);
+             splitOracle+=Number(other>0&&other<h.length);lossOracle+=Math.min(other,h.length-other);
+            }
+           }
+           const atoms=part.atoms+newSplits;
+           if(newSplits!==50||atoms!==99566||residualAtoms!==362||residualMembers!==796||
+              residualMembers-residualAtoms!==M-atoms||splitAtoms!==splitOracle||minErrors!==lossOracle||
+              minErrors>Math.min(K,M-K))throw Error("reciprocal residual parity");
+           const equalReferences=research101.filter(r=>candidate.every((v,i)=>v===r.mask[i])).map(r=>r.id);
+           const complementReferences=research101.filter(r=>candidate.every((v,i)=>(v^255)===r.mask[i])).map(r=>r.id);
+           const eligible=K>0&&K<M&&minErrors>0&&!equalReferences.length&&!complementReferences.length;
+           if(snapshot.some((r,i)=>r.id!==research101[i].id||r.sha!==digest(research101[i].mask)||r.sha!==digest(assetRegistry.get(r.id)))||
+              research101.length!==101||hardRules.length!==87||scoreActual.namedRules!==87)
+            throw Error("reciprocal fingerprint isolation");
+           console.log(JSON.stringify({classification:"INTERNAL/AI_AUTHORED",task:"F11 reciprocal polynomial common-factor filtering operator",
+            K,hist,qs,synthChecks,memberChecks,symmetryChecks,maskSha256:expectedSha,referenceCount:101,defaultCount:87,
+            atoms,residualAtoms,residualMembers,splitAtoms,minErrors,equalReferences,complementReferences,
+            priorFingerprintsUnchanged:true,eligibleForPairGate:eligible,
+            decision:eligible?"static discovery only; frozen pair gate after CI":"archive negative; no registration"}));
+          }
+          /* STATE / 初心符合性审查: 符合. PL5-R1/R2 fixed new operator,
+           * full-domain isolated JS gcd vs constructive oracle and independent
+           * Python constructive SHA; N1 classical reference; V3/E1 isolated.
+           * R3/R4 unmeasured, R5 unchanged. Reuse 2026-12-01 calibration
+           * f31fd262f5f47b989a49c40ec4225f1e8c31dba5 and 12-05 index.
+           * Earliest full original wording unavailable; scoped cross-area
+           * check no verified equivalent, nonexhaustive; no priority claim.
+           * main c0e38040ec5f389d6444e64b90e7adc42adfca62, named branch heads
+           * b5687f5e848d1fab567fcd15d8b1eb51d9e3b651 and
+           * 53425be6a80533c219f097e023209776b3330f24; PR11/13/34 drafts,
+           * Issue12 open. Failed runs 48264101682,47980785928,46452788745,
+           * 45924172136,45899235175 steps reviewed, roots not rediagnosed.
+           * Full repository not run locally; integrated CI pending.
+           * No main, frozen data, registry, default, gate or workflow change.
+           * Next sole task: compare full dual-platform static output and all
+           * CI; proceed to frozen pair gate only with independent contribution.
+           */
+          /* 2026-12-09 / PL5-R1,R2 / INTERNAL/AI_AUTHORED.
            * Single task: fixed F11 circulant rank-two/DC filtering operator.
            * Fix modulus 11 (smallest prime admitting five distinct fifth roots).
            * Keep iff exactly two of the five spectral coefficients are nonzero,
