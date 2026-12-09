@@ -6710,6 +6710,88 @@ function alphabeticTreeDomainV410(){
             referenceCount:101,defaultCount:87,atoms,residualAtoms:residualCount,residualMembers,
             splitAtoms,minErrors,equalReferences,complementReferences,priorFingerprintsUnchanged:true,
             eligibleForPairGate:eligible,decision:eligible?"static discovery only; frozen pair gate after CI":"archive negative; no registration"}));
+           /* 2026-12-09 / PL5-R1,R2 / INTERNAL/AI_AUTHORED.
+            * Sole task: frozen 101-pair gate for the Euler continuant square filter.
+            * Source f01530041ac7c0f421e741a95f8680f37c0bd4cf; 9 successful workflows, 16 successful jobs.
+            * Run 48189526784: Windows/Ubuntu full target records identical.
+            * Fixed K=1422, 8 split atoms, minimum Boolean loss 8; no equal/complement.
+            * Unchanged gate: nonempty intersection <=100, both positive marginals,
+            * positive conditional Boolean loss. Reuse existing partition and tested
+            * gate implementation; no new threshold, label search or historical input.
+            * Full new integration pending.
+            */
+           {
+            const residual=[];
+            for(const g of part.groups){
+             const halves=[[],[]];for(const n of g)halves[bit(mask,n)].push(n);
+             for(const h of halves)if(h.length>1)residual.push(h);
+            }
+            if(residual.length!==residualCount||residual.reduce((s,g)=>s+g.length,0)!==residualMembers)
+             throw Error("continuant square residual reconstruction");
+            const K=t.K,candidate=c,oracleKeep=oracle;
+            const fixedCap=100,expected="e94d92b9f5efdfddf8950f2b35885f761d65a96c81c68c32a8bef848d7f8bdb4";
+            if(!eligible||cap!==fixedCap||K!==1422||digest(candidate)!==expected||
+               atoms!==99566||residual.length!==362||residualMembers!==796||
+               splitAtoms!==8||minErrors!==8||research101.length!==101)
+             throw Error("continuant square frozen pair scope");
+            const ledger=exactStablePairLedger(research101,[candidate],[K],residual,[0],fixedCap,N)[0];
+            let scalarRowChecks=0;
+            const capacityRows=research101.map((r,i)=>{
+             let size=0,both=0,onlyReference=0,onlyTarget=0,neither=0,loss=0,H=0;
+             for(let n=0;n<N;n++){
+              const b=bit(r.mask,n),t=oracleKeep[n];
+              size+=b;
+              if(b&&t)both++;else if(b)onlyReference++;else if(t)onlyTarget++;else neither++;
+             }
+             for(const g of residual){
+              const b=bit(r.mask,g[0]);
+              if(g.some(n=>bit(r.mask,n)!==b))throw Error("continuant square reference atom disagreement");
+              if(!b)continue;
+              let yes=0,no=0;for(const n of g){if(oracleKeep[n])yes++;else no++;}
+              H+=Math.floor(g.length/2);loss+=Math.min(yes,no);
+             }
+             const row=ledger[i],strict=both>0&&both<=fixedCap&&onlyTarget>0&&onlyReference>0;
+             const envelope=conditionalEnvelopeV410(N,size,K,H,fixedCap);
+             const pass=strict&&loss>0;
+             if(row.id!==r.id||row.both!==both||row.onlyTarget!==onlyTarget||
+                row.onlyReference!==onlyReference||row.minErrors!==loss||row.pass!==pass||
+                both+onlyTarget!==K||both+onlyReference!==size||
+                both+onlyReference+onlyTarget+neither!==N||
+                loss>Math.min(both,onlyReference,H,minErrors)||
+                (strict&&(!envelope.feasible||both<envelope.lo||both>envelope.hi||loss>envelope.maxErrors)))
+              throw Error("continuant square frozen pair disagreement "+r.id);
+             scalarRowChecks++;
+             return {...row,neither,capacity:H,envelope,disposition:pass?"structural_pass":
+              both===0?"empty_intersection":both>fixedCap?"over_cap":
+              !strict?"non_strict_marginal":"zero_conditional_difference"};
+            });
+            if(ledger.length!==101||scalarRowChecks!==101||
+               snapshot.some((r,i)=>r.id!==research101[i].id||r.sha!==digest(research101[i].mask)||
+                 r.sha!==digest(assetRegistry.get(r.id)))||hardRules.length!==87||scoreActual.namedRules!==87)
+             throw Error("continuant square pair gate isolation");
+            const qualifying=capacityRows.filter(r=>r.pass);
+            console.log(JSON.stringify({classification:"INTERNAL/AI_AUTHORED",
+             task:"continuant square count frozen combination gate",
+             source:"f01530041ac7c0f421e741a95f8680f37c0bd4cf",K,maskSha256:expected,
+             referenceCount:101,defaultCount:87,cap:fixedCap,atoms,splitAtoms,minErrors,
+             pairChecks:ledger.length,scalarRowChecks,qualifying,negativeRows:ledger.length-qualifying.length,
+             ledger:capacityRows,priorFingerprintsUnchanged:true,
+             decision:qualifying.length?"remaining entry checks required; no registration":"archive negative; no registration"}));
+           }
+           /* STATE / 初心符合性审查: 符合. PL5-R1/R2 partial: apply existing
+            * frozen combination gate to one fixed new operator; all 101 rows
+            * emitted including negatives; independent scalar and capacity checks.
+            * Source V3/N1/E3 static, new full integration pending; no new math priority claim.
+            * Reuse December 1 calibration f31fd262f5f47b989a49c40ec4225f1e8c31dba5
+            * and December 5 index; earliest complete original wording remains missing,
+            * cross-area dedup nonexhaustive. R3/R4 unmeasured, R5 unchanged.
+            * Main, specified branches, draft PR11/13/34 and Issue12 rechecked;
+            * four prior failed runs 45358260089/45386515677/45416765482/47980785928 retained.
+            * No main, historical data, registry, defaults, thresholds or workflow changes.
+            * No local full-repo run or newly measured cost/historical coverage.
+            * Next sole task: verify all 101 rows and dual-platform CI, retain
+            * negative rows, apply remaining entry checks only for frozen gate passes.
+            */
            /* STATE / 初心符合性审查: 符合. PL5-R1/R2 partial: new fixed
             * mathematical operator, isolated recurrence/matching parity
             * on all 100000 members, exact reversal check; integrated CI
