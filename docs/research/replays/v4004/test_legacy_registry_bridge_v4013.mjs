@@ -6631,6 +6631,92 @@ function alphabeticTreeDomainV410(){
            selection:{label:8,alternative:4,criterion:"larger unconditional Boolean residual loss",cross},
            scope:"research-only; no default execution or scoring change"}));
           /* 2026-12-09 / PL5-R1,R2 / INTERNAL/AI_AUTHORED.
+           * Single task: fixed cyclic bipartite board permanent prime-count filter.
+           * Each digit indexes the lexicographic 2-subsets of {0,1,2,3,4}.
+           * Row i forbids the two indexed columns shifted by i modulo 5.
+           * Keep iff the exact count of perfect matchings is prime. No label
+           * search or candidate-count tuning; no historical inputs.
+           * Classical background: H. J. Ryser, Combinatorial Mathematics
+           * (1963), chapter 5 systems of distinct representatives; standard
+           * permanent definition. https://mathworld.wolfram.com/Permanent.html
+           * Compare V410_008: two disjoint edges on a five-cycle of digit
+           * gaps, not perfect matchings on a 5x5 position-indexed board.
+           * Hypothesis: nondegenerate, positive residual Boolean loss, no
+           * equal/complement reference. Any failure is retained, no entry.
+           * Scoped inventory and cross-area lookup yielded no verifiable
+           * same-rule implementation; not exhaustive; no priority claim.
+           * Previous archive ea78af15942ee6672e35d0c2469f99043abe4def: 8 PR and 1 push runs successful.
+           */
+          {
+function cyclicBoardPermanentDiscovery(){
+ const N=100000, candidate=new Uint8Array(N/8),oracleKeep=new Uint8Array(N),counts=new Uint8Array(N),hist=Array(121).fill(0);
+ // Digit indexes lexicographic omitted pair. Row i shifts both omitted columns by i modulo 5.
+ const pairs=[];for(let a=0;a<5;a++)for(let b=a+1;b<5;b++)pairs.push([a,b]);
+ const rowMasks=Array.from({length:5},(_,i)=>pairs.map(([a,b])=>31^((1<<((a+i)%5))|(1<<((b+i)%5)))));
+ const pop=Array.from({length:32},(_,m)=>m.toString(2).replace(/0/g,"").length);
+ function dp(d){const v=new Uint16Array(32);v[0]=1;
+  for(let m=0;m<31;m++){const row=pop[m],allowed=rowMasks[row][d[row]]&~m;for(let j=0;j<5;j++)if(allowed&(1<<j))v[m|(1<<j)]+=v[m];}return v[31];}
+ // Independent oracle: explicit omitted pairs and direct enumeration of all 120 permutations.
+ const omitted=["01","02","03","04","12","13","14","23","24","34"],perms=[];
+ function build(p){if(p.length===5){perms.push(p);return;}for(let j=0;j<5;j++)if(!p.includes(j))build([...p,j]);}build([]);
+ if(perms.length!==120||new Set(perms.map(p=>p.join(""))).size!==120||pairs.length!==10||rowMasks.some(row=>new Set(row).size!==10||row.some(m=>pop[m]!==3)))throw Error("cyclic board census");
+ function oracle(d){let k=0;for(const p of perms){let ok=true;for(let i=0;i<5;i++)if(omitted[d[i]].includes(String((p[i]-i+5)%5))){ok=false;break;}if(ok)k++;}return k;}
+ function prime(n){if(n<2)return false;for(let i=2;i*i<=n;i++)if(n%i===0)return false;return true;}
+ const primes=new Set([2,3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89,97,101,103,107,109,113]);
+ let K=0;
+ for(let n=0;n<N;n++){const d=Array.from(String(n).padStart(5,"0"),Number),e=Array.from({length:5},(_,i)=>Math.floor(n/10**(4-i))%10);
+  const a=dp(d),b=oracle(e);if(a!==b||a<0||a>120||prime(a)!==primes.has(b))throw Error("cyclic board count/member parity "+n);
+  counts[n]=a;hist[a]++;oracleKeep[n]=Number(primes.has(b));if(prime(a)){candidate[n>>3]|=1<<(n&7);K++;}
+ }
+ for(let n=0;n<N;n++){const rot=(n%10000)*10+Math.floor(n/10000);if(counts[n]!==counts[rot]||((candidate[n>>3]>>(n&7))&1)!==oracleKeep[n])throw Error("cyclic board rotation/member parity");}
+ if(hist.reduce((a,b)=>a+b,0)!==N||hist.reduce((a,b,i)=>a+(primes.has(i)?b:0),0)!==K)throw Error("cyclic board histogram");
+ return {candidate,oracleKeep,K,memberChecks:N,rotationChecks:N,permutationCount:perms.length,observedCounts:hist.map((k,i)=>[i,k]).filter(x=>x[1]>0),emptyCounts:hist.map((k,i)=>[i,k]).filter(x=>x[1]===0).map(x=>x[0])};
+}
+           const t=cyclicBoardPermanentDiscovery(),{candidate:c,oracleKeep:oracle,...actual}=t;
+           const expected={"K":15840,"memberChecks":100000,"rotationChecks":100000,"permutationCount":120,"observedCounts":[[0,5260],[6,5400],[8,27000],[9,3600],[10,19800],[11,14400],[12,23100],[13,1440]],"emptyCounts":[1,2,3,4,5,7,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120]};
+           if(JSON.stringify(actual)!==JSON.stringify(expected))throw Error("cyclic board frozen census");
+           const snapshot=research101.map(r=>({id:r.id,sha:digest(r.mask)}));
+           const bit=(m,n)=>(m[n>>3]>>(n&7))&1;
+           let newSplits=0,residualCount=0,residualMembers=0,splitAtoms=0,minErrors=0,splitOracle=0,lossOracle=0;
+           for(const g of part.groups){
+            const halves=[[],[]];for(const n of g)halves[bit(mask,n)].push(n);
+            newSplits+=Number(halves[0].length>0&&halves[1].length>0);
+            for(const h of halves)if(h.length>1){
+             residualCount++;residualMembers+=h.length;
+             let yes=0,other=0;for(const n of h){yes+=bit(c,n);other+=oracle[n];}
+             splitAtoms+=Number(yes>0&&yes<h.length);minErrors+=Math.min(yes,h.length-yes);
+             splitOracle+=Number(other>0&&other<h.length);lossOracle+=Math.min(other,h.length-other);
+            }
+           }
+           const atoms=part.atoms+newSplits;
+           if(newSplits!==50||atoms!==99566||residualCount!==362||residualMembers!==796||
+              residualMembers-residualCount!==N-atoms||N!==100000||
+              splitAtoms!==splitOracle||minErrors!==lossOracle||minErrors>Math.min(t.K,N-t.K))
+            throw Error("cyclic board residual parity");
+           const equalReferences=research101.filter(r=>c.every((v,i)=>v===r.mask[i])).map(r=>r.id);
+           const complementReferences=research101.filter(r=>c.every((v,i)=>(v^255)===r.mask[i])).map(r=>r.id);
+           const eligible=t.K>0&&t.K<N&&minErrors>0&&!equalReferences.length&&!complementReferences.length;
+           if(snapshot.some((r,i)=>r.id!==research101[i].id||r.sha!==digest(research101[i].mask)||
+             r.sha!==digest(assetRegistry.get(r.id)))||research101.length!==101||
+             hardRules.length!==87||scoreActual.namedRules!==87)
+            throw Error("cyclic board fingerprint isolation");
+           console.log(JSON.stringify({classification:"INTERNAL/AI_AUTHORED",
+            task:"cyclic bipartite board permanent prime-count filtering operator",...actual,maskSha256:digest(c),
+            referenceCount:101,defaultCount:87,atoms,residualAtoms:residualCount,residualMembers,
+            splitAtoms,minErrors,equalReferences,complementReferences,priorFingerprintsUnchanged:true,
+            eligibleForPairGate:eligible,decision:eligible?"static discovery only; frozen pair gate after CI":"archive negative; no registration"}));
+           /* STATE / 初心符合性审查: 符合. PL5-R1/R2 partial, R3/R4 unmeasured,
+            * R5 unchanged. Reuse Dec 1 calibration and Dec 5 index, earliest
+            * complete original wording missing. V3 isolated independent DP and
+            * permutation enumeration, N1 scoped classical reference, E1 static.
+            * Cross-area dedup nonexhaustive; no mathematical priority claim.
+            * No registry, defaults, gate, workflows, main or frozen data change.
+            * No local full-repository execution; integration CI pending.
+            * Next sole task: verify exact dual-platform records and all CI;
+            * apply unchanged frozen pair gate only if eligible.
+            */
+          }
+          /* 2026-12-09 / PL5-R1,R2 / INTERNAL/AI_AUTHORED.
            * Sole task: fixed Euler continuant square filtering operator.
            * For a_i=d_i+1, C_0=1,C_1=a_1,C_j=a_j C_(j-1)+C_(j-2).
            * Keep iff C_5 is a positive perfect square. Fixed transform and
