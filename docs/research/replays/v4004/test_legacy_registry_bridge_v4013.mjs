@@ -6711,6 +6711,89 @@ function emergentTranspositionDiscovery(){
             referenceCount:101,defaultCount:87,atoms,residualAtoms,residualMembers,
             splitAtoms,minErrors,equalReferences,complementReferences,priorFingerprintsUnchanged:true,
             eligibleForPairGate:eligible,decision:eligible?"static discovery only; frozen pair gate after CI":"archive negative; no registration"}));
+           /* 2026-12-09 / PL5-R1,R2 / INTERNAL/AI_AUTHORED.
+            * Sole task: frozen 101-pair gate for the emergent transposition filter.
+            * Source 37abc5c9cc84819bd4042c0411c5c89d3ee5bf85: 8 PR + 1 push workflows, 16 jobs, all successful.
+            * Static run 48272960008, jobs 148195270972/148195271436: identical target record.
+            * Fixed K=6300, splitAtoms=40, minErrors=42, no alias or complement.
+            * Gate unchanged: nonempty intersection <=100, both positive marginals,
+            * positive conditional Boolean loss. Reuse prior residual partition.
+            * Isolated copied gate/envelope tested against exhaustive Boolean functions:
+            * 4096 mask triples, 32768 row/cap checks, 524288 function evaluations passed.
+            * Single environment; integrated source and full 101 rows still CI pending.
+            * No historical input, fitted label, threshold adjustment, or registration.
+            */
+           {
+            const residual=[];
+            for(const g of part.groups){
+             const halves=[[],[]];for(const n of g)halves[bit(mask,n)].push(n);
+             for(const h of halves)if(h.length>1)residual.push(h);
+            }
+            if(residual.length!==residualAtoms||residual.reduce((s,g)=>s+g.length,0)!==residualMembers)
+             throw Error("emergent transposition residual reconstruction");
+            const K=actual.K,candidate=c,oracleKeep=oracle;
+            const fixedCap=100,expected="25c51340286cf27b978a37a0e461196605f348f7cfce4f7f519150a4f370187d";
+            if(!eligible||cap!==fixedCap||K!==6300||digest(candidate)!==expected||
+               atoms!==99566||residual.length!==362||residualMembers!==796||
+               splitAtoms!==40||minErrors!==42||research101.length!==101)
+             throw Error("emergent transposition frozen pair scope");
+            const ledger=exactStablePairLedger(research101,[candidate],[K],residual,[0],fixedCap,N)[0];
+            let scalarRowChecks=0;
+            const capacityRows=research101.map((r,i)=>{
+             let size=0,both=0,onlyReference=0,onlyTarget=0,neither=0,loss=0,H=0;
+             for(let n=0;n<N;n++){
+              const b=bit(r.mask,n),t=oracleKeep[n];
+              size+=b;
+              if(b&&t)both++;else if(b)onlyReference++;else if(t)onlyTarget++;else neither++;
+             }
+             for(const g of residual){
+              const b=bit(r.mask,g[0]);
+              if(g.some(n=>bit(r.mask,n)!==b))throw Error("emergent transposition reference atom disagreement");
+              if(!b)continue;
+              let yes=0,no=0;for(const n of g){if(oracleKeep[n])yes++;else no++;}
+              H+=Math.floor(g.length/2);loss+=Math.min(yes,no);
+             }
+             const row=ledger[i],strict=both>0&&both<=fixedCap&&onlyTarget>0&&onlyReference>0;
+             const envelope=conditionalEnvelopeV410(N,size,K,H,fixedCap);
+             const pass=strict&&loss>0;
+             if(row.id!==r.id||row.both!==both||row.onlyTarget!==onlyTarget||
+                row.onlyReference!==onlyReference||row.minErrors!==loss||row.pass!==pass||
+                both+onlyTarget!==K||both+onlyReference!==size||
+                both+onlyReference+onlyTarget+neither!==N||
+                loss>Math.min(both,onlyReference,H,minErrors)||
+                (strict&&(!envelope.feasible||both<envelope.lo||both>envelope.hi||loss>envelope.maxErrors)))
+              throw Error("emergent transposition frozen pair disagreement "+r.id);
+             scalarRowChecks++;
+             return {...row,neither,capacity:H,envelope,disposition:pass?"structural_pass":
+              both===0?"empty_intersection":both>fixedCap?"over_cap":
+              !strict?"non_strict_marginal":"zero_conditional_difference"};
+            });
+            if(ledger.length!==101||scalarRowChecks!==101||
+               snapshot.some((r,i)=>r.id!==research101[i].id||r.sha!==digest(research101[i].mask)||
+                 r.sha!==digest(assetRegistry.get(r.id)))||hardRules.length!==87||scoreActual.namedRules!==87)
+             throw Error("emergent transposition pair gate isolation");
+            const qualifying=capacityRows.filter(r=>r.pass);
+            console.log(JSON.stringify({classification:"INTERNAL/AI_AUTHORED",
+             task:"emergent transposition frozen combination gate",
+             source:"37abc5c9cc84819bd4042c0411c5c89d3ee5bf85",K,maskSha256:expected,
+             referenceCount:101,defaultCount:87,cap:fixedCap,atoms,splitAtoms,minErrors,
+             pairChecks:ledger.length,scalarRowChecks,qualifying,negativeRows:ledger.length-qualifying.length,
+             ledger:capacityRows,priorFingerprintsUnchanged:true,
+             decision:qualifying.length?"remaining entry checks required; no registration":"archive negative; no registration"}));
+           }
+           /* STATE / 初心符合性审查: 符合. PL5-R1/R2 partial; one fixed candidate
+            * screened by existing gate; all positive and negative rows emitted by test.
+            * Source V3/N1/E3 static; fixture V1/E1; integration pending.
+            * Reused Dec 1 calibration f31fd262f5f47b989a49c40ec4225f1e8c31dba5
+            * and Dec 5 index; earliest complete wording missing, cross-area
+            * dedup nonexhaustive. No new originality or historical coverage claim.
+            * Main, named branches, draft PR11/13/34, Issue12 rechecked.
+            * Failed runs 48264101682/47980785928/46452788745/45924172136/45899235175
+            * retained; no new historical failure diagnosis.
+            * No registry, defaults, gate, main, frozen data or workflow changes.
+            * No local full-repo run. Next sole task: verify all 101 rows and
+            * dual-platform CI; preserve negatives; further entry tests only for passes.
+            */
           }
           /* STATE / 初心符合性审查: 符合. PL5-R1/R2 partial. New fixed
            * permutation operator; exhaustive isolated dual implementation and
