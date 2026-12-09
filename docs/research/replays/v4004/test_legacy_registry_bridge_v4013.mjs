@@ -6703,7 +6703,7 @@ function emergentTranspositionDiscovery(){
            const equalReferences=research101.filter(r=>c.every((v,i)=>v===r.mask[i])).map(r=>r.id);
            const complementReferences=research101.filter(r=>c.every((v,i)=>(v^255)===r.mask[i])).map(r=>r.id);
            const eligible=actual.K>0&&actual.K<N&&minErrors>0&&!equalReferences.length&&!complementReferences.length;
-           if(snapshot.some((r,i)=>r.id!==research101[i].id||r.sha!==digest(r.mask)||r.sha!==digest(assetRegistry.get(r.id)))||
+           if(snapshot.some((r,i)=>r.id!==research101[i].id||r.sha!==digest(research101[i].mask)||r.sha!==digest(assetRegistry.get(r.id)))||
               research101.length!==101||hardRules.length!==87||scoreActual.namedRules!==87)
             throw Error("emergent transposition fingerprint isolation");
            console.log(JSON.stringify({classification:"INTERNAL/AI_AUTHORED",
