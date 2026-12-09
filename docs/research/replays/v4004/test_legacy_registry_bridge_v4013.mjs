@@ -6705,6 +6705,87 @@ function cyclicBoardPermanentDiscovery(){
             referenceCount:101,defaultCount:87,atoms,residualAtoms:residualCount,residualMembers,
             splitAtoms,minErrors,equalReferences,complementReferences,priorFingerprintsUnchanged:true,
             eligibleForPairGate:eligible,decision:eligible?"static discovery only; frozen pair gate after CI":"archive negative; no registration"}));
+           /* 2026-12-09 / PL5-R1,R2 / INTERNAL/AI_AUTHORED.
+            * Sole task: frozen 101-pair gate for the cyclic bipartite board permanent prime-count filter.
+            * Source 32a56f5d35601b21130a05036bb53ab031ab2f37; 9 successful workflows, 16 successful jobs.
+            * Run 48214879873: Windows/Ubuntu full target records identical.
+            * Fixed K=15840, 92 split atoms, minimum Boolean loss 95; no equal/complement.
+            * Unchanged gate: nonempty intersection <=100, both positive marginals,
+            * positive conditional Boolean loss. Reuse existing partition and tested
+            * gate implementation; no new threshold, label search or historical input.
+            * Full new integration pending.
+            */
+           {
+            const residual=[];
+            for(const g of part.groups){
+             const halves=[[],[]];for(const n of g)halves[bit(mask,n)].push(n);
+             for(const h of halves)if(h.length>1)residual.push(h);
+            }
+            if(residual.length!==residualCount||residual.reduce((s,g)=>s+g.length,0)!==residualMembers)
+             throw Error("cyclic board permanent residual reconstruction");
+            const K=t.K,candidate=c,oracleKeep=oracle;
+            const fixedCap=100,expected="016513a7a29e69ac908d8f57c3e415dabbad3d40021a14f68f9f66e558310678";
+            if(!eligible||cap!==fixedCap||K!==15840||digest(candidate)!==expected||
+               atoms!==99566||residual.length!==362||residualMembers!==796||
+               splitAtoms!==92||minErrors!==95||research101.length!==101)
+             throw Error("cyclic board permanent frozen pair scope");
+            const ledger=exactStablePairLedger(research101,[candidate],[K],residual,[0],fixedCap,N)[0];
+            let scalarRowChecks=0;
+            const capacityRows=research101.map((r,i)=>{
+             let size=0,both=0,onlyReference=0,onlyTarget=0,neither=0,loss=0,H=0;
+             for(let n=0;n<N;n++){
+              const b=bit(r.mask,n),t=oracleKeep[n];
+              size+=b;
+              if(b&&t)both++;else if(b)onlyReference++;else if(t)onlyTarget++;else neither++;
+             }
+             for(const g of residual){
+              const b=bit(r.mask,g[0]);
+              if(g.some(n=>bit(r.mask,n)!==b))throw Error("cyclic board permanent reference atom disagreement");
+              if(!b)continue;
+              let yes=0,no=0;for(const n of g){if(oracleKeep[n])yes++;else no++;}
+              H+=Math.floor(g.length/2);loss+=Math.min(yes,no);
+             }
+             const row=ledger[i],strict=both>0&&both<=fixedCap&&onlyTarget>0&&onlyReference>0;
+             const envelope=conditionalEnvelopeV410(N,size,K,H,fixedCap);
+             const pass=strict&&loss>0;
+             if(row.id!==r.id||row.both!==both||row.onlyTarget!==onlyTarget||
+                row.onlyReference!==onlyReference||row.minErrors!==loss||row.pass!==pass||
+                both+onlyTarget!==K||both+onlyReference!==size||
+                both+onlyReference+onlyTarget+neither!==N||
+                loss>Math.min(both,onlyReference,H,minErrors)||
+                (strict&&(!envelope.feasible||both<envelope.lo||both>envelope.hi||loss>envelope.maxErrors)))
+              throw Error("cyclic board permanent frozen pair disagreement "+r.id);
+             scalarRowChecks++;
+             return {...row,neither,capacity:H,envelope,disposition:pass?"structural_pass":
+              both===0?"empty_intersection":both>fixedCap?"over_cap":
+              !strict?"non_strict_marginal":"zero_conditional_difference"};
+            });
+            if(ledger.length!==101||scalarRowChecks!==101||
+               snapshot.some((r,i)=>r.id!==research101[i].id||r.sha!==digest(research101[i].mask)||
+                 r.sha!==digest(assetRegistry.get(r.id)))||hardRules.length!==87||scoreActual.namedRules!==87)
+             throw Error("cyclic board permanent pair gate isolation");
+            const qualifying=capacityRows.filter(r=>r.pass);
+            console.log(JSON.stringify({classification:"INTERNAL/AI_AUTHORED",
+             task:"cyclic bipartite board permanent prime-count frozen combination gate",
+             source:"32a56f5d35601b21130a05036bb53ab031ab2f37",K,maskSha256:expected,
+             referenceCount:101,defaultCount:87,cap:fixedCap,atoms,splitAtoms,minErrors,
+             pairChecks:ledger.length,scalarRowChecks,qualifying,negativeRows:ledger.length-qualifying.length,
+             ledger:capacityRows,priorFingerprintsUnchanged:true,
+             decision:qualifying.length?"remaining entry checks required; no registration":"archive negative; no registration"}));
+           }
+           /* STATE / 初心符合性审查: 符合. PL5-R1/R2 partial; fixed gate applied
+            * to one new filter, no threshold change; all 101 rows and negative
+            * outcomes emitted. Source V3/N1/E3 static; new integration pending.
+            * Reuse Dec 1 baseline f31fd262f5f47b989a49c40ec4225f1e8c31dba5
+            * and Dec 5 index; earliest complete wording missing, cross-area
+            * dedup nonexhaustive; no mathematical priority claim. R3/R4 unmeasured.
+            * Main, specified branches, draft PR11/13/34 and Issue12 rechecked.
+            * Four failed runs 45358260089/45386515677/45416765482/47980785928
+            * retained; no new root-cause claim. No registry, defaults, gate,
+            * main, frozen data or workflow changes. No local full-repo run.
+            * Next sole task: verify all 101 rows and dual-platform CI;
+            * preserve negatives; remaining entry checks only for gate passes.
+            */
            /* STATE / 初心符合性审查: 符合. PL5-R1/R2 partial, R3/R4 unmeasured,
             * R5 unchanged. Reuse Dec 1 calibration and Dec 5 index, earliest
             * complete original wording missing. V3 isolated independent DP and
