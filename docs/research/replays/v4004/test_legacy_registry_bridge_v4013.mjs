@@ -6631,6 +6631,101 @@ function alphabeticTreeDomainV410(){
            selection:{label:8,alternative:4,criterion:"larger unconditional Boolean residual loss",cross},
            scope:"research-only; no default execution or scoring change"}));
           /* 2026-12-09 / PL5-R1,R2 / INTERNAL/AI_AUTHORED.
+           * Single task: fixed emergent transposition filtering operator.
+           * Digits label the ten lexicographic transpositions of S5.
+           * Keep iff the ordered product is a single transposition absent
+           * from the input word. No fitted labels or threshold tuning.
+           * Hypothesis: nondegenerate, no equal/complement reference,
+           * positive residual Boolean loss. Otherwise preserve negative.
+           * Classical basis: DLMF 26.13 permutation cycle notation and
+           * parity https://dlmf.nist.gov/26.13 ; Denes (1959) minimal
+           * transposition factorizations https://real.mtak.hu/200901/ .
+           * The latter counts minimal factorizations; this is a fixed
+           * nonminimal word membership filter, not a new group theorem.
+           * Nearest V410_012 uses landing cycle type (2,3), not absent
+           * transposition; exact mask comparison required nonetheless.
+           * Scoped source and cross-area lookup not exhaustive.
+           * Prior archive 8 PR + 1 push CI passed.
+           */
+          {
+function emergentTranspositionDiscovery(){
+ const N=100000, edges=[];
+ for(let i=0;i<5;i++)for(let j=i+1;j<5;j++)edges.push([i,j]);
+ const literal=["01","02","03","04","12","13","14","23","24","34"];
+ const maps=literal.map(s=>Array.from({length:5},(_,q)=>q===+s[0]?+s[1]:q===+s[1]?+s[0]:q));
+ const candidate=new Uint8Array(N/8),oracle=new Uint8Array(N),hist=[0,0,0];
+ let K=0,memberChecks=0,inverseChecks=0,symmetryChecks=0;
+ for(let n=0;n<N;n++){
+  const ds=Array.from(String(n).padStart(5,"0"),Number),p=[0,1,2,3,4];
+  for(const d of ds){const [i,j]=edges[d];[p[i],p[j]]=[p[j],p[i]];}
+  const q=Array.from({length:5},(_,x)=>{for(let k=0;k<5;k++)x=maps[Math.floor(n/10**(4-k))%10][x];return x;});
+  if(p.some((x,i)=>q[x]!==i))throw Error("emergent transposition inverse parity "+n);
+  inverseChecks++;
+  const moved=p.map((x,i)=>x!==i?i:-1).filter(x=>x>=0);
+  const single=moved.length===2, edge=single?edges.findIndex(([i,j])=>i===moved[0]&&j===moved[1]):-1;
+  const keep=single&&!ds.includes(edge);
+  // Independent membership oracle: forward action equals one of the unused literal maps.
+  oracle[n]=Number(maps.some((m,d)=>!ds.includes(d)&&q.every((v,i)=>v===m[i])));
+  if(Number(keep)!==oracle[n])throw Error("emergent transposition member parity "+n);
+  memberChecks++;hist[single?(keep?2:1):0]++;
+  if(keep){K++;candidate[n>>3]|=1<<(n&7);}
+ }
+ const rot=edges.map(([a,b])=>{let i=(a+1)%5,j=(b+1)%5;return edges.findIndex(([u,v])=>u===Math.min(i,j)&&v===Math.max(i,j));});
+ for(let n=0;n<N;n++){
+  const s=String(n).padStart(5,"0"),r=Number(s.split("").reverse().join("")),t=Array.from(s,d=>rot[+d]).reduce((v,d)=>10*v+d,0);
+  if(oracle[n]!==oracle[r]||oracle[n]!==oracle[t])throw Error("emergent transposition symmetry "+n);
+  symmetryChecks+=2;
+ }
+ if(hist.reduce((s,v)=>s+v,0)!==N||hist[2]!==K)throw Error("emergent transposition census");
+ return {candidate,oracle,K,hist,memberChecks,inverseChecks,symmetryChecks};
+}
+           const {candidate:c,oracle,...actual}=emergentTranspositionDiscovery();
+           const expected={"K":6300,"hist":[79140,14560,6300],"memberChecks":100000,"inverseChecks":100000,"symmetryChecks":200000};
+           if(JSON.stringify(actual)!==JSON.stringify(expected))throw Error("emergent transposition frozen census");
+           const snapshot=research101.map(r=>({id:r.id,sha:digest(r.mask)}));
+           const bit=(m,n)=>(m[n>>3]>>(n&7))&1;
+           let newSplits=0,residualAtoms=0,residualMembers=0,splitAtoms=0,minErrors=0,splitOracle=0,lossOracle=0;
+           for(const g of part.groups){
+            const halves=[[],[]];for(const n of g)halves[bit(mask,n)].push(n);
+            newSplits+=Number(halves[0].length>0&&halves[1].length>0);
+            for(const h of halves)if(h.length>1){
+             residualAtoms++;residualMembers+=h.length;
+             let yes=0,other=0;for(const n of h){yes+=bit(c,n);other+=oracle[n];}
+             splitAtoms+=Number(yes>0&&yes<h.length);minErrors+=Math.min(yes,h.length-yes);
+             splitOracle+=Number(other>0&&other<h.length);lossOracle+=Math.min(other,h.length-other);
+            }
+           }
+           const N=100000,atoms=part.atoms+newSplits;
+           if(newSplits!==50||atoms!==99566||residualAtoms!==362||residualMembers!==796||
+              residualMembers-residualAtoms!==N-atoms||splitAtoms!==splitOracle||
+              minErrors!==lossOracle||minErrors>Math.min(actual.K,N-actual.K))
+            throw Error("emergent transposition residual parity");
+           const equalReferences=research101.filter(r=>c.every((v,i)=>v===r.mask[i])).map(r=>r.id);
+           const complementReferences=research101.filter(r=>c.every((v,i)=>(v^255)===r.mask[i])).map(r=>r.id);
+           const eligible=actual.K>0&&actual.K<N&&minErrors>0&&!equalReferences.length&&!complementReferences.length;
+           if(snapshot.some((r,i)=>r.id!==research101[i].id||r.sha!==digest(r.mask)||r.sha!==digest(assetRegistry.get(r.id)))||
+              research101.length!==101||hardRules.length!==87||scoreActual.namedRules!==87)
+            throw Error("emergent transposition fingerprint isolation");
+           console.log(JSON.stringify({classification:"INTERNAL/AI_AUTHORED",
+            task:"emergent transposition filtering operator",...actual,maskSha256:digest(c),
+            referenceCount:101,defaultCount:87,atoms,residualAtoms,residualMembers,
+            splitAtoms,minErrors,equalReferences,complementReferences,priorFingerprintsUnchanged:true,
+            eligibleForPairGate:eligible,decision:eligible?"static discovery only; frozen pair gate after CI":"archive negative; no registration"}));
+          }
+          /* STATE / 初心符合性审查: 符合. PL5-R1/R2 partial. New fixed
+           * permutation operator; exhaustive isolated dual implementation and
+           * symmetry tests V3/E1; N1 scoped classical comparison, no priority claim.
+           * R3/R4 unmeasured; R5 unchanged. Reuse Dec 1 calibration and
+           * Dec 5 index; earliest complete original wording unavailable.
+           * Cross-area lookup found no verified equivalent, not exhaustive.
+           * Main, named branches, draft PR11/13/34 and Issue12 rechecked;
+           * failure runs 45358260089/45386515677/45416765482/47980785928 retained.
+           * No main, frozen data, registry, defaults, gate or workflow changes.
+           * Integrated CI pending, full repository not run locally.
+           * Next sole task: verify full dual-platform discovery and all CI;
+           * apply unchanged pair gate only if eligible, otherwise preserve negative.
+           */
+          /* 2026-12-09 / PL5-R1,R2 / INTERNAL/AI_AUTHORED.
            * Single task: fixed adjacent-state reset filtering operator.
            * Five cycle states; each digit is one of ten directed adjacent
            * state-merging maps. Keep iff the five-letter composition has
