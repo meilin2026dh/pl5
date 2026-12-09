@@ -6631,6 +6631,101 @@ function alphabeticTreeDomainV410(){
            selection:{label:8,alternative:4,criterion:"larger unconditional Boolean residual loss",cross},
            scope:"research-only; no default execution or scoring change"}));
           /* 2026-12-09 / PL5-R1,R2 / INTERNAL/AI_AUTHORED.
+           * Single task: fixed F11 circulant rank-two/DC filtering operator.
+           * Fix modulus 11 (smallest prime admitting five distinct fifth roots).
+           * Keep iff exactly two of the five spectral coefficients are nonzero,
+           * one of them the DC coefficient. No fitted parameters or label search.
+           * Hypothesis: nondegenerate, positive residual Boolean loss, neither
+           * equal nor complementary to a reference; otherwise retain negative.
+           * Classical diagonalization: C=a(P), P^5=I, Vandermonde eigenbasis
+           * over F11 since roots 1,3,9,5,4 are distinct. Closest scoped reference:
+           * Choi & Hur, Arithmetic Conditions for the Invertibility of Circulant
+           * Matrices over Finite Fields, https://arxiv.org/abs/2610.30830 .
+           * Their invertibility criterion is not this fixed rank-two membership
+           * rule; V4.1_009 Hankel rank and _011 cyclic energy are nearby inventory
+           * structures, not assumed distinct without exact mask comparison.
+           * Scoped cross-area lookup found no verified equivalent implementation;
+           * no mathematical priority claim. Prior archive 8 PR + 1 push CI pass.
+           */
+          {
+           const M=100000,mod=x=>((x%11)+11)%11,roots=[1,3,9,5,4];
+           const hist=Array(6).fill(0),candidate=new Uint8Array(M/8),oracle=new Uint8Array(M),synth=new Set();
+           let K=0,memberChecks=0,rankChecks=0,synthChecks=0,symmetryChecks=0;
+           if(new Set(roots).size!==5||roots.some(r=>mod(r**5)!==1))throw Error("circulant root basis");
+           // Independent direct inverse-spectrum construction: a+b*r^i.
+           for(const r of roots.slice(1))for(let a=1;a<11;a++)for(let b=1;b<11;b++){
+            let p=1,ds=[];for(let i=0;i<5;i++){ds.push(mod(a+b*p));p=mod(p*r);}
+            if(ds.every(x=>x<10)){const n=Number(ds.join(""));if(synth.has(n))throw Error("circulant synthesis duplicate");synth.add(n);}
+           }
+           // Independent rank oracle: fraction-free row elimination in F11.
+           function rank(d){
+            const A=Array.from({length:5},(_,i)=>Array.from({length:5},(_,j)=>d[(j-i+5)%5]));let k=0;
+            for(let j=0;j<5;j++){
+             let p=k;while(p<5&&!A[p][j])p++;if(p===5)continue;[A[p],A[k]]=[A[k],A[p]];
+             for(let i=k+1;i<5;i++){const a=A[k][j],b=A[i][j];if(b)for(let l=j;l<5;l++)A[i][l]=mod(a*A[i][l]-b*A[k][l]);}k++;
+            }return k;
+           }
+           for(let n=0;n<M;n++){
+            const d=Array.from(String(n).padStart(5,"0"),Number);
+            const v=roots.map(r=>d.reduceRight((s,x)=>mod(s*r+x),0)),k=v.filter(Boolean).length,yes=k===2&&v[0]!==0;
+            const q=rank(d);if(k!==q)throw Error("circulant rank parity "+n);rankChecks++;
+            oracle[n]=Number(q===2&&d.reduce((a,b)=>a+b,0)%11!==0);
+            if(oracle[n]!==Number(yes)||oracle[n]!==Number(synth.has(n)))throw Error("circulant member parity "+n);
+            memberChecks++;synthChecks++;hist[k]++;
+            if(yes){K++;candidate[n>>3]|=1<<(n&7);}
+           }
+           for(let n=0;n<M;n++){
+            const s=String(n).padStart(5,"0");
+            if(oracle[n]!==oracle[Number(s.slice(1)+s[0])]||oracle[n]!==oracle[Number(s.split("").reverse().join(""))])
+             throw Error("circulant symmetry "+n);
+            symmetryChecks+=2;
+           }
+           const expectedSha="9a6bcf440de483ccde3314591edef03d7c6d5fa53277814bf1ec698569e15d7d";
+           if(K!==220||synth.size!==220||JSON.stringify(hist)!=="[1,29,610,6270,30960,62130]"||
+              digest(candidate)!==expectedSha)throw Error("circulant frozen census");
+           const snapshot=research101.map(r=>({id:r.id,sha:digest(r.mask)})),bit=(m,n)=>(m[n>>3]>>(n&7))&1;
+           let newSplits=0,residualAtoms=0,residualMembers=0,splitAtoms=0,minErrors=0,splitOracle=0,lossOracle=0;
+           for(const g of part.groups){
+            const halves=[[],[]];for(const n of g)halves[bit(mask,n)].push(n);
+            newSplits+=Number(halves[0].length>0&&halves[1].length>0);
+            for(const h of halves)if(h.length>1){
+             residualAtoms++;residualMembers+=h.length;
+             let yes=0,other=0;for(const n of h){yes+=bit(candidate,n);other+=oracle[n];}
+             splitAtoms+=Number(yes>0&&yes<h.length);minErrors+=Math.min(yes,h.length-yes);
+             splitOracle+=Number(other>0&&other<h.length);lossOracle+=Math.min(other,h.length-other);
+            }
+           }
+           const atoms=part.atoms+newSplits;
+           if(newSplits!==50||atoms!==99566||residualAtoms!==362||residualMembers!==796||
+              residualMembers-residualAtoms!==M-atoms||splitAtoms!==splitOracle||minErrors!==lossOracle||
+              minErrors>Math.min(K,M-K))throw Error("circulant residual parity");
+           const equalReferences=research101.filter(r=>candidate.every((v,i)=>v===r.mask[i])).map(r=>r.id);
+           const complementReferences=research101.filter(r=>candidate.every((v,i)=>(v^255)===r.mask[i])).map(r=>r.id);
+           const eligible=K>0&&K<M&&minErrors>0&&!equalReferences.length&&!complementReferences.length;
+           if(snapshot.some((r,i)=>r.id!==research101[i].id||r.sha!==digest(research101[i].mask)||r.sha!==digest(assetRegistry.get(r.id)))||
+              research101.length!==101||hardRules.length!==87||scoreActual.namedRules!==87)
+            throw Error("circulant fingerprint isolation");
+           console.log(JSON.stringify({classification:"INTERNAL/AI_AUTHORED",task:"F11 circulant rank-two DC filtering operator",
+            K,hist,memberChecks,rankChecks,synthChecks,symmetryChecks,maskSha256:expectedSha,
+            referenceCount:101,defaultCount:87,atoms,residualAtoms,residualMembers,splitAtoms,minErrors,
+            equalReferences,complementReferences,priorFingerprintsUnchanged:true,
+            eligibleForPairGate:eligible,decision:eligible?"static discovery only; frozen pair gate after CI":"archive negative; no registration"}));
+          }
+          /* STATE / 初心符合性审查: 符合. PL5-R1/R2 partial: new fixed
+           * finite-field cyclic operator; isolated JS full-domain rank/member/
+           * inverse-synthesis checks and Python synthesis digest agree. V3/E1
+           * isolated, N1 scoped classical reference; R3/R4 unmeasured, R5 unchanged.
+           * Reuse 2026-12-01 calibration and 2026-12-05 index; earliest full
+           * original wording missing; cross-area dedup nonexhaustive.
+           * Main, specified branches, drafts PR11/13/34, Issue12 and five
+           * prior failed runs checked (failed-step metadata, not new diagnosis).
+           * No main, history, registry, default, workflow or threshold changes.
+           * Integrated CI pending; no local full repository run, historical
+           * coverage or cost claim. Next sole task: compare all dual-platform
+           * static records and all CI, only run frozen pair gate if eligible;
+           * otherwise retain negatives and return to operator discovery.
+           */
+          /* 2026-12-09 / PL5-R1,R2 / INTERNAL/AI_AUTHORED.
            * Single task: fixed emergent transposition filtering operator.
            * Digits label the ten lexicographic transpositions of S5.
            * Keep iff the ordered product is a single transposition absent
