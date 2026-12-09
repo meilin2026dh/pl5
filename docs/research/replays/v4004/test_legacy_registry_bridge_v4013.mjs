@@ -6631,6 +6631,108 @@ function alphabeticTreeDomainV410(){
            selection:{label:8,alternative:4,criterion:"larger unconditional Boolean residual loss",cross},
            scope:"research-only; no default execution or scoring change"}));
           /* 2026-12-09 / PL5-R1,R2 / INTERNAL/AI_AUTHORED.
+           * Single task: fixed adjacent-state reset filtering operator.
+           * Five cycle states; each digit is one of ten directed adjacent
+           * state-merging maps. Keep iff the five-letter composition has
+           * singleton image. No label search, threshold tuning or historical input.
+           * Classical basis: M. V. Volkov, Synchronization of finite automata,
+           * Russian Math. Surveys 77:5 (2022), Definition 1.1, https://www.mathnet.ru/eng/rm10005
+           * (reset word); here the fixed ten-letter alphabet is an engineering
+           * construction, not a claim about shortest reset words or mathematical priority.
+           * Hypothesis fixed before enumeration: nondegenerate, positive residual
+           * Boolean loss, no equal/complement reference. Failure retained.
+           * Scoped replay and cross-discussion lookup found no verified same
+           * implementation; not exhaustive. Previous archive: nine CI runs success.
+           */
+          {
+function adjacentResetDiscovery(){
+ const N=100000, candidate=new Uint8Array(N/8),oracleKeep=new Uint8Array(N),ranks=new Uint8Array(N),hist=Array(6).fill(0);
+ // Alphabet d=2*s+b: move s to s-1 if b=0, s+1 if b=1, modulo 5; other states fixed.
+ const maps=[[4,1,2,3,4],[1,1,2,3,4],[0,0,2,3,4],[0,2,2,3,4],[0,1,1,3,4],[0,1,3,3,4],[0,1,2,2,4],[0,1,2,4,4],[0,1,2,3,3],[0,1,2,3,0]];
+ let K=0,rankChecks=0,prefixChecks=0,earlyStopChecks=0;
+ for(let n=0;n<N;n++){
+  const digits=Array.from(String(n).padStart(5,"0"),Number);
+  let mask=31; const trajectories=[0,1,2,3,4]; let prior=5;
+  for(let i=0;i<5;i++){
+   const d=digits[i],s=d>>1,t=(s+(d&1?1:4))%5;
+   if(mask&(1<<s))mask=(mask&~(1<<s))|(1<<t);
+   const e=Math.floor(n/10**(4-i))%10;
+   for(let j=0;j<5;j++)trajectories[j]=maps[e][trajectories[j]];
+   const k=new Set(trajectories).size;
+   const image=Array.from(new Set(trajectories)).reduce((m,q)=>m|(1<<q),0);
+   if(mask!==image||k>prior||k<prior-1)throw Error("adjacent reset prefix parity "+n);
+   prior=k;prefixChecks++;
+  }
+  const rank=mask.toString(2).replace(/0/g,"").length;
+  if(rank!==new Set(trajectories).size||rank<1||rank>4)throw Error("adjacent reset rank "+n);
+  ranks[n]=rank;hist[rank]++;rankChecks++;
+  const keep=rank===1;oracleKeep[n]=Number(trajectories.every(q=>q===trajectories[0]));
+  if(keep!==Boolean(oracleKeep[n]))throw Error("adjacent reset membership "+n);
+  if(keep){candidate[n>>3]|=1<<(n&7);K++;}
+  let m=31,k=5,short=false;
+  for(let i=0;i<5;i++){
+   const d=digits[i],s=d>>1,t=(s+(d&1?1:4))%5;
+   if(m&(1<<s)){if(m&(1<<t))k--;m=(m&~(1<<s))|(1<<t);}
+   if(k===1){short=true;break;}
+   if(k-1>4-i)break;
+  }
+  if(short!==keep)throw Error("adjacent reset early-stop parity "+n);
+  earlyStopChecks++;
+ }
+ for(let n=0;n<N;n++){
+  const ds=Array.from(String(n).padStart(5,"0"),Number);
+  const rot=ds.reduce((a,d)=>a*10+(d+2)%10,0);
+  const ref=ds.reduce((a,d)=>a*10+2*((5-(d>>1))%5)+1-(d&1),0);
+  if(ranks[n]!==ranks[rot]||ranks[n]!==ranks[ref])throw Error("adjacent reset state relabel symmetry "+n);
+ }
+ if(hist.reduce((a,b)=>a+b,0)!==N||hist[1]!==K)throw Error("adjacent reset census");
+ return {candidate,oracleKeep,K,rankChecks,prefixChecks,earlyStopChecks,symmetryChecks:2*N,hist};
+}
+           const {candidate:c,oracleKeep:oracle,...actual}=adjacentResetDiscovery();
+           const expected={"K":2720,"rankChecks":100000,"prefixChecks":500000,"earlyStopChecks":100000,"symmetryChecks":200000,"hist":[0,2720,47840,46880,2560,0]};
+           if(JSON.stringify(actual)!==JSON.stringify(expected))throw Error("adjacent reset frozen census");
+           const snapshot=research101.map(r=>({id:r.id,sha:digest(r.mask)}));
+           const bit=(m,n)=>(m[n>>3]>>(n&7))&1;
+           let newSplits=0,residualCount=0,residualMembers=0,splitAtoms=0,minErrors=0,splitOracle=0,lossOracle=0;
+           for(const g of part.groups){
+            const halves=[[],[]];for(const n of g)halves[bit(mask,n)].push(n);
+            newSplits+=Number(halves[0].length>0&&halves[1].length>0);
+            for(const h of halves)if(h.length>1){
+             residualCount++;residualMembers+=h.length;
+             let yes=0,other=0;for(const n of h){yes+=bit(c,n);other+=oracle[n];}
+             splitAtoms+=Number(yes>0&&yes<h.length);minErrors+=Math.min(yes,h.length-yes);
+             splitOracle+=Number(other>0&&other<h.length);lossOracle+=Math.min(other,h.length-other);
+            }
+           }
+           const atoms=part.atoms+newSplits,N=100000;
+           if(newSplits!==50||atoms!==99566||residualCount!==362||residualMembers!==796||
+              residualMembers-residualCount!==N-atoms||splitAtoms!==splitOracle||
+              minErrors!==lossOracle||minErrors>Math.min(actual.K,N-actual.K))
+            throw Error("adjacent reset residual parity");
+           const equalReferences=research101.filter(r=>c.every((v,i)=>v===r.mask[i])).map(r=>r.id);
+           const complementReferences=research101.filter(r=>c.every((v,i)=>(v^255)===r.mask[i])).map(r=>r.id);
+           const eligible=actual.K>0&&actual.K<N&&minErrors>0&&!equalReferences.length&&!complementReferences.length;
+           if(snapshot.some((r,i)=>r.id!==research101[i].id||r.sha!==digest(research101[i].mask)||
+             r.sha!==digest(assetRegistry.get(r.id)))||research101.length!==101||
+             hardRules.length!==87||scoreActual.namedRules!==87)throw Error("adjacent reset fingerprint isolation");
+           console.log(JSON.stringify({classification:"INTERNAL/AI_AUTHORED",
+            task:"adjacent-state reset filtering operator",...actual,maskSha256:digest(c),
+            referenceCount:101,defaultCount:87,atoms,residualAtoms:residualCount,residualMembers,
+            splitAtoms,minErrors,equalReferences,complementReferences,priorFingerprintsUnchanged:true,
+            eligibleForPairGate:eligible,decision:eligible?"static discovery only; frozen pair gate after CI":"archive negative; no registration"}));
+           /* STATE / 初心符合性审查: 符合. PL5-R1/R2 partial, R3/R4 unmeasured,
+            * R5 unchanged. Reuse Dec 1 calibration and Dec 5 index; earliest
+            * complete original wording missing. V3 isolated implementations,
+            * N1 scoped classical reference, E1 static only. No external review.
+            * Source 45a14dc23b3c8a57d202db8f6c0d22b848eb02a7: 8 PR+1 push success.
+            * Main, named branches, PR11/13/34, Issue12 checked, failure lineage retained.
+            * No main, frozen data, registry, defaults, gates or workflow changes.
+            * No local full-repository run, no new historical coverage or cost claim.
+            * Next sole task: verify exact dual-platform output and all CI;
+            * only positive residual loss and no alias/complement enters frozen gate.
+            */
+          }
+          /* 2026-12-09 / PL5-R1,R2 / INTERNAL/AI_AUTHORED.
            * Single task: fixed cyclic bipartite board permanent prime-count filter.
            * Each digit indexes the lexicographic 2-subsets of {0,1,2,3,4}.
            * Row i forbids the two indexed columns shifted by i modulo 5.
