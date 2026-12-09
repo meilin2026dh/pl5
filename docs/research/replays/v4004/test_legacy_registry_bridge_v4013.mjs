@@ -6710,6 +6710,99 @@ function alphabeticTreeDomainV410(){
             referenceCount:101,defaultCount:87,atoms,residualAtoms,residualMembers,splitAtoms,minErrors,
             equalReferences,complementReferences,priorFingerprintsUnchanged:true,
             eligibleForPairGate:eligible,decision:eligible?"static discovery only; frozen pair gate after CI":"archive negative; no registration"}));
+           /* 2026-12-09 / PL5-R1,R2 / INTERNAL/AI_AUTHORED.
+            * Sole task: fixed F11 circulant rank-two DC 101-pair gate.
+            * Source 0509fcc498ad22130a68cd380afe7842ee4fee06: eight PR + one push workflows, all 16 jobs passed.
+            * Static run 48304754951, jobs 148306089652/148306089920: identical target
+            * record; 114 parsed records per platform, only timing fields differed.
+            * K=220, splitAtoms=1, minErrors=1, no equal/complement reference.
+            * Gate unchanged: nonempty intersection <=100, positive marginals,
+            * positive conditional Boolean loss. Unique split witness cross-check.
+            * Exact existing helpers: 4096 mask triples, 32768 row/cap
+            * checks, 524288 Boolean-function evaluations, 16576
+            * single-witness checks passed in isolated JS; adapter syntax checked.
+            * Full 101-row integration awaits CI. No historical input or tuning.
+            */
+           {
+            const residual=[];
+            for(const g of part.groups){
+             const halves=[[],[]];for(const n of g)halves[bit(mask,n)].push(n);
+             for(const h of halves)if(h.length>1)residual.push(h);
+            }
+            if(residual.length!==residualAtoms||residual.reduce((s,g)=>s+g.length,0)!==residualMembers)
+             throw Error("F11 circulant rank-two DC residual reconstruction");
+            const oracleKeep=oracle;
+            const fixedCap=100,expected="9a6bcf440de483ccde3314591edef03d7c6d5fa53277814bf1ec698569e15d7d";
+            if(!eligible||cap!==fixedCap||K!==220||digest(candidate)!==expected||
+               atoms!==99566||residual.length!==362||residualMembers!==796||
+               splitAtoms!==1||minErrors!==1||research101.length!==101)
+             throw Error("F11 circulant rank-two DC frozen pair scope");
+            const mixed=residual.filter(g=>g.some(n=>oracleKeep[n])&&g.some(n=>!oracleKeep[n]));
+            if(mixed.length!==1)throw Error("circulant unique split witness");
+            const witness=mixed[0],witnessKept=witness.filter(n=>oracleKeep[n]).length;
+            const witnessLoss=Math.min(witnessKept,witness.length-witnessKept);
+            if(witnessLoss!==minErrors)throw Error("circulant witness loss");
+            const ledger=exactStablePairLedger(research101,[candidate],[K],residual,[0],fixedCap,M)[0];
+            let scalarRowChecks=0;
+            const capacityRows=research101.map((r,i)=>{
+             let size=0,both=0,onlyReference=0,onlyTarget=0,neither=0,loss=0,H=0;
+             for(let n=0;n<M;n++){
+              const b=bit(r.mask,n),t=oracleKeep[n];
+              size+=b;
+              if(b&&t)both++;else if(b)onlyReference++;else if(t)onlyTarget++;else neither++;
+             }
+             for(const g of residual){
+              const b=bit(r.mask,g[0]);
+              if(g.some(n=>bit(r.mask,n)!==b))throw Error("F11 circulant rank-two DC reference atom disagreement");
+              if(!b)continue;
+              let yes=0,no=0;for(const n of g){if(oracleKeep[n])yes++;else no++;}
+              H+=Math.floor(g.length/2);loss+=Math.min(yes,no);
+             }
+             const row=ledger[i],strict=both>0&&both<=fixedCap&&onlyTarget>0&&onlyReference>0;
+             const envelope=conditionalEnvelopeV410(M,size,K,H,fixedCap);
+             const pass=strict&&loss>0;
+             if(row.id!==r.id||row.both!==both||row.onlyTarget!==onlyTarget||
+                row.onlyReference!==onlyReference||row.minErrors!==loss||row.pass!==pass||
+                both+onlyTarget!==K||both+onlyReference!==size||
+                both+onlyReference+onlyTarget+neither!==M||
+                loss!==bit(r.mask,witness[0])*witnessLoss||
+                loss>Math.min(both,onlyReference,H,minErrors)||
+                (strict&&(!envelope.feasible||both<envelope.lo||both>envelope.hi||loss>envelope.maxErrors)))
+              throw Error("F11 circulant rank-two DC frozen pair disagreement "+r.id);
+             scalarRowChecks++;
+             return {...row,neither,capacity:H,envelope,disposition:pass?"structural_pass":
+              both===0?"empty_intersection":both>fixedCap?"over_cap":
+              !strict?"non_strict_marginal":"zero_conditional_difference"};
+            });
+            if(ledger.length!==101||scalarRowChecks!==101||
+               snapshot.some((r,i)=>r.id!==research101[i].id||r.sha!==digest(research101[i].mask)||
+                 r.sha!==digest(assetRegistry.get(r.id)))||hardRules.length!==87||scoreActual.namedRules!==87)
+             throw Error("F11 circulant rank-two DC pair gate isolation");
+            const qualifying=capacityRows.filter(r=>r.pass);
+            console.log(JSON.stringify({classification:"INTERNAL/AI_AUTHORED",
+             task:"F11 circulant rank-two DC frozen combination gate",
+             source:"0509fcc498ad22130a68cd380afe7842ee4fee06",K,maskSha256:expected,
+             referenceCount:101,defaultCount:87,cap:fixedCap,atoms,splitAtoms,minErrors,
+             pairChecks:ledger.length,scalarRowChecks,qualifying,negativeRows:ledger.length-qualifying.length,
+             witnessSize:witness.length,witnessKept,witnessLoss,witnessReferenceCount:capacityRows.filter(r=>r.minErrors>0).length,
+             ledger:capacityRows,priorFingerprintsUnchanged:true,
+             decision:qualifying.length?"remaining entry checks required; no registration":"archive negative; no registration"}));
+           }
+           /* STATE / 初心符合性审查: 符合. PL5-R1/R2 partial; fixed candidate
+            * tested by unchanged frozen gate, unique split witness diagnostic.
+            * Source V3/N1/E3 static, helper fixtures V1/E1, integration pending.
+            * Reused Dec 1 calibration f31fd262f5f47b989a49c40ec4225f1e8c31dba5
+            * and Dec 5 index; earliest full wording missing, cross-area dedup
+            * nonexhaustive; no new originality claim. Main, named branches,
+            * draft PR11/13/34 and Issue12 checked; failed runs 48264101682,
+            * 47980785928, 46452788745, 45924172136, 45899235175 reviewed by
+            * failed-step metadata, no new root-cause claim.
+            * No main, registry, defaults, thresholds, frozen data or workflow
+            * changes; no historical coverage or cost evidence; no local full
+            * repository run. Next sole task: check complete 101 rows and both
+            * platforms, preserve negatives, further entry checks only for passes.
+            */
+
           }
           /* STATE / 初心符合性审查: 符合. PL5-R1/R2 partial: new fixed
            * finite-field cyclic operator; isolated JS full-domain rank/member/
