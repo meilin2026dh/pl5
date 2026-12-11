@@ -51,7 +51,7 @@
 
 ## PR #34
 
-冻结提交：`b6f9769f821fef1a403006087af915f03a064121`；源码文件 67，变更文件 127。以下只确认清单存在，不逐项宣称验收或默认路径适用。
+当前头部核验基准：`65550c8468d009a42af5c8d7d8163f5e5bc70962`。本段历史清单仍保留原始冻结提交 `b6f9769f821fef1a403006087af915f03a064121` 及其“源码文件 67、变更文件 127”计数；不能将历史计数当作当前头部完整资产总数。
 
 - [docs/research/experiments/adaptive_cache_v3769.py](https://github.com/meilin2026dh/pl5/blob/b6f9769f821fef1a403006087af915f03a064121/docs/research/experiments/adaptive_cache_v3769.py)
 - [docs/research/experiments/bitmap_output_cost_v3767.py](https://github.com/meilin2026dh/pl5/blob/b6f9769f821fef1a403006087af915f03a064121/docs/research/experiments/bitmap_output_cost_v3767.py)
@@ -245,7 +245,7 @@
 ### V4.0.02 固定规模静态分辨量精确尾部证书（待跨平台验收）
 
 - [数学与证据协议](STATIC_DISTINCTION_EVIDENCE_V4002.md)、[源码](algorithms/static_distinction_tail_v4002.mjs)、[独立测试](algorithms/tests/test_static_distinction_tail_v4002.mjs)。复用 V3.8.8 冻结规模比较器，从矩扩展至精确整数分布与包含并列的上尾计数。限定1..32抽象身份、固定分区及规模；不替代 V3.8.10 分层条件模型。
-- JavaScript 核心实际执行：{"classification":"INTERNAL/AI_AUTHORED","cases":782,"subsets":23954,"tails":1815,"calibrations":1815,"degenerate":279,"edges":9,"large":{"total":601080390,"tail":165636900},"equalMeanDifferentTails":{"a":18,"b":8,"total":20}}。复现：`node docs/research/algorithms/tests/test_static_distinction_tail_v4002.mjs`。独立 Node 与跨平台CI待验收。INTERNAL/AI_AUTHORED；不主张历史回溯覆盖或全域尾部证据、运行效率优势；不修改默认路径。既有负结果保留。
+- JavaScript 核心实际执行：{"classification":"INTERNAL/AI_AUTHORED","cases":782,"subsets":23954,"tails":1815,"calibrations":1815,"degenerate":279,"edges":9,"large":{"total":601080390,"tail":165636900},"equalMeanDifferentTails":{"a":18,"b":8,"total":20}}。复现：`node docs/research/algorithms/tests/test_static_distinction_tail_v4002.mjs`。当前头部双平台 CI 已验收：运行 `48340176035`，Windows `148432118042`、Ubuntu `148432118327`，第33步成功。证据仍不主张历史回溯覆盖或全域尾部证据、运行效率优势；不修改默认路径。既有负结果保留。
 
 ### V4.0.02 固定规模静态分辨量精确尾部证书跨平台验收（2026-11-30 UTC）
 
@@ -262,4 +262,4 @@
 ### V4.0.03 冻结过滤规则检验族与多重试验控制（待跨平台验收）
 
 - [数学与接口协议](FROZEN_FILTER_EVIDENCE_FAMILY_V4003.md)、[源码](algorithms/frozen_family_audit_v4003.mjs)、[独立测试](algorithms/tests/test_frozen_family_audit_v4003.mjs)。复用 V4.0.02 精确尾部计数。完整冻结清单、绑定标识、未解决项阻断、BigInt 精确 Holm 与 Bonferroni 校正；不新增过滤规则。
-- JavaScript 核心实际执行：{"classification":"INTERNAL/AI_AUTHORED","familyChecks":70,"tailChecks":210,"adjustedChecks":210,"partialNullChecks":70,"holmAny":28,"bonfAny":28,"partialNullAny":28,"invalid":17,"boundedFamily":64,"stepDown":{"holm":2,"bonferroni":1},"unresolvedBlocked":true}。复现：`node docs/research/algorithms/tests/test_frozen_family_audit_v4003.mjs`。独立 Node 和双平台 CI 待验收。固定静态比较模型、每项1..32身份、每族1..64项。外部标识不证明时间顺序或数据内容，须另行核验冻结及边际有效性。INTERNAL/AI_AUTHORED，不主张历史回溯覆盖、全域扩展性或运行效率优势。
+- JavaScript 核心实际执行：{"classification":"INTERNAL/AI_AUTHORED","familyChecks":70,"tailChecks":210,"adjustedChecks":210,"partialNullChecks":70,"holmAny":28,"bonfAny":28,"partialNullAny":28,"invalid":17,"boundedFamily":64,"stepDown":{"holm":2,"bonferroni":1},"unresolvedBlocked":true}。复现：`node docs/research/algorithms/tests/test_frozen_family_audit_v4003.mjs`。当前头部双平台 CI 已验收：运行 `48340176035`，Windows `148432118042`、Ubuntu `148432118327`，第34步成功。固定静态比较模型、每项1..32身份、每族1..64项。外部标识不证明时间顺序或数据内容，须另行核验冻结及边际有效性。INTERNAL/AI_AUTHORED，不主张历史回溯覆盖、全域扩展性或运行效率优势。
