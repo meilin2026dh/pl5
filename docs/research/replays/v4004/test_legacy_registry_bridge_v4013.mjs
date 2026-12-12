@@ -6786,6 +6786,86 @@ function alphabeticTreeDomainV410(){
              maskSha256:digest(candidate),referenceCount:101,defaultCount:87,
              priorFingerprintsUnchanged:true,decision:gate.eligibleForPairGate?
              "static discovery only; frozen pair gate required after CI":"archive negative; no registration"}));
+           /* 2026-12-12 / PL5-R1/R2 / INTERNAL/AI_AUTHORED.
+            * Sole task: fixed path maximum-weight independent-set optimum multiplicity filter.
+            * Weight d_i+1; retain iff number of distinct optimal nonadjacent-position subsets is prime.
+            * No threshold search; classical value recurrence and disjoint take/skip cases:
+            * https://www.cs.middlebury.edu/~skimmel/Courses/302/site/MWIS.html .
+            * On equal values add counts, since take/skip families are disjoint.
+            * Scoped current bridge inventory found no independent-set predicate;
+            * not exhaustive cross-area dedup or a mathematical priority claim.
+            * Isolated full-domain DP vs subset enumeration, reversal and positive scale checks passed.
+            * First hand-written boundary expected four optima for [1,2,1,2,2] in error;
+            * explicit enumeration gives three, corrected assertion only; predicate unchanged.
+            * Reuse exact prior residual gate and frozen 101-reference fingerprint isolation.
+            * Fail/retain negative if degenerate, equal/complement or zero residual loss.
+            * Original charter trace missing; reuse December 1/5 calibration.
+            * No historical inputs, default, registry, threshold or workflow changes.
+            */
+           {
+            function pathOptimalMultiplicityDiscovery(){
+ const N=100000,candidate=new Uint8Array(N/8),oracleKeep=new Uint8Array(N),hist=Array(14).fill(0);
+ const primeSet=new Set([2,3,5,7,11,13]);
+ function dp(w){
+  let a=[0,1],b=[w[0],1];
+  for(let i=1;i<w.length;i++){
+   const take=a[0]+w[i],skip=b[0];
+   const next=take>skip?[take,a[1]]:take<skip?[skip,b[1]]:[take,a[1]+b[1]];
+   a=b;b=next;
+  }
+  return b;
+ }
+ function oracle(w){
+  let best=-1,count=0;
+  for(let m=0;m<32;m++){
+   let valid=true,total=0;
+   for(let i=0;i<5;i++)if(m&(1<<i)){
+    if(i>0&&(m&(1<<(i-1)))){valid=false;break;}
+    total+=w[i];
+   }
+   if(!valid)continue;
+   if(total>best){best=total;count=1;}else if(total===best)count++;
+  }
+  return [best,count];
+ }
+ function prime(n){if(n<2)return false;for(let i=2;i*i<=n;i++)if(n%i===0)return false;return true}
+ let K=0,checks=0,reversalChecks=0,scaleChecks=0;
+ for(let n=0;n<N;n++){
+  const w=Array.from(String(n).padStart(5,"0"),x=>Number(x)+1),[v,k]=dp(w),[z,j]=oracle(w);
+  if(v!==z||k!==j||k<1||k>13)throw Error("path optimum multiplicity parity");
+  const rev=dp(w.slice().reverse()),scaled=dp(w.map(x=>2*x));
+  if(rev[0]!==v||rev[1]!==k||scaled[0]!==2*v||scaled[1]!==k)throw Error("path optimum invariance");
+  const keep=primeSet.has(k),other=prime(j);
+  if(keep!==other)throw Error("path prime parity");
+  hist[k]++;oracleKeep[n]=Number(other);if(keep){candidate[n>>3]|=1<<(n&7);K++}
+  checks++;reversalChecks++;scaleChecks++;
+ }
+ for(const [w,expected] of [[[1,1,1,1,1],[3,1]],[[1,2,1,2,1],[4,1]],[[1,2,1,2,2],[4,3]]]){
+  if(JSON.stringify(dp(w))!==JSON.stringify(expected)||JSON.stringify(oracle(w))!==JSON.stringify(expected))throw Error("path optimum boundaries");
+ }
+ if(hist.reduce((s,x)=>s+x,0)!==N)throw Error("path optimum census");
+ return {candidate,oracleKeep,K,checks,reversalChecks,scaleChecks,hist};
+}
+            const mw=pathOptimalMultiplicityDiscovery(),{candidate:mwMask,oracleKeep:mwOracle,...mwCensus}=mw;
+            if(JSON.stringify(mwCensus)!==JSON.stringify({"K":9045,"checks":100000,"reversalChecks":100000,"scaleChecks":100000,"hist":[0,90955,8145,900,0,0,0,0,0,0,0,0,0,0]}))throw Error("path optimum frozen census");
+            const mwGate=distinctSubsequenceResidualGate(part,mask,research101,mwMask,mwOracle,N);
+            if(mwGate.K!==mwCensus.K||mwGate.atoms!==99566||mwGate.residualAtoms!==362||mwGate.residualMembers!==796||
+               research101.length!==101||hardRules.length!==87||scoreActual.namedRules!==87||
+               fingerprints.some((x,i)=>x.id!==research101[i].id||x.sha!==digest(research101[i].mask)||
+                 x.sha!==digest(assetRegistry.get(x.id))))throw Error("path optimum frozen gate scope");
+            console.log(JSON.stringify({classification:"INTERNAL/AI_AUTHORED",
+             task:"path optimum multiplicity prime filtering operator",...mwCensus,...mwGate,
+             maskSha256:digest(mwMask),referenceCount:101,defaultCount:87,priorFingerprintsUnchanged:true,
+             decision:mwGate.eligibleForPairGate?"static discovery only; frozen pair gate required after CI":"archive negative; no registration"}));
+           }
+           /* STATE / 初心符合性审查: 符合. PL5-R1/R2 new fixed static filter, V3/N1/E1
+            * isolated; no new mathematical priority claim, R3/R4 unmeasured.
+            * Main and specified branches and PR11/13, Issue12 checked;
+            * previous failure lineage retained in bridge and PR ledger.
+            * Full integrated run and CI pending. Next sole task: compare head-specific
+            * dual-platform gate outputs and CI, archive negative if failed.
+            */
+
           }
           /* STATE / 初心符合性审查: 符合. R1/R2 new fixed explainable rule,
            * V3/N1/E1 isolated static evidence. R3/R4 unmeasured; R5 unchanged.
