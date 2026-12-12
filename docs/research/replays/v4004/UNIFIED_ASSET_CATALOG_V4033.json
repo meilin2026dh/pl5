@@ -1,0 +1,994 @@
+{
+  "classification": "INTERNAL/AI_AUTHORED",
+  "sourceHead": "cc4565d9bbcf1a71d8bca85577616566297c6b7c",
+  "declaredModuleCount": 104,
+  "modules": [
+    {
+      "name": "basic_filters",
+      "role": "candidate_filters",
+      "staticAdapter": true,
+      "contextualAdapter": false,
+      "status": "STATIC_ADAPTER"
+    },
+    {
+      "name": "basic_filter_catalog_v3716",
+      "role": "candidate_filters",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "EXECUTION_CACHE_NOT_AN_ADDITIONAL_RULE_DEFINITION",
+      "remainingScope": "optional parity and performance adapter"
+    },
+    {
+      "name": "pattern_rules",
+      "role": "candidate_filters",
+      "staticAdapter": true,
+      "contextualAdapter": true,
+      "status": "STATIC_ADAPTER"
+    },
+    {
+      "name": "multispace",
+      "role": "candidate_filters",
+      "staticAdapter": false,
+      "contextualAdapter": true,
+      "status": "CONTEXTUAL_ADAPTER"
+    },
+    {
+      "name": "nine_spaces_v24",
+      "role": "candidate_filters",
+      "staticAdapter": true,
+      "contextualAdapter": false,
+      "status": "STATIC_ADAPTER_PREDEFINED_ONLY",
+      "remainingScope": "history-conditioned metrics and temporal configurations not integrated here"
+    },
+    {
+      "name": "space_mapping",
+      "role": "candidate_filters",
+      "staticAdapter": true,
+      "contextualAdapter": false,
+      "status": "STATIC_ADAPTER"
+    },
+    {
+      "name": "digit_structure_v3737",
+      "role": "candidate_filters",
+      "staticAdapter": true,
+      "contextualAdapter": false,
+      "status": "STATIC_ADAPTER"
+    },
+    {
+      "name": "affine_recurrence_filters_v3739",
+      "role": "candidate_filters",
+      "staticAdapter": true,
+      "contextualAdapter": false,
+      "status": "STATIC_ADAPTER"
+    },
+    {
+      "name": "nca_v36",
+      "role": "candidate_filters",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "EXTERNAL_CONTEXT_REQUIRED"
+    },
+    {
+      "name": "sculpting",
+      "role": "candidate_filters",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "HARD_EXECUTION_ADAPTER_CI_PENDING",
+      "remainingScope": "hard conjunction execution, order and reversible controls integrated; contextual generation and other execution paths remain separate"
+    },
+    {
+      "name": "probability_ranker",
+      "role": "candidate_filters",
+      "staticAdapter": false,
+      "contextualAdapter": true,
+      "status": "CONTEXTUAL_ADAPTER"
+    },
+    {
+      "name": "engine",
+      "role": "candidate_filters",
+      "staticAdapter": false,
+      "contextualAdapter": true,
+      "status": "CONTEXTUAL_ADAPTER"
+    },
+    {
+      "name": "ga_cs_optimizer_v3715",
+      "role": "combination_optimizers",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "OPTIMIZER_CONTRACT"
+    },
+    {
+      "name": "constraint_portfolio_v3731",
+      "role": "combination_optimizers",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "OPTIMIZER_CONTRACT"
+    },
+    {
+      "name": "filter_equivalent_pruning_v3735",
+      "role": "combination_optimizers",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "OPTIMIZER_CONTRACT"
+    },
+    {
+      "name": "filter_irredundant_pruning_v3736",
+      "role": "combination_optimizers",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "OPTIMIZER_CONTRACT"
+    },
+    {
+      "name": "filter_interactions_v3734",
+      "role": "combination_optimizers",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "OPTIMIZER_CONTRACT"
+    },
+    {
+      "name": "filter_search_oracle_v3732",
+      "role": "combination_optimizers",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "OPTIMIZER_CONTRACT"
+    },
+    {
+      "name": "filter_search_suite_v3733",
+      "role": "combination_optimizers",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "OPTIMIZER_CONTRACT"
+    },
+    {
+      "name": "dsc_portfolio_audit_v3738",
+      "role": "combination_optimizers",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "OPTIMIZER_CONTRACT"
+    },
+    {
+      "name": "weighted_filter_order_v3746",
+      "role": "combination_optimizers",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "OPTIMIZER_CONTRACT"
+    },
+    {
+      "name": "prequential_portfolio_audit_v3730",
+      "role": "combination_optimizers",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "OPTIMIZER_CONTRACT"
+    },
+    {
+      "name": "high_throughput_v3714",
+      "role": "combination_optimizers",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "OPTIMIZER_CONTRACT"
+    },
+    {
+      "name": "ablation_search_v373",
+      "role": "combination_optimizers",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "OPTIMIZER_CONTRACT"
+    },
+    {
+      "name": "ablation_benchmark_v373",
+      "role": "combination_optimizers",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "OPTIMIZER_CONTRACT"
+    },
+    {
+      "name": "ablation_statistics_v373",
+      "role": "combination_optimizers",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "OPTIMIZER_CONTRACT"
+    },
+    {
+      "name": "codebook_v3713",
+      "role": "combination_optimizers",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "OPTIMIZER_CONTRACT"
+    },
+    {
+      "name": "covering_arrays_v3713",
+      "role": "combination_optimizers",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "OPTIMIZER_CONTRACT"
+    },
+    {
+      "name": "cafast_covering_bridge_v3741",
+      "role": "combination_optimizers",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "OPTIMIZER_CONTRACT",
+      "sourceCommit": "34ad3d1695b14d5ecf80d972418e46e393887149"
+    },
+    {
+      "name": "dynamic_budget_v3713",
+      "role": "combination_optimizers",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "OPTIMIZER_CONTRACT"
+    },
+    {
+      "name": "conformal_audit_v3713",
+      "role": "combination_optimizers",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "OPTIMIZER_CONTRACT"
+    },
+    {
+      "name": "adaptive_primitives_v379",
+      "role": "mathematical_operator_research",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "OPERATOR_RESEARCH_CONTRACT"
+    },
+    {
+      "name": "adaptive_study_v379",
+      "role": "mathematical_operator_research",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "OPERATOR_RESEARCH_CONTRACT"
+    },
+    {
+      "name": "autolift_v28",
+      "role": "mathematical_operator_research",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "OPERATOR_RESEARCH_CONTRACT"
+    },
+    {
+      "name": "bcse_v27",
+      "role": "mathematical_operator_research",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "OPERATOR_RESEARCH_CONTRACT"
+    },
+    {
+      "name": "category_hypotheses_v32",
+      "role": "mathematical_operator_research",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "OPERATOR_RESEARCH_CONTRACT"
+    },
+    {
+      "name": "coupled_primitives_v378",
+      "role": "mathematical_operator_research",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "OPERATOR_RESEARCH_CONTRACT"
+    },
+    {
+      "name": "coupled_study_v378",
+      "role": "mathematical_operator_research",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "OPERATOR_RESEARCH_CONTRACT"
+    },
+    {
+      "name": "cross_task_v3711",
+      "role": "mathematical_operator_research",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "OPERATOR_RESEARCH_CONTRACT"
+    },
+    {
+      "name": "generated_primitives_v3710",
+      "role": "mathematical_operator_research",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "OPERATOR_RESEARCH_CONTRACT"
+    },
+    {
+      "name": "generated_study_v3710",
+      "role": "mathematical_operator_research",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "OPERATOR_RESEARCH_CONTRACT"
+    },
+    {
+      "name": "gate_induction_v3726",
+      "role": "mathematical_operator_research",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "OPERATOR_RESEARCH_CONTRACT"
+    },
+    {
+      "name": "grammar_discovery_v3724",
+      "role": "mathematical_operator_research",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "OPERATOR_RESEARCH_CONTRACT"
+    },
+    {
+      "name": "highdim_v26",
+      "role": "mathematical_operator_research",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "OPERATOR_RESEARCH_CONTRACT"
+    },
+    {
+      "name": "language_evolution_v3722",
+      "role": "mathematical_operator_research",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "OPERATOR_RESEARCH_CONTRACT"
+    },
+    {
+      "name": "latent_primitives_v377",
+      "role": "mathematical_operator_research",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "OPERATOR_RESEARCH_CONTRACT"
+    },
+    {
+      "name": "math_discovery_v3720",
+      "role": "mathematical_operator_research",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "OPERATOR_RESEARCH_CONTRACT"
+    },
+    {
+      "name": "math_language_v37",
+      "role": "mathematical_operator_research",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "OPERATOR_RESEARCH_CONTRACT"
+    },
+    {
+      "name": "meta_operator_v3721",
+      "role": "mathematical_operator_research",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "OPERATOR_RESEARCH_CONTRACT"
+    },
+    {
+      "name": "open_grammar_v3725",
+      "role": "mathematical_operator_research",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "OPERATOR_RESEARCH_CONTRACT"
+    },
+    {
+      "name": "operator_evolution_v371",
+      "role": "mathematical_operator_research",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "OPERATOR_RESEARCH_CONTRACT"
+    },
+    {
+      "name": "operator_metalearning_v33",
+      "role": "mathematical_operator_research",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "OPERATOR_RESEARCH_CONTRACT"
+    },
+    {
+      "name": "primitive_categories_v31",
+      "role": "mathematical_operator_research",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "OPERATOR_RESEARCH_CONTRACT"
+    },
+    {
+      "name": "primitive_invention_v29",
+      "role": "mathematical_operator_research",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "OPERATOR_RESEARCH_CONTRACT"
+    },
+    {
+      "name": "primitive_study_v377",
+      "role": "mathematical_operator_research",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "OPERATOR_RESEARCH_CONTRACT"
+    },
+    {
+      "name": "representation_v25",
+      "role": "mathematical_operator_research",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "OPERATOR_RESEARCH_CONTRACT"
+    },
+    {
+      "name": "representation_registry_v25",
+      "role": "mathematical_operator_research",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "OPERATOR_RESEARCH_CONTRACT"
+    },
+    {
+      "name": "structure_ast_v372",
+      "role": "mathematical_operator_research",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "OPERATOR_RESEARCH_CONTRACT"
+    },
+    {
+      "name": "structure_evidence_v372",
+      "role": "mathematical_operator_research",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "OPERATOR_RESEARCH_CONTRACT"
+    },
+    {
+      "name": "structure_search_v372",
+      "role": "mathematical_operator_research",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "OPERATOR_RESEARCH_CONTRACT"
+    },
+    {
+      "name": "symbolic_operators_v30",
+      "role": "mathematical_operator_research",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "OPERATOR_RESEARCH_CONTRACT"
+    },
+    {
+      "name": "transfer_evolution_v34",
+      "role": "mathematical_operator_research",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "OPERATOR_RESEARCH_CONTRACT"
+    },
+    {
+      "name": "transfer_language_v3723",
+      "role": "mathematical_operator_research",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "OPERATOR_RESEARCH_CONTRACT"
+    },
+    {
+      "name": "transfer_study_v3711",
+      "role": "mathematical_operator_research",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "OPERATOR_RESEARCH_CONTRACT"
+    },
+    {
+      "name": "template_study_v3712",
+      "role": "mathematical_operator_research",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "OPERATOR_RESEARCH_CONTRACT"
+    },
+    {
+      "name": "template_transfer_v3712",
+      "role": "mathematical_operator_research",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "OPERATOR_RESEARCH_CONTRACT"
+    },
+    {
+      "name": "shift_windows_v3712",
+      "role": "mathematical_operator_research",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "OPERATOR_RESEARCH_CONTRACT"
+    },
+    {
+      "name": "backtest",
+      "role": "historical_evaluation_and_evidence",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "EVIDENCE_CONTRACT"
+    },
+    {
+      "name": "filter_validation_v35",
+      "role": "historical_evaluation_and_evidence",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "EVIDENCE_CONTRACT"
+    },
+    {
+      "name": "forward_sculpt_v152",
+      "role": "historical_evaluation_and_evidence",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "EVIDENCE_CONTRACT"
+    },
+    {
+      "name": "official_dataset_v3719",
+      "role": "historical_evaluation_and_evidence",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "EVIDENCE_CONTRACT"
+    },
+    {
+      "name": "prospective_validation_v3719",
+      "role": "historical_evaluation_and_evidence",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "EVIDENCE_CONTRACT"
+    },
+    {
+      "name": "research_validation_v3719",
+      "role": "historical_evaluation_and_evidence",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "EVIDENCE_CONTRACT"
+    },
+    {
+      "name": "timestamp_evidence_v3719",
+      "role": "historical_evaluation_and_evidence",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "EVIDENCE_CONTRACT"
+    },
+    {
+      "name": "mapping_robustness",
+      "role": "historical_evaluation_and_evidence",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "EVIDENCE_CONTRACT"
+    },
+    {
+      "name": "research_agent",
+      "role": "historical_evaluation_and_evidence",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "EVIDENCE_CONTRACT"
+    },
+    {
+      "name": "autonomous_v374",
+      "role": "historical_evaluation_and_evidence",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "EVIDENCE_CONTRACT"
+    },
+    {
+      "name": "scientific_methods_v376",
+      "role": "historical_evaluation_and_evidence",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "EVIDENCE_CONTRACT"
+    },
+    {
+      "name": "scientific_questions_v375",
+      "role": "historical_evaluation_and_evidence",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "EVIDENCE_CONTRACT"
+    },
+    {
+      "name": "scientific_runtime_v375",
+      "role": "historical_evaluation_and_evidence",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "EVIDENCE_CONTRACT"
+    },
+    {
+      "name": "scientific_runtime_v376",
+      "role": "historical_evaluation_and_evidence",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "EVIDENCE_CONTRACT"
+    },
+    {
+      "name": "evolution_v15",
+      "role": "historical_evaluation_and_evidence",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "EVIDENCE_CONTRACT"
+    },
+    {
+      "name": "discovery",
+      "role": "historical_evaluation_and_evidence",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "EVIDENCE_CONTRACT"
+    },
+    {
+      "name": "filter_fair_ledger_v3742",
+      "role": "historical_evaluation_and_evidence",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "EVIDENCE_CONTRACT"
+    },
+    {
+      "name": "filter_fair_cli_v3742",
+      "role": "historical_evaluation_and_evidence",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "EVIDENCE_CONTRACT"
+    },
+    {
+      "name": "filter_fair_longitudinal_v3743",
+      "role": "historical_evaluation_and_evidence",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "EVIDENCE_CONTRACT"
+    },
+    {
+      "name": "filter_conflict_certificates_v3744",
+      "role": "historical_evaluation_and_evidence",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "EVIDENCE_CONTRACT"
+    },
+    {
+      "name": "filter_compatible_repairs_v3745",
+      "role": "historical_evaluation_and_evidence",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "EVIDENCE_CONTRACT"
+    },
+    {
+      "name": "__init__",
+      "role": "infrastructure",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "INFRASTRUCTURE_CONTRACT"
+    },
+    {
+      "name": "agents",
+      "role": "infrastructure",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "INFRASTRUCTURE_CONTRACT"
+    },
+    {
+      "name": "algorithm_registry_v14",
+      "role": "infrastructure",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "INFRASTRUCTURE_CONTRACT"
+    },
+    {
+      "name": "ability_lab_v19",
+      "role": "infrastructure",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "INFRASTRUCTURE_CONTRACT"
+    },
+    {
+      "name": "capability_network",
+      "role": "infrastructure",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "INFRASTRUCTURE_CONTRACT"
+    },
+    {
+      "name": "data",
+      "role": "infrastructure",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "INFRASTRUCTURE_CONTRACT"
+    },
+    {
+      "name": "github_rule_parity",
+      "role": "infrastructure",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "INFRASTRUCTURE_CONTRACT"
+    },
+    {
+      "name": "hdse_registry_v26",
+      "role": "infrastructure",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "INFRASTRUCTURE_CONTRACT"
+    },
+    {
+      "name": "integration_bridge",
+      "role": "infrastructure",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "INFRASTRUCTURE_CONTRACT"
+    },
+    {
+      "name": "knowledge",
+      "role": "infrastructure",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "INFRASTRUCTURE_CONTRACT"
+    },
+    {
+      "name": "number_validation",
+      "role": "infrastructure",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "INFRASTRUCTURE_CONTRACT"
+    },
+    {
+      "name": "parameter_hub_v34",
+      "role": "infrastructure",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "INFRASTRUCTURE_CONTRACT"
+    },
+    {
+      "name": "sources",
+      "role": "infrastructure",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "INFRASTRUCTURE_CONTRACT"
+    },
+    {
+      "name": "value_center_v16",
+      "role": "infrastructure",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "INFRASTRUCTURE_CONTRACT"
+    },
+    {
+      "name": "legacy_method_census_v3740",
+      "role": "infrastructure",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "INFRASTRUCTURE_CONTRACT"
+    },
+    {
+      "name": "legacy_filter_matrix_v3740",
+      "role": "infrastructure",
+      "staticAdapter": false,
+      "contextualAdapter": false,
+      "status": "INFRASTRUCTURE_CONTRACT"
+    }
+  ],
+  "knownStaticConfigurations": 101,
+  "contextualConfigurations": {
+    "pattern": 6,
+    "fixedBudget": 6,
+    "fixture": "repository-owned synthetic development fixture",
+    "executionStatus": "SEPARATE_EXISTING_MATRIX_NOT_RERUN_IN_STATIC_EXPERIMENT"
+  },
+  "additionalScopes": [
+    {
+      "scope": "application TypeScript parameterized rules",
+      "status": "INVENTORY_EXTENSION_REQUIRED"
+    },
+    {
+      "scope": "historical parameter variants and other research branches",
+      "status": "INVENTORY_EXTENSION_REQUIRED"
+    }
+  ],
+  "staticScope": {
+    "baseConfigurations": 82,
+    "nineSpacePredefined": 5,
+    "researchAssetExtensions": 14
+  },
+  "reversibleHardExecution": {
+    "configurations": 87,
+    "scope": "existing hard-filter engine only",
+    "test": "reversible_hard_audit_v4035",
+    "status": "CI_PENDING"
+  },
+  "frozenBaselineConfigurations": 87,
+  "researchAssetExtensions": [
+    {
+      "id": "V410_014",
+      "version": "1.0.0",
+      "classification": "INTERNAL/AI_AUTHORED",
+      "family": "research_candidate",
+      "scope": "RESEARCH_ONLY",
+      "domain": 100000,
+      "encoding": "little-endian-bit-index",
+      "definition": "SL2(F5): A(d0)A(d1)A(d2)A(d3)A(d4)=-I; A(x)=[[x,-1],[1,0]]",
+      "K": 832,
+      "maskSha256": "17199c182a3a62a6e7a1c2ed7a318cfff42ac9e6f02c055cb5a6c32fcc1a6374",
+      "decisionCommit": "47060b1a52304864db9e2d80367acc10cdd916af",
+      "module": "central_matrix_word_asset_v4041.mjs",
+      "acceptance": "REGISTERED_RESEARCH_CI_PENDING",
+      "executionScope": "opt-in only; frozen 87-configuration execution and score baseline unchanged"
+    },
+    {
+      "id": "V410_016",
+      "version": "1.0.0",
+      "classification": "INTERNAL/AI_AUTHORED",
+      "family": "research_candidate",
+      "scope": "RESEARCH_ONLY",
+      "domain": 100000,
+      "encoding": "little-endian-bit-index",
+      "definition": "Ordered dyadic leaf intervals: depth=1+(digit mod 5); sequential aligned intervals exactly cover [0,32)",
+      "K": 448,
+      "maskSha256": "9f963f42e65bca2ab0e128efbc0e805aeaa7a3255451b89a0669f3fb1ef925d2",
+      "decisionCommit": "9bc2edac905e92c7da1354a0f7b4ebefda310b0d",
+      "module": "ordered_prefix_tree_asset_v4046.mjs",
+      "acceptance": "REGISTERED_RESEARCH_CI_PENDING",
+      "executionScope": "opt-in only; frozen 87-configuration execution and score baseline unchanged"
+    },
+    {
+      "id": "V410_018",
+      "version": "1.0.0",
+      "classification": "INTERNAL/AI_AUTHORED",
+      "family": "research_candidate",
+      "scope": "RESEARCH_ONLY",
+      "domain": 100000,
+      "encoding": "little-endian-bit-index",
+      "definition": "Lexicographic K5 edge labels 0..9; five edges in cyclic order traverse a simple closed cycle visiting all five vertices",
+      "K": 120,
+      "maskSha256": "f7b202204b152446d4a98c894dce6a38b57a6c382932d03c7b297a286424576f",
+      "decisionCommit": "6770a3fb078ebb4011aabce9c51c5f885073354a",
+      "module": "ordered_edge_cycle_asset_v4048.mjs",
+      "acceptance": "REGISTERED_RESEARCH_CI_PENDING",
+      "executionScope": "opt-in only; frozen 87-configuration execution and score baseline unchanged"
+    },
+    {
+      "id": "V410_020",
+      "version": "1.0.0",
+      "classification": "INTERNAL/AI_AUTHORED",
+      "family": "research_candidate",
+      "scope": "RESEARCH_ONLY",
+      "domain": 100000,
+      "encoding": "little-endian-bit-index",
+      "definition": "Five positive Kunz coordinates for multiplicity six; additive closure of residue tails and Frobenius number equal to twice genus minus one",
+      "K": 286,
+      "maskSha256": "3f0cad193f1b91a970db382359f886ff6a8b9fa5c1eb581ee53c7abb8d311661",
+      "decisionCommit": "54742f01b46efc03ef65ebcfd2564bddcbb3866d",
+      "module": "symmetric_semigroup_asset_v4050.mjs",
+      "acceptance": "REGISTERED_RESEARCH_CI_PENDING",
+      "executionScope": "opt-in only; frozen 87-configuration execution and score baseline unchanged"
+    },
+    {
+      "id": "V410_021",
+      "version": "1.0.0",
+      "classification": "INTERNAL/AI_AUTHORED",
+      "family": "research_candidate",
+      "scope": "RESEARCH_ONLY",
+      "domain": 100000,
+      "encoding": "little-endian-bit-index",
+      "definition": "Five decimal multiplicities of integer partition parts 1..5; keep iff no cell hook length is divisible by five; empty partition included",
+      "K": 126,
+      "maskSha256": "e1c15a8c469d805e6695519acf9b6370395b04a3bee899daaace69347fed675c",
+      "decisionCommit": "b46b209bab76bbbb09c2e72761d8c72c7cd38b33",
+      "module": "core_partition_asset_v4052.mjs",
+      "acceptance": "REGISTERED_RESEARCH_CI_PENDING",
+      "executionScope": "opt-in only; frozen 87-configuration execution and score baseline unchanged"
+    },
+    {
+      "id": "V410_022",
+      "version": "1.0.0",
+      "classification": "INTERNAL/AI_AUTHORED",
+      "family": "research_candidate",
+      "scope": "RESEARCH_ONLY",
+      "domain": 100000,
+      "encoding": "little-endian-bit-index",
+      "definition": "Five positive decimal denominators 1..9; keep iff the exact sum of their reciprocals equals one",
+      "K": 121,
+      "maskSha256": "da757852084d1e93133994e0c2d40d74f0b6c887a98fd87af268b2e2090b8155",
+      "decisionCommit": "afc9faf42284504bca134db8b4a54d0f2ae6b2e9",
+      "module": "exact_unit_fraction_asset_v4054.mjs",
+      "acceptance": "REGISTERED_RESEARCH_CI_PENDING",
+      "executionScope": "opt-in only; frozen 87-configuration execution and score baseline unchanged"
+    },
+    {
+      "id": "V410_024",
+      "version": "1.0.0",
+      "classification": "INTERNAL/AI_AUTHORED",
+      "family": "research_candidate",
+      "scope": "RESEARCH_ONLY",
+      "domain": 100000,
+      "encoding": "little-endian-bit-index",
+      "definition": "Five decimal counts of nonempty faces of ranks 1..5 of a downward-closed family on at most five labelled vertices; empty face implicit, counts above nine not encoded",
+      "K": 68,
+      "maskSha256": "d10d439fe6d5713feb0c21e7f6803b58fea2094c2b08ff3eda27e9f0918baec6",
+      "decisionCommit": "ece4672b8d1d2c221ecaf6bc1f261bf253a38d8c",
+      "module": "simplicial_face_count_asset_v4056.mjs",
+      "acceptance": "REGISTERED_RESEARCH_CI_PENDING",
+      "executionScope": "opt-in only; frozen 87-configuration execution and score baseline unchanged"
+    },
+    {
+      "id": "V410_026",
+      "version": "1.0.0",
+      "classification": "INTERNAL/AI_AUTHORED",
+      "family": "research_candidate",
+      "scope": "RESEARCH_ONLY",
+      "domain": 100000,
+      "encoding": "little-endian-bit-index",
+      "definition": "Digits a,b,c,d encode a nonnegative 2x2 matrix; b,c positive; fifth digit e is its spectral radius iff e>max(a,d) and (e-a)(e-d)=bc",
+      "K": 755,
+      "maskSha256": "14070cb7c3d4bec324d885b7f0b17a2d9f99d45b075eaf6844e8aeed0fbf5b10",
+      "decisionCommit": "a65f531a440f88449239aaad4dc403b12dbe366e",
+      "module": "integral_perron_root_asset_v4059.mjs",
+      "acceptance": "REGISTERED_RESEARCH_CI_PENDING",
+      "executionScope": "opt-in only; frozen 87-configuration execution and score baseline unchanged"
+    },
+    {
+      "id": "V410_037",
+      "version": "1.0.0",
+      "classification": "INTERNAL/AI_AUTHORED",
+      "family": "research_candidate",
+      "scope": "RESEARCH_ONLY",
+      "domain": 100000,
+      "encoding": "little-endian-bit-index",
+      "definition": "Digits a,b,c,d encode a nonsingular integer matrix A=[a,b;c,d]; e=1 and (1,1) belongs to A Z^2 (additive order one in the quotient).",
+      "K": 550,
+      "maskSha256": "949aae477c9d6be96bd270a353e052f88d9c3ec3211e37dff9701ca642930ca8",
+      "decisionCommit": "ec96b491274895cdcf087cb4af83d43412c0bb36",
+      "module": "integer_lattice_order_one_asset_v410_037.mjs",
+      "acceptance": "REGISTERED_RESEARCH_CI_PENDING",
+      "executionScope": "opt-in only; frozen 87-configuration execution and score baseline unchanged"
+    },
+    {
+      "id": "V410_038",
+      "version": "1.0.0",
+      "classification": "INTERNAL/AI_AUTHORED",
+      "family": "research_candidate",
+      "scope": "RESEARCH_ONLY",
+      "domain": 100000,
+      "encoding": "little-endian-bit-index",
+      "definition": "Five digits are descending coefficients of a polynomial of degree at most four; keep iff the maximum multiplicity of a strictly negative rational root is exactly two. Zero polynomial and constants have label zero; zero roots are excluded.",
+      "K": 222,
+      "maskSha256": "432c6f5bcb47c8b898506938890ee78a2b844a9538a2425c652a73cf56fedfb4",
+      "decisionCommit": "6404297aab36c406b83b34b151cadc848c037433",
+      "module": "negative_rational_root_multiplicity_two_asset_v410_038.mjs",
+      "acceptance": "REGISTERED_RESEARCH_CI_PENDING",
+      "executionScope": "opt-in only; frozen 87-configuration execution and score baseline unchanged"
+    },
+    {
+      "id": "V410_039",
+      "version": "1.0.0",
+      "classification": "INTERNAL/AI_AUTHORED",
+      "family": "research_candidate",
+      "scope": "RESEARCH_ONLY",
+      "domain": 100000,
+      "encoding": "little-endian-bit-index",
+      "definition": "Keep iff the maximum finite lifetime of the lower-level connected components on the five-digit path is exactly eight; equivalently max over i<j of max(d[i..j])-max(d[i],d[j]) equals eight.",
+      "K": 2976,
+      "maskSha256": "459a7ea872b4a6415ae6421a1934560d3c413fe710ee73ddf8f67a31bb978278",
+      "decisionCommit": "745b880b2664e89face886a89e0c829c68ffb8a0",
+      "module": "digit_path_lifetime_eight_asset_v410_039.mjs",
+      "acceptance": "REGISTERED_RESEARCH_CI_PENDING",
+      "executionScope": "opt-in only; frozen 87-configuration execution and score baseline unchanged"
+    },
+    {
+      "id": "V410_040",
+      "version": "1.0.0",
+      "classification": "INTERNAL/AI_AUTHORED",
+      "family": "research_candidate",
+      "scope": "RESEARCH_ONLY",
+      "domain": 100000,
+      "encoding": "little-endian-bit-index",
+      "definition": "Keep iff exactly four ordered full binary trees minimize weighted leaf depth for the five ordered weights d[i]+1.",
+      "K": 480,
+      "maskSha256": "0efdd25557132b16fe1be157379c72ec6a03b90174cbc39a748c9e70b40d2f63",
+      "decisionCommit": "35a398eb6b38236352ace70f5039a1e87c6719c0",
+      "module": "alphabetic_tree_multiplicity_four_asset_v410_040.mjs",
+      "acceptance": "REGISTERED_RESEARCH_CI_PENDING",
+      "executionScope": "opt-in only; frozen 87-configuration execution and score baseline unchanged"
+    },
+    {
+      "id": "V410_041",
+      "version": "1.0.0",
+      "classification": "INTERNAL/AI_AUTHORED",
+      "family": "research_candidate",
+      "scope": "RESEARCH_ONLY",
+      "domain": 100000,
+      "encoding": "little-endian-bit-index",
+      "definition": "Keep iff the 3-adic valuation of the integer multinomial coefficient (sum of five digits)! / product of their factorials is exactly seven.",
+      "K": 630,
+      "maskSha256": "58456fb80c77ac664471262e0566c8e69966642cbb830c8b870ef935117caec6",
+      "decisionCommit": "30861d44caf710cb504db55c0aef550974e990bf",
+      "module": "ternary_multinomial_valuation_seven_asset_v410_041.mjs",
+      "acceptance": "REGISTERED_RESEARCH_CI_PENDING",
+      "executionScope": "opt-in only; frozen 87-configuration execution and score baseline unchanged"
+    },
+    {
+      "id": "V410_042",
+      "version": "1.0.0",
+      "classification": "INTERNAL/AI_AUTHORED",
+      "family": "research_candidate",
+      "scope": "RESEARCH_ONLY",
+      "domain": 100000,
+      "encoding": "little-endian-bit-index",
+      "definition": "Keep iff the partial order on five positions with i<j and d[i]<=d[j] has exactly eight linear extensions.",
+      "K": 7920,
+      "maskSha256": "46ff07c772f089753a232ba89d27ce15c78bddfee51a60a568752b4939ddeb10",
+      "decisionCommit": "505e17d85a414d5f8474b819aa4073a97f50eaf1",
+      "module": "positional_order_count_eight_asset_v410_042.mjs",
+      "acceptance": "REGISTERED_RESEARCH_CI_PENDING",
+      "executionScope": "opt-in only; frozen 87-configuration execution and score baseline unchanged"
+    }
+  ]
+}

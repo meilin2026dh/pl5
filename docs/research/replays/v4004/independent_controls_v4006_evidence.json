@@ -1,0 +1,65 @@
+{
+  "sourceCommit": "f5ad6b89686af42da8314dce6982e9e3ac349306",
+  "dataBlob": "1a499c8c88660d859bd2b8a96f8a6421d0b22846",
+  "reportBlob": "247047a114c043386a6e6dbe89a5be5441bfb668",
+  "execution": "JavaScript core actually executed; standalone Node and cross-platform CI pending",
+  "result": {
+    "classification": "INTERNAL/AI_AUTHORED",
+    "rows": 3486,
+    "transitionChecks": 38,
+    "toyChecks": 300,
+    "boundaryChecks": 1,
+    "mainMembershipChecks": 10458,
+    "repeatedControlQueries": 111552,
+    "mainCounts": [
+      256,
+      34,
+      2
+    ],
+    "repeatCounts": [
+      8,
+      6,
+      4,
+      5,
+      2,
+      10,
+      5,
+      2,
+      2,
+      4,
+      2,
+      4,
+      2,
+      5,
+      6,
+      3,
+      4,
+      4,
+      3,
+      4,
+      0,
+      1,
+      4,
+      9,
+      2,
+      0,
+      5,
+      4,
+      5,
+      8,
+      5,
+      2
+    ],
+    "mainStats": {
+      "raw": 26818067,
+      "rejected": 269
+    },
+    "repeatStats": {
+      "raw": 11161030,
+      "rejected": 160
+    },
+    "duplicateSamples": 5670,
+    "mutationRejections": 4,
+    "allArchivedControlsEqual": true
+  }
+}

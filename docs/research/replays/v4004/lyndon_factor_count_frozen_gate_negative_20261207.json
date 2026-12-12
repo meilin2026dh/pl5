@@ -1,0 +1,3251 @@
+{
+  "date": "2026-12-07",
+  "classification": "INTERNAL/AI_AUTHORED",
+  "requirements": [
+    "PL5-R1",
+    "PL5-R2",
+    "PL5-R5"
+  ],
+  "soleTask": "Close frozen Lyndon filtering combination gate with complete negative ledger",
+  "acceptance": "All nine source workflows successful; both static jobs identical; recompute all 388 flags, cardinality bounds and summary counts; zero qualifying means no registry admission.",
+  "source": "77af792f2555d7197604b0db075888076f1d424c",
+  "sourceCI": {
+    "allNine": "success",
+    "staticRun": 47783146600,
+    "windowsJob": 146506736425,
+    "ubuntuJob": 146506736939
+  },
+  "reproduce": "node docs/research/replays/v4004/test_legacy_registry_bridge_v4013.mjs",
+  "independentLedgerAudit": {
+    "identical": true,
+    "rows": 388,
+    "stats": [
+      {
+        "factorCount": 1,
+        "K": 19998,
+        "positive": 82,
+        "capacity": 5,
+        "pass": 0
+      },
+      {
+        "factorCount": 2,
+        "K": 39600,
+        "positive": 84,
+        "capacity": 4,
+        "pass": 0
+      },
+      {
+        "factorCount": 3,
+        "K": 28500,
+        "positive": 84,
+        "capacity": 6,
+        "pass": 0
+      },
+      {
+        "factorCount": 4,
+        "K": 9900,
+        "positive": 81,
+        "capacity": 12,
+        "pass": 0
+      }
+    ],
+    "excludedFactorCount": 5,
+    "reason": "zero existing Boolean atom splits",
+    "allNegative": true
+  },
+  "frozenLedger": {
+    "classification": "INTERNAL/AI_AUTHORED",
+    "task": "nonincreasing Lyndon factor-count frozen combination gate, exact pair ledger",
+    "source": "d479294f269471c8e7a89be4b28844f257654edb",
+    "referenceCount": 97,
+    "defaultCount": 87,
+    "atoms": 99500,
+    "residualAtoms": 418,
+    "residualMembers": 918,
+    "cap": 100,
+    "excludedLabels": [
+      4
+    ],
+    "pairChecks": 388,
+    "oracleChecks": 65536,
+    "family": [
+      {
+        "factorCount": 1,
+        "L": 0,
+        "K": 19998,
+        "globalMinErrors": 114,
+        "positiveReferences": 82,
+        "capacityAndMarginals": 5,
+        "qualifying": [],
+        "ledger": [
+          {
+            "id": "reference:mod2_zero",
+            "both": 9164,
+            "onlyTarget": 10834,
+            "onlyReference": 40836,
+            "minErrors": 62,
+            "pass": false
+          },
+          {
+            "id": "reference:mod3_zero",
+            "both": 6666,
+            "onlyTarget": 13332,
+            "onlyReference": 26668,
+            "minErrors": 26,
+            "pass": false
+          },
+          {
+            "id": "reference:mod5_zero",
+            "both": 2480,
+            "onlyTarget": 17518,
+            "onlyReference": 17520,
+            "minErrors": 4,
+            "pass": false
+          },
+          {
+            "id": "reference:mod7_zero",
+            "both": 2853,
+            "onlyTarget": 17145,
+            "onlyReference": 11433,
+            "minErrors": 5,
+            "pass": false
+          },
+          {
+            "id": "reference:mod11_zero",
+            "both": 1775,
+            "onlyTarget": 18223,
+            "onlyReference": 7316,
+            "minErrors": 0,
+            "pass": false
+          },
+          {
+            "id": "reference:mod13_zero",
+            "both": 1541,
+            "onlyTarget": 18457,
+            "onlyReference": 6152,
+            "minErrors": 1,
+            "pass": false
+          },
+          {
+            "id": "reference:omega_ge3",
+            "both": 9457,
+            "onlyTarget": 10541,
+            "onlyReference": 47083,
+            "minErrors": 38,
+            "pass": false
+          },
+          {
+            "id": "reference:bigomega_ge3",
+            "both": 12303,
+            "onlyTarget": 7695,
+            "onlyReference": 54725,
+            "minErrors": 58,
+            "pass": false
+          },
+          {
+            "id": "reference:squarefree_one",
+            "both": 12609,
+            "onlyTarget": 7389,
+            "onlyReference": 48185,
+            "minErrors": 72,
+            "pass": false
+          },
+          {
+            "id": "reference:spectral_C1_gt_C2",
+            "both": 9866,
+            "onlyTarget": 10132,
+            "onlyReference": 39464,
+            "minErrors": 53,
+            "pass": false
+          },
+          {
+            "id": "reference:det_H_gt_0",
+            "both": 4296,
+            "onlyTarget": 15702,
+            "onlyReference": 10757,
+            "minErrors": 11,
+            "pass": false
+          },
+          {
+            "id": "reference:F3_squarefactor",
+            "both": 7594,
+            "onlyTarget": 12404,
+            "onlyReference": 26894,
+            "minErrors": 32,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.adjacent_consecutive",
+            "both": 19416,
+            "onlyTarget": 582,
+            "onlyReference": 78446,
+            "minErrors": 113,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.adjacent_down",
+            "both": 18006,
+            "onlyTarget": 1992,
+            "onlyReference": 79740,
+            "minErrors": 114,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.adjacent_equal",
+            "both": 18378,
+            "onlyTarget": 1620,
+            "onlyReference": 76392,
+            "minErrors": 113,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.adjacent_up",
+            "both": 19746,
+            "onlyTarget": 252,
+            "onlyReference": 78000,
+            "minErrors": 114,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.digit_1",
+            "both": 11808,
+            "onlyTarget": 8190,
+            "onlyReference": 68192,
+            "minErrors": 99,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.digit_2",
+            "both": 17028,
+            "onlyTarget": 2970,
+            "onlyReference": 62972,
+            "minErrors": 110,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.digit_3",
+            "both": 17028,
+            "onlyTarget": 2970,
+            "onlyReference": 62972,
+            "minErrors": 100,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.digit_4",
+            "both": 16944,
+            "onlyTarget": 3054,
+            "onlyReference": 63056,
+            "minErrors": 111,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.digit_5",
+            "both": 17184,
+            "onlyTarget": 2814,
+            "onlyReference": 62816,
+            "minErrors": 110,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.even_position_sum",
+            "both": 15903,
+            "onlyTarget": 4095,
+            "onlyReference": 64097,
+            "minErrors": 109,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.first_last_gap",
+            "both": 17430,
+            "onlyTarget": 2568,
+            "onlyReference": 66570,
+            "minErrors": 113,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.head_sum",
+            "both": 15166,
+            "onlyTarget": 4832,
+            "onlyReference": 64834,
+            "minErrors": 102,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.high_count",
+            "both": 18750,
+            "onlyTarget": 1248,
+            "onlyReference": 75000,
+            "minErrors": 112,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.inner_span",
+            "both": 17724,
+            "onlyTarget": 2274,
+            "onlyReference": 70476,
+            "minErrors": 111,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.max_frequency",
+            "both": 18288,
+            "onlyTarget": 1710,
+            "onlyReference": 73152,
+            "minErrors": 109,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.middle_sum",
+            "both": 15913,
+            "onlyTarget": 4085,
+            "onlyReference": 67287,
+            "minErrors": 108,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.mirror_pairs",
+            "both": 19998,
+            "onlyTarget": 0,
+            "onlyReference": 79002,
+            "minErrors": 114,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.odd_count",
+            "both": 18750,
+            "onlyTarget": 1248,
+            "onlyReference": 75000,
+            "minErrors": 113,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.odd_position_sum",
+            "both": 17465,
+            "onlyTarget": 2533,
+            "onlyReference": 65735,
+            "minErrors": 110,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.pick23_6__consecutive_pairs",
+            "both": 18216,
+            "onlyTarget": 1782,
+            "onlyReference": 72901,
+            "minErrors": 114,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.pick23_6__first",
+            "both": 18435,
+            "onlyTarget": 1563,
+            "onlyReference": 73666,
+            "minErrors": 113,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.pick23_6__last",
+            "both": 18514,
+            "onlyTarget": 1484,
+            "onlyReference": 73492,
+            "minErrors": 114,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.pick23_6__lower_half_count",
+            "both": 17035,
+            "onlyTarget": 2963,
+            "onlyReference": 67500,
+            "minErrors": 114,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.pick23_6__max_gap",
+            "both": 17791,
+            "onlyTarget": 2207,
+            "onlyReference": 70635,
+            "minErrors": 114,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.pick23_6__min_gap",
+            "both": 19664,
+            "onlyTarget": 334,
+            "onlyReference": 78640,
+            "minErrors": 114,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.pick23_6__odd_count",
+            "both": 16892,
+            "onlyTarget": 3106,
+            "onlyReference": 67615,
+            "minErrors": 110,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.pick23_6__span",
+            "both": 17059,
+            "onlyTarget": 2939,
+            "onlyReference": 67509,
+            "minErrors": 112,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.pick23_6__sum",
+            "both": 16493,
+            "onlyTarget": 3505,
+            "onlyReference": 64666,
+            "minErrors": 113,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.pick41_4__consecutive_pairs",
+            "both": 19575,
+            "onlyTarget": 423,
+            "onlyReference": 78296,
+            "minErrors": 114,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.pick41_4__first",
+            "both": 16601,
+            "onlyTarget": 3397,
+            "onlyReference": 64943,
+            "minErrors": 111,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.pick41_4__last",
+            "both": 16724,
+            "onlyTarget": 3274,
+            "onlyReference": 64822,
+            "minErrors": 114,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.pick41_4__lower_half_count",
+            "both": 18086,
+            "onlyTarget": 1912,
+            "onlyReference": 71226,
+            "minErrors": 114,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.pick41_4__max_gap",
+            "both": 16399,
+            "onlyTarget": 3599,
+            "onlyReference": 64705,
+            "minErrors": 112,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.pick41_4__min_gap",
+            "both": 18275,
+            "onlyTarget": 1723,
+            "onlyReference": 73043,
+            "minErrors": 110,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.pick41_4__odd_count",
+            "both": 17835,
+            "onlyTarget": 2163,
+            "onlyReference": 71456,
+            "minErrors": 106,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.pick41_4__span",
+            "both": 16741,
+            "onlyTarget": 3257,
+            "onlyReference": 65188,
+            "minErrors": 114,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.pick41_4__sum",
+            "both": 16402,
+            "onlyTarget": 3596,
+            "onlyReference": 64872,
+            "minErrors": 114,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.span",
+            "both": 18858,
+            "onlyTarget": 1140,
+            "onlyReference": 75432,
+            "minErrors": 110,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.sum",
+            "both": 16684,
+            "onlyTarget": 3314,
+            "onlyReference": 66740,
+            "minErrors": 109,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.tail_sum",
+            "both": 15986,
+            "onlyTarget": 4012,
+            "onlyReference": 64014,
+            "minErrors": 112,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.ternary11__first_last_same",
+            "both": 19998,
+            "onlyTarget": 0,
+            "onlyReference": 80002,
+            "minErrors": 114,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.ternary11__longest_run",
+            "both": 18385,
+            "onlyTarget": 1613,
+            "onlyReference": 73754,
+            "minErrors": 114,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.ternary11__one_count",
+            "both": 17672,
+            "onlyTarget": 2326,
+            "onlyReference": 70964,
+            "minErrors": 112,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.ternary11__same_adjacent",
+            "both": 18055,
+            "onlyTarget": 1943,
+            "onlyReference": 72590,
+            "minErrors": 113,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.ternary11__switch_count",
+            "both": 18055,
+            "onlyTarget": 1943,
+            "onlyReference": 72590,
+            "minErrors": 113,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.ternary11__three_count",
+            "both": 17769,
+            "onlyTarget": 2229,
+            "onlyReference": 70956,
+            "minErrors": 114,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.ternary11__three_first_half",
+            "both": 19060,
+            "onlyTarget": 938,
+            "onlyReference": 76529,
+            "minErrors": 114,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.ternary11__weighted_sum",
+            "both": 16999,
+            "onlyTarget": 2999,
+            "onlyReference": 68278,
+            "minErrors": 114,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.ternary11__zero_count",
+            "both": 17697,
+            "onlyTarget": 2301,
+            "onlyReference": 70913,
+            "minErrors": 113,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.unique_count",
+            "both": 19728,
+            "onlyTarget": 270,
+            "onlyReference": 78912,
+            "minErrors": 114,
+            "pass": false
+          },
+          {
+            "id": "legacy:dsc.exclude_mod10_arithmetic",
+            "both": 19980,
+            "onlyTarget": 18,
+            "onlyReference": 79920,
+            "minErrors": 114,
+            "pass": false
+          },
+          {
+            "id": "legacy:dsc.exclude_exact_period2",
+            "both": 19998,
+            "onlyTarget": 0,
+            "onlyReference": 79902,
+            "minErrors": 114,
+            "pass": false
+          },
+          {
+            "id": "legacy:dsc.exclude_low_delta_diversity",
+            "both": 18662,
+            "onlyTarget": 1336,
+            "onlyReference": 74938,
+            "minErrors": 114,
+            "pass": false
+          },
+          {
+            "id": "legacy:dsc.exclude_near_period2",
+            "both": 19338,
+            "onlyTarget": 660,
+            "onlyReference": 77862,
+            "minErrors": 114,
+            "pass": false
+          },
+          {
+            "id": "legacy:dsc.exclude_mod10_arithmetic_duplicate",
+            "both": 19980,
+            "onlyTarget": 18,
+            "onlyReference": 79920,
+            "minErrors": 114,
+            "pass": false
+          },
+          {
+            "id": "legacy:modular_recurrence.recurrence_d2_eq_d0_plus_d1_mod10",
+            "both": 1945,
+            "onlyTarget": 18053,
+            "onlyReference": 8055,
+            "minErrors": 4,
+            "pass": false
+          },
+          {
+            "id": "legacy:modular_recurrence.recurrence_d3_eq_d1_plus_d2_mod10",
+            "both": 1995,
+            "onlyTarget": 18003,
+            "onlyReference": 8005,
+            "minErrors": 4,
+            "pass": false
+          },
+          {
+            "id": "legacy:modular_recurrence.recurrence_d4_eq_d2_plus_d3_mod10",
+            "both": 1889,
+            "onlyTarget": 18109,
+            "onlyReference": 8111,
+            "minErrors": 4,
+            "pass": false
+          },
+          {
+            "id": "V410_001",
+            "both": 810,
+            "onlyTarget": 19188,
+            "onlyReference": 3240,
+            "minErrors": 0,
+            "pass": false
+          },
+          {
+            "id": "V410_002",
+            "both": 7488,
+            "onlyTarget": 12510,
+            "onlyReference": 29952,
+            "minErrors": 29,
+            "pass": false
+          },
+          {
+            "id": "V410_003",
+            "both": 3908,
+            "onlyTarget": 16090,
+            "onlyReference": 15632,
+            "minErrors": 5,
+            "pass": false
+          },
+          {
+            "id": "V410_004",
+            "both": 504,
+            "onlyTarget": 19494,
+            "onlyReference": 7056,
+            "minErrors": 2,
+            "pass": false
+          },
+          {
+            "id": "V410_005",
+            "both": 3456,
+            "onlyTarget": 16542,
+            "onlyReference": 13824,
+            "minErrors": 13,
+            "pass": false
+          },
+          {
+            "id": "V410_006",
+            "both": 9091,
+            "onlyTarget": 10907,
+            "onlyReference": 36181,
+            "minErrors": 46,
+            "pass": false
+          },
+          {
+            "id": "V410_007",
+            "both": 149,
+            "onlyTarget": 19849,
+            "onlyReference": 611,
+            "minErrors": 0,
+            "pass": false
+          },
+          {
+            "id": "V410_008",
+            "both": 5760,
+            "onlyTarget": 14238,
+            "onlyReference": 23040,
+            "minErrors": 17,
+            "pass": false
+          },
+          {
+            "id": "V410_009",
+            "both": 2794,
+            "onlyTarget": 17204,
+            "onlyReference": 11505,
+            "minErrors": 3,
+            "pass": false
+          },
+          {
+            "id": "V410_010",
+            "both": 950,
+            "onlyTarget": 19048,
+            "onlyReference": 4810,
+            "minErrors": 4,
+            "pass": false
+          },
+          {
+            "id": "V410_011",
+            "both": 176,
+            "onlyTarget": 19822,
+            "onlyReference": 704,
+            "minErrors": 0,
+            "pass": false
+          },
+          {
+            "id": "V410_012",
+            "both": 128,
+            "onlyTarget": 19870,
+            "onlyReference": 512,
+            "minErrors": 0,
+            "pass": false
+          },
+          {
+            "id": "nine.step_ge7",
+            "both": 13975,
+            "onlyTarget": 6023,
+            "onlyReference": 48973,
+            "minErrors": 99,
+            "pass": false
+          },
+          {
+            "id": "nine.all_012_same",
+            "both": 19698,
+            "onlyTarget": 300,
+            "onlyReference": 78792,
+            "minErrors": 113,
+            "pass": false
+          },
+          {
+            "id": "nine.zero_road_absent",
+            "both": 18444,
+            "onlyTarget": 1554,
+            "onlyReference": 73780,
+            "minErrors": 106,
+            "pass": false
+          },
+          {
+            "id": "nine.all_odd_or_even",
+            "both": 18750,
+            "onlyTarget": 1248,
+            "onlyReference": 75000,
+            "minErrors": 113,
+            "pass": false
+          },
+          {
+            "id": "nine.sum_tail_and_low_span",
+            "both": 19918,
+            "onlyTarget": 80,
+            "onlyReference": 79672,
+            "minErrors": 114,
+            "pass": false
+          },
+          {
+            "id": "V410_014",
+            "both": 166,
+            "onlyTarget": 19832,
+            "onlyReference": 666,
+            "minErrors": 0,
+            "pass": false
+          },
+          {
+            "id": "V410_016",
+            "both": 144,
+            "onlyTarget": 19854,
+            "onlyReference": 304,
+            "minErrors": 0,
+            "pass": false
+          },
+          {
+            "id": "V410_018",
+            "both": 24,
+            "onlyTarget": 19974,
+            "onlyReference": 96,
+            "minErrors": 0,
+            "pass": false
+          },
+          {
+            "id": "V410_020",
+            "both": 30,
+            "onlyTarget": 19968,
+            "onlyReference": 256,
+            "minErrors": 0,
+            "pass": false
+          },
+          {
+            "id": "V410_021",
+            "both": 0,
+            "onlyTarget": 19998,
+            "onlyReference": 126,
+            "minErrors": 0,
+            "pass": false
+          },
+          {
+            "id": "V410_022",
+            "both": 24,
+            "onlyTarget": 19974,
+            "onlyReference": 97,
+            "minErrors": 0,
+            "pass": false
+          },
+          {
+            "id": "V410_024",
+            "both": 0,
+            "onlyTarget": 19998,
+            "onlyReference": 68,
+            "minErrors": 0,
+            "pass": false
+          },
+          {
+            "id": "V410_026",
+            "both": 257,
+            "onlyTarget": 19741,
+            "onlyReference": 498,
+            "minErrors": 0,
+            "pass": false
+          },
+          {
+            "id": "V410_037",
+            "both": 29,
+            "onlyTarget": 19969,
+            "onlyReference": 521,
+            "minErrors": 0,
+            "pass": false
+          },
+          {
+            "id": "V410_038",
+            "both": 59,
+            "onlyTarget": 19939,
+            "onlyReference": 163,
+            "minErrors": 0,
+            "pass": false
+          }
+        ]
+      },
+      {
+        "factorCount": 2,
+        "L": 1,
+        "K": 39600,
+        "globalMinErrors": 177,
+        "positiveReferences": 84,
+        "capacityAndMarginals": 4,
+        "qualifying": [],
+        "ledger": [
+          {
+            "id": "reference:mod2_zero",
+            "both": 19205,
+            "onlyTarget": 20395,
+            "onlyReference": 30795,
+            "minErrors": 90,
+            "pass": false
+          },
+          {
+            "id": "reference:mod3_zero",
+            "both": 13200,
+            "onlyTarget": 26400,
+            "onlyReference": 20134,
+            "minErrors": 36,
+            "pass": false
+          },
+          {
+            "id": "reference:mod5_zero",
+            "both": 6815,
+            "onlyTarget": 32785,
+            "onlyReference": 13185,
+            "minErrors": 14,
+            "pass": false
+          },
+          {
+            "id": "reference:mod7_zero",
+            "both": 5657,
+            "onlyTarget": 33943,
+            "onlyReference": 8629,
+            "minErrors": 9,
+            "pass": false
+          },
+          {
+            "id": "reference:mod11_zero",
+            "both": 3840,
+            "onlyTarget": 35760,
+            "onlyReference": 5251,
+            "minErrors": 4,
+            "pass": false
+          },
+          {
+            "id": "reference:mod13_zero",
+            "both": 3033,
+            "onlyTarget": 36567,
+            "onlyReference": 4660,
+            "minErrors": 5,
+            "pass": false
+          },
+          {
+            "id": "reference:omega_ge3",
+            "both": 22221,
+            "onlyTarget": 17379,
+            "onlyReference": 34319,
+            "minErrors": 71,
+            "pass": false
+          },
+          {
+            "id": "reference:bigomega_ge3",
+            "both": 26423,
+            "onlyTarget": 13177,
+            "onlyReference": 40605,
+            "minErrors": 93,
+            "pass": false
+          },
+          {
+            "id": "reference:squarefree_one",
+            "both": 24366,
+            "onlyTarget": 15234,
+            "onlyReference": 36428,
+            "minErrors": 115,
+            "pass": false
+          },
+          {
+            "id": "reference:spectral_C1_gt_C2",
+            "both": 18785,
+            "onlyTarget": 20815,
+            "onlyReference": 30545,
+            "minErrors": 78,
+            "pass": false
+          },
+          {
+            "id": "reference:det_H_gt_0",
+            "both": 6316,
+            "onlyTarget": 33284,
+            "onlyReference": 8737,
+            "minErrors": 17,
+            "pass": false
+          },
+          {
+            "id": "reference:F3_squarefactor",
+            "both": 13482,
+            "onlyTarget": 26118,
+            "onlyReference": 21006,
+            "minErrors": 45,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.adjacent_consecutive",
+            "both": 39102,
+            "onlyTarget": 498,
+            "onlyReference": 58760,
+            "minErrors": 177,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.adjacent_down",
+            "both": 39600,
+            "onlyTarget": 0,
+            "onlyReference": 58146,
+            "minErrors": 177,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.adjacent_equal",
+            "both": 38250,
+            "onlyTarget": 1350,
+            "onlyReference": 56520,
+            "minErrors": 174,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.adjacent_up",
+            "both": 39600,
+            "onlyTarget": 0,
+            "onlyReference": 58146,
+            "minErrors": 177,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.digit_1",
+            "both": 35460,
+            "onlyTarget": 4140,
+            "onlyReference": 44540,
+            "minErrors": 172,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.digit_2",
+            "both": 27570,
+            "onlyTarget": 12030,
+            "onlyReference": 52430,
+            "minErrors": 175,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.digit_3",
+            "both": 30810,
+            "onlyTarget": 8790,
+            "onlyReference": 49190,
+            "minErrors": 154,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.digit_4",
+            "both": 31890,
+            "onlyTarget": 7710,
+            "onlyReference": 48110,
+            "minErrors": 168,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.digit_5",
+            "both": 32670,
+            "onlyTarget": 6930,
+            "onlyReference": 47330,
+            "minErrors": 162,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.even_position_sum",
+            "both": 31357,
+            "onlyTarget": 8243,
+            "onlyReference": 48643,
+            "minErrors": 169,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.first_last_gap",
+            "both": 32494,
+            "onlyTarget": 7106,
+            "onlyReference": 51506,
+            "minErrors": 172,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.head_sum",
+            "both": 33501,
+            "onlyTarget": 6099,
+            "onlyReference": 46499,
+            "minErrors": 176,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.high_count",
+            "both": 37300,
+            "onlyTarget": 2300,
+            "onlyReference": 56450,
+            "minErrors": 175,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.inner_span",
+            "both": 34174,
+            "onlyTarget": 5426,
+            "onlyReference": 54026,
+            "minErrors": 172,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.max_frequency",
+            "both": 36720,
+            "onlyTarget": 2880,
+            "onlyReference": 54720,
+            "minErrors": 168,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.middle_sum",
+            "both": 33400,
+            "onlyTarget": 6200,
+            "onlyReference": 49800,
+            "minErrors": 174,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.mirror_pairs",
+            "both": 39030,
+            "onlyTarget": 570,
+            "onlyReference": 59970,
+            "minErrors": 177,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.odd_count",
+            "both": 37300,
+            "onlyTarget": 2300,
+            "onlyReference": 56450,
+            "minErrors": 176,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.odd_position_sum",
+            "both": 31682,
+            "onlyTarget": 7918,
+            "onlyReference": 51518,
+            "minErrors": 167,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.pick23_6__consecutive_pairs",
+            "both": 36113,
+            "onlyTarget": 3487,
+            "onlyReference": 55004,
+            "minErrors": 177,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.pick23_6__first",
+            "both": 36392,
+            "onlyTarget": 3208,
+            "onlyReference": 55709,
+            "minErrors": 177,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.pick23_6__last",
+            "both": 36431,
+            "onlyTarget": 3169,
+            "onlyReference": 55575,
+            "minErrors": 177,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.pick23_6__lower_half_count",
+            "both": 33227,
+            "onlyTarget": 6373,
+            "onlyReference": 51308,
+            "minErrors": 177,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.pick23_6__max_gap",
+            "both": 34762,
+            "onlyTarget": 4838,
+            "onlyReference": 53664,
+            "minErrors": 176,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.pick23_6__min_gap",
+            "both": 38876,
+            "onlyTarget": 724,
+            "onlyReference": 59428,
+            "minErrors": 177,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.pick23_6__odd_count",
+            "both": 33461,
+            "onlyTarget": 6139,
+            "onlyReference": 51046,
+            "minErrors": 170,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.pick23_6__span",
+            "both": 33383,
+            "onlyTarget": 6217,
+            "onlyReference": 51185,
+            "minErrors": 176,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.pick23_6__sum",
+            "both": 31910,
+            "onlyTarget": 7690,
+            "onlyReference": 49249,
+            "minErrors": 176,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.pick41_4__consecutive_pairs",
+            "both": 38744,
+            "onlyTarget": 856,
+            "onlyReference": 59127,
+            "minErrors": 177,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.pick41_4__first",
+            "both": 32295,
+            "onlyTarget": 7305,
+            "onlyReference": 49249,
+            "minErrors": 172,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.pick41_4__last",
+            "both": 32497,
+            "onlyTarget": 7103,
+            "onlyReference": 49049,
+            "minErrors": 176,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.pick41_4__lower_half_count",
+            "both": 35545,
+            "onlyTarget": 4055,
+            "onlyReference": 53767,
+            "minErrors": 176,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.pick41_4__max_gap",
+            "both": 32177,
+            "onlyTarget": 7423,
+            "onlyReference": 48927,
+            "minErrors": 174,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.pick41_4__min_gap",
+            "both": 35986,
+            "onlyTarget": 3614,
+            "onlyReference": 55332,
+            "minErrors": 173,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.pick41_4__odd_count",
+            "both": 35296,
+            "onlyTarget": 4304,
+            "onlyReference": 53995,
+            "minErrors": 169,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.pick41_4__span",
+            "both": 32382,
+            "onlyTarget": 7218,
+            "onlyReference": 49547,
+            "minErrors": 176,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.pick41_4__sum",
+            "both": 32448,
+            "onlyTarget": 7152,
+            "onlyReference": 48826,
+            "minErrors": 174,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.span",
+            "both": 37548,
+            "onlyTarget": 2052,
+            "onlyReference": 56742,
+            "minErrors": 172,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.sum",
+            "both": 33258,
+            "onlyTarget": 6342,
+            "onlyReference": 50166,
+            "minErrors": 175,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.tail_sum",
+            "both": 32668,
+            "onlyTarget": 6932,
+            "onlyReference": 47332,
+            "minErrors": 171,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.ternary11__first_last_same",
+            "both": 39600,
+            "onlyTarget": 0,
+            "onlyReference": 60400,
+            "minErrors": 177,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.ternary11__longest_run",
+            "both": 36504,
+            "onlyTarget": 3096,
+            "onlyReference": 55635,
+            "minErrors": 176,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.ternary11__one_count",
+            "both": 35206,
+            "onlyTarget": 4394,
+            "onlyReference": 53430,
+            "minErrors": 176,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.ternary11__same_adjacent",
+            "both": 35913,
+            "onlyTarget": 3687,
+            "onlyReference": 54732,
+            "minErrors": 176,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.ternary11__switch_count",
+            "both": 35913,
+            "onlyTarget": 3687,
+            "onlyReference": 54732,
+            "minErrors": 176,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.ternary11__three_count",
+            "both": 35094,
+            "onlyTarget": 4506,
+            "onlyReference": 53631,
+            "minErrors": 177,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.ternary11__three_first_half",
+            "both": 37878,
+            "onlyTarget": 1722,
+            "onlyReference": 57711,
+            "minErrors": 177,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.ternary11__weighted_sum",
+            "both": 33727,
+            "onlyTarget": 5873,
+            "onlyReference": 51550,
+            "minErrors": 177,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.ternary11__zero_count",
+            "both": 35062,
+            "onlyTarget": 4538,
+            "onlyReference": 53548,
+            "minErrors": 176,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.unique_count",
+            "both": 39240,
+            "onlyTarget": 360,
+            "onlyReference": 59400,
+            "minErrors": 177,
+            "pass": false
+          },
+          {
+            "id": "legacy:dsc.exclude_mod10_arithmetic",
+            "both": 39566,
+            "onlyTarget": 34,
+            "onlyReference": 60334,
+            "minErrors": 177,
+            "pass": false
+          },
+          {
+            "id": "legacy:dsc.exclude_exact_period2",
+            "both": 39600,
+            "onlyTarget": 0,
+            "onlyReference": 60300,
+            "minErrors": 177,
+            "pass": false
+          },
+          {
+            "id": "legacy:dsc.exclude_low_delta_diversity",
+            "both": 37180,
+            "onlyTarget": 2420,
+            "onlyReference": 56420,
+            "minErrors": 176,
+            "pass": false
+          },
+          {
+            "id": "legacy:dsc.exclude_near_period2",
+            "both": 39030,
+            "onlyTarget": 570,
+            "onlyReference": 58170,
+            "minErrors": 176,
+            "pass": false
+          },
+          {
+            "id": "legacy:dsc.exclude_mod10_arithmetic_duplicate",
+            "both": 39566,
+            "onlyTarget": 34,
+            "onlyReference": 60334,
+            "minErrors": 177,
+            "pass": false
+          },
+          {
+            "id": "legacy:modular_recurrence.recurrence_d2_eq_d0_plus_d1_mod10",
+            "both": 3600,
+            "onlyTarget": 36000,
+            "onlyReference": 6400,
+            "minErrors": 8,
+            "pass": false
+          },
+          {
+            "id": "legacy:modular_recurrence.recurrence_d3_eq_d1_plus_d2_mod10",
+            "both": 3620,
+            "onlyTarget": 35980,
+            "onlyReference": 6380,
+            "minErrors": 5,
+            "pass": false
+          },
+          {
+            "id": "legacy:modular_recurrence.recurrence_d4_eq_d2_plus_d3_mod10",
+            "both": 3950,
+            "onlyTarget": 35650,
+            "onlyReference": 6050,
+            "minErrors": 3,
+            "pass": false
+          },
+          {
+            "id": "V410_001",
+            "both": 1050,
+            "onlyTarget": 38550,
+            "onlyReference": 3000,
+            "minErrors": 4,
+            "pass": false
+          },
+          {
+            "id": "V410_002",
+            "both": 15400,
+            "onlyTarget": 24200,
+            "onlyReference": 22040,
+            "minErrors": 53,
+            "pass": false
+          },
+          {
+            "id": "V410_003",
+            "both": 8351,
+            "onlyTarget": 31249,
+            "onlyReference": 11189,
+            "minErrors": 14,
+            "pass": false
+          },
+          {
+            "id": "V410_004",
+            "both": 4788,
+            "onlyTarget": 34812,
+            "onlyReference": 2772,
+            "minErrors": 9,
+            "pass": false
+          },
+          {
+            "id": "V410_005",
+            "both": 7128,
+            "onlyTarget": 32472,
+            "onlyReference": 10152,
+            "minErrors": 27,
+            "pass": false
+          },
+          {
+            "id": "V410_006",
+            "both": 18600,
+            "onlyTarget": 21000,
+            "onlyReference": 26672,
+            "minErrors": 77,
+            "pass": false
+          },
+          {
+            "id": "V410_007",
+            "both": 295,
+            "onlyTarget": 39305,
+            "onlyReference": 465,
+            "minErrors": 0,
+            "pass": false
+          },
+          {
+            "id": "V410_008",
+            "both": 11815,
+            "onlyTarget": 27785,
+            "onlyReference": 16985,
+            "minErrors": 29,
+            "pass": false
+          },
+          {
+            "id": "V410_009",
+            "both": 5664,
+            "onlyTarget": 33936,
+            "onlyReference": 8635,
+            "minErrors": 11,
+            "pass": false
+          },
+          {
+            "id": "V410_010",
+            "both": 2433,
+            "onlyTarget": 37167,
+            "onlyReference": 3327,
+            "minErrors": 3,
+            "pass": false
+          },
+          {
+            "id": "V410_011",
+            "both": 393,
+            "onlyTarget": 39207,
+            "onlyReference": 487,
+            "minErrors": 0,
+            "pass": false
+          },
+          {
+            "id": "V410_012",
+            "both": 292,
+            "onlyTarget": 39308,
+            "onlyReference": 348,
+            "minErrors": 0,
+            "pass": false
+          },
+          {
+            "id": "nine.step_ge7",
+            "both": 21817,
+            "onlyTarget": 17783,
+            "onlyReference": 41131,
+            "minErrors": 145,
+            "pass": false
+          },
+          {
+            "id": "nine.all_012_same",
+            "both": 39084,
+            "onlyTarget": 516,
+            "onlyReference": 59406,
+            "minErrors": 177,
+            "pass": false
+          },
+          {
+            "id": "nine.zero_road_absent",
+            "both": 36660,
+            "onlyTarget": 2940,
+            "onlyReference": 55564,
+            "minErrors": 167,
+            "pass": false
+          },
+          {
+            "id": "nine.all_odd_or_even",
+            "both": 37300,
+            "onlyTarget": 2300,
+            "onlyReference": 56450,
+            "minErrors": 176,
+            "pass": false
+          },
+          {
+            "id": "nine.sum_tail_and_low_span",
+            "both": 39456,
+            "onlyTarget": 144,
+            "onlyReference": 60134,
+            "minErrors": 177,
+            "pass": false
+          },
+          {
+            "id": "V410_014",
+            "both": 318,
+            "onlyTarget": 39282,
+            "onlyReference": 514,
+            "minErrors": 0,
+            "pass": false
+          },
+          {
+            "id": "V410_016",
+            "both": 146,
+            "onlyTarget": 39454,
+            "onlyReference": 302,
+            "minErrors": 0,
+            "pass": false
+          },
+          {
+            "id": "V410_018",
+            "both": 41,
+            "onlyTarget": 39559,
+            "onlyReference": 79,
+            "minErrors": 0,
+            "pass": false
+          },
+          {
+            "id": "V410_020",
+            "both": 103,
+            "onlyTarget": 39497,
+            "onlyReference": 183,
+            "minErrors": 0,
+            "pass": false
+          },
+          {
+            "id": "V410_021",
+            "both": 13,
+            "onlyTarget": 39587,
+            "onlyReference": 113,
+            "minErrors": 0,
+            "pass": false
+          },
+          {
+            "id": "V410_022",
+            "both": 42,
+            "onlyTarget": 39558,
+            "onlyReference": 79,
+            "minErrors": 0,
+            "pass": false
+          },
+          {
+            "id": "V410_024",
+            "both": 0,
+            "onlyTarget": 39600,
+            "onlyReference": 68,
+            "minErrors": 0,
+            "pass": false
+          },
+          {
+            "id": "V410_026",
+            "both": 306,
+            "onlyTarget": 39294,
+            "onlyReference": 449,
+            "minErrors": 0,
+            "pass": false
+          },
+          {
+            "id": "V410_037",
+            "both": 171,
+            "onlyTarget": 39429,
+            "onlyReference": 379,
+            "minErrors": 0,
+            "pass": false
+          },
+          {
+            "id": "V410_038",
+            "both": 87,
+            "onlyTarget": 39513,
+            "onlyReference": 135,
+            "minErrors": 0,
+            "pass": false
+          }
+        ]
+      },
+      {
+        "factorCount": 3,
+        "L": 2,
+        "K": 28500,
+        "globalMinErrors": 191,
+        "positiveReferences": 84,
+        "capacityAndMarginals": 6,
+        "qualifying": [],
+        "ledger": [
+          {
+            "id": "reference:mod2_zero",
+            "both": 14875,
+            "onlyTarget": 13625,
+            "onlyReference": 35125,
+            "minErrors": 101,
+            "pass": false
+          },
+          {
+            "id": "reference:mod3_zero",
+            "both": 9498,
+            "onlyTarget": 19002,
+            "onlyReference": 23836,
+            "minErrors": 51,
+            "pass": false
+          },
+          {
+            "id": "reference:mod5_zero",
+            "both": 6835,
+            "onlyTarget": 21665,
+            "onlyReference": 13165,
+            "minErrors": 21,
+            "pass": false
+          },
+          {
+            "id": "reference:mod7_zero",
+            "both": 4076,
+            "onlyTarget": 24424,
+            "onlyReference": 10210,
+            "minErrors": 11,
+            "pass": false
+          },
+          {
+            "id": "reference:mod11_zero",
+            "both": 2211,
+            "onlyTarget": 26289,
+            "onlyReference": 6880,
+            "minErrors": 5,
+            "pass": false
+          },
+          {
+            "id": "reference:mod13_zero",
+            "both": 2205,
+            "onlyTarget": 26295,
+            "onlyReference": 5488,
+            "minErrors": 6,
+            "pass": false
+          },
+          {
+            "id": "reference:omega_ge3",
+            "both": 17104,
+            "onlyTarget": 11396,
+            "onlyReference": 39436,
+            "minErrors": 96,
+            "pass": false
+          },
+          {
+            "id": "reference:bigomega_ge3",
+            "both": 19678,
+            "onlyTarget": 8822,
+            "onlyReference": 47350,
+            "minErrors": 109,
+            "pass": false
+          },
+          {
+            "id": "reference:squarefree_one",
+            "both": 17005,
+            "onlyTarget": 11495,
+            "onlyReference": 43789,
+            "minErrors": 122,
+            "pass": false
+          },
+          {
+            "id": "reference:spectral_C1_gt_C2",
+            "both": 13450,
+            "onlyTarget": 15050,
+            "onlyReference": 35880,
+            "minErrors": 84,
+            "pass": false
+          },
+          {
+            "id": "reference:det_H_gt_0",
+            "both": 2542,
+            "onlyTarget": 25958,
+            "onlyReference": 12511,
+            "minErrors": 8,
+            "pass": false
+          },
+          {
+            "id": "reference:F3_squarefactor",
+            "both": 9417,
+            "onlyTarget": 19083,
+            "onlyReference": 25071,
+            "minErrors": 55,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.adjacent_consecutive",
+            "both": 27945,
+            "onlyTarget": 555,
+            "onlyReference": 69917,
+            "minErrors": 191,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.adjacent_down",
+            "both": 28500,
+            "onlyTarget": 0,
+            "onlyReference": 69246,
+            "minErrors": 191,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.adjacent_equal",
+            "both": 27600,
+            "onlyTarget": 900,
+            "onlyReference": 67170,
+            "minErrors": 188,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.adjacent_up",
+            "both": 28500,
+            "onlyTarget": 0,
+            "onlyReference": 69246,
+            "minErrors": 191,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.digit_1",
+            "both": 24030,
+            "onlyTarget": 4470,
+            "onlyReference": 55970,
+            "minErrors": 180,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.digit_2",
+            "both": 24756,
+            "onlyTarget": 3744,
+            "onlyReference": 55244,
+            "minErrors": 185,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.digit_3",
+            "both": 21360,
+            "onlyTarget": 7140,
+            "onlyReference": 58640,
+            "minErrors": 164,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.digit_4",
+            "both": 21924,
+            "onlyTarget": 6576,
+            "onlyReference": 58076,
+            "minErrors": 176,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.digit_5",
+            "both": 21930,
+            "onlyTarget": 6570,
+            "onlyReference": 58070,
+            "minErrors": 170,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.even_position_sum",
+            "both": 22770,
+            "onlyTarget": 5730,
+            "onlyReference": 57230,
+            "minErrors": 181,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.first_last_gap",
+            "both": 24535,
+            "onlyTarget": 3965,
+            "onlyReference": 59465,
+            "minErrors": 187,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.head_sum",
+            "both": 23360,
+            "onlyTarget": 5140,
+            "onlyReference": 56640,
+            "minErrors": 183,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.high_count",
+            "both": 26750,
+            "onlyTarget": 1750,
+            "onlyReference": 67000,
+            "minErrors": 190,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.inner_span",
+            "both": 25844,
+            "onlyTarget": 2656,
+            "onlyReference": 62356,
+            "minErrors": 189,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.max_frequency",
+            "both": 26340,
+            "onlyTarget": 2160,
+            "onlyReference": 65100,
+            "minErrors": 182,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.middle_sum",
+            "both": 24048,
+            "onlyTarget": 4452,
+            "onlyReference": 59152,
+            "minErrors": 185,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.mirror_pairs",
+            "both": 28080,
+            "onlyTarget": 420,
+            "onlyReference": 70920,
+            "minErrors": 191,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.odd_count",
+            "both": 26750,
+            "onlyTarget": 1750,
+            "onlyReference": 67000,
+            "minErrors": 189,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.odd_position_sum",
+            "both": 23870,
+            "onlyTarget": 4630,
+            "onlyReference": 59330,
+            "minErrors": 179,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.pick23_6__consecutive_pairs",
+            "both": 25912,
+            "onlyTarget": 2588,
+            "onlyReference": 65205,
+            "minErrors": 191,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.pick23_6__first",
+            "both": 26296,
+            "onlyTarget": 2204,
+            "onlyReference": 65805,
+            "minErrors": 190,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.pick23_6__last",
+            "both": 26086,
+            "onlyTarget": 2414,
+            "onlyReference": 65920,
+            "minErrors": 191,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.pick23_6__lower_half_count",
+            "both": 24113,
+            "onlyTarget": 4387,
+            "onlyReference": 60422,
+            "minErrors": 190,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.pick23_6__max_gap",
+            "both": 25276,
+            "onlyTarget": 3224,
+            "onlyReference": 63150,
+            "minErrors": 189,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.pick23_6__min_gap",
+            "both": 28046,
+            "onlyTarget": 454,
+            "onlyReference": 70258,
+            "minErrors": 191,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.pick23_6__odd_count",
+            "both": 24181,
+            "onlyTarget": 4319,
+            "onlyReference": 60326,
+            "minErrors": 185,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.pick23_6__span",
+            "both": 24032,
+            "onlyTarget": 4468,
+            "onlyReference": 60536,
+            "minErrors": 190,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.pick23_6__sum",
+            "both": 23054,
+            "onlyTarget": 5446,
+            "onlyReference": 58105,
+            "minErrors": 189,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.pick41_4__consecutive_pairs",
+            "both": 27872,
+            "onlyTarget": 628,
+            "onlyReference": 69999,
+            "minErrors": 191,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.pick41_4__first",
+            "both": 22965,
+            "onlyTarget": 5535,
+            "onlyReference": 58579,
+            "minErrors": 188,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.pick41_4__last",
+            "both": 22729,
+            "onlyTarget": 5771,
+            "onlyReference": 58817,
+            "minErrors": 189,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.pick41_4__lower_half_count",
+            "both": 25121,
+            "onlyTarget": 3379,
+            "onlyReference": 64191,
+            "minErrors": 190,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.pick41_4__max_gap",
+            "both": 22840,
+            "onlyTarget": 5660,
+            "onlyReference": 58264,
+            "minErrors": 189,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.pick41_4__min_gap",
+            "both": 26128,
+            "onlyTarget": 2372,
+            "onlyReference": 65190,
+            "minErrors": 188,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.pick41_4__odd_count",
+            "both": 25516,
+            "onlyTarget": 2984,
+            "onlyReference": 63775,
+            "minErrors": 183,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.pick41_4__span",
+            "both": 23028,
+            "onlyTarget": 5472,
+            "onlyReference": 58901,
+            "minErrors": 190,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.pick41_4__sum",
+            "both": 22800,
+            "onlyTarget": 5700,
+            "onlyReference": 58474,
+            "minErrors": 186,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.span",
+            "both": 26908,
+            "onlyTarget": 1592,
+            "onlyReference": 67382,
+            "minErrors": 187,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.sum",
+            "both": 23846,
+            "onlyTarget": 4654,
+            "onlyReference": 59578,
+            "minErrors": 187,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.tail_sum",
+            "both": 22950,
+            "onlyTarget": 5550,
+            "onlyReference": 57050,
+            "minErrors": 180,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.ternary11__first_last_same",
+            "both": 28500,
+            "onlyTarget": 0,
+            "onlyReference": 71500,
+            "minErrors": 191,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.ternary11__longest_run",
+            "both": 26293,
+            "onlyTarget": 2207,
+            "onlyReference": 65846,
+            "minErrors": 190,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.ternary11__one_count",
+            "both": 25249,
+            "onlyTarget": 3251,
+            "onlyReference": 63387,
+            "minErrors": 190,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.ternary11__same_adjacent",
+            "both": 25859,
+            "onlyTarget": 2641,
+            "onlyReference": 64786,
+            "minErrors": 189,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.ternary11__switch_count",
+            "both": 25859,
+            "onlyTarget": 2641,
+            "onlyReference": 64786,
+            "minErrors": 189,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.ternary11__three_count",
+            "both": 25300,
+            "onlyTarget": 3200,
+            "onlyReference": 63425,
+            "minErrors": 191,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.ternary11__three_first_half",
+            "both": 27289,
+            "onlyTarget": 1211,
+            "onlyReference": 68300,
+            "minErrors": 191,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.ternary11__weighted_sum",
+            "both": 24403,
+            "onlyTarget": 4097,
+            "onlyReference": 60874,
+            "minErrors": 190,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.ternary11__zero_count",
+            "both": 25328,
+            "onlyTarget": 3172,
+            "onlyReference": 63282,
+            "minErrors": 191,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.unique_count",
+            "both": 28140,
+            "onlyTarget": 360,
+            "onlyReference": 70500,
+            "minErrors": 191,
+            "pass": false
+          },
+          {
+            "id": "legacy:dsc.exclude_mod10_arithmetic",
+            "both": 28474,
+            "onlyTarget": 26,
+            "onlyReference": 71426,
+            "minErrors": 191,
+            "pass": false
+          },
+          {
+            "id": "legacy:dsc.exclude_exact_period2",
+            "both": 28410,
+            "onlyTarget": 90,
+            "onlyReference": 71490,
+            "minErrors": 191,
+            "pass": false
+          },
+          {
+            "id": "legacy:dsc.exclude_low_delta_diversity",
+            "both": 26806,
+            "onlyTarget": 1694,
+            "onlyReference": 66794,
+            "minErrors": 190,
+            "pass": false
+          },
+          {
+            "id": "legacy:dsc.exclude_near_period2",
+            "both": 27450,
+            "onlyTarget": 1050,
+            "onlyReference": 69750,
+            "minErrors": 190,
+            "pass": false
+          },
+          {
+            "id": "legacy:dsc.exclude_mod10_arithmetic_duplicate",
+            "both": 28474,
+            "onlyTarget": 26,
+            "onlyReference": 71426,
+            "minErrors": 191,
+            "pass": false
+          },
+          {
+            "id": "legacy:modular_recurrence.recurrence_d2_eq_d0_plus_d1_mod10",
+            "both": 2899,
+            "onlyTarget": 25601,
+            "onlyReference": 7101,
+            "minErrors": 8,
+            "pass": false
+          },
+          {
+            "id": "legacy:modular_recurrence.recurrence_d3_eq_d1_plus_d2_mod10",
+            "both": 3100,
+            "onlyTarget": 25400,
+            "onlyReference": 6900,
+            "minErrors": 5,
+            "pass": false
+          },
+          {
+            "id": "legacy:modular_recurrence.recurrence_d4_eq_d2_plus_d3_mod10",
+            "both": 2951,
+            "onlyTarget": 25549,
+            "onlyReference": 7049,
+            "minErrors": 5,
+            "pass": false
+          },
+          {
+            "id": "V410_001",
+            "both": 1740,
+            "onlyTarget": 26760,
+            "onlyReference": 2310,
+            "minErrors": 4,
+            "pass": false
+          },
+          {
+            "id": "V410_002",
+            "both": 10820,
+            "onlyTarget": 17680,
+            "onlyReference": 26620,
+            "minErrors": 53,
+            "pass": false
+          },
+          {
+            "id": "V410_003",
+            "both": 4655,
+            "onlyTarget": 23845,
+            "onlyReference": 14885,
+            "minErrors": 8,
+            "pass": false
+          },
+          {
+            "id": "V410_004",
+            "both": 2268,
+            "onlyTarget": 26232,
+            "onlyReference": 5292,
+            "minErrors": 7,
+            "pass": false
+          },
+          {
+            "id": "V410_005",
+            "both": 5004,
+            "onlyTarget": 23496,
+            "onlyReference": 12276,
+            "minErrors": 24,
+            "pass": false
+          },
+          {
+            "id": "V410_006",
+            "both": 13037,
+            "onlyTarget": 15463,
+            "onlyReference": 32235,
+            "minErrors": 79,
+            "pass": false
+          },
+          {
+            "id": "V410_007",
+            "both": 255,
+            "onlyTarget": 28245,
+            "onlyReference": 505,
+            "minErrors": 0,
+            "pass": false
+          },
+          {
+            "id": "V410_008",
+            "both": 7983,
+            "onlyTarget": 20517,
+            "onlyReference": 20817,
+            "minErrors": 30,
+            "pass": false
+          },
+          {
+            "id": "V410_009",
+            "both": 4105,
+            "onlyTarget": 24395,
+            "onlyReference": 10194,
+            "minErrors": 8,
+            "pass": false
+          },
+          {
+            "id": "V410_010",
+            "both": 1721,
+            "onlyTarget": 26779,
+            "onlyReference": 4039,
+            "minErrors": 4,
+            "pass": false
+          },
+          {
+            "id": "V410_011",
+            "both": 192,
+            "onlyTarget": 28308,
+            "onlyReference": 688,
+            "minErrors": 0,
+            "pass": false
+          },
+          {
+            "id": "V410_012",
+            "both": 160,
+            "onlyTarget": 28340,
+            "onlyReference": 480,
+            "minErrors": 0,
+            "pass": false
+          },
+          {
+            "id": "nine.step_ge7",
+            "both": 17804,
+            "onlyTarget": 10696,
+            "onlyReference": 45144,
+            "minErrors": 157,
+            "pass": false
+          },
+          {
+            "id": "nine.all_012_same",
+            "both": 28084,
+            "onlyTarget": 416,
+            "onlyReference": 70406,
+            "minErrors": 190,
+            "pass": false
+          },
+          {
+            "id": "nine.zero_road_absent",
+            "both": 26310,
+            "onlyTarget": 2190,
+            "onlyReference": 65914,
+            "minErrors": 182,
+            "pass": false
+          },
+          {
+            "id": "nine.all_odd_or_even",
+            "both": 26750,
+            "onlyTarget": 1750,
+            "onlyReference": 67000,
+            "minErrors": 189,
+            "pass": false
+          },
+          {
+            "id": "nine.sum_tail_and_low_span",
+            "both": 28388,
+            "onlyTarget": 112,
+            "onlyReference": 71202,
+            "minErrors": 191,
+            "pass": false
+          },
+          {
+            "id": "V410_014",
+            "both": 230,
+            "onlyTarget": 28270,
+            "onlyReference": 602,
+            "minErrors": 0,
+            "pass": false
+          },
+          {
+            "id": "V410_016",
+            "both": 95,
+            "onlyTarget": 28405,
+            "onlyReference": 353,
+            "minErrors": 0,
+            "pass": false
+          },
+          {
+            "id": "V410_018",
+            "both": 42,
+            "onlyTarget": 28458,
+            "onlyReference": 78,
+            "minErrors": 0,
+            "pass": false
+          },
+          {
+            "id": "V410_020",
+            "both": 107,
+            "onlyTarget": 28393,
+            "onlyReference": 179,
+            "minErrors": 0,
+            "pass": false
+          },
+          {
+            "id": "V410_021",
+            "both": 37,
+            "onlyTarget": 28463,
+            "onlyReference": 89,
+            "minErrors": 0,
+            "pass": false
+          },
+          {
+            "id": "V410_022",
+            "both": 33,
+            "onlyTarget": 28467,
+            "onlyReference": 88,
+            "minErrors": 0,
+            "pass": false
+          },
+          {
+            "id": "V410_024",
+            "both": 5,
+            "onlyTarget": 28495,
+            "onlyReference": 63,
+            "minErrors": 0,
+            "pass": false
+          },
+          {
+            "id": "V410_026",
+            "both": 178,
+            "onlyTarget": 28322,
+            "onlyReference": 577,
+            "minErrors": 0,
+            "pass": false
+          },
+          {
+            "id": "V410_037",
+            "both": 173,
+            "onlyTarget": 28327,
+            "onlyReference": 377,
+            "minErrors": 0,
+            "pass": false
+          },
+          {
+            "id": "V410_038",
+            "both": 56,
+            "onlyTarget": 28444,
+            "onlyReference": 166,
+            "minErrors": 0,
+            "pass": false
+          }
+        ]
+      },
+      {
+        "factorCount": 4,
+        "L": 3,
+        "K": 9900,
+        "globalMinErrors": 76,
+        "positiveReferences": 81,
+        "capacityAndMarginals": 12,
+        "qualifying": [],
+        "ledger": [
+          {
+            "id": "reference:mod2_zero",
+            "both": 5545,
+            "onlyTarget": 4355,
+            "onlyReference": 44455,
+            "minErrors": 39,
+            "pass": false
+          },
+          {
+            "id": "reference:mod3_zero",
+            "both": 3300,
+            "onlyTarget": 6600,
+            "onlyReference": 30034,
+            "minErrors": 18,
+            "pass": false
+          },
+          {
+            "id": "reference:mod5_zero",
+            "both": 3085,
+            "onlyTarget": 6815,
+            "onlyReference": 16915,
+            "minErrors": 11,
+            "pass": false
+          },
+          {
+            "id": "reference:mod7_zero",
+            "both": 1414,
+            "onlyTarget": 8486,
+            "onlyReference": 12872,
+            "minErrors": 1,
+            "pass": false
+          },
+          {
+            "id": "reference:mod11_zero",
+            "both": 1210,
+            "onlyTarget": 8690,
+            "onlyReference": 7881,
+            "minErrors": 3,
+            "pass": false
+          },
+          {
+            "id": "reference:mod13_zero",
+            "both": 760,
+            "onlyTarget": 9140,
+            "onlyReference": 6933,
+            "minErrors": 0,
+            "pass": false
+          },
+          {
+            "id": "reference:omega_ge3",
+            "both": 6434,
+            "onlyTarget": 3466,
+            "onlyReference": 50106,
+            "minErrors": 29,
+            "pass": false
+          },
+          {
+            "id": "reference:bigomega_ge3",
+            "both": 7168,
+            "onlyTarget": 2732,
+            "onlyReference": 59860,
+            "minErrors": 39,
+            "pass": false
+          },
+          {
+            "id": "reference:squarefree_one",
+            "both": 5695,
+            "onlyTarget": 4205,
+            "onlyReference": 55099,
+            "minErrors": 48,
+            "pass": false
+          },
+          {
+            "id": "reference:spectral_C1_gt_C2",
+            "both": 5573,
+            "onlyTarget": 4327,
+            "onlyReference": 43757,
+            "minErrors": 45,
+            "pass": false
+          },
+          {
+            "id": "reference:det_H_gt_0",
+            "both": 1523,
+            "onlyTarget": 8377,
+            "onlyReference": 13530,
+            "minErrors": 5,
+            "pass": false
+          },
+          {
+            "id": "reference:F3_squarefactor",
+            "both": 3253,
+            "onlyTarget": 6647,
+            "onlyReference": 31235,
+            "minErrors": 23,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.adjacent_consecutive",
+            "both": 9491,
+            "onlyTarget": 409,
+            "onlyReference": 88371,
+            "minErrors": 75,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.adjacent_down",
+            "both": 9900,
+            "onlyTarget": 0,
+            "onlyReference": 87846,
+            "minErrors": 76,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.adjacent_equal",
+            "both": 9450,
+            "onlyTarget": 450,
+            "onlyReference": 85320,
+            "minErrors": 75,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.adjacent_up",
+            "both": 9900,
+            "onlyTarget": 0,
+            "onlyReference": 87846,
+            "minErrors": 76,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.digit_1",
+            "both": 7416,
+            "onlyTarget": 2484,
+            "onlyReference": 72584,
+            "minErrors": 71,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.digit_2",
+            "both": 8874,
+            "onlyTarget": 1026,
+            "onlyReference": 71126,
+            "minErrors": 76,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.digit_3",
+            "both": 8910,
+            "onlyTarget": 990,
+            "onlyReference": 71090,
+            "minErrors": 75,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.digit_4",
+            "both": 7470,
+            "onlyTarget": 2430,
+            "onlyReference": 72530,
+            "minErrors": 71,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.digit_5",
+            "both": 6930,
+            "onlyTarget": 2970,
+            "onlyReference": 73070,
+            "minErrors": 66,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.even_position_sum",
+            "both": 8228,
+            "onlyTarget": 1672,
+            "onlyReference": 71772,
+            "minErrors": 75,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.first_last_gap",
+            "both": 8099,
+            "onlyTarget": 1801,
+            "onlyReference": 75901,
+            "minErrors": 76,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.head_sum",
+            "both": 6857,
+            "onlyTarget": 3043,
+            "onlyReference": 73143,
+            "minErrors": 67,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.high_count",
+            "both": 9200,
+            "onlyTarget": 700,
+            "onlyReference": 84550,
+            "minErrors": 75,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.inner_span",
+            "both": 9016,
+            "onlyTarget": 884,
+            "onlyReference": 79184,
+            "minErrors": 74,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.max_frequency",
+            "both": 8640,
+            "onlyTarget": 1260,
+            "onlyReference": 82800,
+            "minErrors": 72,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.middle_sum",
+            "both": 8289,
+            "onlyTarget": 1611,
+            "onlyReference": 74911,
+            "minErrors": 75,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.mirror_pairs",
+            "both": 9900,
+            "onlyTarget": 0,
+            "onlyReference": 89100,
+            "minErrors": 76,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.odd_count",
+            "both": 9200,
+            "onlyTarget": 700,
+            "onlyReference": 84550,
+            "minErrors": 75,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.odd_position_sum",
+            "both": 8375,
+            "onlyTarget": 1525,
+            "onlyReference": 74825,
+            "minErrors": 72,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.pick23_6__consecutive_pairs",
+            "both": 9046,
+            "onlyTarget": 854,
+            "onlyReference": 82071,
+            "minErrors": 76,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.pick23_6__first",
+            "both": 9126,
+            "onlyTarget": 774,
+            "onlyReference": 82975,
+            "minErrors": 76,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.pick23_6__last",
+            "both": 9113,
+            "onlyTarget": 787,
+            "onlyReference": 82893,
+            "minErrors": 76,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.pick23_6__lower_half_count",
+            "both": 8424,
+            "onlyTarget": 1476,
+            "onlyReference": 76111,
+            "minErrors": 75,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.pick23_6__max_gap",
+            "both": 8809,
+            "onlyTarget": 1091,
+            "onlyReference": 79617,
+            "minErrors": 75,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.pick23_6__min_gap",
+            "both": 9748,
+            "onlyTarget": 152,
+            "onlyReference": 88556,
+            "minErrors": 76,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.pick23_6__odd_count",
+            "both": 8309,
+            "onlyTarget": 1591,
+            "onlyReference": 76198,
+            "minErrors": 74,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.pick23_6__span",
+            "both": 8373,
+            "onlyTarget": 1527,
+            "onlyReference": 76195,
+            "minErrors": 76,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.pick23_6__sum",
+            "both": 8039,
+            "onlyTarget": 1861,
+            "onlyReference": 73120,
+            "minErrors": 74,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.pick41_4__consecutive_pairs",
+            "both": 9718,
+            "onlyTarget": 182,
+            "onlyReference": 88153,
+            "minErrors": 76,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.pick41_4__first",
+            "both": 8063,
+            "onlyTarget": 1837,
+            "onlyReference": 73481,
+            "minErrors": 75,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.pick41_4__last",
+            "both": 7976,
+            "onlyTarget": 1924,
+            "onlyReference": 73570,
+            "minErrors": 75,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.pick41_4__lower_half_count",
+            "both": 8774,
+            "onlyTarget": 1126,
+            "onlyReference": 80538,
+            "minErrors": 76,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.pick41_4__max_gap",
+            "both": 8054,
+            "onlyTarget": 1846,
+            "onlyReference": 73050,
+            "minErrors": 75,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.pick41_4__min_gap",
+            "both": 9077,
+            "onlyTarget": 823,
+            "onlyReference": 82241,
+            "minErrors": 75,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.pick41_4__odd_count",
+            "both": 8835,
+            "onlyTarget": 1065,
+            "onlyReference": 80456,
+            "minErrors": 75,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.pick41_4__span",
+            "both": 8118,
+            "onlyTarget": 1782,
+            "onlyReference": 73811,
+            "minErrors": 76,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.pick41_4__sum",
+            "both": 7980,
+            "onlyTarget": 1920,
+            "onlyReference": 73294,
+            "minErrors": 72,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.span",
+            "both": 9240,
+            "onlyTarget": 660,
+            "onlyReference": 85050,
+            "minErrors": 73,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.sum",
+            "both": 8114,
+            "onlyTarget": 1786,
+            "onlyReference": 75310,
+            "minErrors": 73,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.tail_sum",
+            "both": 7280,
+            "onlyTarget": 2620,
+            "onlyReference": 72720,
+            "minErrors": 69,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.ternary11__first_last_same",
+            "both": 9900,
+            "onlyTarget": 0,
+            "onlyReference": 90100,
+            "minErrors": 76,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.ternary11__longest_run",
+            "both": 9111,
+            "onlyTarget": 789,
+            "onlyReference": 83028,
+            "minErrors": 76,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.ternary11__one_count",
+            "both": 8741,
+            "onlyTarget": 1159,
+            "onlyReference": 79895,
+            "minErrors": 74,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.ternary11__same_adjacent",
+            "both": 8990,
+            "onlyTarget": 910,
+            "onlyReference": 81655,
+            "minErrors": 76,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.ternary11__switch_count",
+            "both": 8990,
+            "onlyTarget": 910,
+            "onlyReference": 81655,
+            "minErrors": 76,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.ternary11__three_count",
+            "both": 8773,
+            "onlyTarget": 1127,
+            "onlyReference": 79952,
+            "minErrors": 76,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.ternary11__three_first_half",
+            "both": 9467,
+            "onlyTarget": 433,
+            "onlyReference": 86122,
+            "minErrors": 76,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.ternary11__weighted_sum",
+            "both": 8444,
+            "onlyTarget": 1456,
+            "onlyReference": 76833,
+            "minErrors": 75,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.ternary11__zero_count",
+            "both": 8752,
+            "onlyTarget": 1148,
+            "onlyReference": 79858,
+            "minErrors": 76,
+            "pass": false
+          },
+          {
+            "id": "legacy:legacy.unique_count",
+            "both": 9720,
+            "onlyTarget": 180,
+            "onlyReference": 88920,
+            "minErrors": 76,
+            "pass": false
+          },
+          {
+            "id": "legacy:dsc.exclude_mod10_arithmetic",
+            "both": 9896,
+            "onlyTarget": 4,
+            "onlyReference": 90004,
+            "minErrors": 76,
+            "pass": false
+          },
+          {
+            "id": "legacy:dsc.exclude_exact_period2",
+            "both": 9900,
+            "onlyTarget": 0,
+            "onlyReference": 90000,
+            "minErrors": 76,
+            "pass": false
+          },
+          {
+            "id": "legacy:dsc.exclude_low_delta_diversity",
+            "both": 9428,
+            "onlyTarget": 472,
+            "onlyReference": 84172,
+            "minErrors": 76,
+            "pass": false
+          },
+          {
+            "id": "legacy:dsc.exclude_near_period2",
+            "both": 9480,
+            "onlyTarget": 420,
+            "onlyReference": 87720,
+            "minErrors": 76,
+            "pass": false
+          },
+          {
+            "id": "legacy:dsc.exclude_mod10_arithmetic_duplicate",
+            "both": 9896,
+            "onlyTarget": 4,
+            "onlyReference": 90004,
+            "minErrors": 76,
+            "pass": false
+          },
+          {
+            "id": "legacy:modular_recurrence.recurrence_d2_eq_d0_plus_d1_mod10",
+            "both": 1260,
+            "onlyTarget": 8640,
+            "onlyReference": 8740,
+            "minErrors": 4,
+            "pass": false
+          },
+          {
+            "id": "legacy:modular_recurrence.recurrence_d3_eq_d1_plus_d2_mod10",
+            "both": 1100,
+            "onlyTarget": 8800,
+            "onlyReference": 8900,
+            "minErrors": 2,
+            "pass": false
+          },
+          {
+            "id": "legacy:modular_recurrence.recurrence_d4_eq_d2_plus_d3_mod10",
+            "both": 1050,
+            "onlyTarget": 8850,
+            "onlyReference": 8950,
+            "minErrors": 4,
+            "pass": false
+          },
+          {
+            "id": "V410_001",
+            "both": 450,
+            "onlyTarget": 9450,
+            "onlyReference": 3600,
+            "minErrors": 0,
+            "pass": false
+          },
+          {
+            "id": "V410_002",
+            "both": 3320,
+            "onlyTarget": 6580,
+            "onlyReference": 34120,
+            "minErrors": 23,
+            "pass": false
+          },
+          {
+            "id": "V410_003",
+            "both": 1864,
+            "onlyTarget": 8036,
+            "onlyReference": 17676,
+            "minErrors": 3,
+            "pass": false
+          },
+          {
+            "id": "V410_004",
+            "both": 0,
+            "onlyTarget": 9900,
+            "onlyReference": 7560,
+            "minErrors": 0,
+            "pass": false
+          },
+          {
+            "id": "V410_005",
+            "both": 1512,
+            "onlyTarget": 8388,
+            "onlyReference": 15768,
+            "minErrors": 10,
+            "pass": false
+          },
+          {
+            "id": "V410_006",
+            "both": 3950,
+            "onlyTarget": 5950,
+            "onlyReference": 41322,
+            "minErrors": 28,
+            "pass": false
+          },
+          {
+            "id": "V410_007",
+            "both": 53,
+            "onlyTarget": 9847,
+            "onlyReference": 707,
+            "minErrors": 0,
+            "pass": false
+          },
+          {
+            "id": "V410_008",
+            "both": 2652,
+            "onlyTarget": 7248,
+            "onlyReference": 26148,
+            "minErrors": 14,
+            "pass": false
+          },
+          {
+            "id": "V410_009",
+            "both": 1410,
+            "onlyTarget": 8490,
+            "onlyReference": 12889,
+            "minErrors": 4,
+            "pass": false
+          },
+          {
+            "id": "V410_010",
+            "both": 558,
+            "onlyTarget": 9342,
+            "onlyReference": 5202,
+            "minErrors": 1,
+            "pass": false
+          },
+          {
+            "id": "V410_011",
+            "both": 99,
+            "onlyTarget": 9801,
+            "onlyReference": 781,
+            "minErrors": 0,
+            "pass": false
+          },
+          {
+            "id": "V410_012",
+            "both": 52,
+            "onlyTarget": 9848,
+            "onlyReference": 588,
+            "minErrors": 0,
+            "pass": false
+          },
+          {
+            "id": "nine.step_ge7",
+            "both": 7434,
+            "onlyTarget": 2466,
+            "onlyReference": 55514,
+            "minErrors": 72,
+            "pass": false
+          },
+          {
+            "id": "nine.all_012_same",
+            "both": 9720,
+            "onlyTarget": 180,
+            "onlyReference": 88770,
+            "minErrors": 76,
+            "pass": false
+          },
+          {
+            "id": "nine.zero_road_absent",
+            "both": 9060,
+            "onlyTarget": 840,
+            "onlyReference": 83164,
+            "minErrors": 71,
+            "pass": false
+          },
+          {
+            "id": "nine.all_odd_or_even",
+            "both": 9200,
+            "onlyTarget": 700,
+            "onlyReference": 84550,
+            "minErrors": 75,
+            "pass": false
+          },
+          {
+            "id": "nine.sum_tail_and_low_span",
+            "both": 9852,
+            "onlyTarget": 48,
+            "onlyReference": 89738,
+            "minErrors": 76,
+            "pass": false
+          },
+          {
+            "id": "V410_014",
+            "both": 94,
+            "onlyTarget": 9806,
+            "onlyReference": 738,
+            "minErrors": 0,
+            "pass": false
+          },
+          {
+            "id": "V410_016",
+            "both": 38,
+            "onlyTarget": 9862,
+            "onlyReference": 410,
+            "minErrors": 0,
+            "pass": false
+          },
+          {
+            "id": "V410_018",
+            "both": 12,
+            "onlyTarget": 9888,
+            "onlyReference": 108,
+            "minErrors": 0,
+            "pass": false
+          },
+          {
+            "id": "V410_020",
+            "both": 24,
+            "onlyTarget": 9876,
+            "onlyReference": 262,
+            "minErrors": 0,
+            "pass": false
+          },
+          {
+            "id": "V410_021",
+            "both": 44,
+            "onlyTarget": 9856,
+            "onlyReference": 82,
+            "minErrors": 0,
+            "pass": false
+          },
+          {
+            "id": "V410_022",
+            "both": 14,
+            "onlyTarget": 9886,
+            "onlyReference": 107,
+            "minErrors": 0,
+            "pass": false
+          },
+          {
+            "id": "V410_024",
+            "both": 37,
+            "onlyTarget": 9863,
+            "onlyReference": 31,
+            "minErrors": 0,
+            "pass": false
+          },
+          {
+            "id": "V410_026",
+            "both": 14,
+            "onlyTarget": 9886,
+            "onlyReference": 741,
+            "minErrors": 0,
+            "pass": false
+          },
+          {
+            "id": "V410_037",
+            "both": 108,
+            "onlyTarget": 9792,
+            "onlyReference": 442,
+            "minErrors": 0,
+            "pass": false
+          },
+          {
+            "id": "V410_038",
+            "both": 16,
+            "onlyTarget": 9884,
+            "onlyReference": 206,
+            "minErrors": 0,
+            "pass": false
+          }
+        ]
+      }
+    ],
+    "priorFingerprintsUnchanged": true,
+    "decision": "archive negative; no registration"
+  },
+  "missionAudit": {
+    "original": "Interpretable filtering library, independent structural contribution, candidate compression and reproducible combination optimization.",
+    "basis": "Current explicit authorization, 2026-12-05 cross-area calibration and previous source STATE; earliest full wording not independently recovered.",
+    "increment": "Close one family with full reproducible negative evidence; no threshold changes.",
+    "overlap": "Classical Duval factorization; no mathematical originality claimed; earlier scoped cross-area search not exhaustive.",
+    "judgment": "符合",
+    "correction": "Return to discovery rather than repeating archive work. Consider a different mathematical structure; freeze its labels before measurement.",
+    "nextSoleTask": "Discover one new fixed filtering operator family, verify membership independently over the full domain and measure residual Boolean atom splits; preserve zero contributions.",
+    "nextAcceptance": "Exact full-domain membership agreement, semantic fingerprint check, positive independent Boolean split required before any frozen combination gate."
+  },
+  "delivery": {
+    "R1": "partial",
+    "R2": "partial",
+    "R3": "unmeasured",
+    "R4": "unmeasured",
+    "R5": "unchanged",
+    "research": 97,
+    "default": 87,
+    "evidence": "V3/N1/E1 (static only; no new originality search)",
+    "limitations": "No new historical coverage, runtime advantage, full local repository run or registration. New archive commit CI not yet verified. main, frozen data, registry and criteria unchanged.",
+    "readOnlyHeads": {
+      "main": "c0e38040ec5f389d6444e64b90e7adc42adfca62",
+      "PR11": "b5687f5e848d1fab567fcd15d8b1eb51d9e3b651",
+      "PR13": "53425be6a80533c219f097e023209776b3330f24",
+      "issue12": "open"
+    }
+  }
+}

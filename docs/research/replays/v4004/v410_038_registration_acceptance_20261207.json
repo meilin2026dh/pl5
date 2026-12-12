@@ -1,0 +1,92 @@
+{
+  "date": "2026-12-07",
+  "classification": "INTERNAL/AI_AUTHORED",
+  "mission": "PL5-R5",
+  "soleTask": "Close V410_038 research-only registration acceptance against frozen criteria",
+  "testedSha": "bac8f1f74410944451082d4c4076db03ba05b833",
+  "decisionCommit": "6404297aab36c406b83b34b151cadc848c037433",
+  "priorLedger": "v410_038_asset_packaging_evidence.json",
+  "status": "ACCEPTED_RESEARCH_ONLY",
+  "workflowRuns": {
+    "pull_request": [
+      47681242217,
+      47681242225,
+      47681242249,
+      47681242376,
+      47681242202,
+      47681242230,
+      47681242373,
+      47681242254
+    ],
+    "push": [
+      47681237259
+    ],
+    "allNineCompletedSuccessfully": true,
+    "registryRun": 47681242230,
+    "jobs": {
+      "Ubuntu": 146182535898,
+      "Windows": 146182536200
+    }
+  },
+  "rawRegistryResultIdentical": true,
+  "registryResult": {
+    "classification": "INTERNAL/AI_AUTHORED",
+    "assetId": "V410_038",
+    "version": "1.0.0",
+    "rationalAssetTest": {
+      "K": 222,
+      "checks": 100000,
+      "census": [
+        93267,
+        6502,
+        222,
+        8,
+        1
+      ],
+      "primitivePairs": 55,
+      "controls": 10,
+      "rejected": 9,
+      "freshMask": true
+    },
+    "maskSha256": "432c6f5bcb47c8b898506938890ee78a2b844a9538a2425c652a73cf56fedfb4",
+    "baselineConfigurations": 87,
+    "priorResearchConfigurations": 96,
+    "registeredResearchConfigurations": 97,
+    "deltaPairs": 96,
+    "priorFingerprintsUnchanged": true,
+    "duplicateRejected": true,
+    "scope": "research-only; no default execution or scoring change"
+  },
+  "reproduce": "node docs/research/replays/v4004/test_legacy_registry_bridge_v4013.mjs",
+  "repositoryAudit": {
+    "draftPR34": {
+      "head": "research/audit-bitmap-performance-v3766",
+      "headSha": "bac8f1f74410944451082d4c4076db03ba05b833",
+      "base": "research/audit-solver-ci-isolation-v3765"
+    },
+    "main": "c0e38040ec5f389d6444e64b90e7adc42adfca62",
+    "draftPR11": {
+      "head": "research/v3729-independent-blind-prep",
+      "sha": "b5687f5e848d1fab567fcd15d8b1eb51d9e3b651"
+    },
+    "draftPR13": {
+      "head": "research/audit-prequential-portfolio-20261123",
+      "sha": "53425be6a80533c219f097e023209776b3330f24"
+    },
+    "issue12": "open",
+    "failureLineage": "Prior timeout and negative-result ledgers retained; nine source workflows successful; no new failure."
+  },
+  "missionReview": {
+    "baseline": "Growing explainable filter library, independent static structural contribution, reproducibility, frozen combination constraints.",
+    "source": "Current user authorization and preceding repository packaging ledger; earliest complete original wording remains unverified. Reuse unchanged calibrated baseline and previous cross-area review; no new exhaustive retrieval in this acceptance round.",
+    "admission": "Nine source workflows completed successfully; Ubuntu and Windows parsed registry JSON exactly equal; frozen mask, prior fingerprints, registry isolation, duplicate rejection and default scope assertions satisfied.",
+    "increment": "One accepted opt-in static research configuration, 96 to 97; default remains 87. No new rule discovery in this closing round.",
+    "originality": "Classical polynomial arithmetic; no mathematical priority claim. Prior cross-area review found no verified duplicate; not exhaustive.",
+    "alignment": "符合",
+    "correction": "Close packaging route; do not repeat CI archives or extend frozen parameters.",
+    "evidence": "V3 static full-domain independent implementation and two-platform checks; N1 carried forward from inventory comparison; E1 static development. No external review.",
+    "delivery": "Source acceptance completed. This new evidence-only commit has not yet been tested. Preserve registration-time marker as frozen metadata consistent with V410_037 precedent; subsequent acceptance recorded here.",
+    "limitations": "Verified source commit diff and raw GitHub job JSON, not local full-repository rerun. No new historical coverage or cost advantage evidence; no new historical data accessed.",
+    "nextTask": "Select one previously untested interpretable mathematical filter family; freeze its definition before inspecting the residual equivalence classes of the accepted 97-configuration inventory. Test independent full-domain membership and structural contribution, preserving negative outcomes."
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "date": "2026-12-06",
+  "classification": "INTERNAL/AI_AUTHORED",
+  "mission": "PL5-R5",
+  "soleTask": "Close V410_037 research-only registration acceptance against frozen criteria",
+  "testedSha": "065707337b66d49126aff7d06f60a44852e31352",
+  "decisionCommit": "ec96b491274895cdcf087cb4af83d43412c0bb36",
+  "priorLedger": "v410_037_asset_packaging_evidence.json",
+  "status": "ACCEPTED_RESEARCH_ONLY",
+  "workflowRuns": {
+    "pull_request": [
+      47650661538,
+      47650661510,
+      47650661528,
+      47650661564,
+      47650661537,
+      47650661511,
+      47650661545,
+      47650661509
+    ],
+    "push": [
+      47650656729
+    ],
+    "allNineCompletedSuccessfully": true,
+    "registryRun": 47650661511,
+    "jobs": {
+      "Windows": 146085703019,
+      "Ubuntu": 146085703298
+    }
+  },
+  "rawRegistryResultIdentical": true,
+  "registryResult": {
+    "classification": "INTERNAL/AI_AUTHORED",
+    "assetId": "V410_037",
+    "version": "1.0.0",
+    "latticeAssetTest": {
+      "K": 550,
+      "checks": 100000,
+      "matrixChecks": 10000,
+      "rejected": 9,
+      "freshMask": true,
+      "controls": 8
+    },
+    "maskSha256": "949aae477c9d6be96bd270a353e052f88d9c3ec3211e37dff9701ca642930ca8",
+    "baselineConfigurations": 87,
+    "priorResearchConfigurations": 95,
+    "registeredResearchConfigurations": 96,
+    "deltaPairs": 95,
+    "priorFingerprintsUnchanged": true,
+    "duplicateRejected": true,
+    "scope": "research-only; no default execution or scoring change"
+  },
+  "reproduce": "node docs/research/replays/v4004/test_legacy_registry_bridge_v4013.mjs",
+  "repositoryAudit": {
+    "draftPR34": {
+      "head": "research/audit-bitmap-performance-v3766",
+      "headSha": "065707337b66d49126aff7d06f60a44852e31352",
+      "base": "research/audit-solver-ci-isolation-v3765"
+    },
+    "main": "c0e38040ec5f389d6444e64b90e7adc42adfca62",
+    "draftPR11": "b5687f5e848d1fab567fcd15d8b1eb51d9e3b651",
+    "draftPR13": "53425be6a80533c219f097e023209776b3330f24",
+    "issue12": "open",
+    "priorBranch13Relationship": {
+      "status": "diverged",
+      "ahead": 433,
+      "behind": 6
+    },
+    "failureLineage": "Retain prior timeout and negative-result ledgers; no new failure in the nine tested runs."
+  },
+  "missionReview": {
+    "baseline": "Growing explainable filter library, independent static structural contribution, reproducibility, frozen combination constraints.",
+    "source": "Current user authorization, 2026-12-05 cross-area index and existing ledger; earliest complete original text remains unavailable.",
+    "admission": "Required successful source workflows, exact cross-platform registry result, frozen mask parity, prior fingerprints and default scope unchanged; all satisfied.",
+    "increment": "One accepted opt-in static research configuration, 95 to 96. Default remains 87.",
+    "originality": "Classical integer lattice membership; no mathematical priority claim. Cross-area retrieval found no independently verifiable duplicate V410_037; non-exhaustive.",
+    "alignment": "符合",
+    "correction": "Close packaging route; do not repeat CI archives or extend parameters.",
+    "evidence": "V3 for static full-domain independent implementation and two-platform checks; no new historical coverage evidence or cost advantage. No external originality review.",
+    "delivery": "Source acceptance completed. This new evidence-only commit has not yet been tested. Catalog's existing registration-time marker is intentionally preserved as frozen metadata; this ledger records subsequent acceptance.",
+    "limitations": "Verified GitHub source and raw registry log rows, not a local full-repository rerun. No historical data accessed, no new combination or cost claims.",
+    "nextTask": "Select one untested interpretable mathematical filter family and test residual equivalence-class splitting against the accepted 96-configuration inventory; freeze definition before inspection and retain negative outcomes."
+  }
+}
