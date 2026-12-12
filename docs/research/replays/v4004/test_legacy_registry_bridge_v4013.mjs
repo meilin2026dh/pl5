@@ -6769,6 +6769,133 @@ function alphabeticTreeDomainV410(){
  const eligible=K>0&&K<N&&minErrors>0&&!equalReferences.length&&!complementReferences.length;
  return {K,atoms,residualAtoms:residual.length,residualMembers:members,splitAtoms,minErrors,separatedPairs,equalReferences,complementReferences,eligibleForPairGate:eligible};
 }
+
+           /* 2026-12-13 / PL5-R1/R2 / INTERNAL/AI_AUTHORED.
+            * Sole task: bounded turnpike ambiguity filter, combined static and pair gate.
+            * Fixed hypothesis: normalized six points with five gaps in 1..10,
+            * identified under reflection; keep iff the distance multiset admits
+            * more than one such orbit. No threshold search. Require positive
+            * independent signature loss and at least one strict 1..100
+            * frozen pair with positive conditional loss; retain every negative.
+            * Classical turnpike reconstruction: Lemke, Skiena, Smith (1990),
+            * https://archive.dimacs.rutgers.edu/TechnicalReports/abstracts/2002/2002-37.html
+            * Bekir/Golomb 2007 DOI 10.1109/TIT.2007.899468 treats distinct distances;
+            * this finite audit permits repeated distances and uses no classification theorem.
+            * No mathematical priority claim. Scoped bridge source search found
+            * no exact turnpike predicate; full cross-area dedup remains incomplete.
+            * Reuse December 1/5 calibration; earliest full original charter missing.
+            * Prior prefix-gap negative receipt retained; no history, registry,
+            * default, cap, workflow or main changes. R3/R4 unmeasured.
+            */
+           {
+function turnpikeProbeV410(){
+ const N=100000, candidate=new Uint8Array(N/8), oracleKeep=new Uint8Array(N);
+ const groups=new Map(), keys=new Array(N);
+ const reverseId=n=>Number(String(n).padStart(5,'0').split('').reverse().join(''));
+ const orbitId=n=>Math.min(n,reverseId(n));
+ function gaps(n){return Array.from(String(n).padStart(5,'0'),x=>Number(x)+1);}
+ function key(w){const ds=[];for(let i=0;i<5;i++){let s=0;for(let j=i;j<5;j++){s+=w[j];ds.push(s);}}return ds.sort((a,b)=>a-b).join(',');}
+ function reconstruct(ds){
+  const L=ds[ds.length-1],counts=new Int16Array(L+1),placed=[0,L],out=new Set();
+  for(const d of ds)counts[d]++;counts[L]--;
+  function visit(){
+   if(placed.length===6){
+    if(counts.some(Boolean))throw Error('distance conservation');
+    const p=placed.slice().sort((a,b)=>a-b),w=p.slice(1).map((x,i)=>x-p[i]);
+    if(w.some(x=>x<1||x>10))return;
+    out.add(Number(w.map(x=>x-1).join('')));return;
+   }
+   let m=L;while(m>0&&counts[m]===0)m--;
+   if(m===0)return;
+   for(const x of new Set([m,L-m])){
+    if(x<=0||x>=L||placed.includes(x))continue;
+    const delta=placed.map(y=>Math.abs(x-y));let valid=true;
+    for(const d of delta){counts[d]--;if(counts[d]<0)valid=false;}
+    if(valid){placed.push(x);visit();placed.pop();}
+    for(const d of delta)counts[d]++;
+   }
+  }
+  visit();return out;
+ }
+ for(let n=0;n<N;n++){
+  const k=key(gaps(n));keys[n]=k;
+  const g=groups.get(k)??[];g.push(n);groups.set(k,g);
+ }
+ let K=0,groupsChecked=0,ambiguousClasses=0,memberChecks=0,reverseChecks=0,maxOrbits=0;
+ for(const [k,g] of groups){
+  const actual=new Set(g.map(orbitId));
+  const oracle=reconstruct(k.split(',').map(Number));
+  if(oracle.size!==g.length||g.some(n=>!oracle.has(n)))throw Error('reconstruction disagreement');
+  const oracleOrbits=new Set([...oracle].map(orbitId));
+  if(actual.size!==oracleOrbits.size)throw Error('orbit census');
+  const keep=actual.size>1,independent=oracleOrbits.size>1;
+  maxOrbits=Math.max(maxOrbits,actual.size);
+  if(keep)ambiguousClasses++;
+  for(const n of g){
+   if(keys[reverseId(n)]!==k)throw Error('reflection disagreement');
+   if(keep){candidate[n>>3]|=1<<(n&7);K++;}
+   oracleKeep[n]=Number(independent);memberChecks++;reverseChecks++;
+  }
+  groupsChecked++;
+ }
+ if(memberChecks!==N||reverseChecks!==N||K===0||K===N)throw Error('domain census');
+ return {candidate,oracleKeep,K,groupsChecked,ambiguousClasses,memberChecks,reverseChecks,maxOrbits};
+}
+const probe=turnpikeProbeV410(),{candidate:c,oracleKeep:o,...stats}=probe;
+const expected={K:48,groupsChecked:50488,ambiguousClasses:12,memberChecks:100000,reverseChecks:100000,maxOrbits:2};
+const expectedSha="c882819577b8131d4767c0def7b8d948feba7c5278058825385fae49db4412d4";
+if(JSON.stringify(stats)!==JSON.stringify(expected)||digest(c)!==expectedSha||N!==100000||cap!==100)throw Error('turnpike frozen probe');
+const before=research101.map(r=>({id:r.id,sha:digest(r.mask)}));
+if(research101.length!==101||new Set(before.map(r=>r.id)).size!==101||hardRules.length!==87||scoreActual.namedRules!==87)throw Error('turnpike roster');
+const gate=distinctSubsequenceResidualGate(part,mask,research101,c,o,N);
+if(gate.K!==stats.K||gate.atoms!==99566||gate.residualAtoms!==362||gate.residualMembers!==796)throw Error('turnpike signature scope');
+const bit=(m,n)=>(m[n>>3]>>(n&7))&1;
+const residual=[];
+for(const g of part.groups){
+ const halves=[[],[]];for(const n of g)halves[bit(mask,n)].push(n);
+ for(const h of halves)if(h.length>1)residual.push(h);
+}
+if(residual.length!==362||residual.reduce((s,g)=>s+g.length,0)!==796)throw Error('turnpike atom scope');
+const ledger=exactStablePairLedger(research101,[c],[gate.K],residual,[0],cap,N)[0];
+const rows=research101.map((r,i)=>{
+ let both=0,onlyTarget=0,onlyReference=0,neither=0,loss=0;
+ for(let n=0;n<N;n++){
+  const b=bit(r.mask,n),t=o[n];
+  if(b&&t)both++;else if(t)onlyTarget++;else if(b)onlyReference++;else neither++;
+ }
+ for(const g of residual){
+  const b=bit(r.mask,g[0]);
+  if(g.some(n=>bit(r.mask,n)!==b))throw Error('turnpike atom');
+  if(!b)continue;
+  let yes=0;for(const n of g)yes+=o[n];
+  loss+=Math.min(yes,g.length-yes);
+ }
+ const strict=both>0&&both<=cap&&onlyTarget>0&&onlyReference>0;
+ const x=ledger[i],pass=strict&&loss>0;
+ if(x.id!==r.id||x.both!==both||x.onlyTarget!==onlyTarget||x.onlyReference!==onlyReference||
+    x.minErrors!==loss||x.pass!==pass||both+onlyTarget!==gate.K||
+    both+onlyTarget+onlyReference+neither!==N||loss>Math.min(both,onlyReference,gate.minErrors))
+  throw Error('turnpike pair oracle '+r.id);
+ return {...x,neither,disposition:pass?'structural_pass':both===0?'empty_intersection':
+  both>cap?'over_cap':!strict?'non_strict_marginal':'zero_conditional_difference'};
+});
+if(rows.length!==101||ledger.length!==101||before.some((r,i)=>r.id!==research101[i].id||
+ r.sha!==digest(research101[i].mask)||r.sha!==digest(assetRegistry.get(r.id))))throw Error('turnpike isolation');
+const qualifying=rows.filter(r=>r.pass);
+console.log(JSON.stringify({classification:'INTERNAL/AI_AUTHORED',task:'bounded turnpike ambiguity static and frozen combination gate',
+ ...stats,...gate,maskSha256:expectedSha,referenceCount:101,defaultCount:87,cap,pairChecks:rows.length,scalarRowChecks:rows.length,
+ qualifying,negativeRows:rows.length-qualifying.length,ledger:rows,priorFingerprintsUnchanged:true,
+ decision:gate.eligibleForPairGate&&qualifying.length?'research-only; remaining entry checks after CI':'archive negative; no registration'}));
+/* STATE / 初心符合性审查: 符合. R1/R2 partial, R5 unchanged.
+ * Standalone Node full-domain geometric reconstruction and reflection
+ * checks passed; frozen integrated result pending CI. V3 isolated/N1/E1.
+ * Original goal: explainable rule library and reproducible combination
+ * optimization, not mere candidate count. No history or cost evidence.
+ * Earliest original wording unavailable; no cross-area completeness claim.
+ * Next sole task: compare dual-platform combined static/pair ledger and CI;
+ * preserve negative rows; no registration before all unchanged entry checks.
+ */
+           }
            /* 2026-12-13 / PL5-R1/R2 / INTERNAL/AI_AUTHORED.
             * Sole task: fixed minimum positive alphabetic prefix-code cost-gap filter.
             * Weights d[i]+1; retain iff ordered optimum minus unrestricted optimum is exactly one.
