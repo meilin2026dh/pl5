@@ -6769,6 +6769,91 @@ function alphabeticTreeDomainV410(){
  const eligible=K>0&&K<N&&minErrors>0&&!equalReferences.length&&!complementReferences.length;
  return {K,atoms,residualAtoms:residual.length,residualMembers:members,splitAtoms,minErrors,separatedPairs,equalReferences,complementReferences,eligibleForPairGate:eligible};
 }
+           /* 2026-12-13 / PL5-R1/R2 / INTERNAL/AI_AUTHORED.
+            * Sole task: fixed minimum positive alphabetic prefix-code cost-gap filter.
+            * Weights d[i]+1; retain iff ordered optimum minus unrestricted optimum is exactly one.
+            * Hypothesis: a positive joint-signature residual loss, no equal/complement mask.
+            * No threshold search; failure is degenerate or zero structural contribution.
+            * Huffman 1952, DOI 10.1109/JRPROC.1952.273898; ordered interval DP vs unrestricted greedy.
+            * Independent oracle: enumerate all five depth tuples 1..4 satisfying Kraft equality;
+            * ordered tuples additionally require left-aligned dyadic intervals. Full binary tree
+            * with five leaves has depth at most four. Classical coding result, no priority claim.
+            * Existing alphabetic multiplicity family counts optimal shapes, not the cost gap.
+            * Scoped bridge check only; full cross-area dedup remains incomplete.
+            * Reuse December 1/5 calibration; earliest original charter wording still missing.
+            * Prior path optimum pair negative receipt retained; no history, defaults, registry,
+            * cap, workflow or main changes. R3/R4 unmeasured. V3/N1/E1 isolated static only.
+            */
+           {
+function prefixGapDiscoveryV410(){
+ const N=100000,candidate=new Uint8Array(N/8),oracleKeep=new Uint8Array(N),hist={};
+ function ordered(w){
+  const c=Array.from({length:5},()=>Array(5).fill(0));
+  for(let len=2;len<=5;len++)for(let i=0;i+len<=5;i++){
+   const j=i+len-1;let total=0,best=Infinity;
+   for(let k=i;k<=j;k++)total+=w[k];
+   for(let k=i;k<j;k++)best=Math.min(best,c[i][k]+c[k+1][j]);
+   c[i][j]=total+best;
+  }
+  return c[0][4];
+ }
+ function unrestricted(w){
+  const q=w.slice();let c=0;
+  while(q.length>1){q.sort((a,b)=>a-b);const t=q.shift()+q.shift();q.push(t);c+=t;}
+  return c;
+ }
+ const all=[],aligned=[];
+ for(let code=0;code<1024;code++){
+  let x=code,p=0,ok=true;const d=[];
+  for(let i=0;i<5;i++){
+   const v=1+(x&3),size=1<<(4-v);x>>=2;d.push(v);
+   if(p%size!==0)ok=false;p+=size;
+  }
+  if(p===16){all.push(d);if(ok)aligned.push(d);}
+ }
+ if(aligned.length!==14||all.length===0)throw Error("prefix gap oracle shapes");
+ function optimum(w,shapes){
+  let best=Infinity;
+  for(const d of shapes){let cost=0;for(let i=0;i<5;i++)cost+=w[i]*d[i];if(cost<best)best=cost;}
+  return best;
+ }
+ if(ordered([1,1,1,1,1])!==12||unrestricted([1,1,1,1,1])!==12)throw Error("prefix gap boundary");
+ let K=0,checks=0,reverseChecks=0,scaleChecks=0;
+ for(let n=0;n<N;n++){
+  const w=Array.from(String(n).padStart(5,"0"),x=>Number(x)+1);
+  const a=ordered(w),b=unrestricted(w),c=optimum(w,aligned),e=optimum(w,all);
+  if(a!==c||b!==e||a<b)throw Error("prefix gap oracle "+n);
+  const g=a-b,rev=w.slice().reverse(),scaled=w.map(x=>2*x);
+  if(ordered(rev)!==a||unrestricted(rev)!==b||ordered(scaled)!==2*a||unrestricted(scaled)!==2*b)throw Error("prefix gap invariance "+n);
+  hist[g]=(hist[g]??0)+1;
+  const keep=g===1,independent=c===e+1;
+  if(keep!==independent)throw Error("prefix gap decision");
+  oracleKeep[n]=Number(independent);
+  if(keep){candidate[n>>3]|=1<<(n&7);K++;}
+  checks++;reverseChecks++;scaleChecks++;
+ }
+ if(K!==hist[1]||Object.values(hist).reduce((s,x)=>s+x,0)!==N)throw Error("prefix gap census");
+ return {candidate,oracleKeep,K,checks,reverseChecks,scaleChecks,hist,orderedShapeCount:aligned.length,unrestrictedDepthCount:all.length};
+}
+            const x=prefixGapDiscoveryV410(),{candidate:c,oracleKeep:o,...stats}=x;
+            const frozen={"K":14935,"checks":100000,"reverseChecks":100000,"scaleChecks":100000,"hist":{"0":41109,"1":14935,"2":13528,"3":11167,"4":8183,"5":5465,"6":3012,"7":1606,"8":431,"9":233,"10":145,"11":89,"12":52,"13":27,"14":12,"15":5,"16":1},"orderedShapeCount":14,"unrestrictedDepthCount":75};
+            if(JSON.stringify(stats)!==JSON.stringify(frozen))throw Error("prefix gap frozen census");
+            const before=research101.map(r=>({id:r.id,sha:digest(r.mask)}));
+            const gate=distinctSubsequenceResidualGate(part,mask,research101,c,o,N);
+            if(gate.K!==stats.K||gate.atoms!==99566||gate.residualAtoms!==362||gate.residualMembers!==796||
+               research101.length!==101||hardRules.length!==87||scoreActual.namedRules!==87||
+               before.some((v,i)=>v.id!==research101[i].id||v.sha!==digest(research101[i].mask)||
+                  v.sha!==digest(assetRegistry.get(v.id))))throw Error("prefix gap frozen scope");
+            console.log(JSON.stringify({classification:"INTERNAL/AI_AUTHORED",task:"minimum positive alphabetic prefix-code cost-gap filtering operator",
+              ...stats,...gate,maskSha256:digest(c),referenceCount:101,defaultCount:87,priorFingerprintsUnchanged:true,
+              decision:gate.eligibleForPairGate?"static discovery only; frozen pair gate required after CI":"archive negative; no registration"}));
+            /* STATE / 初心符合性审查: 符合. PL5-R1/R2 explainable filtering, nonredundant
+             * structural contribution; no mathematical priority claim. Isolated full-domain
+             * oracle and invariance checks passed; actual frozen gate and integrated CI pending.
+             * R3/R4 unmeasured, R5 unchanged. Next sole task: compare full dual-platform
+             * frozen static gate and all CI; retain negatives if no structural gain.
+             * No main, default, frozen history, registry, gate or workflow changes. */
+           }
            const t=distinctSubsequencePrimeDiscovery(),{candidate,oracleKeep,...census}=t;
            const expected=[0,0,0,0,0,0,10,0,0,0,180,0,180,180,90,90,2340,180,2340,0,2970,1440,2880,1440,22320,0,1440,720,15840,0,10080,5040,30240];
            if(census.K!==6840||census.checks!==N||census.reverseChecks!==N||census.relabelChecks!==N||
