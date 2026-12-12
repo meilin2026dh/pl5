@@ -6685,6 +6685,118 @@ function alphabeticTreeDomainV410(){
             fingerprints,defaultCount:87,priorFingerprintsUnchanged:true,
             scope:"static certificate only; no rule removal"}));
           }
+          /* 2026-12-12 / PL5-R1/R2 / INTERNAL/AI_AUTHORED.
+           * Sole task: distinct subsequence cardinality prime filtering.
+           * Fix the rule before evaluation: include the empty subsequence,
+           * count distinct order-preserving words, keep iff the count is prime.
+           * No label search, historical inputs, threshold tuning or registration.
+           * Classical counting DP: Elzinga, Rahmann, Wang, TCS 409 (2008)
+           * 394-404, https://doi.org/10.1016/j.tcs.2008.08.035.
+           * Distinct from contiguous factorization or order-extension counts.
+           * Scoped existing bridge search found no same subsequence predicate;
+           * this is not exhaustive dedup or a mathematical priority claim.
+           * Gate: full-domain two-method equality, no equal/complement mask,
+           * positive loss relative to the frozen 101 rules; otherwise negative.
+           * Isolated JS: 100000 DP vs subset enumeration, 100000 reversal,
+           * 100000 relabel checks, 4096 exhaustive toy gate configurations.
+           * Actual 101-rule gate is pending existing dual-platform CI.
+           */
+          {
+           function distinctSubsequencePrimeDiscovery(){
+ const primes=new Set([2,3,5,7,11,13,17,19,23,29,31]);
+ function countDP(d){
+  const dp=[1],last=Array(10).fill(-1);
+  for(let i=0;i<d.length;i++){
+   dp.push(2*dp[i]-(last[d[i]]<0?0:dp[last[d[i]]]));
+   last[d[i]]=i;
+  }
+  return dp[d.length];
+ }
+ function countOracle(d){
+  const seen=new Set();
+  for(let m=0;m<(1<<d.length);m++){
+   let word="";for(let j=0;j<d.length;j++)if(m&(1<<j))word+=String(d[j]);
+   seen.add(word);
+  }
+  return seen.size;
+ }
+ function primeOracle(n){if(n<2)return false;for(let k=2;k*k<=n;k++)if(n%k===0)return false;return true}
+ const N=100000,candidate=new Uint8Array(N/8),oracleKeep=new Uint8Array(N),hist=Array(33).fill(0);
+ let K=0,checks=0,reverseChecks=0,relabelChecks=0;
+ for(let n=0;n<N;n++){
+  const d=Array.from(String(n).padStart(5,"0"),Number),a=countDP(d),b=countOracle(d);
+  if(a!==b||a<6||a>32)throw Error("subsequence count parity");
+  if(countDP(d.slice().reverse())!==b)throw Error("subsequence reversal");
+  if(countDP(d.map(x=>(x+1)%10))!==b)throw Error("subsequence relabel");
+  const keep=primes.has(a),independent=primeOracle(b);
+  if(keep!==independent)throw Error("subsequence prime parity");
+  hist[a]++;oracleKeep[n]=Number(independent);
+  if(keep){candidate[n>>3]|=1<<(n&7);K++}
+  checks++;reverseChecks++;relabelChecks++;
+ }
+ if(countDP([0,0,0,0,0])!==6||countDP([0,1,2,3,4])!==32||hist.reduce((s,x)=>s+x,0)!==N)throw Error("subsequence boundary");
+ return {candidate,oracleKeep,K,checks,reverseChecks,relabelChecks,hist};
+}
+           function distinctSubsequenceResidualGate(part,lastMask,refs,candidate,oracle,N){
+ const bit=(m,n)=>(m[n>>3]>>(n&7))&1;
+ const residual=[];let newSplits=0;
+ for(const g of part.groups){
+  const halves=[[],[]];for(const n of g)halves[bit(lastMask,n)].push(n);
+  newSplits+=Number(halves[0].length>0&&halves[1].length>0);
+  for(const h of halves)if(h.length>1)residual.push(h);
+ }
+ const atoms=part.atoms+newSplits,members=residual.reduce((s,g)=>s+g.length,0);
+ if(members-residual.length!==N-atoms)throw Error("subsequence partition conservation");
+ let K=0,splitAtoms=0,minErrors=0,separatedPairs=0;
+ for(let n=0;n<N;n++){const b=bit(candidate,n);if(b!==oracle[n])throw Error("subsequence bitmap parity");K+=b;}
+ const groupKeys=new Map();
+ for(const g of residual){
+  let k=0;for(const n of g){
+   k+=bit(candidate,n);
+   const key=refs.map(r=>bit(r.mask,n)).join("");
+   const c=groupKeys.get(key)??[0,0];c[oracle[n]]++;groupKeys.set(key,c);
+  }
+  splitAtoms+=Number(k>0&&k<g.length);
+  minErrors+=Math.min(k,g.length-k);separatedPairs+=k*(g.length-k);
+ }
+ let independentSplits=0,independentErrors=0,independentPairs=0;
+ for(const [x,y] of groupKeys.values()){
+  independentSplits+=Number(x>0&&y>0);independentErrors+=Math.min(x,y);independentPairs+=x*y;
+ }
+ if(groupKeys.size!==residual.length||splitAtoms!==independentSplits||minErrors!==independentErrors||separatedPairs!==independentPairs||minErrors>Math.min(K,N-K))throw Error("subsequence residual oracle");
+ const equalReferences=refs.filter(r=>candidate.every((v,i)=>v===r.mask[i])).map(r=>r.id);
+ const complementReferences=refs.filter(r=>candidate.every((v,i)=>(v^255)===r.mask[i])).map(r=>r.id);
+ const eligible=K>0&&K<N&&minErrors>0&&!equalReferences.length&&!complementReferences.length;
+ return {K,atoms,residualAtoms:residual.length,residualMembers:members,splitAtoms,minErrors,separatedPairs,equalReferences,complementReferences,eligibleForPairGate:eligible};
+}
+           const t=distinctSubsequencePrimeDiscovery(),{candidate,oracleKeep,...census}=t;
+           const expected=[0,0,0,0,0,0,10,0,0,0,180,0,180,180,90,90,2340,180,2340,0,2970,1440,2880,1440,22320,0,1440,720,15840,0,10080,5040,30240];
+           if(census.K!==6840||census.checks!==N||census.reverseChecks!==N||census.relabelChecks!==N||
+              JSON.stringify(census.hist)!==JSON.stringify(expected))
+             throw Error("subsequence frozen census");
+           const fingerprints=research101.map(r=>({id:r.id,sha:digest(r.mask)}));
+           const gate=distinctSubsequenceResidualGate(part,mask,research101,candidate,oracleKeep,N);
+           if(gate.K!==census.K||gate.atoms!==99566||gate.residualAtoms!==362||gate.residualMembers!==796||
+              research101.length!==101||hardRules.length!==87||scoreActual.namedRules!==87||
+              fingerprints.some((x,i)=>x.id!==research101[i].id||x.sha!==digest(research101[i].mask)||
+                x.sha!==digest(assetRegistry.get(x.id))))
+             throw Error("subsequence frozen gate scope");
+           console.log(JSON.stringify({classification:"INTERNAL/AI_AUTHORED",
+             task:"distinct subsequence cardinality prime filtering operator",...census,...gate,
+             maskSha256:digest(candidate),referenceCount:101,defaultCount:87,
+             priorFingerprintsUnchanged:true,decision:gate.eligibleForPairGate?
+             "static discovery only; frozen pair gate required after CI":"archive negative; no registration"}));
+          }
+          /* STATE / 初心符合性审查: 符合. R1/R2 new fixed explainable rule,
+           * V3/N1/E1 isolated static evidence. R3/R4 unmeasured; R5 unchanged.
+           * Reuse 2026-12-01 calibration and 2026-12-05 index; earliest full
+           * original wording remains missing. Cross-area dedup nonexhaustive.
+           * No new math priority, historical coverage, or cost claim.
+           * No main, frozen data, registry, defaults, thresholds or workflow
+           * changes. Full Node bridge not executed locally; CI pending.
+           * Next sole task: compare full dual-platform discovery reports and
+           * all CI; only a positive independent gate can enter pair screening.
+           */
           const fresh=assetRegistry.get(assetId);fresh[0]^=255;
           let duplicateRejected=false;try{assetRegistry.register(assetId,mask)}catch{duplicateRejected=true;}
           if(!duplicateRejected||digest(assetRegistry.get(assetId))!==f.sha)throw Error("positional eight ownership");
