@@ -6857,6 +6857,78 @@ function alphabeticTreeDomainV410(){
              task:"path optimum multiplicity prime filtering operator",...mwCensus,...mwGate,
              maskSha256:digest(mwMask),referenceCount:101,defaultCount:87,priorFingerprintsUnchanged:true,
              decision:mwGate.eligibleForPairGate?"static discovery only; frozen pair gate required after CI":"archive negative; no registration"}));
+            /* 2026-12-12 / PL5-R1/R2 / INTERNAL/AI_AUTHORED.
+             * Sole task: frozen 101-reference path optimum combination gate.
+             * Source static receipt: 67fb8e8f897e15b6536f44a8a07a94c5a9567064,
+             * run 48981386553; eight workflows passed per PR34 receipt.
+             * Hypothesis: at least one strict nonempty intersection <=100
+             * has positive conditional Boolean loss. Otherwise retain all
+             * negative rows; no threshold changes or registration.
+             * Existing packed helper checked against exhaustive four-member
+             * Boolean-function oracle: 8192 rows in isolation. Full new CI pending.
+             */
+            {
+             const fixedCap=100,expected="786dbc75ed1a45736c4230281cd561e5f4fe5d901c4acc7a2d87ab8709a9f929";
+             if(!mwGate.eligibleForPairGate||cap!==fixedCap||mwGate.K!==9045||
+                digest(mwMask)!==expected||mwGate.splitAtoms!==66||mwGate.minErrors!==67||
+                mwGate.separatedPairs!==92||research101.length!==101)
+              throw Error("path optimum pair scope");
+             const getBit=(m,n)=>(m[n>>3]>>(n&7))&1;
+             const residual=[];
+             for(const g of part.groups){
+              const halves=[[],[]];
+              for(const n of g)halves[getBit(mask,n)].push(n);
+              for(const h of halves)if(h.length>1)residual.push(h);
+             }
+             if(residual.length!==362||residual.reduce((s,g)=>s+g.length,0)!==796)
+              throw Error("path optimum residual scope");
+             const ledger=exactStablePairLedger(research101,[mwMask],[mwGate.K],residual,[0],fixedCap,N)[0];
+             const rows=research101.map((r,i)=>{
+              let both=0,onlyTarget=0,onlyReference=0,neither=0,loss=0,H=0;
+              for(let n=0;n<N;n++){
+               const b=getBit(r.mask,n),t=mwOracle[n];
+               if(b&&t)both++;else if(t)onlyTarget++;else if(b)onlyReference++;else neither++;
+              }
+              for(const g of residual){
+               const b=getBit(r.mask,g[0]);
+               if(g.some(n=>getBit(r.mask,n)!==b))throw Error("path optimum reference atom");
+               if(!b)continue;
+               let yes=0;for(const n of g)yes+=mwOracle[n];
+               H+=Math.floor(g.length/2);loss+=Math.min(yes,g.length-yes);
+              }
+              const size=both+onlyReference,strict=both>0&&both<=fixedCap&&onlyTarget>0&&onlyReference>0;
+              const pass=strict&&loss>0,envelope=conditionalEnvelopeV410(N,size,mwGate.K,H,fixedCap);
+              const x=ledger[i];
+              if(x.id!==r.id||x.both!==both||x.onlyTarget!==onlyTarget||x.onlyReference!==onlyReference||
+                 x.minErrors!==loss||x.pass!==pass||both+onlyTarget!==mwGate.K||
+                 both+onlyTarget+onlyReference+neither!==N||
+                 loss>Math.min(both,onlyReference,H,mwGate.minErrors)||
+                 (strict&&(!envelope.feasible||both<envelope.lo||both>envelope.hi||loss>envelope.maxErrors)))
+               throw Error("path optimum pair oracle disagreement "+r.id);
+              return {...x,neither,capacity:H,envelope,disposition:pass?"structural_pass":
+               both===0?"empty_intersection":both>fixedCap?"over_cap":
+               !strict?"non_strict_marginal":"zero_conditional_difference"};
+             });
+             if(rows.length!==101||ledger.length!==101||hardRules.length!==87||scoreActual.namedRules!==87||
+                fingerprints.some((x,i)=>x.id!==research101[i].id||x.sha!==digest(research101[i].mask)||
+                 x.sha!==digest(assetRegistry.get(x.id))))throw Error("path optimum pair isolation");
+             const qualifying=rows.filter(r=>r.pass);
+             console.log(JSON.stringify({classification:"INTERNAL/AI_AUTHORED",task:"path optimum multiplicity frozen combination gate",
+              source:"67fb8e8f897e15b6536f44a8a07a94c5a9567064",K:mwGate.K,maskSha256:expected,
+              referenceCount:101,defaultCount:87,cap:fixedCap,atoms:mwGate.atoms,splitAtoms:mwGate.splitAtoms,
+              minErrors:mwGate.minErrors,pairChecks:rows.length,scalarRowChecks:rows.length,
+              qualifying,negativeRows:rows.length-qualifying.length,ledger:rows,priorFingerprintsUnchanged:true,
+              decision:qualifying.length?"remaining entry checks required; no registration":"archive negative; no registration"}));
+            }
+            /* STATE / 初心符合性审查: 符合. PL5-R1/R2 fixed operator combination
+             * verification; prior Dec 1/5 calibration reused, earliest original
+             * wording and full cross-area dedup incomplete. No mathematical
+             * priority claim. V1 isolated helper oracle, N1 inherited, E1 toy;
+             * source static E3. R3/R4 unmeasured, R5 unchanged. Integrated
+             * full run pending. No main, frozen data, registry, defaults,
+             * workflow or threshold change. Next sole task: compare both
+             * complete 101-row platform reports and all head-specific CI.
+             */
            }
            /* STATE / 初心符合性审查: 符合. PL5-R1/R2 new fixed static filter, V3/N1/E1
             * isolated; no new mathematical priority claim, R3/R4 unmeasured.
