@@ -6847,6 +6847,74 @@ function prefixGapDiscoveryV410(){
             console.log(JSON.stringify({classification:"INTERNAL/AI_AUTHORED",task:"minimum positive alphabetic prefix-code cost-gap filtering operator",
               ...stats,...gate,maskSha256:digest(c),referenceCount:101,defaultCount:87,priorFingerprintsUnchanged:true,
               decision:gate.eligibleForPairGate?"static discovery only; frozen pair gate required after CI":"archive negative; no registration"}));
+            /* 2026-12-13 / PL5-R1/R2 / INTERNAL/AI_AUTHORED.
+             * Sole task: frozen 101-reference prefix-code cost-gap combination gate.
+             * Source static receipt: b6f05d2abfe0cb1798cef4446430498a13165126,
+             * run 49005156309; eight workflows passed per PR34 receipt.
+             * Hypothesis: at least one strict nonempty intersection <=100
+             * has positive conditional Boolean loss. Otherwise retain all
+             * negative rows; no threshold changes or registration.
+             * Existing packed helper rechecked against exhaustive four-member
+             * Boolean-function oracle: 8192 rows in isolation. Full new CI pending.
+             */
+            {
+             const fixedCap=100,expected="3218e3835f7f7e454ebc69d90939ffe755f4596c1405a4dca410ef8bf1ebe88a";
+             if(!gate.eligibleForPairGate||cap!==fixedCap||gate.K!==14935||
+                digest(c)!==expected||gate.splitAtoms!==104||gate.minErrors!==106||
+                gate.separatedPairs!==142||research101.length!==101)
+              throw Error("prefix-code cost-gap pair scope");
+             const getBit=(m,n)=>(m[n>>3]>>(n&7))&1;
+             const residual=[];
+             for(const g of part.groups){
+              const halves=[[],[]];
+              for(const n of g)halves[getBit(mask,n)].push(n);
+              for(const h of halves)if(h.length>1)residual.push(h);
+             }
+             if(residual.length!==362||residual.reduce((s,g)=>s+g.length,0)!==796)
+              throw Error("prefix-code cost-gap residual scope");
+             const ledger=exactStablePairLedger(research101,[c],[gate.K],residual,[0],fixedCap,N)[0];
+             const rows=research101.map((r,i)=>{
+              let both=0,onlyTarget=0,onlyReference=0,neither=0,loss=0,H=0;
+              for(let n=0;n<N;n++){
+               const b=getBit(r.mask,n),t=o[n];
+               if(b&&t)both++;else if(t)onlyTarget++;else if(b)onlyReference++;else neither++;
+              }
+              for(const g of residual){
+               const b=getBit(r.mask,g[0]);
+               if(g.some(n=>getBit(r.mask,n)!==b))throw Error("prefix-code cost-gap reference atom");
+               if(!b)continue;
+               let yes=0;for(const n of g)yes+=o[n];
+               H+=Math.floor(g.length/2);loss+=Math.min(yes,g.length-yes);
+              }
+              const size=both+onlyReference,strict=both>0&&both<=fixedCap&&onlyTarget>0&&onlyReference>0;
+              const pass=strict&&loss>0,envelope=conditionalEnvelopeV410(N,size,gate.K,H,fixedCap);
+              const x=ledger[i];
+              if(x.id!==r.id||x.both!==both||x.onlyTarget!==onlyTarget||x.onlyReference!==onlyReference||
+                 x.minErrors!==loss||x.pass!==pass||both+onlyTarget!==gate.K||
+                 both+onlyTarget+onlyReference+neither!==N||
+                 loss>Math.min(both,onlyReference,H,gate.minErrors)||
+                 (strict&&(!envelope.feasible||both<envelope.lo||both>envelope.hi||loss>envelope.maxErrors)))
+               throw Error("prefix-code cost-gap pair oracle disagreement "+r.id);
+              return {...x,neither,capacity:H,envelope,disposition:pass?"structural_pass":
+               both===0?"empty_intersection":both>fixedCap?"over_cap":
+               !strict?"non_strict_marginal":"zero_conditional_difference"};
+             });
+             if(rows.length!==101||ledger.length!==101||hardRules.length!==87||scoreActual.namedRules!==87||
+                before.some((x,i)=>x.id!==research101[i].id||x.sha!==digest(research101[i].mask)||
+                 x.sha!==digest(assetRegistry.get(x.id))))throw Error("prefix-code cost-gap pair isolation");
+             const qualifying=rows.filter(r=>r.pass);
+             console.log(JSON.stringify({classification:"INTERNAL/AI_AUTHORED",task:"prefix-code cost-gap frozen combination gate",
+              source:"b6f05d2abfe0cb1798cef4446430498a13165126",K:gate.K,maskSha256:expected,
+              referenceCount:101,defaultCount:87,cap:fixedCap,atoms:gate.atoms,splitAtoms:gate.splitAtoms,
+              minErrors:gate.minErrors,pairChecks:rows.length,scalarRowChecks:rows.length,
+              qualifying,negativeRows:rows.length-qualifying.length,ledger:rows,priorFingerprintsUnchanged:true,
+              decision:qualifying.length?"remaining entry checks required; no registration":"archive negative; no registration"}));
+            }
+            /* STATE / 初心符合性审查: PL5-R1/R2 符合. Fixed cost-gap rule combination gate;
+             * reuse Dec 1/5 calibration; earliest charter and full cross-area dedup incomplete.
+             * V1/N1/E1 isolated helper check; prior static E3; R3/R4 unmeasured.
+             * No registry, defaults, frozen data, workflow, cap or main changes.
+             * Next sole task: compare both complete 101-row platform reports and head CI. */
             /* STATE / 初心符合性审查: 符合. PL5-R1/R2 explainable filtering, nonredundant
              * structural contribution; no mathematical priority claim. Isolated full-domain
              * oracle and invariance checks passed; actual frozen gate and integrated CI pending.
