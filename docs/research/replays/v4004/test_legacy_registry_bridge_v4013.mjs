@@ -6622,6 +6622,69 @@ function alphabeticTreeDomainV410(){
              beforeNew.some((x,i)=>x.id!==research101[i].id||x.sha!==digest(research101[i].mask)||
               x.sha!==digest(assetRegistry.get(x.id)))||hardRules.length!==87||scoreActual.namedRules!==87)
            throw Error("positional eight baseline drift");
+          /* 2026-12-12 / PL5-R2/R5 / INTERNAL/AI_AUTHORED.
+           * Sole task: full 101-rule frozen inventory redundancy certificate.
+           * Gate: all 101 projected per-identity partitions agree with the
+           * existing exact certificate in loss, split count, separated pairs,
+           * and witness validity; every mask fingerprint remains unchanged.
+           * Independent oracle uses compact byte strings, not BigInt neighbor
+           * enumeration. 10.1M projected identity visits, at most 10.1M
+           * neighbor checks, one projection map at a time; no runtime claim.
+           * Isolated verification: 4096 exhaustive three-mask configurations,
+           * actual frozen 12-mask reference agrees (1079 atoms), constructed
+           * 101-mask full-domain agrees (32 atoms; one nonzero-loss rule).
+           * Full actual 101-mask execution pending existing Ubuntu/Windows CI.
+           * No history, default, registry, threshold or workflow changes.
+           * Individual zero loss never licenses simultaneous removal.
+           * Mission: 2026-12-01 calibration, earliest full wording missing.
+           * 初心符合性审查: 符合; R2/R5 test integration, no new operator claim;
+           * V3/N1/E1 isolated; full-library acceptance pending. No cross-project
+           * novelty claim. Next sole task: compare complete dual-platform
+           * output; keep all rules and negative evidence, no automatic pruning.
+           */
+          {
+           const {auditRuleRedundancy}=await import('../../algorithms/single_rule_redundancy_certificate.mjs');
+           function verifyFullInventory(rules,N,audit) {
+            const bit=(m,n)=>(m[n>>3]>>(n&7))&1,m=rules.length;
+            if(N<1||N>100000||m<1||m>101)throw Error("inventory scope");
+            const got=audit(rules,N),keys=new Array(N),width=Math.ceil(m/8);
+            for(let n=0;n<N;n++){
+             const bytes=new Uint8Array(width);
+             for(let j=0;j<m;j++)bytes[j>>3]|=bit(rules[j].mask,n)<<(j&7);
+             keys[n]=String.fromCharCode(...bytes);
+            }
+            const rows=[];
+            for(let j=0;j<m;j++){
+             const cells=new Map(),b=j>>3,f=1<<(j&7);
+             let K=0;
+             for(let n=0;n<N;n++){
+              const s=keys[n],v=Number(Boolean(s.charCodeAt(b)&f));
+              const key=v?s.slice(0,b)+String.fromCharCode(s.charCodeAt(b)^f)+s.slice(b+1):s;
+              const c=cells.get(key);
+              if(c)c[v]++;else cells.set(key,v?[0,1]:[1,0]);
+              K+=v;
+             }
+             let minErrors=0,splitAtoms=0,separatedPairs=0;
+             for(const [x,y] of cells.values()){minErrors+=Math.min(x,y);splitAtoms+=Number(x>0&&y>0);separatedPairs+=x*y;}
+             const row=got.rows[j];
+             if(row.id!==rules[j].id||row.minErrors!==minErrors||row.splitAtoms!==splitAtoms||row.separatedPairs!==separatedPairs||Boolean(row.witness)!==Boolean(minErrors))throw Error("projection oracle mismatch "+row.id);
+             if(row.witness){const [x,y]=row.witness;if(!Number.isInteger(x)||!Number.isInteger(y)||x<0||x>=N||y<0||y>=N||bit(rules[j].mask,x)!==0||bit(rules[j].mask,y)!==1||rules.some((r,k)=>k!==j&&bit(r.mask,x)!==bit(r.mask,y)))throw Error("witness mismatch "+row.id);}
+             rows.push({id:row.id,K,minErrors,splitAtoms,separatedPairs});
+            }
+            if(got.base!==N||got.atoms!==new Set(keys).size||got.readChecks!==N*m||got.neighborChecks>got.atoms*m)throw Error("scope mismatch");
+            return {domain:N,ruleCount:m,atoms:got.atoms,readChecks:got.readChecks,neighborChecks:got.neighborChecks,oracleIdentityVisits:N*m,zeroLoss:rows.filter(x=>x.minErrors===0).map(x=>x.id),rows};
+           }
+           const fingerprints=research101.map(r=>({id:r.id,sha:digest(r.mask)}));
+           const redundancyReport=verifyFullInventory(research101,100000,auditRuleRedundancy);
+           if(redundancyReport.ruleCount!==101||hardRules.length!==87||
+             research101.some((r,i)=>r.id!==fingerprints[i].id||digest(r.mask)!==fingerprints[i].sha||
+              digest(assetRegistry.get(r.id))!==fingerprints[i].sha))
+             throw Error("full redundancy inventory isolation");
+           console.log(JSON.stringify({classification:"INTERNAL/AI_AUTHORED",
+            task:"full frozen inventory single-rule redundancy",...redundancyReport,
+            fingerprints,defaultCount:87,priorFingerprintsUnchanged:true,
+            scope:"static certificate only; no rule removal"}));
+          }
           const fresh=assetRegistry.get(assetId);fresh[0]^=255;
           let duplicateRejected=false;try{assetRegistry.register(assetId,mask)}catch{duplicateRejected=true;}
           if(!duplicateRejected||digest(assetRegistry.get(assetId))!==f.sha)throw Error("positional eight ownership");
