@@ -6897,6 +6897,135 @@ console.log(JSON.stringify({classification:'INTERNAL/AI_AUTHORED',task:'bounded 
  */
            }
            /* 2026-12-13 / PL5-R1/R2 / INTERNAL/AI_AUTHORED.
+            * Sole task: residual-first unit-cost isotonic repair ambiguity filter.
+            * Fixed predicate: integer nondecreasing repair, L1 minimum exactly one
+            * and exactly two optimal repairs. No threshold or label search.
+            * Classical basis: Rote 2019, Isotonic Regression by Dynamic Programming,
+            * DOI 10.4230/OASIcs.SOSA.2019.1. The finite unit-edit membership
+            * predicate is not a new general isotonic regression theorem.
+            * Nearby bounded monotone square-count rule counts dominated sequences,
+            * not nearest repairs. Scoped source check; no exhaustive dedup claim.
+            * Hypothesis: split at least one frozen residual signature atom and
+            * admit at least one strict 1..100 frozen intersection with positive
+            * conditional error. Zero split is an exact early rejection.
+            * Standalone 100000 unit-edit/DP checks and 100000 reverse-complement
+            * checks passed, K=1980. Integrated full roster gate pending CI.
+            */
+           {
+function isotonicUnitAmbiguity(n){
+ const d=Array.from(String(n).padStart(5,'0'),Number);
+ const sorted=a=>a.every((x,i)=>i===0||a[i-1]<=x);
+ if(sorted(d))return false;
+ let count=0;
+ for(let i=0;i<5;i++)for(const z of [-1,1]){
+  const e=d.slice();e[i]+=z;
+  if(e[i]>=0&&e[i]<=9&&sorted(e))count++;
+ }
+ return count===2;
+}
+function isotonicUnitOracle(n){
+ const d=Array.from(String(n).padStart(5,'0'),Number);
+ let cost=Array.from({length:10},(_,v)=>Math.abs(d[0]-v)), ways=Array(10).fill(1);
+ for(let i=1;i<5;i++){
+  let best=Infinity,count=0,next=[],nw=[];
+  for(let v=0;v<10;v++){
+   if(cost[v]<best){best=cost[v];count=ways[v];}
+   else if(cost[v]===best)count+=ways[v];
+   next[v]=best+Math.abs(d[i]-v);nw[v]=count;
+  }
+  cost=next;ways=nw;
+ }
+ const min=Math.min(...cost), count=ways.reduce((s,w,v)=>s+(cost[v]===min?w:0),0);
+ return min===1&&count===2;
+}
+const before=research101.map(r=>({id:r.id,sha:digest(r.mask)}));
+if(N!==100000||cap!==100||research101.length!==101||new Set(before.map(r=>r.id)).size!==101||hardRules.length!==87||scoreActual.namedRules!==87)throw Error('isotonic roster');
+const bit=(m,n)=>(m[n>>3]>>(n&7))&1;
+const residual=[];let refined=0;
+for(const g of part.groups){
+ const halves=[[],[]];for(const n of g)halves[bit(mask,n)].push(n);
+ refined+=Number(halves.every(h=>h.length>0));
+ for(const h of halves)if(h.length>1)residual.push(h);
+}
+const atoms=part.atoms+refined, members=residual.reduce((s,g)=>s+g.length,0);
+if(atoms!==99566||residual.length!==362||members!==796||members-residual.length!==N-atoms)throw Error('isotonic residual scope');
+const keys=new Set(),seen=new Set();
+let splitAtoms=0,minErrors=0,separatedPairs=0,residualChecks=0;
+for(const g of residual){
+ const key=research101.map(r=>bit(r.mask,g[0])).join('');
+ if(keys.has(key))throw Error('isotonic duplicate atom');
+ keys.add(key);
+ let yes=0;
+ for(const n of g){
+  if(seen.has(n)||research101.map(r=>bit(r.mask,n)).join('')!==key)throw Error('isotonic atom membership');
+  seen.add(n);
+  const a=isotonicUnitAmbiguity(n),b=isotonicUnitOracle(n);
+  if(a!==b)throw Error('isotonic residual oracle');
+  yes+=Number(a);residualChecks++;
+ }
+ splitAtoms+=Number(yes>0&&yes<g.length);
+ minErrors+=Math.min(yes,g.length-yes);separatedPairs+=yes*(g.length-yes);
+}
+if(residualChecks!==members||Boolean(splitAtoms)!==Boolean(minErrors)||Boolean(minErrors)!==Boolean(separatedPairs))throw Error('isotonic residual counts');
+const early={atoms,residualAtoms:residual.length,residualMembers:members,residualChecks,splitAtoms,minErrors,separatedPairs};
+let result={...early,K:null,pairChecks:0,decision:'archive negative; zero residual contribution; full integrated scan skipped'};
+if(minErrors>0){
+ const c=new Uint8Array(N/8),o=new Uint8Array(N);let K=0,memberChecks=0,dualChecks=0;
+ for(let n=0;n<N;n++){
+  const a=isotonicUnitAmbiguity(n),b=isotonicUnitOracle(n);
+  if(a!==b)throw Error('isotonic full oracle');
+  const dual=Number(Array.from(String(n).padStart(5,'0'),x=>String(9-Number(x))).reverse().join(''));
+  if(a!==isotonicUnitAmbiguity(dual))throw Error('isotonic dual parity');
+  if(a){c[n>>3]|=1<<(n&7);K++;}
+  o[n]=Number(b);memberChecks++;dualChecks++;
+ }
+ if(K!==1980||memberChecks!==N||dualChecks!==N)throw Error('isotonic frozen census');
+ const gate=distinctSubsequenceResidualGate(part,mask,research101,c,o,N);
+ if(gate.K!==K||gate.atoms!==atoms||gate.residualMembers!==members||gate.residualAtoms!==residual.length||
+  gate.splitAtoms!==splitAtoms||gate.minErrors!==minErrors||gate.separatedPairs!==separatedPairs||!gate.eligibleForPairGate)
+  throw Error('isotonic early/full parity');
+ const ledger=exactStablePairLedger(research101,[c],[K],residual,[0],cap,N)[0];
+ const rows=research101.map((r,i)=>{
+  let both=0,onlyTarget=0,onlyReference=0,neither=0,loss=0;
+  for(let n=0;n<N;n++){
+   const b=bit(r.mask,n),t=o[n];
+   if(b&&t)both++;else if(t)onlyTarget++;else if(b)onlyReference++;else neither++;
+  }
+  for(const g of residual){
+   if(!bit(r.mask,g[0]))continue;
+   let yes=0;for(const n of g)yes+=o[n];
+   loss+=Math.min(yes,g.length-yes);
+  }
+  const strict=both>0&&both<=cap&&onlyTarget>0&&onlyReference>0;
+  const x=ledger[i],pass=strict&&loss>0;
+  if(x.id!==r.id||x.both!==both||x.onlyTarget!==onlyTarget||x.onlyReference!==onlyReference||
+   x.minErrors!==loss||x.pass!==pass||both+onlyTarget!==K||
+   both+onlyTarget+onlyReference+neither!==N||loss>Math.min(both,onlyReference,minErrors))
+   throw Error('isotonic frozen pair oracle '+r.id);
+  return {...x,neither,disposition:pass?'structural_pass':both===0?'empty_intersection':
+   both>cap?'over_cap':!strict?'non_strict_marginal':'zero_conditional_difference'};
+ });
+ if(rows.length!==101||ledger.length!==101)throw Error('isotonic pair census');
+ const qualifying=rows.filter(r=>r.pass);
+ result={...early,...gate,maskSha256:digest(c),memberChecks,dualChecks,pairChecks:rows.length,scalarRowChecks:rows.length,
+  qualifying,negativeRows:rows.length-qualifying.length,ledger:rows,
+  decision:qualifying.length?'research-only; remaining entry checks after CI':'archive negative; no registration'};
+}
+if(before.some((r,i)=>r.id!==research101[i].id||r.sha!==digest(research101[i].mask)||r.sha!==digest(assetRegistry.get(r.id))))throw Error('isotonic fingerprint isolation');
+console.log(JSON.stringify({classification:'INTERNAL/AI_AUTHORED',task:'unit-cost isotonic repair ambiguity residual-first gate',
+ referenceCount:101,defaultCount:87,cap,isolatedK:1980,...result,priorFingerprintsUnchanged:true}));
+/* STATE / 初心符合性审查: 符合. PL5-R1/R2 partial, R3/R4 unmeasured,
+ * R5 unchanged. Reuse 12-01/05 mission calibration and 11-01 trace.
+ * Earliest full wording still missing. Scoped source dedup incomplete.
+ * Prior distance reconstruction negative retained; source 8/8 CI.
+ * V3 isolated exact two-method membership, N1 scoped classical basis,
+ * E1 static only. No priority, historical coverage or cost claim.
+ * No main, frozen data, registry, defaults, threshold or workflow changes.
+ * Full integrated test not run locally. Next sole task: inspect both
+ * platforms and all CI, archive negative or advance unchanged entry gate.
+ */
+           }
+           /* 2026-12-13 / PL5-R1/R2 / INTERNAL/AI_AUTHORED.
             * Sole task: fixed minimum positive alphabetic prefix-code cost-gap filter.
             * Weights d[i]+1; retain iff ordered optimum minus unrestricted optimum is exactly one.
             * Hypothesis: a positive joint-signature residual loss, no equal/complement mask.
