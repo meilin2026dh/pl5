@@ -7638,6 +7638,110 @@ console.log(JSON.stringify({classification:'INTERNAL/AI_AUTHORED',task:'binary p
     referenceCount:102,defaultCount:87,cap,atoms:newAtoms,residualAtoms:groups.length,residualMembers:members,
     fullMemberChecks:z.checks,rotationChecks:z.rotationChecks,pairChecks:1224,independentPairChecks:1224,
     ...out,summaries,priorFingerprintsUnchanged:true,decision:out.selected===null?'archive negative; no registration':'research-only; remaining entry checks after CI'}));
+
+   /* 2026-12-14 / PL5-R1/R2 / INTERNAL/AI_AUTHORED.
+    * Bounded five-cycle weighted independent-set support cardinality.
+    * Fix positive weights d_i+1; use all 12 labels 0..11, including empty
+    * classes, before examining frozen residual signatures. Hypothesis:
+    * at least one label has independent conditional loss and a nonempty
+    * strict two-rule intersection of capacity at most 100.
+    * Classical multivariate independent-set polynomial: Scott and Sokal,
+    * https://arxiv.org/abs/cond-mat/0309352 , equation (1.3).
+    * Substitute vertex monomials z^(d_i+1), take Boolean support rather
+    * than count optimal configurations. Distinct from earlier path
+    * maximum-weight independent-set optimum multiplicity. This is an
+    * engineering application, no mathematical priority claim.
+    * Cycle deletion at vertex 0 gives P[1,4] union shifted P[2,3].
+    * Path recurrence separates including/excluding the last vertex.
+    * Oracle enumerates all 32 subsets, checks the 5 cycle edges directly.
+    * At most 11 independent sets, weight at most 20; bit shifts exact.
+    * Rotations and reversal permute feasible subsets, preserve support.
+    * No historical input, threshold changes or parameter tuning.
+    */
+   {
+function cycleWeightSupportFamily(N){
+ const L=12,labels=new Uint8Array(N),counts=Array(L).fill(0);
+ const pop=m=>{let k=0;for(;m;m>>>=1)k+=m&1;return k;};
+ // Boolean polynomial supports: path recurrence by last vertex.
+ function pathSupport(w,l,r){
+  let prev2=1,prev=1;
+  for(let j=l;j<=r;j++){const next=prev|(prev2<<w[j]);prev2=prev;prev=next;}
+  return prev;
+ }
+ let checks=0,rotationChecks=0,reversalChecks=0;
+ for(let n=0;n<N;n++){
+  const w=Array.from(String(n).padStart(5,'0'),x=>Number(x)+1);
+  const m=pathSupport(w,1,4)|(pathSupport(w,2,3)<<w[0]);
+  const oracle=new Set();let independentSets=0;
+  for(let subset=0;subset<32;subset++){
+   let valid=true,total=0;
+   for(let i=0;i<5;i++)if((subset>>i)&1){
+    if((subset>>((i+1)%5))&1){valid=false;break;}
+    total+=w[i];
+   }
+   if(valid){oracle.add(total);independentSets++;}
+  }
+  let oracleMask=0;for(const k of oracle)oracleMask|=1<<k;
+  const c=pop(m);
+  if(independentSets!==11||m!==oracleMask||c!==oracle.size||c<3||c>=L)throw Error('cycle weight support member disagreement '+n);
+  labels[n]=c;counts[c]++;checks++;
+ }
+ for(let n=0;n<N;n++){
+  const r=(n%10000)*10+Math.floor(n/10000);
+  const v=Number(String(n).padStart(5,'0').split('').reverse().join(''));
+  if(labels[n]!==labels[r]||labels[n]!==labels[v])throw Error('cycle weight support dihedral disagreement '+n);
+  rotationChecks++;reversalChecks++;
+ }
+ return {labels,counts,checks,rotationChecks,reversalChecks};
+}
+    const w=cycleWeightSupportFamily(N),L=12;
+    if(N!==100000||cap!==100||newRef.length!==102||hardRules.length!==87||
+      newAtoms!==99613||groups.length!==329||members!==716||
+      w.checks!==N||w.rotationChecks!==N||w.reversalChecks!==N||
+      JSON.stringify(w.counts)!=='[0,0,0,10,50,960,2790,11550,19480,36590,23670,4900]')throw Error('cycle weight support frozen scope');
+    const o=familyScreen(w.labels,newRef,groups,L,cap);
+    const mm=Array.from({length:L},()=>new Uint8Array(N/8));
+    for(let n=0;n<N;n++)mm[w.labels[n]][n>>3]|=1<<(n&7);
+    const exact=exactStablePairLedger(newRef,mm,w.counts,groups,Array.from({length:L},(_,i)=>i),cap,N);
+    const summaries=o.summaries.map((r,k)=>{
+     let loss=0,splitAtoms=0,separatedPairs=0;
+     for(const g of groups){
+      let c=0;for(const n of g)c+=bit(mm[k],n);
+      loss+=Math.min(c,g.length-c);splitAtoms+=Number(c>0&&c<g.length);separatedPairs+=c*(g.length-c);
+     }
+     if(r.K!==w.counts[k]||r.minErrors!==loss||r.splitAtoms!==splitAtoms||r.separatedPairs!==separatedPairs||
+       exact[k].filter(x=>x.pass).length!==r.qualifying)throw Error('cycle weight support structural parity');
+     for(let j=0;j<newRef.length;j++){
+      const x=exact[k][j],y=o.rows[j][k];
+      for(const f of ['id','both','onlyTarget','onlyReference','minErrors','pass'])if(x[f]!==y[f])throw Error('cycle weight support pair parity');
+     }
+     return {...r,maskSha256:digest(mm[k]),
+       equalReferences:o.rows.map(q=>q[k]).filter(q=>q.onlyTarget===0&&q.onlyReference===0).map(q=>q.id),
+       complementReferences:o.rows.map(q=>q[k]).filter(q=>q.both===0&&q.neither===0).map(q=>q.id)};
+    });
+    if(o.rows.length!==102||o.rows.some(r=>r.length!==L)||
+      frozen.some((r,i)=>r.id!==newRef[i].id||r.sha!==digest(newRef[i].mask)||r.sha!==digest(optIn.get(r.id)))||
+      (o.selected!==null&&(summaries[o.selected].equalReferences.length||summaries[o.selected].complementReferences.length)))
+     throw Error('cycle weight support frozen roster or selection');
+    console.log(JSON.stringify({classification:'INTERNAL/AI_AUTHORED',task:'five-cycle weighted independent-set support filtering family',
+     referenceCount:102,defaultCount:87,cap,atoms:newAtoms,residualAtoms:groups.length,residualMembers:members,
+     fullMemberChecks:w.checks,rotationChecks:w.rotationChecks,reversalChecks:w.reversalChecks,
+     pairChecks:1224,independentPairChecks:1224,...o,summaries,priorFingerprintsUnchanged:true,
+     decision:o.selected===null?'archive negative; no registration':'research-only; remaining entry checks after CI'}));
+    /* STATE / 初心符合性审查: 符合. PL5-R1/R2 partial, bounded new operator
+     * family with full isolated support oracle, V3/N1/E1. Reuse November 1
+     * trace and December 1/5 calibration; earliest full charter missing,
+     * comprehensive cross-area dedup and failure census incomplete.
+     * Existing path maximum-weight optimum multiplicity differs; no new
+     * mathematical priority claim. R3/R4 unmeasured, R5 unchanged.
+     * Parent eight PR workflows successful. Main and two specified branch
+     * refs checked, PR11/13/34 drafts, Issue12 open. Full repository
+     * execution and frozen combination gate pending CI. No changes to
+     * main, frozen data, registry, defaults, gates or workflows.
+     * Next sole task: check all CI and dual-platform 1224-row evidence;
+     * only selected passing label enters remaining gate; preserve negatives.
+     */
+   }
    /* STATE / 初心符合性审查: 符合. PL5-R1/R2: bounded new structural family,
     * frozen 102-rule reference after V410_043; old 101-rule receipt retained.
     * Reuse November 1 trace and December 1/5 calibration. Earliest full
