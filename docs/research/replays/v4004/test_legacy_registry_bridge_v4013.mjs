@@ -7080,6 +7080,123 @@ console.log(JSON.stringify({classification:'INTERNAL/AI_AUTHORED',task:'unit-cos
  */
            }
            /* 2026-12-13 / PL5-R1/R2 / INTERNAL/AI_AUTHORED.
+            * Sole task: positive-weight three equal contiguous blocks filter.
+            * Fixed w=digit+1; require two strict cuts dividing the total weight
+            * into three equal nonempty contiguous sums. Prefix thresholds versus
+            * exhaustive six cut pairs. Strict positivity ensures unique cuts.
+            * No label/parameter search. Elementary additive partition identity,
+            * no mathematical priority claim. Scoped source search for contiguous
+            * equal-sum partitions found no exact predicate; full dedup incomplete.
+            * Hypothesis: positive frozen residual contribution and at least one
+            * unchanged strict 1..100 pair with positive conditional loss.
+            * Isolated full-domain prefix/cut oracle and reversal: 100000 each,
+            * K=1215. Zero residual contribution rejects before integrated scan.
+            */
+           {
+function equalTripleBlocksKeep(n){
+ const w=Array.from(String(n).padStart(5,'0'),x=>1+Number(x));
+ const S=w.reduce((a,b)=>a+b,0);if(S%3)return false;
+ let sum=0,a=false,b=false;
+ for(let i=0;i<4;i++){sum+=w[i];a||=sum===S/3;b||=sum===2*S/3;}
+ return a&&b;
+}
+function equalTripleBlocksOracle(n){
+ const w=Array.from(String(n).padStart(5,'0'),x=>1+Number(x));let k=0;
+ for(let i=1;i<4;i++)for(let j=i+1;j<5;j++){
+  let a=0,b=0,c=0;
+  for(let p=0;p<5;p++){if(p<i)a+=w[p];else if(p<j)b+=w[p];else c+=w[p];}
+  if(a===b&&b===c)k++;
+ }
+ if(k>1)throw Error('nonunique positive block cuts');return k===1;
+}
+const before=research101.map(r=>({id:r.id,sha:digest(r.mask)}));
+if(N!==100000||cap!==100||research101.length!==101||new Set(before.map(r=>r.id)).size!==101||hardRules.length!==87||scoreActual.namedRules!==87)throw Error('equal triple blocks roster');
+const bit=(m,n)=>(m[n>>3]>>(n&7))&1;
+const residual=[];let refined=0;
+for(const g of part.groups){
+ const halves=[[],[]];for(const n of g)halves[bit(mask,n)].push(n);
+ refined+=Number(halves.every(h=>h.length>0));
+ for(const h of halves)if(h.length>1)residual.push(h);
+}
+const atoms=part.atoms+refined, members=residual.reduce((s,g)=>s+g.length,0);
+if(atoms!==99566||residual.length!==362||members!==796||members-residual.length!==N-atoms)throw Error('equal triple blocks residual scope');
+const keys=new Set(),seen=new Set();
+let splitAtoms=0,minErrors=0,separatedPairs=0,residualChecks=0;
+for(const g of residual){
+ const key=research101.map(r=>bit(r.mask,g[0])).join('');
+ if(keys.has(key))throw Error('equal triple blocks duplicate atom');
+ keys.add(key);
+ let yes=0;
+ for(const n of g){
+  if(seen.has(n)||research101.map(r=>bit(r.mask,n)).join('')!==key)throw Error('equal triple blocks atom membership');
+  seen.add(n);
+  const a=equalTripleBlocksKeep(n),b=equalTripleBlocksOracle(n);
+  if(a!==b)throw Error('equal triple blocks residual oracle');
+  yes+=Number(a);residualChecks++;
+ }
+ splitAtoms+=Number(yes>0&&yes<g.length);
+ minErrors+=Math.min(yes,g.length-yes);separatedPairs+=yes*(g.length-yes);
+}
+if(residualChecks!==members||Boolean(splitAtoms)!==Boolean(minErrors)||Boolean(minErrors)!==Boolean(separatedPairs))throw Error('equal triple blocks residual counts');
+const early={atoms,residualAtoms:residual.length,residualMembers:members,residualChecks,splitAtoms,minErrors,separatedPairs};
+let result={...early,K:null,pairChecks:0,decision:'archive negative; zero residual contribution; full integrated scan skipped'};
+if(minErrors>0){
+ const c=new Uint8Array(N/8),o=new Uint8Array(N);let K=0,memberChecks=0,dualChecks=0;
+ for(let n=0;n<N;n++){
+  const a=equalTripleBlocksKeep(n),b=equalTripleBlocksOracle(n);
+  if(a!==b)throw Error('equal triple blocks full oracle');
+  const dual=Number(String(n).padStart(5,'0').split('').reverse().join(''));
+  if(a!==equalTripleBlocksKeep(dual))throw Error('equal triple blocks dual parity');
+  if(a){c[n>>3]|=1<<(n&7);K++;}
+  o[n]=Number(b);memberChecks++;dualChecks++;
+ }
+ if(K!==1215||memberChecks!==N||dualChecks!==N)throw Error('equal triple blocks frozen census');
+ const gate=distinctSubsequenceResidualGate(part,mask,research101,c,o,N);
+ if(gate.K!==K||gate.atoms!==atoms||gate.residualMembers!==members||gate.residualAtoms!==residual.length||
+  gate.splitAtoms!==splitAtoms||gate.minErrors!==minErrors||gate.separatedPairs!==separatedPairs||!gate.eligibleForPairGate)
+  throw Error('equal triple blocks early/full parity');
+ const ledger=exactStablePairLedger(research101,[c],[K],residual,[0],cap,N)[0];
+ const rows=research101.map((r,i)=>{
+  let both=0,onlyTarget=0,onlyReference=0,neither=0,loss=0;
+  for(let n=0;n<N;n++){
+   const b=bit(r.mask,n),t=o[n];
+   if(b&&t)both++;else if(t)onlyTarget++;else if(b)onlyReference++;else neither++;
+  }
+  for(const g of residual){
+   if(!bit(r.mask,g[0]))continue;
+   let yes=0;for(const n of g)yes+=o[n];
+   loss+=Math.min(yes,g.length-yes);
+  }
+  const strict=both>0&&both<=cap&&onlyTarget>0&&onlyReference>0;
+  const x=ledger[i],pass=strict&&loss>0;
+  if(x.id!==r.id||x.both!==both||x.onlyTarget!==onlyTarget||x.onlyReference!==onlyReference||
+   x.minErrors!==loss||x.pass!==pass||both+onlyTarget!==K||
+   both+onlyTarget+onlyReference+neither!==N||loss>Math.min(both,onlyReference,minErrors))
+   throw Error('equal triple blocks frozen pair oracle '+r.id);
+  return {...x,neither,disposition:pass?'structural_pass':both===0?'empty_intersection':
+   both>cap?'over_cap':!strict?'non_strict_marginal':'zero_conditional_difference'};
+ });
+ if(rows.length!==101||ledger.length!==101)throw Error('equal triple blocks pair census');
+ const qualifying=rows.filter(r=>r.pass);
+ result={...early,...gate,maskSha256:digest(c),memberChecks,dualChecks,pairChecks:rows.length,scalarRowChecks:rows.length,
+  qualifying,negativeRows:rows.length-qualifying.length,ledger:rows,
+  decision:qualifying.length?'research-only; remaining entry checks after CI':'archive negative; no registration'};
+}
+if(before.some((r,i)=>r.id!==research101[i].id||r.sha!==digest(research101[i].mask)||r.sha!==digest(assetRegistry.get(r.id))))throw Error('equal triple blocks fingerprint isolation');
+console.log(JSON.stringify({classification:'INTERNAL/AI_AUTHORED',task:'positive-weight three equal contiguous blocks residual-first gate',
+ referenceCount:101,defaultCount:87,cap,isolatedK:1215,...result,priorFingerprintsUnchanged:true}));
+/* STATE / 初心符合性审查: 符合. PL5-R1/R2 partial; R3/R4 unmeasured;
+ * R5 unchanged. Prior capacity interval auxiliary route closed; return to
+ * interpretable filtering discovery. Reuse 12-01/05 mission calibration
+ * and 11-01 trace; earliest full wording and exhaustive cross-area dedup
+ * unavailable. V3 isolated membership/N0/E1; integrated CI pending.
+ * No full local repository run; no historical coverage or cost evidence.
+ * No main, frozen data, registry, defaults, thresholds or workflow changes.
+ * Next sole task: compare exact dual-platform output and all CI, retain
+ * all negative rows; no registration before unchanged entry checks.
+ */
+           }
+           /* 2026-12-13 / PL5-R1/R2 / INTERNAL/AI_AUTHORED.
             * Sole task: fixed minimum positive alphabetic prefix-code cost-gap filter.
             * Weights d[i]+1; retain iff ordered optimum minus unrestricted optimum is exactly one.
             * Hypothesis: a positive joint-signature residual loss, no equal/complement mask.
