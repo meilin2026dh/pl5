@@ -7197,6 +7197,137 @@ console.log(JSON.stringify({classification:'INTERNAL/AI_AUTHORED',task:'positive
  */
            }
            /* 2026-12-13 / PL5-R1/R2 / INTERNAL/AI_AUTHORED.
+            * Sole task: five-point hull singleton interior lattice filter.
+            * Fixed points (i,d_i), i=0..4; retain iff nondegenerate convex hull
+            * has exactly one strict interior lattice point. No threshold sweep.
+            * Pick 1899, Lotos 19, 311-319 (bibliography inherited from 027).
+            * Distinct definition from 006 strict sample hull, 017 lower primitive
+            * chain and 027 encoded triangle with fifth-digit count certificate.
+            * No mathematical priority claim; scoped source comparison only.
+            * Independent supporting-half-plane oracle, exact integer arithmetic.
+            * Isolated full-domain 100000 membership, horizontal and vertical
+            * reflection checks each; K=568. Original gate unchanged: positive
+            * residual loss and at least one strict 1..100 intersection with
+            * positive conditional loss. Zero residual loss archives early.
+            */
+           {
+function hullInteriorKeep(n){
+ const p=Array.from(String(n).padStart(5,'0'),(y,x)=>[x,Number(y)]);
+ const cross=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);
+ const chain=q=>{const h=[];for(const v of q){while(h.length>=2&&cross(h[h.length-2],h[h.length-1],v)<=0)h.pop();h.push(v);}return h;};
+ const h=chain(p).slice(0,-1).concat(chain([...p].reverse()).slice(0,-1));
+ if(h.length<3)return false;
+ const gcd=(a,b)=>{while(b){[a,b]=[b,a%b];}return a;};
+ let area2=0,B=0;for(let j=0;j<h.length;j++){const a=h[j],b=h[(j+1)%h.length];area2+=a[0]*b[1]-a[1]*b[0];B+=gcd(Math.abs(a[0]-b[0]),Math.abs(a[1]-b[1]));}
+ return Math.abs(area2)-B+2===2;
+}
+function hullInteriorOracle(n){
+ const y=Array.from(String(n).padStart(5,'0'),Number);
+ const side=(i,j,x,v)=>(j-i)*(v-y[i])-(y[j]-y[i])*(x-i);
+ const lines=[];let noncollinear=false;
+ for(let i=0;i<5;i++)for(let j=i+1;j<5;j++){
+  let pos=false,neg=false;for(let k=0;k<5;k++){const s=side(i,j,k,y[k]);pos||=s>0;neg||=s<0;}
+  noncollinear||=pos||neg;if(pos!==neg)lines.push([i,j,pos?1:-1]);
+ }
+ if(!noncollinear)return false;
+ let count=0;
+ for(let x=1;x<=3;x++)for(let v=1;v<=8;v++){
+  if(lines.every(([i,j,d])=>d*side(i,j,x,v)>0))count++;
+  if(count>1)return false;
+ }
+ return count===1;
+}
+const before=research101.map(r=>({id:r.id,sha:digest(r.mask)}));
+if(N!==100000||cap!==100||research101.length!==101||new Set(before.map(r=>r.id)).size!==101||hardRules.length!==87||scoreActual.namedRules!==87)throw Error('hull interior roster');
+const bit=(m,n)=>(m[n>>3]>>(n&7))&1;
+const residual=[];let refined=0;
+for(const g of part.groups){
+ const halves=[[],[]];for(const n of g)halves[bit(mask,n)].push(n);
+ refined+=Number(halves.every(h=>h.length>0));
+ for(const h of halves)if(h.length>1)residual.push(h);
+}
+const atoms=part.atoms+refined, members=residual.reduce((s,g)=>s+g.length,0);
+if(atoms!==99566||residual.length!==362||members!==796||members-residual.length!==N-atoms)throw Error('hull interior residual scope');
+const keys=new Set(),seen=new Set();
+let splitAtoms=0,minErrors=0,separatedPairs=0,residualChecks=0;
+for(const g of residual){
+ const key=research101.map(r=>bit(r.mask,g[0])).join('');
+ if(keys.has(key))throw Error('hull interior duplicate atom');
+ keys.add(key);
+ let yes=0;
+ for(const n of g){
+  if(seen.has(n)||research101.map(r=>bit(r.mask,n)).join('')!==key)throw Error('hull interior atom membership');
+  seen.add(n);
+  const a=hullInteriorKeep(n),b=hullInteriorOracle(n);
+  if(a!==b)throw Error('hull interior residual oracle');
+  yes+=Number(a);residualChecks++;
+ }
+ splitAtoms+=Number(yes>0&&yes<g.length);
+ minErrors+=Math.min(yes,g.length-yes);separatedPairs+=yes*(g.length-yes);
+}
+if(residualChecks!==members||Boolean(splitAtoms)!==Boolean(minErrors)||Boolean(minErrors)!==Boolean(separatedPairs))throw Error('hull interior residual counts');
+const early={atoms,residualAtoms:residual.length,residualMembers:members,residualChecks,splitAtoms,minErrors,separatedPairs};
+let result={...early,K:null,pairChecks:0,decision:'archive negative; zero residual contribution; full integrated scan skipped'};
+if(minErrors>0){
+ const c=new Uint8Array(N/8),o=new Uint8Array(N);let K=0,memberChecks=0,dualChecks=0,complementChecks=0;
+ for(let n=0;n<N;n++){
+  const a=hullInteriorKeep(n),b=hullInteriorOracle(n);
+  if(a!==b)throw Error('hull interior full oracle');
+  const dual=Number(String(n).padStart(5,'0').split('').reverse().join(''));
+  if(a!==hullInteriorKeep(dual))throw Error('hull interior dual parity');
+  const reflected=Number(Array.from(String(n).padStart(5,'0'),x=>9-Number(x)).join(''));
+  if(a!==hullInteriorKeep(reflected))throw Error('hull interior vertical reflection');
+  complementChecks++;
+  if(a){c[n>>3]|=1<<(n&7);K++;}
+  o[n]=Number(b);memberChecks++;dualChecks++;
+ }
+ if(K!==568||memberChecks!==N||dualChecks!==N||complementChecks!==N)throw Error('hull interior frozen census');
+ const gate=distinctSubsequenceResidualGate(part,mask,research101,c,o,N);
+ if(gate.K!==K||gate.atoms!==atoms||gate.residualMembers!==members||gate.residualAtoms!==residual.length||
+  gate.splitAtoms!==splitAtoms||gate.minErrors!==minErrors||gate.separatedPairs!==separatedPairs||!gate.eligibleForPairGate)
+  throw Error('hull interior early/full parity');
+ const ledger=exactStablePairLedger(research101,[c],[K],residual,[0],cap,N)[0];
+ const rows=research101.map((r,i)=>{
+  let both=0,onlyTarget=0,onlyReference=0,neither=0,loss=0;
+  for(let n=0;n<N;n++){
+   const b=bit(r.mask,n),t=o[n];
+   if(b&&t)both++;else if(t)onlyTarget++;else if(b)onlyReference++;else neither++;
+  }
+  for(const g of residual){
+   if(!bit(r.mask,g[0]))continue;
+   let yes=0;for(const n of g)yes+=o[n];
+   loss+=Math.min(yes,g.length-yes);
+  }
+  const strict=both>0&&both<=cap&&onlyTarget>0&&onlyReference>0;
+  const x=ledger[i],pass=strict&&loss>0;
+  if(x.id!==r.id||x.both!==both||x.onlyTarget!==onlyTarget||x.onlyReference!==onlyReference||
+   x.minErrors!==loss||x.pass!==pass||both+onlyTarget!==K||
+   both+onlyTarget+onlyReference+neither!==N||loss>Math.min(both,onlyReference,minErrors))
+   throw Error('hull interior frozen pair oracle '+r.id);
+  return {...x,neither,disposition:pass?'structural_pass':both===0?'empty_intersection':
+   both>cap?'over_cap':!strict?'non_strict_marginal':'zero_conditional_difference'};
+ });
+ if(rows.length!==101||ledger.length!==101)throw Error('hull interior pair census');
+ const qualifying=rows.filter(r=>r.pass);
+ result={...early,...gate,maskSha256:digest(c),memberChecks,dualChecks,complementChecks,pairChecks:rows.length,scalarRowChecks:rows.length,
+  qualifying,negativeRows:rows.length-qualifying.length,ledger:rows,
+  decision:qualifying.length?'research-only; remaining entry checks after CI':'archive negative; no registration'};
+}
+if(before.some((r,i)=>r.id!==research101[i].id||r.sha!==digest(research101[i].mask)||r.sha!==digest(assetRegistry.get(r.id))))throw Error('hull interior fingerprint isolation');
+console.log(JSON.stringify({classification:'INTERNAL/AI_AUTHORED',task:'five-point hull singleton interior lattice residual-first gate',
+ referenceCount:101,defaultCount:87,cap,isolatedK:568,...result,priorFingerprintsUnchanged:true}));
+/* STATE / 初心符合性审查: 符合. PL5-R1/R2 partial; R3/R4 unmeasured;
+ * R5 unchanged. Reuse 12-01/05 calibration and 11-01 trace, source PR34
+ * preceding negative record and 8/8 parent CI. Earliest full original
+ * wording missing; cross-area dedup and failure lineage not exhaustively
+ * rechecked. Classical geometry N1 inherited, isolated V3/E1.
+ * Full integrated run pending CI; no historical coverage or cost claim.
+ * No main, frozen data, registry, defaults, thresholds or workflow change.
+ * Next sole task: compare target report across both platforms and all CI,
+ * preserve negatives, advance only unchanged gate passes.
+ */
+           }
+           /* 2026-12-13 / PL5-R1/R2 / INTERNAL/AI_AUTHORED.
             * Sole task: fixed minimum positive alphabetic prefix-code cost-gap filter.
             * Weights d[i]+1; retain iff ordered optimum minus unrestricted optimum is exactly one.
             * Hypothesis: a positive joint-signature residual loss, no equal/complement mask.
