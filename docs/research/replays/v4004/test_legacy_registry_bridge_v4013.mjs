@@ -1,3 +1,4 @@
+import {binaryProductAsset,binaryProductKeep,compileBinaryProductMask,testBinaryProductAsset} from './binary_polynomial_adjacent_product_asset_v410_043.mjs';
 import {positionalEightAsset,positionalEightKeep,compilePositionalEightMask,testPositionalEightAsset} from './positional_order_count_eight_asset_v410_042.mjs';
 import {ternarySevenAsset,ternarySevenKeep,compileTernarySevenMask,testTernarySevenAsset} from './ternary_multinomial_valuation_seven_asset_v410_041.mjs';
 import {alphabeticFourAsset,alphabeticFourKeep,compileAlphabeticFourMask,testAlphabeticFourAsset} from './alphabetic_tree_multiplicity_four_asset_v410_040.mjs';
@@ -521,8 +522,9 @@ console.log(JSON.stringify({classification:"INTERNAL/AI_AUTHORED",candidate:"V41
 /** V4.1 incremental research asset registration; frozen 87-rule baseline is not changed. */
 const assetTest=testCentralMatrixAsset(centralMatrixKeep,compileCentralMatrixMask);
 const assetMask=compileCentralMatrixMask();
-const assetManifest=catalog.researchAssetExtensions;
-if(catalog.knownStaticConfigurations!==101||catalog.staticScope.researchAssetExtensions!==14||!Array.isArray(assetManifest)||assetManifest.length!==14||Object.entries(centralMatrixAsset).some(([k,v])=>assetManifest[0][k]!==v)||assetManifest[0].module!=="central_matrix_word_asset_v4041.mjs"||assetManifest[0].acceptance!=="REGISTERED_RESEARCH_CI_PENDING")throw Error("asset manifest drift");
+const currentAssetManifest=catalog.researchAssetExtensions;
+const assetManifest=currentAssetManifest.slice(0,14); // historical frozen roster
+if(currentAssetManifest.length!==15||new Set(currentAssetManifest.map(x=>x.id)).size!==15||catalog.knownStaticConfigurations!==102||catalog.staticScope.researchAssetExtensions!==15||!Array.isArray(assetManifest)||assetManifest.length!==14||Object.entries(centralMatrixAsset).some(([k,v])=>assetManifest[0][k]!==v)||assetManifest[0].module!=="central_matrix_word_asset_v4041.mjs"||assetManifest[0].acceptance!=="REGISTERED_RESEARCH_CI_PENDING")throw Error("asset manifest drift");
 if(assetTest.checks!==100000||assetTest.rejected!==9||assetTest.K!==centralMatrixAsset.K||digest(assetMask)!==centralMatrixAsset.maskSha256||!assetMask.every((v,i)=>v===centralVerified.mask[i]))throw Error("asset frozen parity");
 const frozenBefore=hardRules.map(r=>({id:r.id,sha:digest(r.mask)}));
 const assetRegistry=createRegistry(100000);
@@ -7510,6 +7512,39 @@ console.log(JSON.stringify({classification:'INTERNAL/AI_AUTHORED',task:'binary p
   qualifying:fixed,strictNew:c.strictNew,independentMemberChecks:N,truthTableEntries:100,
   replacement,comparisons,registryPairChecks:comparisons.length,duplicateRejected,
   priorFingerprintsUnchanged:true,decision:'research-only; entry audit CI pending; no registration'}));
+ // Package only the single statically admitted label; use a separate opt-in registry.
+ {
+  const entry=currentAssetManifest[14],tested=testBinaryProductAsset(binaryProductKeep,compileBinaryProductMask);
+  const packaged=compileBinaryProductMask(),assetId=binaryProductAsset.id;
+  if(!entry||Object.entries(binaryProductAsset).some(([k,v])=>entry[k]!==v)||
+     entry.module!=='binary_polynomial_adjacent_product_asset_v410_043.mjs'||entry.acceptance!=='REGISTERED_RESEARCH_CI_PENDING'||
+     tested.K!==K||tested.checks!==N||tested.reversalChecks!==N||tested.rejected!==9||!tested.freshMask||
+     digest(packaged)!==expectedMask||!packaged.every((v,i)=>v===target[i])||
+     result.summaries.reduce((s,r)=>s+r.qualifying,0)!==1)
+   throw Error('binary product packaged asset parity');
+  const optIn=createRegistry(N);
+  for(const r of ref)optIn.register(r.id,r.mask);
+  const row=optIn.register(assetId,packaged);
+  if(row.K!==K||row.degenerate||row.matches.length)throw Error('binary product opt-in registry identity');
+  const pairs=ref.map(r=>optIn.pair(assetId,r.id));
+  for(let i=0;i<pairs.length;i++){
+   const x=pairs[i],y=comparisons[i];
+   if(ref[i].id!==y.id||x.both!==y.both||x.onlyA!==y.onlyTarget||x.onlyB!==y.onlyReference||
+      x.neither!==y.neither||x.both+x.onlyA+x.onlyB+x.neither!==N)throw Error('binary product packaged pair parity');
+  }
+  const optIn102=[...ref,{id:assetId,mask:packaged,family:binaryProductAsset.family}];
+  const detached=optIn.get(assetId);detached[0]^=255;
+  let duplicate=false;try{optIn.register(assetId,packaged)}catch{duplicate=true}
+  if(!duplicate||digest(optIn.get(assetId))!==expectedMask||
+     optIn102.length!==102||new Set(optIn102.map(r=>r.id)).size!==102||
+     before.some((x,i)=>x.id!==ref[i].id||x.sha!==digest(ref[i].mask)||x.sha!==digest(optIn.get(x.id))||
+       x.sha!==digest(assetRegistry.get(x.id)))||ref.length!==101||hardRules.length!==87||scoreActual.namedRules!==87)
+   throw Error('binary product packaged isolation');
+  console.log(JSON.stringify({classification:'INTERNAL/AI_AUTHORED',task:'binary polynomial fixed label research asset packaging',
+   asset:binaryProductAsset,tested,defaultCount:87,frozenReferenceCount:101,optInCount:102,
+   registryPairChecks:pairs.length,qualifying:fixed,negativeDiscoveryRows:1615,
+   priorFingerprintsUnchanged:true,duplicateRejected:duplicate,decision:'research-only; package CI pending'}));
+ }
 }
 /* STATE / 初心符合性审查: 符合. Fixed remaining entry tests, no new label.
  * R1/R2 partial; R3/R4 unmeasured, R5 unchanged. Reuse December 1/5

@@ -736,7 +736,7 @@
       "status": "INFRASTRUCTURE_CONTRACT"
     }
   ],
-  "knownStaticConfigurations": 101,
+  "knownStaticConfigurations": 102,
   "contextualConfigurations": {
     "pattern": 6,
     "fixedBudget": 6,
@@ -756,7 +756,7 @@
   "staticScope": {
     "baseConfigurations": 82,
     "nineSpacePredefined": 5,
-    "researchAssetExtensions": 14
+    "researchAssetExtensions": 15
   },
   "reversibleHardExecution": {
     "configurations": 87,
@@ -987,6 +987,22 @@
       "maskSha256": "46ff07c772f089753a232ba89d27ce15c78bddfee51a60a568752b4939ddeb10",
       "decisionCommit": "505e17d85a414d5f8474b819aa4073a97f50eaf1",
       "module": "positional_order_count_eight_asset_v410_042.mjs",
+      "acceptance": "REGISTERED_RESEARCH_CI_PENDING",
+      "executionScope": "opt-in only; frozen 87-configuration execution and score baseline unchanged"
+    },
+    {
+      "id": "V410_043",
+      "version": "1.0.0",
+      "classification": "INTERNAL/AI_AUTHORED",
+      "family": "research_candidate",
+      "scope": "RESEARCH_ONLY",
+      "domain": 100000,
+      "encoding": "little-endian-bit-index",
+      "definition": "Keep iff all four adjacent digit pairs have coefficient 1 at x^3 in their carry-less binary polynomial product over F2.",
+      "K": 5250,
+      "maskSha256": "59958f42ffce4114d02c0382f36baeba2a43a6ddbd9b4c061d60804880070d21",
+      "decisionCommit": "b709753a1255feb6b11176b405eb078559b39b02",
+      "module": "binary_polynomial_adjacent_product_asset_v410_043.mjs",
       "acceptance": "REGISTERED_RESEARCH_CI_PENDING",
       "executionScope": "opt-in only; frozen 87-configuration execution and score baseline unchanged"
     }
