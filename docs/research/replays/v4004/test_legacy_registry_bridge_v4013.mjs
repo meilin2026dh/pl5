@@ -7544,6 +7544,113 @@ console.log(JSON.stringify({classification:'INTERNAL/AI_AUTHORED',task:'binary p
    asset:binaryProductAsset,tested,defaultCount:87,frozenReferenceCount:101,optInCount:102,
    registryPairChecks:pairs.length,qualifying:fixed,negativeDiscoveryRows:1615,
    priorFingerprintsUnchanged:true,duplicateRejected:duplicate,decision:'research-only; package CI pending'}));
+  /* 2026-12-14 / PL5-R1/R2 / INTERNAL/AI_AUTHORED.
+   * Bounded quadratic-map fixed-point filtering family. Use the smallest
+   * prime above the digit alphabet, 11, and f_d(x)=(x+d)^2 mod 11.
+   * Freeze all 12 count labels before looking at the current 102-mask
+   * residual signatures. No historical inputs or threshold tuning.
+   * Fixed points of AB and BA correspond via B and A, including
+   * non-bijective maps; hence one cyclic rotation preserves cardinality.
+   * Classical finite map composition; no mathematical priority claim.
+   */
+  {
+   function quadraticFixedLabelFamily(N){
+ const p=11,L=p+1,labels=new Uint8Array(N),counts=Array(L).fill(0);
+ const predecessors=Array.from({length:10},(_,d)=>{
+  const rows=new Uint16Array(p);
+  for(let x=0;x<p;x++){
+   let a=(x+d)%p,b=0;
+   for(let i=0;i<a;i++)b=(b+a)%p;
+   rows[b]|=1<<x;
+  }
+  return rows;
+ });
+ let checks=0,rotationChecks=0;
+ for(let n=0;n<N;n++){
+  const ds=Array.from(String(n).padStart(5,'0'),Number);
+  let count=0,oracle=0;
+  for(let x=0;x<p;x++){
+   let y=x;
+   for(const d of ds)y=((y+d)*(y+d))%p;
+   count+=Number(y===x);
+   let reach=1<<x;
+   for(let i=ds.length-1;i>=0;i--){
+    let next=0;
+    for(let t=0;t<p;t++)if((reach>>t)&1)next|=predecessors[ds[i]][t];
+    reach=next;
+   }
+   oracle+=(reach>>x)&1;
+  }
+  if(count!==oracle)throw Error('quadratic fixed point inverse relation disagreement '+n);
+  labels[n]=count;counts[count]++;checks++;
+ }
+ for(let n=0;n<N;n++){
+  const rotated=(n%10000)*10+Math.floor(n/10000);
+  if(labels[n]!==labels[rotated])throw Error('quadratic cyclic rotation disagreement '+n);
+  rotationChecks++;
+ }
+ return {labels,counts,checks,rotationChecks};
+}
+   const z=quadraticFixedLabelFamily(N),L=12,newRef=optIn102;
+   const frozen=newRef.map(r=>({id:r.id,sha:digest(r.mask)}));
+   if(N!==100000||cap!==100||newRef.length!==102||new Set(frozen.map(r=>r.id)).size!==102||
+      hardRules.length!==87||scoreActual.namedRules!==87||JSON.stringify(z.counts)!=='[27529,47956,21619,2780,115,1,0,0,0,0,0,0]'||
+      z.checks!==N||z.rotationChecks!==N)throw Error('quadratic fixed family scope');
+   const groups=[];let splits=0;
+   for(const g of residual){
+    const halves=[[],[]];for(const n of g)halves[bit(packaged,n)].push(n);
+    splits+=Number(halves.every(h=>h.length>0));
+    for(const h of halves)if(h.length>1)groups.push(h);
+   }
+   const members=groups.reduce((s,g)=>s+g.length,0),newAtoms=atoms+splits;
+   if(splits!==47||newAtoms!==99613||members-groups.length!==N-newAtoms)throw Error('quadratic residual refinement');
+   const keys=new Set(),seen=new Set();
+   for(const g of groups){
+    const key=newRef.map(r=>bit(r.mask,g[0])).join('');
+    if(keys.has(key))throw Error('quadratic residual duplicate signature');keys.add(key);
+    for(const n of g){if(seen.has(n)||newRef.map(r=>bit(r.mask,n)).join('')!==key)throw Error('quadratic residual member');seen.add(n);}
+   }
+   const out=familyScreen(z.labels,newRef,groups,L,cap);
+   const masks=Array.from({length:L},()=>new Uint8Array(N/8));
+   for(let n=0;n<N;n++)masks[z.labels[n]][n>>3]|=1<<(n&7);
+   const independent=exactStablePairLedger(newRef,masks,z.counts,groups,Array.from({length:L},(_,i)=>i),cap,N);
+   const summaries=out.summaries.map((r,k)=>{
+    let loss=0,splitAtoms=0,separatedPairs=0;
+    for(const g of groups){
+     let c=0;for(const n of g)c+=bit(masks[k],n);
+     loss+=Math.min(c,g.length-c);splitAtoms+=Number(c>0&&c<g.length);separatedPairs+=c*(g.length-c);
+    }
+    if(r.K!==z.counts[k]||r.minErrors!==loss||r.splitAtoms!==splitAtoms||r.separatedPairs!==separatedPairs||
+       independent[k].filter(x=>x.pass).length!==r.qualifying)throw Error('quadratic label structural parity');
+    for(let j=0;j<newRef.length;j++){
+     const x=independent[k][j],y=out.rows[j][k];
+     for(const f of ['id','both','onlyTarget','onlyReference','minErrors','pass'])if(x[f]!==y[f])throw Error('quadratic pair parity');
+    }
+    return {...r,maskSha256:digest(masks[k]),
+      equalReferences:out.rows.map(q=>q[k]).filter(q=>q.onlyTarget===0&&q.onlyReference===0).map(q=>q.id),
+      complementReferences:out.rows.map(q=>q[k]).filter(q=>q.both===0&&q.neither===0).map(q=>q.id)};
+   });
+   if(out.rows.length!==102||out.rows.some(r=>r.length!==L)||
+      frozen.some((r,i)=>r.id!==newRef[i].id||r.sha!==digest(newRef[i].mask)||r.sha!==digest(optIn.get(r.id)))||
+      (out.selected!==null&&(summaries[out.selected].equalReferences.length||summaries[out.selected].complementReferences.length)))
+    throw Error('quadratic frozen roster or selection');
+   console.log(JSON.stringify({classification:'INTERNAL/AI_AUTHORED',task:'quadratic finite-map fixed-point bounded filtering family',
+    referenceCount:102,defaultCount:87,cap,atoms:newAtoms,residualAtoms:groups.length,residualMembers:members,
+    fullMemberChecks:z.checks,rotationChecks:z.rotationChecks,pairChecks:1224,independentPairChecks:1224,
+    ...out,summaries,priorFingerprintsUnchanged:true,decision:out.selected===null?'archive negative; no registration':'research-only; remaining entry checks after CI'}));
+   /* STATE / 初心符合性审查: 符合. PL5-R1/R2: bounded new structural family,
+    * frozen 102-rule reference after V410_043; old 101-rule receipt retained.
+    * Reuse November 1 trace and December 1/5 calibration. Earliest full
+    * charter and complete cross-area dedup not recovered. Scoped bridge
+    * scan found no identical quadratic finite-map fixed-point family.
+    * V3 isolated direct/inverse verification, N0 for new family, E1 static.
+    * R3/R4 unmeasured, R5 unchanged. No main, default, registry, frozen
+    * data, gate or workflow changes. Full repository execution and actual
+    * frozen contribution pending CI. Next sole task: dual-platform report
+    * and all CI; only selected qualifying label proceeds, retain negatives.
+    */
+  }
+
  }
 }
 /* STATE / 初心符合性审查: 符合. Fixed remaining entry tests, no new label.
