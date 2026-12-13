@@ -7197,6 +7197,129 @@ console.log(JSON.stringify({classification:'INTERNAL/AI_AUTHORED',task:'positive
  */
            }
            /* 2026-12-13 / PL5-R1/R2 / INTERNAL/AI_AUTHORED.
+            * Maximal directional carry asymmetry, non-geometric filter.
+            * Four adjacent sums: generate >=10, propagate =9, kill <=8.
+            * With zero initial carry, count carried positions in either direction.
+            * Retain iff absolute difference is the maximum possible 3.
+            * Proof: any generated carry occurs in both directions; to differ
+            * by 3 one direction must have four carries and the other one.
+            * Thus the first direction starts with a generator followed by
+            * three propagators (or reverse); sufficient by direct recurrence.
+            * Fixed hypothesis: positive residual loss and a strict 1..100
+            * intersection with positive conditional loss. No parameter sweep.
+            */
+           {
+function maximalCarryKeep(n){
+ const d=Array.from(String(n).padStart(5,'0'),Number);
+ const s=d.slice(1).map((v,i)=>v+d[i]);
+ return (s[0]>=10&&s.slice(1).every(x=>x===9))||
+        (s[3]>=10&&s.slice(0,3).every(x=>x===9));
+}
+function maximalCarryOracle(n){
+ const d=Array.from(String(n).padStart(5,'0'),Number);
+ function count(a){let c=0,t=0;for(let i=0;i<4;i++){c=Math.floor((a[i]+a[i+1]+c)/10);t+=c;}return t;}
+ return Math.abs(count(d)-count([...d].reverse()))===3;
+}
+const before=research101.map(r=>({id:r.id,sha:digest(r.mask)}));
+if(N!==100000||cap!==100||research101.length!==101||new Set(before.map(r=>r.id)).size!==101||hardRules.length!==87||scoreActual.namedRules!==87)throw Error('maximal carry asymmetry roster');
+const bit=(m,n)=>(m[n>>3]>>(n&7))&1;
+const residual=[];let refined=0;
+for(const g of part.groups){
+ const halves=[[],[]];for(const n of g)halves[bit(mask,n)].push(n);
+ refined+=Number(halves.every(h=>h.length>0));
+ for(const h of halves)if(h.length>1)residual.push(h);
+}
+const atoms=part.atoms+refined, members=residual.reduce((s,g)=>s+g.length,0);
+if(atoms!==99566||residual.length!==362||members!==796||members-residual.length!==N-atoms)throw Error('maximal carry asymmetry residual scope');
+const keys=new Set(),seen=new Set();
+let splitAtoms=0,minErrors=0,separatedPairs=0,residualChecks=0;
+for(const g of residual){
+ const key=research101.map(r=>bit(r.mask,g[0])).join('');
+ if(keys.has(key))throw Error('maximal carry asymmetry duplicate atom');
+ keys.add(key);
+ let yes=0;
+ for(const n of g){
+  if(seen.has(n)||research101.map(r=>bit(r.mask,n)).join('')!==key)throw Error('maximal carry asymmetry atom membership');
+  seen.add(n);
+  const a=maximalCarryKeep(n),b=maximalCarryOracle(n);
+  if(a!==b)throw Error('maximal carry asymmetry residual oracle');
+  yes+=Number(a);residualChecks++;
+ }
+ splitAtoms+=Number(yes>0&&yes<g.length);
+ minErrors+=Math.min(yes,g.length-yes);separatedPairs+=yes*(g.length-yes);
+}
+if(residualChecks!==members||Boolean(splitAtoms)!==Boolean(minErrors)||Boolean(minErrors)!==Boolean(separatedPairs))throw Error('maximal carry asymmetry residual counts');
+const early={atoms,residualAtoms:residual.length,residualMembers:members,residualChecks,splitAtoms,minErrors,separatedPairs};
+let result={...early,K:null,pairChecks:0,decision:'archive negative; zero residual contribution; full integrated scan skipped'};
+if(minErrors>0){
+ const c=new Uint8Array(N/8),o=new Uint8Array(N);let K=0,memberChecks=0,dualChecks=0;
+ for(let n=0;n<N;n++){
+  const a=maximalCarryKeep(n),b=maximalCarryOracle(n);
+  if(a!==b)throw Error('maximal carry asymmetry full oracle');
+  const dual=Number(String(n).padStart(5,'0').split('').reverse().join(''));
+  if(a!==maximalCarryKeep(dual))throw Error('maximal carry asymmetry dual parity');
+  if(a){c[n>>3]|=1<<(n&7);K++;}
+  o[n]=Number(b);memberChecks++;dualChecks++;
+ }
+ if(K!==90||memberChecks!==N||dualChecks!==N)throw Error('maximal carry asymmetry frozen census');
+ const gate=distinctSubsequenceResidualGate(part,mask,research101,c,o,N);
+ if(gate.K!==K||gate.atoms!==atoms||gate.residualMembers!==members||gate.residualAtoms!==residual.length||
+  gate.splitAtoms!==splitAtoms||gate.minErrors!==minErrors||gate.separatedPairs!==separatedPairs||!gate.eligibleForPairGate)
+  throw Error('maximal carry asymmetry early/full parity');
+ const ledger=exactStablePairLedger(research101,[c],[K],residual,[0],cap,N)[0];
+ const rows=research101.map((r,i)=>{
+  let both=0,onlyTarget=0,onlyReference=0,neither=0,loss=0;
+  for(let n=0;n<N;n++){
+   const b=bit(r.mask,n),t=o[n];
+   if(b&&t)both++;else if(t)onlyTarget++;else if(b)onlyReference++;else neither++;
+  }
+  for(const g of residual){
+   if(!bit(r.mask,g[0]))continue;
+   let yes=0;for(const n of g)yes+=o[n];
+   loss+=Math.min(yes,g.length-yes);
+  }
+  const strict=both>0&&both<=cap&&onlyTarget>0&&onlyReference>0;
+  const x=ledger[i],pass=strict&&loss>0;
+  if(x.id!==r.id||x.both!==both||x.onlyTarget!==onlyTarget||x.onlyReference!==onlyReference||
+   x.minErrors!==loss||x.pass!==pass||both+onlyTarget!==K||
+   both+onlyTarget+onlyReference+neither!==N||loss>Math.min(both,onlyReference,minErrors))
+   throw Error('maximal carry asymmetry frozen pair oracle '+r.id);
+  return {...x,neither,disposition:pass?'structural_pass':both===0?'empty_intersection':
+   both>cap?'over_cap':!strict?'non_strict_marginal':'zero_conditional_difference'};
+ });
+ if(rows.length!==101||ledger.length!==101)throw Error('maximal carry asymmetry pair census');
+ const qualifying=rows.filter(r=>r.pass);
+ result={...early,...gate,maskSha256:digest(c),memberChecks,dualChecks,pairChecks:rows.length,scalarRowChecks:rows.length,
+  qualifying,negativeRows:rows.length-qualifying.length,ledger:rows,
+  decision:qualifying.length?'research-only; remaining entry checks after CI':'archive negative; no registration'};
+}
+if(before.some((r,i)=>r.id!==research101[i].id||r.sha!==digest(research101[i].mask)||r.sha!==digest(assetRegistry.get(r.id))))throw Error('maximal carry asymmetry fingerprint isolation');
+console.log(JSON.stringify({classification:'INTERNAL/AI_AUTHORED',task:'maximal bidirectional adjacent-sum carry asymmetry residual-first gate',
+ referenceCount:101,defaultCount:87,cap,isolatedK:90,...result,priorFingerprintsUnchanged:true}));
+/* STATE / 初心符合性审查: 符合. PL5-R1/R2 partial, R3/R4 unmeasured,
+ * R5 unchanged. Reuse 12-01/05 calibration. Cross-area trace: 2026-11-01
+ * user wording "每一刀下去就是一个过滤算法"; 11-01 11:52 UTC candidate-space
+ * compression; 11-30 independent contribution and minimal sufficient constraints.
+ * Earliest complete charter still missing; scoped cross-area search and bridge
+ * scan find no verified identical carry-direction predicate; not exhaustive.
+ * Existing ternary column carry multiplicity is a different definition.
+ * Classical carry recurrence, Weinberger and Smith 1958, A Logic for High-Speed
+ * Addition, NBS Circ. 591, pp. 3-12 (binary carry functions; this predicate is
+ * a decimal adjacent-pair directional composition). No mathematical priority.
+ * Fixed maximum difference of 3, not selected by observed coverage or label sweep.
+ * All 100000 isolated JS member and reversal checks passed; K=90.
+ * No historical target inputs read. Residual-first test is the actual
+ * independence gate; no claim that the candidate was derived from observed
+ * residual member identities. V3 isolated implementation/N1/E1.
+ * Main and both specified branches, draft PR11/13/34 and Issue12 checked;
+ * parent eight CI successful. Historical failures retained, not re-audited.
+ * Full integrated run pending. No main, frozen data, registry, defaults,
+ * workflows or thresholds changed. No registration, historical coverage,
+ * or cost advantage claim. Next sole task: inspect complete dual-platform
+ * report and all CI; preserve zero contribution/negative rows if applicable.
+ */
+           }
+           /* 2026-12-13 / PL5-R1/R2 / INTERNAL/AI_AUTHORED.
             * Sole task: five-point hull singleton interior lattice filter.
             * Fixed points (i,d_i), i=0..4; retain iff nondegenerate convex hull
             * has exactly one strict interior lattice point. No threshold sweep.
