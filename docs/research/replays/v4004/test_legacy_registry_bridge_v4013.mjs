@@ -7437,6 +7437,91 @@ if(result.selected!==null){
 }
 if(before.some((r,i)=>r.id!==research101[i].id||r.sha!==digest(research101[i].mask)||r.sha!==digest(assetRegistry.get(r.id))))throw Error('binary polynomial fingerprint isolation');
 console.log(JSON.stringify({classification:'INTERNAL/AI_AUTHORED',task:'binary polynomial adjacent product degree-three bounded family discovery',referenceCount:101,defaultCount:87,cap,atoms,residualAtoms:residual.length,residualMembers:members,fullMemberChecks:N,reversalChecks:N,toyChecks:toy,pairChecks:1616,...result,selectedEvidence,priorFingerprintsUnchanged:true,decision:result.selected===null?'archive negative; no registration':'research-only; remaining entry checks after CI'}));
+/* 2026-12-13 / PL5-R1/R2 / INTERNAL/AI_AUTHORED.
+ * Sole remaining entry audit of the fixed source label 15.
+ * Source f83122266d1c0eafeb962eb343168af45b70e790: eight workflows
+ * successful; preserve the 1615 negative rows. No reselection.
+ * Reuse the same entry audit as the earlier opt-in filtering assets:
+ * independent membership, full signatures, registry pair parity,
+ * conditional capacity, bounded replacement, scratch isolation.
+ * Full integrated CI pending; no registration or historical inputs.
+ */
+{
+ const id='binary-polynomial-label15-audit',K=5250,expectedMask='59958f42ffce4114d02c0382f36baeba2a43a6ddbd9b4c061d60804880070d21';
+ const fixed=[{id:'V410_039',both:42,onlyTarget:5208,onlyReference:2934,minErrors:1}];
+ if(result.selected!==15||result.summaries.reduce((s,r)=>s+r.qualifying,0)!==1||
+    selectedEvidence?.maskSha256!==expectedMask||hist[15]!==K)
+  throw Error('binary polynomial frozen entry selection');
+ // Independent digit-pair table from reversed textual binary digits.
+ const truth=Array.from({length:10},(_,a)=>Array.from({length:10},(_,b)=>{
+  const x=a.toString(2).padStart(4,'0'),y=b.toString(2).padStart(4,'0').split('').reverse().join('');
+  return Array.from(x).filter((v,i)=>v==='1'&&y[i]==='1').length%2===1;
+ }));
+ const target=new Uint8Array(N/8);let count=0;
+ for(let n=0;n<N;n++){
+  const ds=Array.from(String(n).padStart(5,'0'),Number);
+  const keep=ds.slice(0,4).every((d,i)=>truth[d][ds[i+1]]);
+  if(keep!==(labels[n]===15)||keep!==(oracle[n]===15))throw Error('binary polynomial entry member oracle');
+  if(keep){target[n>>3]|=1<<(n&7);count++;}
+ }
+ if(count!==K||digest(target)!==expectedMask)throw Error('binary polynomial entry fingerprint');
+ const ref=research101,expanded=cycle23Audit(ref,{mask:target,K}),c=conditionalNovelty(ref,target,N,cap);
+ const positive=c.qualifying.filter(r=>r.minErrors>0)
+  .map(({id,both,onlyTarget,onlyReference,minErrors})=>({id,both,onlyTarget,onlyReference,minErrors}));
+ if(expanded.referenceCount!==101||expanded.atoms!==99566||expanded.splitAtoms!==47||
+    expanded.minErrors!==48||expanded.aliases.length||expanded.complements.length||
+    c.targetMinErrors!==48||c.strictNew!==1||c.qualified!==expanded.nonemptyAtMost100.length||
+    JSON.stringify(positive)!==JSON.stringify(fixed))
+  throw Error('binary polynomial entry structural parity');
+ const scratch=createRegistry(N),registered=scratch.register(id,target);
+ if(registered.K!==K||registered.degenerate||registered.matches.length)
+  throw Error('binary polynomial entry isolated identity');
+ const comparisons=expanded.pairs.map((p,i)=>{
+  const l=result.rows[i][15],x=scratch.compare(scratch.get(id),assetRegistry.get(p.id));
+  if(!l||p.id!==before[i].id||p.id!==l.id||x.equal||x.complement||
+     x.both!==p.both||x.onlyA!==p.onlyTarget||x.onlyB!==p.onlyReference||x.neither!==p.neither||
+     p.both+p.onlyTarget+p.onlyReference+p.neither!==N||
+     l.both!==p.both||l.onlyTarget!==p.onlyTarget||l.onlyReference!==p.onlyReference||l.neither!==p.neither)
+   throw Error('binary polynomial entry registry parity');
+  const q=c.qualifying.find(r=>r.id===p.id),H=residual.reduce((s,g)=>s+(bit(ref[i].mask,g[0])?Math.floor(g.length/2):0),0);
+  const envelope=conditionalEnvelopeV410(N,p.both+p.onlyReference,K,H,cap);
+  const eligible=p.both>0&&p.both<=cap&&p.onlyTarget>0&&p.onlyReference>0;
+  if(Boolean(q)!==eligible||l.minErrors>H||(q&&(!envelope.feasible||p.both<envelope.lo||p.both>envelope.hi||
+     q.minErrors!==l.minErrors||q.minErrors>envelope.maxErrors))||l.pass!==Boolean(q&&q.minErrors>0))
+   throw Error('binary polynomial entry envelope');
+  return {...p,eligible,conditionalMinErrors:l.minErrors,capacity:H,envelope,
+   disposition:eligible?(l.pass?'structural_pass':'zero_conditional_difference'):
+    (p.both===0?'empty_intersection':p.both>cap?'over_cap':'non_strict_marginal')};
+ });
+ const replacement=boundedReplacement(ref,{id,mask:target},N);
+ if(replacement.K!==K||replacement.referenceCount!==101||replacement.pairs!==5050||
+    replacement.two.loss<expanded.minErrors||replacement.one.loss<replacement.two.loss||replacement.zero.loss!==K)
+  throw Error('binary polynomial entry bounded replacement');
+ const copy=scratch.get(id);copy[0]^=255;
+ let duplicateRejected=false;try{scratch.register(id,target)}catch{duplicateRejected=true}
+ if(!duplicateRejected||digest(scratch.get(id))!==expectedMask||
+    before.some((x,i)=>x.id!==ref[i].id||x.sha!==digest(ref[i].mask)||x.sha!==digest(assetRegistry.get(x.id)))||
+    ref.length!==101||hardRules.length!==87||scoreActual.namedRules!==87)
+  throw Error('binary polynomial entry isolation');
+ console.log(JSON.stringify({classification:'INTERNAL/AI_AUTHORED',
+  task:'binary polynomial adjacent product label 15 remaining entry audit',K,maskSha256:expectedMask,
+  referenceCount:101,defaultCount:87,atoms:expanded.atoms,splitAtoms:expanded.splitAtoms,
+  minErrors:expanded.minErrors,aliases:expanded.aliases,complements:expanded.complements,
+  qualifying:fixed,strictNew:c.strictNew,independentMemberChecks:N,truthTableEntries:100,
+  replacement,comparisons,registryPairChecks:comparisons.length,duplicateRejected,
+  priorFingerprintsUnchanged:true,decision:'research-only; entry audit CI pending; no registration'}));
+}
+/* STATE / 初心符合性审查: 符合. Fixed remaining entry tests, no new label.
+ * R1/R2 partial; R3/R4 unmeasured, R5 unchanged. Reuse December 1/5
+ * calibration and November 1 trace; earliest full charter and exhaustive
+ * cross-area semantic dedup still missing. No mathematical priority claim.
+ * Independent text-bit table checked over 100000 members in isolation.
+ * Source CI 8/8; integrated new audit pending. Main, two named branches,
+ * PR11/13/34 and Issue12 rechecked; full failure census not repeated.
+ * No main, frozen inputs, registry, defaults, gate or workflows changed.
+ * Next sole task: verify complete new dual-platform entry reports and all
+ * CI; package only if unchanged entry checks pass; preserve negatives.
+ */
 /* STATE / 初心符合性审查: 符合. PL5-R1/R2 partial, R3/R4 unmeasured, R5 unchanged.
  * Reuse December 1/5 calibration and November 1 trace; earliest complete
  * original wording missing. Scoped bridge scan: no carryless or bitwise
