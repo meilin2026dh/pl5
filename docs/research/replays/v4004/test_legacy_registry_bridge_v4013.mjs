@@ -7319,6 +7319,140 @@ console.log(JSON.stringify({classification:'INTERNAL/AI_AUTHORED',task:'maximal 
  * report and all CI; preserve zero contribution/negative rows if applicable.
  */
            }
+
+           /* 2026-12-13 / PL5-R1/R2 / INTERNAL/AI_AUTHORED.
+            * Fixed bounded discovery experiment: adjacent binary polynomial
+            * product degree-3 coefficient pattern, all 16 labels, no tuning.
+            * Each decimal digit encodes four binary coefficients. Four adjacent
+            * products in F2[x] yield four bits from their x^3 coefficients.
+            * A label retains exactly its class. Use only static domain and
+            * frozen residual groups; this is discovery, not historical validation.
+            * Hypothesis: at least one label has positive conditional loss and
+            * a strict nonempty intersection of at most cap with a reference.
+            * If none, preserve all rows and reject. If several, choose at most
+            * one by max passing conditional loss, total residual loss, smaller
+            * K, then ascending label. No other search or threshold changes.
+            * Classical carry-less polynomial product, Intel 2010 white paper,
+            * https://cdrdv2-public.intel.com/724272/carry-less-multiplication-instruction.pdf
+            * No mathematical priority claim. Existing F2 circuit predicate
+            * concerns rank/XOR of all five digits; not this adjacent product.
+            */
+           {
+function labelA(n){
+ const d=Array.from(String(n).padStart(5,'0'),Number);let label=0;
+ for(let j=0;j<4;j++){let p=0;for(let i=0;i<4;i++)if((d[j]>>i)&1)p^=d[j+1]<<i;label|=((p>>3)&1)<<j;}
+ return label;
+}
+function labelB(n){
+ const d=[];for(let i=0;i<5;i++){d.unshift(n%10);n=Math.floor(n/10);}
+ let label=0;for(let j=0;j<4;j++){let c=0;for(let i=0;i<4;i++)c+=Math.floor(d[j]/2**i)%2*(Math.floor(d[j+1]/2**(3-i))%2);label+=c%2*2**j;}return label;
+}
+function familyScreen(labels,refs,groups,L,cap){
+ const N=labels.length,counts=Array(L).fill(0),split=Array(L).fill(0),loss=Array(L).fill(0),pairs=Array(L).fill(0);
+ const bit=(m,n)=>(m[n>>3]>>(n&7))&1;
+ const conditional=refs.map(()=>Array(L).fill(0));
+ for(const x of labels){if(!Number.isInteger(x)||x<0||x>=L)throw Error('label range');counts[x]++;}
+ for(const g of groups){
+  const h=Array(L).fill(0);for(const n of g)h[labels[n]]++;
+  const err=h.map(c=>Math.min(c,g.length-c));
+  for(let l=0;l<L;l++){loss[l]+=err[l];split[l]+=Number(err[l]>0);pairs[l]+=h[l]*(g.length-h[l]);}
+  for(let j=0;j<refs.length;j++)if(bit(refs[j].mask,g[0]))for(let l=0;l<L;l++)conditional[j][l]+=err[l];
+ }
+ const rows=refs.map((r,j)=>{
+  const hist=Array(L).fill(0);let size=0;
+  for(let n=0;n<N;n++)if(bit(r.mask,n)){hist[labels[n]]++;size++;}
+  return hist.map((both,l)=>{
+   const K=counts[l],onlyTarget=K-both,onlyReference=size-both,neither=N-K-size+both,minErrors=conditional[j][l];
+   if(Math.min(both,onlyTarget,onlyReference,neither,minErrors)<0||minErrors>Math.min(both,onlyReference,loss[l]))throw Error('family contingency bounds');
+   const pass=both>0&&both<=cap&&onlyTarget>0&&onlyReference>0&&minErrors>0;
+   return {id:r.id,label:l,both,onlyTarget,onlyReference,neither,minErrors,pass};
+  });
+ });
+ const summaries=counts.map((K,label)=>{
+  const rr=rows.map(r=>r[label]),passing=rr.filter(r=>r.pass);
+  return {label,K,splitAtoms:split[label],minErrors:loss[label],separatedPairs:pairs[label],qualifying:passing.length,maxConditionalLoss:Math.max(0,...passing.map(r=>r.minErrors))};
+ });
+ const eligible=summaries.filter(s=>s.qualifying>0).sort((a,b)=>b.maxConditionalLoss-a.maxConditionalLoss||b.minErrors-a.minErrors||a.K-b.K||a.label-b.label);
+ return {summaries,rows,selected:eligible.length?eligible[0].label:null};
+}
+const before=research101.map(r=>({id:r.id,sha:digest(r.mask)}));
+if(N!==100000||cap!==100||research101.length!==101||new Set(before.map(r=>r.id)).size!==101||hardRules.length!==87||scoreActual.namedRules!==87)throw Error('binary polynomial family roster');
+const bit=(m,n)=>(m[n>>3]>>(n&7))&1;
+const residual=[];let refined=0;
+for(const g of part.groups){
+ const halves=[[],[]];for(const n of g)halves[bit(mask,n)].push(n);
+ refined+=Number(halves.every(h=>h.length>0));
+ for(const h of halves)if(h.length>1)residual.push(h);
+}
+const atoms=part.atoms+refined,members=residual.reduce((s,g)=>s+g.length,0);
+if(atoms!==99566||residual.length!==362||members!==796||members-residual.length!==N-atoms)throw Error('binary polynomial family residual scope');
+const keys=new Set(),seen=new Set();
+for(const g of residual){
+ const key=research101.map(r=>bit(r.mask,g[0])).join('');
+ if(keys.has(key))throw Error('duplicate residual signature');keys.add(key);
+ for(const n of g){if(seen.has(n)||research101.map(r=>bit(r.mask,n)).join('')!==key)throw Error('residual membership');seen.add(n);}
+}
+const labels=new Uint8Array(N),oracle=new Uint8Array(N),hist=Array(16).fill(0);
+for(let n=0;n<N;n++){
+ const a=labelA(n),b=labelB(n);if(a!==b)throw Error('binary polynomial label oracle');
+ labels[n]=a;oracle[n]=b;hist[a]++;
+ const rev=Number(String(n).padStart(5,'0').split('').reverse().join(''));
+ const r=((a&1)<<3)|((a&2)<<1)|((a&4)>>1)|((a&8)>>3);if(labelA(rev)!==r)throw Error('binary polynomial reversal');
+}
+const expected=[14530,8610,6930,6930,6930,3570,5250,5250,8610,5250,3570,3570,6930,3570,5250,5250];
+if(hist.some((v,i)=>v!==expected[i]))throw Error('binary polynomial frozen census');
+let toy=0;
+for(let z=0;z<256;z++){
+ const l=Array.from({length:4},(_,i)=>(z>>(2*i))&3);
+ for(let m=0;m<16;m++){
+  const ref=[{id:'r',mask:Uint8Array.of(m)}],groups=[[],[]];
+  for(let n=0;n<4;n++)groups[(m>>n)&1].push(n);
+  const out=familyScreen(l,ref,groups.filter(g=>g.length>1),4,2);
+  for(let k=0;k<4;k++){
+   let b=0,t=0,r=0,e=0;
+   for(let n=0;n<4;n++){const x=l[n]===k,y=(m>>n)&1;b+=Number(x&&y);t+=Number(x&&!y);r+=Number(!x&&y);e+=Number(!x&&!y);}
+   const err=Math.min(b,r),q=out.rows[0][k];
+   if(q.both!==b||q.onlyTarget!==t||q.onlyReference!==r||q.neither!==e||q.minErrors!==err||q.pass!==(b>0&&b<=2&&t>0&&r>0&&err>0))throw Error('binary polynomial toy');
+   toy++;
+  }
+ }
+}
+if(toy!==16384)throw Error('binary polynomial toy census');
+const result=familyScreen(labels,research101,residual,16,cap);
+if(result.rows.length!==101||result.rows.some(r=>r.length!==16)||result.summaries.some((r,i)=>r.K!==hist[i]))throw Error('binary polynomial row census');
+let selectedEvidence=null;
+if(result.selected!==null){
+ const l=result.selected,c=new Uint8Array(N/8),o=new Uint8Array(N),K=hist[l];
+ for(let n=0;n<N;n++){o[n]=Number(oracle[n]===l);if(labels[n]===l)c[n>>3]|=1<<(n&7);}
+ const gate=distinctSubsequenceResidualGate(part,mask,research101,c,o,N);
+ const sum=result.summaries[l];
+ if(gate.K!==K||gate.atoms!==atoms||gate.splitAtoms!==sum.splitAtoms||gate.minErrors!==sum.minErrors||gate.separatedPairs!==sum.separatedPairs||!gate.eligibleForPairGate)throw Error('binary polynomial selected gate parity');
+ const ledger=exactStablePairLedger(research101,[c],[K],residual,[0],cap,N)[0];
+ for(let i=0;i<ledger.length;i++){
+  const x=ledger[i],y=result.rows[i][l];
+  for(const k of ['id','both','onlyTarget','onlyReference','minErrors','pass'])if(x[k]!==y[k])throw Error('binary polynomial independent ledger '+i+' '+k);
+ }
+ if(ledger.length!==101||ledger.filter(r=>r.pass).length!==sum.qualifying)throw Error('binary polynomial selected ledger census');
+ selectedEvidence={label:l,maskSha256:digest(c),gate,independentPairChecks:ledger.length};
+}
+if(before.some((r,i)=>r.id!==research101[i].id||r.sha!==digest(research101[i].mask)||r.sha!==digest(assetRegistry.get(r.id))))throw Error('binary polynomial fingerprint isolation');
+console.log(JSON.stringify({classification:'INTERNAL/AI_AUTHORED',task:'binary polynomial adjacent product degree-three bounded family discovery',referenceCount:101,defaultCount:87,cap,atoms,residualAtoms:residual.length,residualMembers:members,fullMemberChecks:N,reversalChecks:N,toyChecks:toy,pairChecks:1616,...result,selectedEvidence,priorFingerprintsUnchanged:true,decision:result.selected===null?'archive negative; no registration':'research-only; remaining entry checks after CI'}));
+/* STATE / 初心符合性审查: 符合. PL5-R1/R2 partial, R3/R4 unmeasured, R5 unchanged.
+ * Reuse December 1/5 calibration and November 1 trace; earliest complete
+ * original wording missing. Scoped bridge scan: no carryless or bitwise
+ * product family; full cross-area dedup and historical failure re-audit
+ * incomplete. Main and both specified branch refs, PR11/13/34, Issue12
+ * checked; parent eight workflows successful. Internal self-review:
+ * degree-three convolution in F2[x], reversal reverses label bits;
+ * all 16 classes accounted for; no field reduction or priority claim.
+ * Isolated 100000 independent label and reversal checks, 16384 toy
+ * comparisons; V3 isolated/N1/E1. Frozen registry results pending CI.
+ * Full repo not executed locally; no historical inputs, historical coverage,
+ * cost advantage, registration or threshold/configuration change.
+ * Next sole task: compare full dual-platform 1616-row report and all CI;
+ * apply unchanged remaining checks only to the single selected label.
+ */
+           }
            /* 2026-12-13 / PL5-R1/R2 / INTERNAL/AI_AUTHORED.
             * Sole task: five-point hull singleton interior lattice filter.
             * Fixed points (i,d_i), i=0..4; retain iff nondegenerate convex hull
