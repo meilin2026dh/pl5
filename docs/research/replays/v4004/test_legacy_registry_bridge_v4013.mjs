@@ -7742,6 +7742,100 @@ function cycleWeightSupportFamily(N){
      * only selected passing label enters remaining gate; preserve negatives.
      */
    }
+   /* 2026-12-14 / PL5-R1/R2 / INTERNAL/AI_AUTHORED.
+    * Sole task: bounded matrix-chain parenthesization cost-support filtering.
+    * Fix five positive dimensions d_i+1, four compatible matrices.
+    * Freeze all six labels 0..5, including empty class, before residual evaluation.
+    * Hypothesis: a label has positive conditional reconstruction loss and
+    * strict nonempty intersection of capacity <=100 with a frozen rule.
+    * Classical chain ordering: Hu and Shing, SIAM J. Comput. 11 (1982),
+    * 362-373, https://doi.org/10.1137/0211028 (abstract-level N1).
+    * Unlike prior alphabetic tree optimum multiplicity and cycle independent
+    * set support, collect distinct scalar multiplication costs of all five
+    * parenthesizations; this is an engineering application, no priority claim.
+    * Equivalent pentagon triangulations explain cyclic/reversal invariance.
+    * Independent explicit formulas verify the entire cost support, not just
+    * its size; all integer costs lie in [3,3000]. No historical inputs.
+    * Existing frozen gate, reference roster and defaults unchanged.
+    */
+   {
+function matrixChainCostSupportFamily(N){
+ const L=6,labels=new Uint8Array(N),counts=Array(L).fill(0);
+ function support(w){
+  const dp=Array.from({length:5},()=>Array(5));
+  for(let i=0;i<4;i++)dp[i][i+1]=new Set([0]);
+  for(let len=2;len<=4;len++)for(let i=0;i+len<=4;i++){
+   const j=i+len,s=new Set();
+   for(let k=i+1;k<j;k++)for(const a of dp[i][k])for(const b of dp[k][j])s.add(a+b+w[i]*w[k]*w[j]);
+   dp[i][j]=s;
+  }
+  return [...dp[0][4]].sort((a,b)=>a-b);
+ }
+ let checks=0,rotationChecks=0,reversalChecks=0;
+ for(let n=0;n<N;n++){
+  const w=Array.from(String(n).padStart(5,'0'),x=>Number(x)+1);
+  const [a,b,c,d,e]=Array.from({length:5},(_,i)=>1+Math.floor(n/10**(4-i))%10);
+  // Independent enumeration of all five parenthesizations of four matrices.
+  const oracle=[...new Set([a*b*c+a*c*d+a*d*e,b*c*d+a*b*d+a*d*e,a*b*c+c*d*e+a*c*e,b*c*d+b*d*e+a*b*e,c*d*e+b*c*e+a*b*e])].sort((x,y)=>x-y);
+  const s=support(w);
+  if(s.length<1||s.length>=L||s.some(x=>!Number.isSafeInteger(x)||x<3||x>3000)||s.join(',')!==oracle.join(','))throw Error('matrix chain cost support oracle '+n);
+  labels[n]=s.length;counts[s.length]++;checks++;
+ }
+ for(let n=0;n<N;n++){
+  const rot=(n%10000)*10+Math.floor(n/10000),rev=Number(String(n).padStart(5,'0').split('').reverse().join(''));
+  if(labels[n]!==labels[rot]||labels[n]!==labels[rev])throw Error('matrix chain cost support dihedral parity '+n);
+  rotationChecks++;reversalChecks++;
+ }
+ return {labels,counts,checks,rotationChecks,reversalChecks};
+}
+    const w=matrixChainCostSupportFamily(N),L=6;
+    if(N!==100000||cap!==100||newRef.length!==102||hardRules.length!==87||
+      newAtoms!==99613||groups.length!==329||members!==716||
+      w.checks!==N||w.rotationChecks!==N||w.reversalChecks!==N||
+      JSON.stringify(w.counts)!=='[0,10,475,4525,5680,89310]')throw Error('matrix chain cost support frozen scope');
+    const o=familyScreen(w.labels,newRef,groups,L,cap);
+    const mm=Array.from({length:L},()=>new Uint8Array(N/8));
+    for(let n=0;n<N;n++)mm[w.labels[n]][n>>3]|=1<<(n&7);
+    const exact=exactStablePairLedger(newRef,mm,w.counts,groups,Array.from({length:L},(_,i)=>i),cap,N);
+    const summaries=o.summaries.map((r,k)=>{
+     let loss=0,splitAtoms=0,separatedPairs=0;
+     for(const g of groups){
+      let c=0;for(const n of g)c+=bit(mm[k],n);
+      loss+=Math.min(c,g.length-c);splitAtoms+=Number(c>0&&c<g.length);separatedPairs+=c*(g.length-c);
+     }
+     if(r.K!==w.counts[k]||r.minErrors!==loss||r.splitAtoms!==splitAtoms||r.separatedPairs!==separatedPairs||
+       exact[k].filter(x=>x.pass).length!==r.qualifying)throw Error('matrix chain cost support structural parity');
+     for(let j=0;j<newRef.length;j++){
+      const x=exact[k][j],y=o.rows[j][k];
+      for(const f of ['id','both','onlyTarget','onlyReference','minErrors','pass'])if(x[f]!==y[f])throw Error('matrix chain cost support pair parity');
+     }
+     return {...r,maskSha256:digest(mm[k]),
+       equalReferences:o.rows.map(q=>q[k]).filter(q=>q.onlyTarget===0&&q.onlyReference===0).map(q=>q.id),
+       complementReferences:o.rows.map(q=>q[k]).filter(q=>q.both===0&&q.neither===0).map(q=>q.id)};
+    });
+    if(o.rows.length!==102||o.rows.some(r=>r.length!==L)||
+      frozen.some((r,i)=>r.id!==newRef[i].id||r.sha!==digest(newRef[i].mask)||r.sha!==digest(optIn.get(r.id)))||
+      (o.selected!==null&&(summaries[o.selected].equalReferences.length||summaries[o.selected].complementReferences.length)))
+     throw Error('matrix chain cost support frozen roster or selection');
+    console.log(JSON.stringify({classification:'INTERNAL/AI_AUTHORED',task:'matrix-chain parenthesization cost-support filtering family',
+     referenceCount:102,defaultCount:87,cap,atoms:newAtoms,residualAtoms:groups.length,residualMembers:members,
+     fullMemberChecks:w.checks,rotationChecks:w.rotationChecks,reversalChecks:w.reversalChecks,
+     pairChecks:612,independentPairChecks:612,...o,summaries,priorFingerprintsUnchanged:true,
+     decision:o.selected===null?'archive negative; no registration':'research-only; remaining entry checks after CI'}));
+    /* STATE / 初心符合性审查: 符合. PL5-R1/R2 new bounded cost-support
+     * family; isolated exact support and dihedral checks V3/N1/E1.
+     * Reuse Nov 1 trace and Dec 1/5 calibration; earliest full charter
+     * still unavailable. Scoped bridge and cross-area scan found no
+     * verified identical operator; complete semantic dedup remains open.
+     * R3/R4 historical replay coverage and cost unmeasured, R5 unchanged.
+     * Parent eight PR workflows successful. Main and specified branch
+     * refs checked; PR11/13/34 open drafts, Issue12 open.
+     * Prior failure lineage retained; no main, frozen data, registry,
+     * defaults, threshold or workflow changes. Full integrated run pending.
+     * Next sole task: compare dual-platform 612-row reports and all CI,
+     * retain negatives; only a selected unchanged gate pass proceeds.
+     */
+   }
    /* STATE / 初心符合性审查: 符合. PL5-R1/R2: bounded new structural family,
     * frozen 102-rule reference after V410_043; old 101-rule receipt retained.
     * Reuse November 1 trace and December 1/5 calibration. Earliest full
