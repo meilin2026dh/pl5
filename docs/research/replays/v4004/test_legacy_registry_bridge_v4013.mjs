@@ -5458,12 +5458,59 @@ function pathStableOracleV410(d){
 }
 function pathStableCountV410(m){let c=0;for(;m;m>>=1)c+=m&1;return c;}
 /* Shared exact packed pair counter; implementation unchanged from the terminal occupation gate. */
+
+/* PL5-R1/R2 2026-12-13 INTERNAL/AI_AUTHORED. Frozen negative-case replay.
+ * Exact interval from bb3467a6b6fa5d85992f666c194575a4f3c21055.
+ * Observe existing pair ledgers only; never use this diagnostic to alter a gate.
+ * Compare against positive conditional loss + cardinality-only interval.
+ * All full-ledger passes must survive; actual intersections must lie in interval.
+ * Residual prepass needs K as input; computing K may already require full scan.
+ * Zero additional rejects means no demonstrated advantage on this replay panel.
+ * No historical, execution-cost, or new filtering-rule quality claim.
+ */
+function residualCapacityInterval(N,S,M,Rm,a,b,K,loss,cap){
+ const v=[N,S,M,Rm,a,b,K,loss,cap];
+ if(!v.every(Number.isSafeInteger)||N<1||S<0||S>N||M<0||M>N||Rm<0||Rm>Math.min(S,M)||S-Rm>N-M||a<0||a>M||b<0||b>Math.min(a,Rm)||a-b>M-Rm||K<a||K-a>N-M||loss<0||loss>Math.min(b,Rm-b)||cap<1)throw Error("invalid residual capacity input");
+ const inside=S-Rm,outside=N-M-inside,t=K-a;
+ const lo=b+Math.max(0,t-outside),hi=b+Math.min(t,inside);
+ return {lo,hi,possible:loss>0&&Math.max(1,lo)<=Math.min(hi,cap,S-1,K-1)};
+}
+function auditResidualCapacityReplayV410(ref,mask,K,residual,ledger,cap,N){
+ const bit=(m,n)=>(m[n>>3]>>(n&7))&1;
+ const M=residual.reduce((s,g)=>s+g.length,0);
+ const positives=residual.map(g=>g.reduce((s,n)=>s+bit(mask,n),0));
+ const a=positives.reduce((s,x)=>s+x,0);
+ let priorPossible=0,newPossible=0,additionalRejects=0,actualPasses=0,falseRejects=0;
+ const rows=ref.map((r,i)=>{
+  const x=ledger[i],S=x.both+x.onlyReference;
+  let Rm=0,b=0,loss=0;
+  for(let j=0;j<residual.length;j++){
+   const g=residual[j],v=bit(r.mask,g[0]);
+   if(g.some(n=>bit(r.mask,n)!==v))throw Error('capacity residual signature mismatch');
+   if(v){Rm+=g.length;b+=positives[j];loss+=Math.min(positives[j],g.length-positives[j]);}
+  }
+  if(x.id!==r.id||x.both+x.onlyTarget!==K||loss!==x.minErrors||
+     x.pass!==(loss>0&&x.both>0&&x.both<=cap&&x.onlyTarget>0&&x.onlyReference>0))
+   throw Error('capacity ledger mismatch');
+  const z=residualCapacityInterval(N,S,M,Rm,a,b,K,loss,cap);
+  const prior=loss>0&&Math.max(1,S+K-N)<=Math.min(cap,S-1,K-1);
+  const rejected=prior&&!z.possible;
+  if(x.both<z.lo||x.both>z.hi||(z.possible&&!prior)||(x.pass&&!z.possible))
+   throw Error('capacity unsound rejection or interval');
+  priorPossible+=Number(prior);newPossible+=Number(z.possible);
+  additionalRejects+=Number(rejected);actualPasses+=Number(x.pass);
+  falseRejects+=Number(x.pass&&!z.possible);
+  return {id:r.id,S,Rm,b,loss,both:x.both,lo:z.lo,hi:z.hi,prior,possible:z.possible,actualPass:x.pass};
+ });
+ if(priorPossible-newPossible!==additionalRejects||falseRejects!==0)throw Error('capacity accounting');
+ return {N,K,M,a,cap,referenceCount:ref.length,priorPossible,newPossible,additionalRejects,actualPasses,falseRejects,rows};
+}
 function exactStablePairLedger(ref,masks,counts,residual,selected,cap,N){
  const pop=new Uint8Array(256);for(let i=1;i<256;i++)pop[i]=pop[i>>1]+(i&1);
  const bit=(m,n)=>(m[n>>3]>>(n&7))&1;
  const bytes=Math.ceil(N/8),tail=N%8?(1<<(N%8))-1:255;
  if(ref.some(r=>r.mask.length!==bytes)||masks.some(m=>m.length!==bytes))throw Error('stable gate mask length');
- return selected.map(L=>ref.map(r=>{
+ const ledgers=selected.map(L=>ref.map(r=>{
   let size=0,both=0,minErrors=0;
   for(let b=0;b<bytes;b++){const x=r.mask[b]&(b===bytes-1?tail:255);size+=pop[x];both+=pop[x&masks[L][b]]}
   for(const g of residual){if(!bit(r.mask,g[0]))continue;let k=0;for(const n of g)k+=bit(masks[L],n);minErrors+=Math.min(k,g.length-k)}
@@ -5471,6 +5518,13 @@ function exactStablePairLedger(ref,masks,counts,residual,selected,cap,N){
   if(onlyTarget<0||onlyReference<0||minErrors>Math.min(both,onlyReference))throw Error('stable gate bounds');
   return {id:r.id,both,onlyTarget,onlyReference,minErrors,pass:minErrors>0&&both>0&&both<=cap&&onlyTarget>0&&onlyReference>0};
  }));
+ if(N===100000&&ref.length===101&&residual.length===362&&residual.reduce((s,g)=>s+g.length,0)===796&&cap===100&&ref.some(r=>r.id==='V410_042')){
+  for(let i=0;i<selected.length;i++){
+   const L=selected[i],report=auditResidualCapacityReplayV410(ref,masks[L],counts[L],residual,ledgers[i],cap,N);
+   console.log(JSON.stringify({classification:'INTERNAL/AI_AUTHORED',task:'frozen residual capacity interval replay',maskSha256:crypto.createHash('sha256').update(masks[L]).digest('hex'),...report}));
+  }
+ }
+ return ledgers;
 }
 
 {
