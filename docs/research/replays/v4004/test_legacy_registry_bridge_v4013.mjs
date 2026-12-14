@@ -8411,6 +8411,62 @@ function prefixCapacityV410(w,refs,groups,cap){
              x.sha!==digest(registry104.get(x.id))||x.sha!==digest(optInRegistry.get(x.id)))||
             refs.length!==103||hardRules.length!==87||scoreActual.namedRules!==87)
           throw Error('increment packaged isolation');
+         /* 2026-12-15 / PL5-R1/R2 / INTERNAL/AI_AUTHORED.
+          * Fixed circular L1 balance prime predicate, source 5531b72ab0cd47a82a38c854530215cf54f7aca3.
+          * Sole gate: unrestricted Boolean reconstruction on 104 frozen masks.
+          * Reject if zero loss; positive loss is necessary, not sufficient.
+          * No historical inputs or parameter search; no registration.
+          */
+         {
+          function auditCircularPrimeResidual(ref,N){
+           if(N!==100000||!ref.length||new Set(ref.map(r=>r.id)).size!==ref.length||ref.some(r=>r.mask.length!==12500))throw Error("circular residual inputs");
+            const sum=a=>a.reduce((x,y)=>x+y,0);
+            function medianCost(d){
+              const s=sum(d); let p=0;
+              const a=d.map(x=>(p+=5*x-s)).sort((x,y)=>x-y);
+              return a.reduce((v,x)=>v+Math.abs(x-a[2]),0);
+            }
+            function cutCost(d){
+              const s=sum(d);let best=Infinity;
+              for(let k=0;k<5;k++){
+                let total=0, load=0;
+                for(let j=0;j<4;j++){load+=5*d[(k+j)%5]-s; total+=Math.abs(load);}
+                best=Math.min(best,total);
+              }
+              return best;
+            }
+            function prime(x){if(x<2)return false;for(let k=2;k*k<=x;k++)if(x%k===0)return false;return true;}
+          
+           const mask=new Uint8Array(N/8);let K=0;
+           for(let n=0;n<N;n++){
+            const d=Array.from(String(n).padStart(5,'0'),Number),x=medianCost(d);
+            if(x!==cutCost(d))throw Error("circular residual cost parity");
+            if(prime(x)){mask[n>>3]|=1<<(n&7);K++;}
+           }
+           if(K!==18160)throw Error("circular frozen K");
+           const evidence=cycle23Audit(ref,{mask,K});
+           // Independent exact reconstruction loss: sort indices by packed membership signatures.
+           const groups=new Map();
+           for(let n=0;n<N;n++){
+            let sig=0n;for(const r of ref)sig=(sig<<1n)|BigInt((r.mask[n>>3]>>(n&7))&1);
+            let g=groups.get(sig);if(!g){g=[0,0];groups.set(sig,g);}
+            g[(mask[n>>3]>>(n&7))&1]++;
+           }
+           let loss=0,split=0;for(const g of groups.values()){loss+=Math.min(...g);split+=Number(g[0]>0&&g[1]>0);}
+           if(loss!==evidence.minErrors||split!==evidence.splitAtoms||groups.size!==evidence.atoms)throw Error("circular residual reconstruction parity");
+           return {K,mask,memberCostChecks:N,evidence,independentSignatureChecks:N};
+          }
+          const x=auditCircularPrimeResidual(optIn104,N);
+          if(x.evidence.referenceCount!==104||x.evidence.minErrors>Math.min(x.K,N-x.K)||
+             refs.length!==103||hardRules.length!==87||
+             prior.some((r,i)=>r.id!==refs[i].id||r.sha!==digest(refs[i].mask)||r.sha!==digest(registry104.get(r.id)))||
+             digest(registry104.get(assetId))!==expected)throw Error('circular residual baseline isolation');
+          console.log(JSON.stringify({classification:'INTERNAL/AI_AUTHORED',task:'circular L1 balance prime residual gate',
+           sourceCommit:'5531b72ab0cd47a82a38c854530215cf54f7aca3',defaultCount:87,K:x.K,maskSha256:digest(x.mask),
+           memberCostChecks:x.memberCostChecks,independentSignatureChecks:x.independentSignatureChecks,
+           ...x.evidence,priorFingerprintsUnchanged:true,
+           decision:x.evidence.minErrors===0?'reject exact Boolean redundancy':'research-only; residual nonzero, conditional gate pending'}));
+         }
          console.log(JSON.stringify({classification:'INTERNAL/AI_AUTHORED',task:'adjacent three-increment label 2 research asset packaging',
           asset:incrementWindowAsset,tested,defaultCount:87,frozenReferenceCount:103,optInCount:104,
           registryPairChecks:pairs.length,qualifying:fixed,negativeDiscoveryRows:399,
