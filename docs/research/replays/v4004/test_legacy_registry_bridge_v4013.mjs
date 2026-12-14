@@ -8113,6 +8113,78 @@ function prefixCapacityV410(w,refs,groups,cap){
      pairChecks:408,independentPairChecks:408,capacityPrecheck:{possible,rejected:408-possible,actualPasses,falseRejects,rows:pre},
      ...o,summaries,priorFingerprintsUnchanged:true,
      decision:o.selected===null?'archive negative; no registration':'research-only; remaining entry checks after CI'}));
+
+    /* PL5-R1/R2, 2026-12-14, INTERNAL/AI_AUTHORED.
+     * Remaining entry audit for fixed label 2 only. Parent edd50e4c:
+     * eight workflows / 15 jobs successful, two 408-row reports identical.
+     * 407 negative rows retained; no tuning, reselection or registration.
+     */
+    {
+     const id='harmonic-window-label2-entry-audit',K=632,expected='9f22238bb0ecaff54a05cd3d97c0dea1e197fce27046e9940d5b729cb775da93';
+     const fixed=[{id:'legacy:modular_recurrence.recurrence_d2_eq_d0_plus_d1_mod10',both:64,onlyTarget:568,onlyReference:9936,minErrors:1}];
+     if(o.selected!==2||summaries.reduce((s,r)=>s+r.qualifying,0)!==1||
+        summaries[2].maskSha256!==expected||falseRejects||actualPasses!==1)throw Error('harmonic entry frozen selection');
+     // Independent cross-product form of the harmonic relation.
+     const h=(a,b,c,d)=>new Set([a,b,c,d]).size===4&&(a-c)*(b-d)===-(a-d)*(b-c);
+     const target=new Uint8Array(N/8);let count=0;
+     for(let n=0;n<N;n++){
+      const [a,b,c,d,e]=Array.from(String(n).padStart(5,'0'),Number);
+      const keep=h(b,c,d,e)&&!h(a,b,c,d);
+      if(keep!==(w.labels[n]===2)||Number(keep)!==bit(mm[2],n))throw Error('harmonic entry member parity');
+      if(keep){target[n>>3]|=1<<(n&7);count++;}
+     }
+     if(count!==K||digest(target)!==expected)throw Error('harmonic entry fingerprint');
+     const expanded=cycle23Audit(newRef,{mask:target,K}),c=conditionalNovelty(newRef,target,N,cap);
+     const positive=c.qualifying.filter(r=>r.minErrors>0)
+       .map(({id,both,onlyTarget,onlyReference,minErrors})=>({id,both,onlyTarget,onlyReference,minErrors}));
+     if(expanded.referenceCount!==102||expanded.atoms!==99613||expanded.splitAtoms!==6||
+        expanded.minErrors!==6||expanded.aliases.length||expanded.complements.length||
+        c.targetMinErrors!==6||c.strictNew!==1||c.qualified!==expanded.nonemptyAtMost100.length||
+        JSON.stringify(positive)!==JSON.stringify(fixed))throw Error('harmonic entry structural parity');
+     const scratch=createRegistry(N),registered=scratch.register(id,target);
+     if(registered.K!==K||registered.degenerate||registered.matches.length)throw Error('harmonic entry identity');
+     const comparisons=expanded.pairs.map((p,i)=>{
+      const l=o.rows[i][2],x=scratch.compare(scratch.get(id),optIn.get(p.id));
+      if(!l||p.id!==frozen[i].id||p.id!==l.id||x.equal||x.complement||
+        x.both!==p.both||x.onlyA!==p.onlyTarget||x.onlyB!==p.onlyReference||x.neither!==p.neither||
+        p.both+p.onlyTarget+p.onlyReference+p.neither!==N||
+        l.both!==p.both||l.onlyTarget!==p.onlyTarget||l.onlyReference!==p.onlyReference||l.neither!==p.neither)
+        throw Error('harmonic entry registry parity');
+      const q=c.qualifying.find(r=>r.id===p.id),H=groups.reduce((s,g)=>s+(bit(newRef[i].mask,g[0])?Math.floor(g.length/2):0),0);
+      const envelope=conditionalEnvelopeV410(N,p.both+p.onlyReference,K,H,cap);
+      const eligible=p.both>0&&p.both<=cap&&p.onlyTarget>0&&p.onlyReference>0;
+      if(Boolean(q)!==eligible||l.minErrors>H||(q&&(!envelope.feasible||p.both<envelope.lo||p.both>envelope.hi||
+        q.minErrors!==l.minErrors||q.minErrors>envelope.maxErrors))||l.pass!==Boolean(q&&q.minErrors>0))
+        throw Error('harmonic entry envelope');
+      return {...p,eligible,conditionalMinErrors:l.minErrors,capacity:H,envelope,
+       disposition:eligible?(l.pass?'structural_pass':'zero_conditional_difference'):
+        (p.both===0?'empty_intersection':p.both>cap?'over_cap':'non_strict_marginal')};
+     });
+     const replacement=boundedReplacement(newRef,{id,mask:target},N);
+     if(replacement.K!==K||replacement.referenceCount!==102||replacement.pairs!==5151||
+       replacement.two.loss<expanded.minErrors||replacement.one.loss<replacement.two.loss||replacement.zero.loss!==K)
+       throw Error('harmonic entry bounded replacement');
+     const detached=scratch.get(id);detached[0]^=255;
+     let duplicateRejected=false;try{scratch.register(id,target)}catch{duplicateRejected=true}
+     if(!duplicateRejected||digest(scratch.get(id))!==expected||
+       frozen.some((x,i)=>x.id!==newRef[i].id||x.sha!==digest(newRef[i].mask)||x.sha!==digest(optIn.get(x.id)))||
+       newRef.length!==102||hardRules.length!==87||scoreActual.namedRules!==87)throw Error('harmonic entry isolation');
+     console.log(JSON.stringify({classification:'INTERNAL/AI_AUTHORED',task:'local harmonic cross-ratio label 2 remaining entry audit',
+       K,maskSha256:expected,referenceCount:102,defaultCount:87,atoms:expanded.atoms,splitAtoms:expanded.splitAtoms,
+       minErrors:expanded.minErrors,aliases:expanded.aliases,complements:expanded.complements,
+       qualifying:fixed,strictNew:c.strictNew,independentMemberChecks:N,replacement,comparisons,
+       registryPairChecks:comparisons.length,duplicateRejected,priorFingerprintsUnchanged:true,
+       decision:'research-only; entry audit CI pending; no registration'}));
+    }
+    /* STATE / 初心符合性审查: 符合. R1/R2 partial, R3/R4 unmeasured, R5 unchanged.
+     * Parent dual-platform static evidence; fixed single label entry checks.
+     * Reuse calibrated mission; earliest charter, exhaustive cross-area dedup
+     * and full failure census remain incomplete. No mathematical priority claim.
+     * Cross-product membership and fixed pair checked independently on full
+     * domain; integrated entry audit pending. No main, registry, defaults,
+     * frozen data, gate or workflow changes. Next sole task: compare complete
+     * new CI entry outputs, then package only if unchanged checks pass.
+     */
     /* STATE / 初心符合性审查: 符合. PL5-R1/R2: local projective relation
      * instead of sorting distance, isolated independent 100000 member checks.
      * V3/N1/E1 isolated; integrated CI pending. Reuse Dec 1/5 mission
