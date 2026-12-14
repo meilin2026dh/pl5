@@ -8212,6 +8212,112 @@ function prefixCapacityV410(w,refs,groups,cap){
        asset:harmonicWindowAsset,tested,defaultCount:87,frozenReferenceCount:102,optInCount:103,
        registryPairChecks:pairs.length,qualifying:fixed,negativeDiscoveryRows:407,
        priorFingerprintsUnchanged:true,duplicateRejected:duplicate,decision:'research-only; package CI pending'}));
+      /* PL5-R1/R2, 2026-12-14, INTERNAL/AI_AUTHORED.
+       * Sole task: local three-increment Pythagorean filtering family.
+       * Fixed four labels: two contiguous windows; nonzero absolute
+       * increments satisfy a^2+b^2=c^2 in any order. Euclid I.47,
+       * classical theorem, no priority claim. No fitted parameters.
+       * Parent 87f711b1 eight CI workflows successful. Unchanged gate.
+       */
+      {
+       const refs=optIn103,L=4,prior=refs.map(r=>({id:r.id,sha:digest(r.mask)}));
+       const rg=[];let refined=0;
+       for(const g of groups){
+        const halves=[[],[]];for(const n of g)halves[bit(packaged,n)].push(n);
+        refined+=Number(halves.every(h=>h.length>0));
+        for(const h of halves)if(h.length>1)rg.push(h);
+       }
+       const atoms=newAtoms+refined,M=rg.reduce((s,g)=>s+g.length,0);
+       if(N!==100000||cap!==100||refs.length!==103||hardRules.length!==87||
+          refined!==6||atoms!==99619||M-rg.length!==N-atoms||
+          new Set(prior.map(r=>r.id)).size!==103)throw Error('increment frozen scope');
+       const signatures=new Set(),seen=new Set();
+       for(const g of rg){
+        const key=refs.map(r=>bit(r.mask,g[0])).join('');
+        if(signatures.has(key))throw Error('increment duplicate signature');signatures.add(key);
+        for(const n of g){
+         if(seen.has(n)||refs.map(r=>bit(r.mask,n)).join('')!==key)throw Error('increment residual membership');seen.add(n);
+        }
+       }
+       const h=(a,b,c,d)=>{
+        const x=b-a,y=c-b,z=d-c;if(!x||!y||!z)return false;
+        const u=x*x,v=y*y,w=z*z;return u+v===w||u+w===v||v+w===u;
+       };
+       // Construct signed walks independently from the only bounded triple.
+       const triples=[];
+       for(let a=1;a<=9;a++)for(let b=a;b<=9;b++)for(let c=b;c<=9;c++)
+        if(a*a+b*b===c*c)triples.push([a,b,c]);
+       if(JSON.stringify(triples)!=='[[3,4,5]]')throw Error('increment bounded triples');
+       const oracle=new Uint8Array(10000);let tuples=0;
+       for(const [x,y,z] of [[3,4,5],[3,5,4],[4,3,5],[4,5,3],[5,3,4],[5,4,3]])
+        for(const i of [-1,1])for(const j of [-1,1])for(const k of [-1,1])for(let a=0;a<10;a++){
+         const b=a+i*x,c=b+j*y,d=c+k*z;if([b,c,d].some(t=>t<0||t>9))continue;
+         const n=1000*a+100*b+10*c+d;if(oracle[n])throw Error('increment duplicate walk');oracle[n]=1;tuples++;
+        }
+       const labels=new Uint8Array(N),counts=Array(L).fill(0);
+       const masks=Array.from({length:L},()=>new Uint8Array(N/8));let reverseDifferent=0;
+       for(let n=0;n<N;n++){
+        const [a,b,c,d,e]=Array.from(String(n).padStart(5,'0'),Number);
+        const l=Number(h(a,b,c,d))+2*Number(h(b,c,d,e));
+        if(l!==oracle[Math.floor(n/10)]+2*oracle[n%10000])throw Error('increment independent membership');
+        const rr=Number(h(e,d,c,b))+2*Number(h(d,c,b,a));
+        if(rr!==((l&1)*2+(l>>1)))throw Error('increment reversal');
+        labels[n]=l;counts[l]++;masks[l][n>>3]|=1<<(n&7);reverseDifferent+=Number(l!==rr);
+       }
+       if(tuples!==104||counts.join()!=='98048,912,912,128'||reverseDifferent!==1824)
+        throw Error('increment frozen census');
+       const hist=rg.map(g=>{const a=Array(L).fill(0);for(const n of g)a[labels[n]]++;return a;});
+       const a=Array.from({length:L},(_,l)=>hist.reduce((s,h)=>s+h[l],0));
+       const pop=Uint8Array.from({length:256},(_,i)=>i.toString(2).replace(/0/g,'').length);
+       const pre=refs.map(r=>{
+        const S=r.mask.reduce((s,x)=>s+pop[x],0);
+        const b=Array(L).fill(0),loss=Array(L).fill(0);let Rm=0;
+        for(let i=0;i<rg.length;i++){
+         const g=rg[i],v=bit(r.mask,g[0]);
+         if(g.some(n=>bit(r.mask,n)!==v))throw Error('increment atom mismatch');
+         if(!v)continue;Rm+=g.length;
+         for(let l=0;l<L;l++){b[l]+=hist[i][l];loss[l]+=Math.min(hist[i][l],g.length-hist[i][l]);}
+        }
+        return b.map((x,l)=>({id:r.id,label:l,loss:loss[l],...residualCapacityInterval(N,S,M,Rm,a[l],x,counts[l],loss[l],cap)}));
+       });
+       const result=familyScreen(labels,refs,rg,L,cap),exact=exactStablePairLedger(refs,masks,counts,rg,[0,1,2,3],cap,N);
+       let possible=0,actualPasses=0,falseRejects=0;
+       const summaries=result.summaries.map((r,k)=>{
+        let loss=0,splitAtoms=0,separatedPairs=0;
+        for(const g of rg){let c=0;for(const n of g)c+=bit(masks[k],n);loss+=Math.min(c,g.length-c);splitAtoms+=Number(c>0&&c<g.length);separatedPairs+=c*(g.length-c);}
+        if(r.K!==counts[k]||r.minErrors!==loss||r.splitAtoms!==splitAtoms||r.separatedPairs!==separatedPairs||
+           exact[k].filter(x=>x.pass).length!==r.qualifying)throw Error('increment residual parity');
+        for(let j=0;j<refs.length;j++){
+         const x=exact[k][j],y=result.rows[j][k],z=pre[j][k];
+         for(const key of ['id','both','onlyTarget','onlyReference','minErrors','pass'])
+          if(x[key]!==y[key])throw Error('increment pair parity');
+         if(z.id!==y.id||z.loss!==y.minErrors||y.both<z.lo||y.both>z.hi)throw Error('increment capacity parity');
+         possible+=Number(z.possible);actualPasses+=Number(y.pass);falseRejects+=Number(y.pass&&!z.possible);
+        }
+        return {...r,maskSha256:digest(masks[k]),
+         equalReferences:result.rows.map(q=>q[k]).filter(q=>q.onlyTarget===0&&q.onlyReference===0).map(q=>q.id),
+         complementReferences:result.rows.map(q=>q[k]).filter(q=>q.both===0&&q.neither===0).map(q=>q.id)};
+       });
+       if(falseRejects||result.rows.length!==103||result.rows.some(r=>r.length!==L)||
+          prior.some((r,i)=>r.id!==refs[i].id||r.sha!==digest(refs[i].mask)||r.sha!==digest(optInRegistry.get(r.id)))||
+          (result.selected!==null&&(summaries[result.selected].equalReferences.length||summaries[result.selected].complementReferences.length)))
+        throw Error('increment frozen gate isolation');
+       console.log(JSON.stringify({classification:'INTERNAL/AI_AUTHORED',task:'adjacent three-increment Pythagorean filtering family',
+        referenceCount:103,defaultCount:87,cap,atoms,residualAtoms:rg.length,residualMembers:M,
+        fullMemberChecks:N,windowChecks:2*N,oracleTuples:tuples,reverseDifferent,
+        pairChecks:412,independentPairChecks:412,capacityPrecheck:{possible,rejected:412-possible,actualPasses,falseRejects,rows:pre},
+        ...result,summaries,priorFingerprintsUnchanged:true,
+        decision:result.selected===null?'archive negative; no registration':'research-only; remaining entry checks after CI'}));
+       /* STATE / 初心符合性审查: 符合. R1/R2 new local increment structure,
+        * isolated independent census verified; integrated gate pending.
+        * Reuse Dec 1/5 calibration; earliest charter and complete cross-area
+        * dedup/failure census incomplete. Scoped bridge scan found no
+        * Pythagorean filter. Classical theorem, N1 scoped, no priority claim.
+        * R3/R4 unmeasured, R5 unchanged. No main, frozen data, registries,
+        * defaults, workflows or cap changes. Next sole task: compare
+        * both complete 412-row reports and all CI; retain all negatives.
+        */
+      }
      }
      /* STATE / 初心符合性审查: 符合. PL5-R1/R2 static entry passed at
       * 06b41232bccb20b1ed569c88f7740da2747eb4da; R5 package CI pending.
