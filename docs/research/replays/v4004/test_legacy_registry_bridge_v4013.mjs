@@ -8026,6 +8026,107 @@ function prefixCapacityV410(w,refs,groups,cap){
      * retain all negatives; only unchanged qualifying label proceeds.
      */
    }
+   /* 2026-12-14 / PL5-R1/R2 / INTERNAL/AI_AUTHORED.
+    * Sole task: local harmonic cross-ratio filtering family.
+    * Fixed four labels before screening: each of the two contiguous
+    * four-position windows contributes one bit if four distinct digits
+    * form harmonic position, cross ratio -1. No fitted thresholds.
+    * Classical basis: https://encyclopediaofmath.org/wiki/Harmonic_quadruple
+    * No mathematical priority claim. Reject if unchanged static gate fails.
+    */
+   {
+    function harmonicWindowFamilyV410(N){
+     if(N!==100000)throw Error('harmonic scope');
+     const h=(a,b,c,d)=>new Set([a,b,c,d]).size===4&&2*(a*b+c*d)===(a+b)*(c+d);
+     // Independent constructive oracle: solve the equation for d, excluding
+     // the zero denominator and all repeated coordinates.
+     const oracle=new Uint8Array(10000);let tuples=0,triples=0;
+     for(let a=0;a<10;a++)for(let b=0;b<10;b++)for(let c=0;c<10;c++){
+      if(new Set([a,b,c]).size!==3)continue;triples++;
+      const den=2*c-a-b,num=(a+b)*c-2*a*b;
+      if(den&&num%den===0){const d=num/den;
+       if(d>=0&&d<=9&&d!==a&&d!==b&&d!==c){oracle[1000*a+100*b+10*c+d]=1;tuples++;}
+      }
+     }
+     const labels=new Uint8Array(N),counts=Array(4).fill(0);
+     let checks=0,reversalDifferent=0;
+     for(let n=0;n<N;n++){
+      const [a,b,c,d,e]=Array.from(String(n).padStart(5,'0'),Number);
+      const l=Number(h(a,b,c,d))+2*Number(h(b,c,d,e));
+      const j=oracle[Math.floor(n/10)]+2*oracle[n%10000];
+      if(l!==j)throw Error('harmonic independent membership '+n);
+      const rr=Number(h(e,d,c,b))+2*Number(h(d,c,b,a));
+      if(rr!==((l&1)*2+(l>>1)))throw Error('harmonic reversal bit exchange');
+      labels[n]=l;counts[l]++;checks++;reversalDifferent+=Number(l!==rr);
+     }
+     if(tuples!==64||triples!==720||counts.join()!=='98728,632,632,8'||reversalDifferent!==1264)
+      throw Error('harmonic frozen census');
+     return {labels,counts,checks,tuples,triples,reversalDifferent};
+    }
+    const w=harmonicWindowFamilyV410(N),L=4;
+    if(N!==100000||cap!==100||newRef.length!==102||hardRules.length!==87||
+      newAtoms!==99613||groups.length!==329||members!==716||w.checks!==N)
+     throw Error('harmonic frozen scope');
+    const mm=Array.from({length:L},()=>new Uint8Array(N/8));
+    for(let n=0;n<N;n++)mm[w.labels[n]][n>>3]|=1<<(n&7);
+    // Capacity precheck on frozen residual atoms before exact census.
+    const hist=groups.map(g=>{const h=Array(L).fill(0);for(const n of g)h[w.labels[n]]++;return h;});
+    const a=Array.from({length:L},(_,l)=>hist.reduce((s,h)=>s+h[l],0));
+    const pop=Uint8Array.from({length:256},(_,i)=>i.toString(2).replace(/0/g,'').length);
+    const pre=newRef.map(r=>{
+     const S=r.mask.reduce((s,x)=>s+pop[x],0);
+     const b=Array(L).fill(0),loss=Array(L).fill(0);let Rm=0;
+     for(let i=0;i<groups.length;i++){
+      const g=groups[i],v=bit(r.mask,g[0]);
+      if(g.some(n=>bit(r.mask,n)!==v))throw Error('harmonic residual atom mismatch');
+      if(!v)continue;Rm+=g.length;
+      for(let l=0;l<L;l++){b[l]+=hist[i][l];loss[l]+=Math.min(hist[i][l],g.length-hist[i][l]);}
+     }
+     return b.map((x,l)=>({id:r.id,label:l,loss:loss[l],...residualCapacityInterval(N,S,members,Rm,a[l],x,w.counts[l],loss[l],cap)}));
+    });
+    const o=familyScreen(w.labels,newRef,groups,L,cap);
+    const exact=exactStablePairLedger(newRef,mm,w.counts,groups,Array.from({length:L},(_,i)=>i),cap,N);
+    let possible=0,actualPasses=0,falseRejects=0;
+    const summaries=o.summaries.map((r,k)=>{
+     let loss=0,splitAtoms=0,separatedPairs=0;
+     for(const g of groups){let c=0;for(const n of g)c+=bit(mm[k],n);loss+=Math.min(c,g.length-c);splitAtoms+=Number(c>0&&c<g.length);separatedPairs+=c*(g.length-c);}
+     if(r.K!==w.counts[k]||r.minErrors!==loss||r.splitAtoms!==splitAtoms||r.separatedPairs!==separatedPairs||
+       exact[k].filter(x=>x.pass).length!==r.qualifying)throw Error('harmonic residual parity');
+     for(let j=0;j<newRef.length;j++){
+      const x=exact[k][j],y=o.rows[j][k],z=pre[j][k];
+      for(const f of ['id','both','onlyTarget','onlyReference','minErrors','pass'])
+       if(x[f]!==y[f])throw Error('harmonic pair parity');
+      if(z.id!==y.id||z.loss!==y.minErrors||y.both<z.lo||y.both>z.hi)
+       throw Error('harmonic capacity parity');
+      possible+=Number(z.possible);actualPasses+=Number(y.pass);falseRejects+=Number(y.pass&&!z.possible);
+     }
+     return {...r,maskSha256:digest(mm[k]),equalReferences:o.rows.map(q=>q[k]).filter(q=>q.onlyTarget===0&&q.onlyReference===0).map(q=>q.id),
+       complementReferences:o.rows.map(q=>q[k]).filter(q=>q.both===0&&q.neither===0).map(q=>q.id)};
+    });
+    if(falseRejects||o.rows.length!==102||o.rows.some(r=>r.length!==L)||
+      frozen.some((r,i)=>r.id!==newRef[i].id||r.sha!==digest(newRef[i].mask)||r.sha!==digest(optIn.get(r.id)))||
+      (o.selected!==null&&(summaries[o.selected].equalReferences.length||summaries[o.selected].complementReferences.length)))
+     throw Error('harmonic frozen roster or selection');
+    console.log(JSON.stringify({classification:'INTERNAL/AI_AUTHORED',task:'local harmonic cross-ratio filtering family',
+     referenceCount:102,defaultCount:87,cap,atoms:newAtoms,residualAtoms:groups.length,residualMembers:members,
+     fullMemberChecks:w.checks,windowChecks:2*w.checks,oracleTriples:w.triples,oracleTuples:w.tuples,reversalDifferent:w.reversalDifferent,
+     pairChecks:408,independentPairChecks:408,capacityPrecheck:{possible,rejected:408-possible,actualPasses,falseRejects,rows:pre},
+     ...o,summaries,priorFingerprintsUnchanged:true,
+     decision:o.selected===null?'archive negative; no registration':'research-only; remaining entry checks after CI'}));
+    /* STATE / 初心符合性审查: 符合. PL5-R1/R2: local projective relation
+     * instead of sorting distance, isolated independent 100000 member checks.
+     * V3/N1/E1 isolated; integrated CI pending. Reuse Dec 1/5 mission
+     * calibration and Nov 1 trace; earliest full charter still unavailable.
+     * Scoped bridge scan found no harmonic/cross-ratio rule; wider cross-area
+     * dedup incomplete. Personal context search did not yield new records.
+     * Main, both specified branches, PR11/13/34 and Issue12 rechecked.
+     * Parent 8 PR CI successful. Historical failure census incomplete.
+     * No main, registry, defaults, data, workflows, cap or gates changed.
+     * Historical replay coverage and actual cost unmeasured.
+     * Next sole task: verify integrated CI and exact dual-platform 408-row
+     * outputs; retain all negatives, only unchanged qualifying label proceeds.
+     */
+   }
    /* STATE / 初心符合性审查: 符合. PL5-R1/R2: bounded new structural family,
     * frozen 102-rule reference after V410_043; old 101-rule receipt retained.
     * Reuse November 1 trace and December 1/5 calibration. Earliest full
