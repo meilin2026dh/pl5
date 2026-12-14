@@ -7928,6 +7928,104 @@ function stackDepthFamilyV410(N){
      * 510-row reports and CI; retain all negatives, only selected gate pass proceeds.
      */
    }
+   /* 2026-12-14 / PL5-R1/R2 / INTERNAL/AI_AUTHORED.
+    * Sole task: shortest prefix-reversal sorting-distance filtering family.
+    * Fixed labels 0..7 before screening: arbitrary repeated digits allowed,
+    * minimum number of length 2..5 prefix reversals to nondecreasing order.
+    * Classical source: Hurkens et al., SIAM J. Discrete Math. 21 (2007),
+    * DOI 10.1137/060664252; no mathematical priority claim.
+    * Independent full-domain BFS and rank-normalized synchronous relaxation.
+    * Apply existing residual capacity interval before full pair census.
+    * Reject if no nonduplicate label meets the unchanged static gate.
+    * No historical inputs or parameter tuning.
+    */
+   {
+function prefixReversalFamilyV410(N){
+ if(N!==100000)throw Error('prefix reversal scope');
+ const labels=new Uint8Array(N).fill(255),q=new Uint32Array(N);
+ let tail=0,head=0,edges=0;
+ const dig=n=>Array.from(String(n).padStart(5,'0'),Number);
+ for(let n=0;n<N;n++){const a=dig(n);if(a.every((x,i)=>i===0||a[i-1]<=x)){labels[n]=0;q[tail++]=n;}}
+ const seeds=tail;
+ const flip=(n,k)=>{const p=10**(5-k),r=n%p;let a=Math.floor(n/p),b=0;for(let i=0;i<k;i++){b=10*b+a%10;a=Math.floor(a/10);}return b*p+r;};
+ while(head<tail){const n=q[head++];for(let k=2;k<=5;k++){const v=flip(n,k);edges++;if(labels[v]===255){labels[v]=labels[n]+1;q[tail++]=v;}}}
+ if(tail!==N||seeds!==2002||edges!==400000)throw Error('prefix reversal BFS coverage');
+ const words=Array.from({length:3125},(_,i)=>i.toString(5).padStart(5,'0'));
+ let dist=Uint8Array.from(words,w=>w===w.split('').sort().join('')?0:255);
+ for(let t=1;t<=7;t++){const next=dist.slice();for(let i=0;i<words.length;i++)for(let k=2;k<=5;k++){
+  const w=words[i],j=parseInt(w.slice(0,k).split('').reverse().join('')+w.slice(k),5);
+  if(dist[j]<254)next[i]=Math.min(next[i],dist[j]+1);
+ }dist=next;}
+ const counts=Array(8).fill(0);let checks=0,reversalDifferent=0;
+ for(let n=0;n<N;n++){const a=dig(n),u=[...new Set(a)].sort((x,y)=>x-y);const rank=a.reduce((s,x)=>s*5+u.indexOf(x),0);
+  const k=labels[n];if(k>7||k!==dist[rank])throw Error('prefix reversal independent distance '+n);
+  counts[k]++;checks++;reversalDifferent+=Number(k!==labels[flip(n,5)]);
+ }
+ if(dist.some(x=>x>7))throw Error('prefix reversal oracle coverage');
+ return {labels,counts,seeds,edges,checks,oracleStates:words.length,oracleRounds:7,reversalDifferent};
+}
+function prefixCapacityV410(w,refs,groups,cap){
+ const N=w.labels.length,L=w.counts.length,M=groups.reduce((s,g)=>s+g.length,0);
+ const bit=(m,n)=>(m[n>>3]>>(n&7))&1;
+ const hist=groups.map(g=>{const h=Array(L).fill(0);for(const n of g)h[w.labels[n]]++;return h;});
+ const a=Array.from({length:L},(_,l)=>hist.reduce((s,h)=>s+h[l],0));
+ const pop=Uint8Array.from({length:256},(_,i)=>i.toString(2).replace(/0/g,'').length);
+ return refs.map(r=>{
+  const S=r.mask.reduce((s,x)=>s+pop[x],0);
+  const b=Array(L).fill(0),loss=Array(L).fill(0);let Rm=0;
+  for(let i=0;i<groups.length;i++){const g=groups[i],v=bit(r.mask,g[0]);if(g.some(n=>bit(r.mask,n)!==v))throw Error('prefix residual atom mismatch');if(!v)continue;
+   Rm+=g.length;for(let l=0;l<L;l++){b[l]+=hist[i][l];loss[l]+=Math.min(hist[i][l],g.length-hist[i][l]);}
+  }
+  return b.map((x,l)=>({id:r.id,label:l,loss:loss[l],...residualCapacityInterval(N,S,M,Rm,a[l],x,w.counts[l],loss[l],cap)}));
+ });
+}
+    const w=prefixReversalFamilyV410(N),L=8;
+    if(N!==100000||cap!==100||newRef.length!==102||hardRules.length!==87||
+      newAtoms!==99613||groups.length!==329||members!==716||
+      w.checks!==N||w.reversalDifferent!==68724||
+      w.counts.join()!=='2002,7008,16464,37125,30261,7140,0,0')throw Error('prefix reversal frozen scope');
+    const pre=prefixCapacityV410(w,newRef,groups,cap);
+    const o=familyScreen(w.labels,newRef,groups,L,cap);
+    const mm=Array.from({length:L},()=>new Uint8Array(N/8));
+    for(let n=0;n<N;n++)mm[w.labels[n]][n>>3]|=1<<(n&7);
+    const exact=exactStablePairLedger(newRef,mm,w.counts,groups,Array.from({length:L},(_,i)=>i),cap,N);
+    let possible=0,actualPasses=0,falseRejects=0;
+    const summaries=o.summaries.map((r,k)=>{
+     let loss=0,splitAtoms=0,separatedPairs=0;
+     for(const g of groups){let c=0;for(const n of g)c+=bit(mm[k],n);loss+=Math.min(c,g.length-c);splitAtoms+=Number(c>0&&c<g.length);separatedPairs+=c*(g.length-c);}
+     if(r.K!==w.counts[k]||r.minErrors!==loss||r.splitAtoms!==splitAtoms||r.separatedPairs!==separatedPairs||
+       exact[k].filter(x=>x.pass).length!==r.qualifying)throw Error('prefix reversal structural parity');
+     for(let j=0;j<newRef.length;j++){
+      const x=exact[k][j],y=o.rows[j][k],z=pre[j][k];
+      for(const f of ['id','both','onlyTarget','onlyReference','minErrors','pass'])if(x[f]!==y[f])throw Error('prefix reversal pair parity');
+      if(z.id!==y.id||z.loss!==y.minErrors||y.both<z.lo||y.both>z.hi)throw Error('prefix capacity interval parity');
+      possible+=Number(z.possible);actualPasses+=Number(y.pass);falseRejects+=Number(y.pass&&!z.possible);
+     }
+     return {...r,maskSha256:digest(mm[k]),equalReferences:o.rows.map(q=>q[k]).filter(q=>q.onlyTarget===0&&q.onlyReference===0).map(q=>q.id),
+       complementReferences:o.rows.map(q=>q[k]).filter(q=>q.both===0&&q.neither===0).map(q=>q.id)};
+    });
+    if(falseRejects||o.rows.length!==102||o.rows.some(r=>r.length!==L)||
+      frozen.some((r,i)=>r.id!==newRef[i].id||r.sha!==digest(newRef[i].mask)||r.sha!==digest(optIn.get(r.id)))||
+      (o.selected!==null&&(summaries[o.selected].equalReferences.length||summaries[o.selected].complementReferences.length)))
+     throw Error('prefix reversal frozen roster or selection');
+    console.log(JSON.stringify({classification:'INTERNAL/AI_AUTHORED',task:'minimum prefix reversal distance filtering family',
+      referenceCount:102,defaultCount:87,cap,atoms:newAtoms,residualAtoms:groups.length,residualMembers:members,
+      fullMemberChecks:w.checks,graphEdges:w.edges,seeds:w.seeds,oracleStates:w.oracleStates,oracleRounds:w.oracleRounds,reversalDifferent:w.reversalDifferent,
+      pairChecks:816,independentPairChecks:816,capacityPrecheck:{possible,rejected:816-possible,actualPasses,falseRejects,rows:pre},
+      ...o,summaries,priorFingerprintsUnchanged:true,
+      decision:o.selected===null?'archive negative; no registration':'research-only; remaining entry checks after CI'}));
+    /* STATE / 初心符合性审查: 符合. PL5-R1/R2 fixed directional distance,
+     * residual capacity precheck and full independent pair cross-check.
+     * V3/N1/E1 isolated; integrated CI pending. Reuse December 1/5 calibration
+     * and November 1 trace, earliest complete charter still missing.
+     * Scoped bridge scan only; complete cross-area dedup and failure census incomplete.
+     * PR11/13/34 and Issue12 checked, parent eight PR workflows successful.
+     * Prior negative rows retained, no main, frozen data, default, registry,
+     * workflow or gate changes. Historical replay coverage and cost unmeasured.
+     * Next sole task: compare dual-platform 816-row outputs and CI;
+     * retain all negatives; only unchanged qualifying label proceeds.
+     */
+   }
    /* STATE / 初心符合性审查: 符合. PL5-R1/R2: bounded new structural family,
     * frozen 102-rule reference after V410_043; old 101-rule receipt retained.
     * Reuse November 1 trace and December 1/5 calibration. Earliest full
