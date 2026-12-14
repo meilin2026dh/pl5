@@ -1,3 +1,4 @@
+import {harmonicWindowAsset,harmonicWindowKeep,compileHarmonicWindowMask,testHarmonicWindowAsset} from './local_harmonic_window_label_two_asset_v410_044.mjs';
 import {binaryProductAsset,binaryProductKeep,compileBinaryProductMask,testBinaryProductAsset} from './binary_polynomial_adjacent_product_asset_v410_043.mjs';
 import {positionalEightAsset,positionalEightKeep,compilePositionalEightMask,testPositionalEightAsset} from './positional_order_count_eight_asset_v410_042.mjs';
 import {ternarySevenAsset,ternarySevenKeep,compileTernarySevenMask,testTernarySevenAsset} from './ternary_multinomial_valuation_seven_asset_v410_041.mjs';
@@ -524,7 +525,7 @@ const assetTest=testCentralMatrixAsset(centralMatrixKeep,compileCentralMatrixMas
 const assetMask=compileCentralMatrixMask();
 const currentAssetManifest=catalog.researchAssetExtensions;
 const assetManifest=currentAssetManifest.slice(0,14); // historical frozen roster
-if(currentAssetManifest.length!==15||new Set(currentAssetManifest.map(x=>x.id)).size!==15||catalog.knownStaticConfigurations!==102||catalog.staticScope.researchAssetExtensions!==15||!Array.isArray(assetManifest)||assetManifest.length!==14||Object.entries(centralMatrixAsset).some(([k,v])=>assetManifest[0][k]!==v)||assetManifest[0].module!=="central_matrix_word_asset_v4041.mjs"||assetManifest[0].acceptance!=="REGISTERED_RESEARCH_CI_PENDING")throw Error("asset manifest drift");
+if(currentAssetManifest.length!==16||new Set(currentAssetManifest.map(x=>x.id)).size!==16||catalog.knownStaticConfigurations!==103||catalog.staticScope.researchAssetExtensions!==16||!Array.isArray(assetManifest)||assetManifest.length!==14||Object.entries(centralMatrixAsset).some(([k,v])=>assetManifest[0][k]!==v)||assetManifest[0].module!=="central_matrix_word_asset_v4041.mjs"||assetManifest[0].acceptance!=="REGISTERED_RESEARCH_CI_PENDING")throw Error("asset manifest drift");
 if(assetTest.checks!==100000||assetTest.rejected!==9||assetTest.K!==centralMatrixAsset.K||digest(assetMask)!==centralMatrixAsset.maskSha256||!assetMask.every((v,i)=>v===centralVerified.mask[i]))throw Error("asset frozen parity");
 const frozenBefore=hardRules.map(r=>({id:r.id,sha:digest(r.mask)}));
 const assetRegistry=createRegistry(100000);
@@ -8175,6 +8176,50 @@ function prefixCapacityV410(w,refs,groups,cap){
        qualifying:fixed,strictNew:c.strictNew,independentMemberChecks:N,replacement,comparisons,
        registryPairChecks:comparisons.length,duplicateRejected,priorFingerprintsUnchanged:true,
        decision:'research-only; entry audit CI pending; no registration'}));
+
+     // V410_044: package only the fixed, accepted label in a separate opt-in registry.
+     {
+      const entry=currentAssetManifest[15],tested=testHarmonicWindowAsset(harmonicWindowKeep,compileHarmonicWindowMask);
+      const packaged=compileHarmonicWindowMask(),assetId=harmonicWindowAsset.id;
+      if(!entry||Object.entries(harmonicWindowAsset).some(([k,v])=>entry[k]!==v)||
+         entry.module!=='local_harmonic_window_label_two_asset_v410_044.mjs'||entry.acceptance!=='REGISTERED_RESEARCH_CI_PENDING'||
+         tested.K!==K||tested.checks!==N||tested.reversalChecks!==N||tested.reverseK!==K||tested.tuples!==64||
+         tested.fixedIntersection!==64||tested.rejected!==9||tested.byteChecks!==N/8||!tested.freshMask||
+         digest(packaged)!==expected||!packaged.every((v,i)=>v===target[i])||
+         o.selected!==2||summaries.reduce((s,r)=>s+r.qualifying,0)!==1)
+        throw Error('harmonic packaged asset parity');
+      const optInRegistry=createRegistry(N);
+      for(const r of newRef)optInRegistry.register(r.id,r.mask);
+      const row=optInRegistry.register(assetId,packaged);
+      if(row.K!==K||row.degenerate||row.matches.length)throw Error('harmonic opt-in identity');
+      const pairs=newRef.map(r=>optInRegistry.pair(assetId,r.id));
+      for(let i=0;i<pairs.length;i++){
+       const x=pairs[i],y=comparisons[i];
+       if(newRef[i].id!==y.id||x.both!==y.both||x.onlyA!==y.onlyTarget||x.onlyB!==y.onlyReference||
+          x.neither!==y.neither||x.both+x.onlyA+x.onlyB+x.neither!==N)
+        throw Error('harmonic packaged pair parity');
+      }
+      const optIn103=[...newRef,{id:assetId,mask:packaged,family:harmonicWindowAsset.family}];
+      const copy=optInRegistry.get(assetId);copy[0]^=255;
+      let duplicate=false;try{optInRegistry.register(assetId,packaged)}catch{duplicate=true}
+      if(!duplicate||digest(optInRegistry.get(assetId))!==expected||
+         optIn103.length!==103||new Set(optIn103.map(r=>r.id)).size!==103||
+         frozen.some((x,i)=>x.id!==newRef[i].id||x.sha!==digest(newRef[i].mask)||
+          x.sha!==digest(optInRegistry.get(x.id))||x.sha!==digest(optIn.get(x.id)))||
+         newRef.length!==102||hardRules.length!==87||scoreActual.namedRules!==87)
+        throw Error('harmonic packaged isolation');
+      console.log(JSON.stringify({classification:'INTERNAL/AI_AUTHORED',task:'local harmonic cross-ratio label 2 research asset packaging',
+       asset:harmonicWindowAsset,tested,defaultCount:87,frozenReferenceCount:102,optInCount:103,
+       registryPairChecks:pairs.length,qualifying:fixed,negativeDiscoveryRows:407,
+       priorFingerprintsUnchanged:true,duplicateRejected:duplicate,decision:'research-only; package CI pending'}));
+     }
+     /* STATE / 初心符合性审查: 符合. PL5-R1/R2 static entry passed at
+      * 06b41232bccb20b1ed569c88f7740da2747eb4da; R5 package CI pending.
+      * Existing 102 references and 87 defaults remain frozen. R3/R4 unmeasured.
+      * Reuse Dec 1/5 calibration; earliest charter, full failure census and
+      * cross-area dedup incomplete. Classical relation, no priority claim.
+      * Next sole task: verify both complete package reports and all new CI.
+      */
     }
     /* STATE / 初心符合性审查: 符合. R1/R2 partial, R3/R4 unmeasured, R5 unchanged.
      * Parent dual-platform static evidence; fixed single label entry checks.

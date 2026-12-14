@@ -736,7 +736,7 @@
       "status": "INFRASTRUCTURE_CONTRACT"
     }
   ],
-  "knownStaticConfigurations": 102,
+  "knownStaticConfigurations": 103,
   "contextualConfigurations": {
     "pattern": 6,
     "fixedBudget": 6,
@@ -756,7 +756,7 @@
   "staticScope": {
     "baseConfigurations": 82,
     "nineSpacePredefined": 5,
-    "researchAssetExtensions": 15
+    "researchAssetExtensions": 16
   },
   "reversibleHardExecution": {
     "configurations": 87,
@@ -1003,6 +1003,22 @@
       "maskSha256": "59958f42ffce4114d02c0382f36baeba2a43a6ddbd9b4c061d60804880070d21",
       "decisionCommit": "b709753a1255feb6b11176b405eb078559b39b02",
       "module": "binary_polynomial_adjacent_product_asset_v410_043.mjs",
+      "acceptance": "REGISTERED_RESEARCH_CI_PENDING",
+      "executionScope": "opt-in only; frozen 87-configuration execution and score baseline unchanged"
+    },
+    {
+      "id": "V410_044",
+      "version": "1.0.0",
+      "classification": "INTERNAL/AI_AUTHORED",
+      "family": "research_candidate",
+      "scope": "RESEARCH_ONLY",
+      "domain": 100000,
+      "encoding": "little-endian-bit-index",
+      "definition": "Keep iff the last four digits form a harmonic quadruple of distinct coordinates with cross-ratio -1, and the first four do not.",
+      "K": 632,
+      "maskSha256": "9f22238bb0ecaff54a05cd3d97c0dea1e197fce27046e9940d5b729cb775da93",
+      "decisionCommit": "06b41232bccb20b1ed569c88f7740da2747eb4da",
+      "module": "local_harmonic_window_label_two_asset_v410_044.mjs",
       "acceptance": "REGISTERED_RESEARCH_CI_PENDING",
       "executionScope": "opt-in only; frozen 87-configuration execution and score baseline unchanged"
     }
