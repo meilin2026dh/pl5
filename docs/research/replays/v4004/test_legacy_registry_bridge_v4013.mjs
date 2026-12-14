@@ -8412,6 +8412,100 @@ function prefixCapacityV410(w,refs,groups,cap){
             refs.length!==103||hardRules.length!==87||scoreActual.namedRules!==87)
           throw Error('increment packaged isolation');
          /* 2026-12-15 / PL5-R1/R2 / INTERNAL/AI_AUTHORED.
+          * Sole task: unique three-color partition filtering operator.
+          * Frozen definition: on five labeled positions join i<j iff
+          * |d_i-d_j|+j-i is prime; retain iff chromatic number is three
+          * and exactly one unlabeled proper three-partition exists.
+          * Classical definition: Harary, Graph Theory (1969), pp.137-140;
+          * https://mathworld.wolfram.com/UniquelyColorableGraph.html
+          * Distinct mapping from earlier degree, visibility and cycle
+          * structures; scoped comparison only, no priority claim.
+          * Reject constant masks, equal/complement masks or zero minimum
+          * reconstruction loss. Positive loss is necessary, not sufficient.
+          * No parameter search, historical inputs, registration or new gate.
+          * Parent a950164266464981886642a255567905b0ed7c86.
+          */
+         {
+function verifyUniqueThreeColorFilter(N=100000){
+ if(N!==100000)throw Error("unique three-color domain");
+ const edges=[];for(let i=0;i<5;i++)for(let j=i+1;j<5;j++)edges.push([i,j]);
+ // Method A: restricted-growth partitions, each unlabeled partition once.
+ function partitionCount(g,k){
+  let total=0;const c=[0,0,0,0,0];
+  function rec(i,used){
+   if(i===5){if(used===k)total++;return;}
+   for(let v=0;v<Math.min(k,used+1);v++){
+    let ok=true;
+    for(let e=0;e<10;e++){const [a,b]=edges[e];if(b===i&&(g&(1<<e))&&c[a]===v){ok=false;break;}}
+    if(ok){c[i]=v;rec(i+1,Math.max(used,v+1));}
+   }
+  }rec(0,0);return total;
+ }
+ // Method B: exhaustive labeled assignments, no partition normalization.
+ function labelledCount(g,k){
+  let total=0;
+  for(let a=0;a<k**5;a++){
+   let m=a;const c=[];for(let i=0;i<5;i++){c.push(m%k);m=Math.floor(m/k);}
+   if(edges.every(([i,j],e)=>!(g&(1<<e))||c[i]!==c[j]))total++;
+  }return total;
+ }
+ const primary=new Uint8Array(1024),oracle=new Uint8Array(1024);
+ let acceptedGraphs=0;
+ for(let g=0;g<1024;g++){
+  const p1=partitionCount(g,1),p2=partitionCount(g,2),p3=partitionCount(g,3);
+  const q2=labelledCount(g,2),q3=labelledCount(g,3);
+  if(q2!==2*p1+2*p2||q3!==3*p1+6*p2+6*p3)throw Error("color partition count parity");
+  primary[g]=Number(p1===0&&p2===0&&p3===1);
+  oracle[g]=Number(q2===0&&q3===6);
+  if(primary[g]!==oracle[g])throw Error("unique color graph parity");
+  acceptedGraphs+=primary[g];
+ }
+ function graphA(d){let g=0;for(let e=0;e<10;e++){const [i,j]=edges[e];if([2,3,5,7,11,13].includes(Math.abs(d[i]-d[j])+j-i))g|=1<<e;}return g;}
+ function graphB(d){let g=0,e=0;for(let i=0;i<5;i++)for(let j=i+1;j<5;j++,e++){const v=Math.max(d[i],d[j])-Math.min(d[i],d[j])+j-i;let p=v>=2;for(let z=2;z*z<=v;z++)if(v%z===0)p=false;if(p)g+=2**e;}return g;}
+ const mask=new Uint8Array(N/8),seen=new Uint8Array(1024);
+ let K=0;
+ for(let n=0;n<N;n++){
+  const d=String(n).padStart(5,"0").split("").map(Number),g=graphA(d),h=graphB(d);
+  const t=primary[g];seen[g]=1;
+  if(g!==h||t!==oracle[h]||t!==primary[graphA([...d].reverse())]||t!==primary[graphA(d.map(v=>9-v))])throw Error("unique color member parity");
+  if(t){mask[n>>3]|=1<<(n&7);K++;}
+ }
+ return {mask,K,graphChecks:1024,acceptedGraphs,realizedGraphs:seen.reduce((a,b)=>a+b,0),memberChecks:N,reversalChecks:N,complementChecks:N};
+}
+          const u=verifyUniqueThreeColorFilter(N);
+          if(u.K!==5138||u.graphChecks!==1024||u.acceptedGraphs!==85||
+             u.realizedGraphs!==936||u.memberChecks!==N||
+             u.reversalChecks!==N||u.complementChecks!==N)throw Error("unique color frozen census");
+          const before=optIn104.map(r=>({id:r.id,sha:digest(r.mask)}));
+          const ev=cycle23Audit(optIn104,u);
+          const groups=new Map();
+          for(let n=0;n<N;n++){
+           let sig=0n;
+           for(const r of optIn104)sig=(sig<<1n)|BigInt((r.mask[n>>3]>>(n&7))&1);
+           let g=groups.get(sig);if(!g){g=[0,0];groups.set(sig,g);}
+           g[(u.mask[n>>3]>>(n&7))&1]++;
+          }
+          let loss=0,split=0;for(const g of groups.values()){loss+=Math.min(...g);split+=Number(g[0]>0&&g[1]>0);}
+          if(ev.atoms!==99625||ev.referenceCount!==104||loss!==ev.minErrors||split!==ev.splitAtoms||
+             groups.size!==ev.atoms||hardRules.length!==87||
+             before.some((r,i)=>r.id!==optIn104[i].id||r.sha!==digest(optIn104[i].mask)||r.sha!==digest(registry104.get(r.id))))
+            throw Error("unique color frozen scope or signature parity");
+          const {mask:uniqueColorMask,...counts}=u;
+          console.log(JSON.stringify({classification:"INTERNAL/AI_AUTHORED",task:"unique three-color partition residual gate",
+            ...counts,defaultCount:87,maskSha256:digest(uniqueColorMask),independentSignatureChecks:N,...ev,
+            priorFingerprintsUnchanged:true,decision:ev.minErrors===0||ev.aliases.length||ev.complements.length?
+            "reject redundant":"research-only; conditional gate pending"}));
+         }
+         /* STATE / 初心符合性审查: 符合.
+          * R1/R2 static discovery, R3/R4 unmeasured, R5 unchanged.
+          * Origin calibration 2026-12-01, earliest full wording missing.
+          * Isolated full-domain and abstract graph tests completed; integrated
+          * 104-mask comparison and full CI pending. V3/N1/E1 only.
+          * No main, frozen data, default, threshold or workflow change.
+          * Next: compare dual-platform complete report; reject zero residual,
+          * otherwise apply unchanged conditional gate to eligible combinations.
+          */
+         /* 2026-12-15 / PL5-R1/R2 / INTERNAL/AI_AUTHORED.
           * Fixed circular L1 balance prime predicate, source 5531b72ab0cd47a82a38c854530215cf54f7aca3.
           * Sole gate: unrestricted Boolean reconstruction on 104 frozen masks.
           * Reject if zero loss; positive loss is necessary, not sufficient.
