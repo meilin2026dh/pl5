@@ -7836,6 +7836,98 @@ function matrixChainCostSupportFamily(N){
      * retain negatives; only a selected unchanged gate pass proceeds.
      */
    }
+   /* 2026-12-14 / PL5-R1/R2 / INTERNAL/AI_AUTHORED.
+    * Sole task: directional stack iteration depth filtering family.
+    * Fixed 0..4 labels before residual screening; strict pop on larger
+    * incoming digit, equal digits stay on stack. Oracle splits at leftmost
+    * maximum; stop at nondecreasing digits (not tagged permutations).
+    * Classical distinct-permutation depth: Defant, arXiv:2003.05935.
+    * Repeated digits convention is explicit; no mathematical priority claim.
+    * Falsification: no positive split and strict 1..100 intersection with
+    * positive conditional loss under unchanged frozen gate -> archive.
+    * No parameter tuning; no historical inputs.
+    */
+   {
+function stackDepthFamilyV410(N){
+ const labels=new Uint8Array(N),counts=Array(5).fill(0);
+ function stackPass(a){
+  const st=[],out=[];
+  for(const x of a){while(st.length&&st[st.length-1]<x)out.push(st.pop());st.push(x);}
+  while(st.length)out.push(st.pop());
+  return out;
+ }
+ function recursivePass(a){
+  if(a.length<=1)return a.slice();
+  let p=0;for(let i=1;i<a.length;i++)if(a[i]>a[p])p=i;
+  return recursivePass(a.slice(0,p)).concat(recursivePass(a.slice(p+1)),a[p]);
+ }
+ const sorted=a=>a.every((x,i)=>!i||a[i-1]<=x);
+ let checks=0,passChecks=0,directionChecks=0,reversalDifferent=0;
+ for(let n=0;n<N;n++){
+  let a=Array.from(String(n).padStart(5,'0'),Number);
+  let b=Array.from({length:5},(_,i)=>Math.floor(n/10**(4-i))%10),k=0;
+  while(!sorted(a)||!sorted(b)){
+   if(sorted(a)!==sorted(b)||k>=4)throw Error('stack depth bound '+n);
+   a=stackPass(a);b=recursivePass(b);
+   if(a.join()!==b.join())throw Error('stack pass oracle '+n);
+   k++;passChecks++;
+  }
+  labels[n]=k;counts[k]++;checks++;
+ }
+ for(let n=0;n<N;n++){
+  const rev=Number(String(n).padStart(5,'0').split('').reverse().join(''));
+  reversalDifferent+=Number(labels[n]!==labels[rev]);directionChecks++;
+ }
+ return {labels,counts,checks,passChecks,directionChecks,reversalDifferent};
+}
+    const w=stackDepthFamilyV410(N),L=5;
+    if(N!==100000||cap!==100||newRef.length!==102||hardRules.length!==87||
+      newAtoms!==99613||groups.length!==329||members!==716||
+      w.checks!==N||w.directionChecks!==N||w.passChecks!==165564||w.reversalDifferent!==64344||
+      JSON.stringify(w.counts)!=='[2002,45342,39258,11886,1512]')throw Error('stack iteration depth frozen scope');
+    const o=familyScreen(w.labels,newRef,groups,L,cap);
+    const mm=Array.from({length:L},()=>new Uint8Array(N/8));
+    for(let n=0;n<N;n++)mm[w.labels[n]][n>>3]|=1<<(n&7);
+    const exact=exactStablePairLedger(newRef,mm,w.counts,groups,Array.from({length:L},(_,i)=>i),cap,N);
+    const summaries=o.summaries.map((r,k)=>{
+     let loss=0,splitAtoms=0,separatedPairs=0;
+     for(const g of groups){
+      let c=0;for(const n of g)c+=bit(mm[k],n);
+      loss+=Math.min(c,g.length-c);splitAtoms+=Number(c>0&&c<g.length);separatedPairs+=c*(g.length-c);
+     }
+     if(r.K!==w.counts[k]||r.minErrors!==loss||r.splitAtoms!==splitAtoms||r.separatedPairs!==separatedPairs||
+       exact[k].filter(x=>x.pass).length!==r.qualifying)throw Error('stack iteration depth structural parity');
+     for(let j=0;j<newRef.length;j++){
+      const x=exact[k][j],y=o.rows[j][k];
+      for(const f of ['id','both','onlyTarget','onlyReference','minErrors','pass'])if(x[f]!==y[f])throw Error('stack iteration depth pair parity');
+     }
+     return {...r,maskSha256:digest(mm[k]),
+       equalReferences:o.rows.map(q=>q[k]).filter(q=>q.onlyTarget===0&&q.onlyReference===0).map(q=>q.id),
+       complementReferences:o.rows.map(q=>q[k]).filter(q=>q.both===0&&q.neither===0).map(q=>q.id)};
+    });
+    if(o.rows.length!==102||o.rows.some(r=>r.length!==L)||
+      frozen.some((r,i)=>r.id!==newRef[i].id||r.sha!==digest(newRef[i].mask)||r.sha!==digest(optIn.get(r.id)))||
+      (o.selected!==null&&(summaries[o.selected].equalReferences.length||summaries[o.selected].complementReferences.length)))
+     throw Error('stack iteration depth frozen roster or selection');
+    console.log(JSON.stringify({classification:'INTERNAL/AI_AUTHORED',task:'directional stack iteration depth filtering family',
+     referenceCount:102,defaultCount:87,cap,atoms:newAtoms,residualAtoms:groups.length,residualMembers:members,
+     fullMemberChecks:w.checks,passChecks:w.passChecks,directionChecks:w.directionChecks,reversalDifferent:w.reversalDifferent,
+     pairChecks:510,independentPairChecks:510,...o,summaries,priorFingerprintsUnchanged:true,
+     decision:o.selected===null?'archive negative; no registration':'research-only; remaining entry checks after CI'}));
+    /* STATE / 初心符合性审查: 符合. PL5-R1/R2 explainable directional
+     * filtering, fixed labels and independent implementations; V3/N1/E1
+     * isolated. Reuse Dec 1/5 calibration and Nov 1 trace; earliest complete
+     * charter still missing. Scoped bridge scan found no identical stack
+     * depth predicate; full cross-area dedup and failure census incomplete.
+     * Classical depth extended by explicit tie convention, no priority claim.
+     * Prior matrix-chain negative evidence retained, parent eight PR CI success.
+     * PR11/13/34 open drafts, Issue12 checked via repository metadata.
+     * R3/R4 historical replay coverage and execution cost unmeasured.
+     * No main, frozen data, registry, defaults, thresholds or workflows changed.
+     * Full integrated run pending; next sole task compare dual-platform
+     * 510-row reports and CI; retain all negatives, only selected gate pass proceeds.
+     */
+   }
    /* STATE / 初心符合性审查: 符合. PL5-R1/R2: bounded new structural family,
     * frozen 102-rule reference after V410_043; old 101-rule receipt retained.
     * Reuse November 1 trace and December 1/5 calibration. Earliest full
