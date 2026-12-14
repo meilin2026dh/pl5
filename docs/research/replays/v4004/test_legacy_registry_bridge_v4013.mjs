@@ -8466,6 +8466,124 @@ function prefixCapacityV410(w,refs,groups,cap){
            memberCostChecks:x.memberCostChecks,independentSignatureChecks:x.independentSignatureChecks,
            ...x.evidence,priorFingerprintsUnchanged:true,
            decision:x.evidence.minErrors===0?'reject exact Boolean redundancy':'research-only; residual nonzero, conditional gate pending'}));
+          /* PL5-R1/R2, 2026-12-15, INTERNAL/AI_AUTHORED.
+           * Sole task: conditional contribution and bounded Boolean substitution.
+           * Parent 5c13e24a: dual-platform reports, eight successful workflows.
+           * Freeze all 11 eligible pairs, no new search or threshold changes.
+           * The bounded condition is agreement inside the fixed reference support.
+           * Zero unrestricted loss means reject that pair, even if bounded loss is positive.
+           * Origin PROJECT_ORIGIN_CALIBRATION_20261201.md; no registration in this change.
+           */
+          {
+           
+           function circularConditionalBounded(ref,target,N,cap){
+            const read=(m,n)=>(m[n>>3]>>(n&7))&1;
+            const audit=conditionalNovelty(ref,target,N,cap);
+            const rows=[];
+            for(const [j,r] of ref.entries()){
+             const selected=[];let both=0,total=0;
+             for(let n=0;n<N;n++){
+              const t=read(target,n);total+=t;
+              if(read(r.mask,n)){selected.push(n);both+=t;}
+             }
+             const S=selected.length,onlyTarget=total-both,onlyReference=S-both;
+             const eligible=both>0&&both<=cap&&onlyTarget>0&&onlyReference>0;
+             const q=audit.qualifying.find(p=>p.id===r.id);
+             if(eligible!==Boolean(q))throw Error('circular conditional eligibility parity');
+             if(!eligible){
+              rows.push({id:r.id,both,onlyTarget,onlyReference,disposition:both===0?'empty_intersection':both>cap?'over_cap':'non_strict_marginal'});
+              continue;
+             }
+             if(q.both!==both||q.onlyTarget!==onlyTarget||q.onlyReference!==onlyReference)throw Error('circular conditional pair parity');
+             // Restrict to reference support; retain all old masks as Boolean inputs.
+             const bytes=Math.ceil(S/8),tmask=new Uint8Array(bytes),base=ref.map(a=>({id:a.id,mask:new Uint8Array(bytes)})),groups=new Map();
+             for(let i=0;i<S;i++){
+              const n=selected[i],t=read(target,n);let sig=0n;
+              if(t)tmask[i>>3]|=1<<(i&7);
+              for(let k=0;k<ref.length;k++){
+               const v=read(ref[k].mask,n);sig=(sig<<1n)|BigInt(v);
+               if(v)base[k].mask[i>>3]|=1<<(i&7);
+              }
+              let g=groups.get(sig);if(!g){g=[0,0];groups.set(sig,g);}g[t]++;
+             }
+             let loss=0,split=0,H=0;
+             for(const g of groups.values()){loss+=Math.min(...g);split+=Number(g[0]>0&&g[1]>0);H+=Math.floor((g[0]+g[1])/2);}
+             if(loss!==q.minErrors||split!==q.splitAtoms||loss>H)throw Error('circular independent conditional loss');
+             let id='circular:conditional:target';while(base.some(a=>a.id===id))id+=':';
+             const bounded=boundedReplacement(base,{id,mask:tmask},S);
+             if(bounded.K!==both||bounded.referenceCount!==ref.length||bounded.pairs!==ref.length*(ref.length-1)/2||
+                bounded.zero.loss!==Math.min(both,onlyReference)||bounded.two.loss<loss||
+                bounded.one.loss<bounded.two.loss||bounded.zero.loss<bounded.one.loss)
+              throw Error('circular conditional bounded parity');
+             rows.push({id:r.id,both,onlyTarget,onlyReference,minErrors:loss,splitAtoms:split,capacity:H,bounded,
+               disposition:loss>0?'structural_pass':'zero_conditional_difference'});
+            }
+            if(rows.filter(r=>r.disposition==='structural_pass').length!==audit.strictNew||
+               rows.filter(r=>r.bounded).length!==audit.qualified)throw Error('circular conditional census');
+            return {targetMinErrors:audit.targetMinErrors,qualified:audit.qualified,strictNew:audit.strictNew,rows};
+           }
+           function testCircularConditionalBounded(){
+            let cases=0,eligible=0,truthTables=0;
+            for(let a=0;a<16;a++)for(let b=0;b<16;b++)for(let t=0;t<16;t++){
+             const refs=[{id:'a',mask:Uint8Array.of(a)},{id:'b',mask:Uint8Array.of(b)}];
+             const out=circularConditionalBounded(refs,Uint8Array.of(t),4,4);
+             for(let j=0;j<2;j++){
+              const r=j===0?a:b,q=out.rows[j];if(!q.bounded)continue;eligible++;
+              let best=5;
+              for(let f=0;f<16;f++){
+               let e=0;for(let n=0;n<4;n++)if((r>>n)&1){
+                const sig=((a>>n)&1)+2*((b>>n)&1);
+                e+=Number(((f>>sig)&1)!==((t>>n)&1));
+               }best=Math.min(best,e);truthTables++;
+              }
+              if(q.minErrors!==best||q.bounded.two.loss!==best)throw Error('circular conditional truth table oracle');
+             }cases++;
+            }
+            return {cases,eligible,truthTables};
+           }
+           
+           const roster=optIn104.map(r=>({id:r.id,sha:digest(r.mask)}));
+           const frozenPairs=[['V410_007',80],['V410_012',20],['V410_018',20],['V410_020',29],
+            ['V410_021',14],['V410_022',10],['V410_024',18],['V410_037',70],['V410_038',42],
+            ['V410_040',24],['V410_041',90]];
+           const sortPairs=a=>a.slice().sort((u,v)=>u[0]<v[0]?-1:u[0]>v[0]?1:0);
+           const toy=testCircularConditionalBounded();
+           const observed=circularConditionalBounded(optIn104,x.mask,N,100);
+           const qualified=observed.rows.filter(r=>r.bounded);
+           const expectedPairs=sortPairs(frozenPairs);
+           if(N!==100000||x.K!==18160||digest(x.mask)!=='ec7e6b39b46dbbc6d26790a29bb83bde4e22aa10d0aa4f18e30b159b9083a86b'||
+              x.evidence.atoms!==99625||x.evidence.splitAtoms!==96||x.evidence.minErrors!==97||
+              x.evidence.aliases.length||x.evidence.complements.length||
+              observed.targetMinErrors!==97||observed.qualified!==11||observed.rows.length!==104||
+              JSON.stringify(sortPairs(qualified.map(r=>[r.id,r.both])))!==JSON.stringify(expectedPairs)||
+              JSON.stringify(sortPairs(x.evidence.nonemptyAtMost100.map(r=>[r.id,r.K])))!==JSON.stringify(expectedPairs)||
+              toy.cases!==4096||toy.eligible!==1920||toy.truthTables!==30720)
+            throw Error('circular conditional frozen scope');
+           for(const [i,r] of observed.rows.entries()){
+            const p=x.evidence.pairs[i],S=r.both+r.onlyReference;
+            if(r.id!==p.id||r.both!==p.both||r.onlyTarget!==p.onlyTarget||r.onlyReference!==p.onlyReference||
+               r.both+r.onlyTarget+r.onlyReference+p.neither!==N)
+             throw Error('circular conditional four-cell parity');
+            if(r.bounded){
+             const envelope=conditionalEnvelopeV410(N,S,x.K,r.capacity,100);
+             if(!envelope.feasible||r.both<envelope.lo||r.both>envelope.hi||
+                r.minErrors>envelope.maxErrors||r.bounded.pairs!==5356)
+              throw Error('circular conditional capacity parity');
+            }
+           }
+           const replacement=boundedReplacement(optIn104,{id:'circular:prime:entry',mask:x.mask},N);
+           if(replacement.K!==x.K||replacement.pairs!==5356||replacement.two.loss<97||
+              replacement.one.loss<replacement.two.loss||replacement.zero.loss!==x.K||
+              hardRules.length!==87||scoreActual.namedRules!==87||
+              roster.some((r,i)=>r.id!==optIn104[i].id||r.sha!==digest(optIn104[i].mask)||
+               r.sha!==digest(registry104.get(r.id))))throw Error('circular conditional isolation');
+           console.log(JSON.stringify({classification:'INTERNAL/AI_AUTHORED',task:'circular L1 balance prime conditional contribution gate',
+            parent:'5c13e24a56ade7f55cb22a65e46bb414c6f5d3f0',K:x.K,maskSha256:digest(x.mask),referenceCount:104,defaultCount:87,
+            toy,globalReplacement:replacement,conditionalBoundedPairChecks:qualified.reduce((s,r)=>s+r.bounded.pairs,0),
+            ...observed,negativeRows:104-observed.strictNew,priorFingerprintsUnchanged:true,
+            decision:observed.strictNew===0?'archive negative after CI':'research-only; remaining entry CI pending; no registration'}));
+          }
+
          }
          console.log(JSON.stringify({classification:'INTERNAL/AI_AUTHORED',task:'adjacent three-increment label 2 research asset packaging',
           asset:incrementWindowAsset,tested,defaultCount:87,frozenReferenceCount:103,optInCount:104,
