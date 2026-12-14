@@ -8308,6 +8308,83 @@ function prefixCapacityV410(w,refs,groups,cap){
         pairChecks:412,independentPairChecks:412,capacityPrecheck:{possible,rejected:412-possible,actualPasses,falseRejects,rows:pre},
         ...result,summaries,priorFingerprintsUnchanged:true,
         decision:result.selected===null?'archive negative; no registration':'research-only; remaining entry checks after CI'}));
+       /* 2026-12-14 / PL5-R1/R2 / INTERNAL/AI_AUTHORED.
+        * Fixed label 2 remaining entry audit, not a new search.
+        * Source d003fa997302547d7ad1a01d00f4f79b32b23b35:
+        * eight successful CI runs, 13 passes / 399 negatives.
+        * Freeze exactly the three previously qualifying reference pairs.
+        */
+       {
+        const id='increment-label2-entry-audit',K=912,expected='f87147e0f5e0824d36b1b63b1b83340d2ee8e34e32fa096e4dfda7632e3d0506';
+        const fixed=[
+         {id:'legacy:modular_recurrence.recurrence_d2_eq_d0_plus_d1_mod10',both:93,minErrors:2},
+         {id:'legacy:modular_recurrence.recurrence_d3_eq_d1_plus_d2_mod10',both:75,minErrors:2},
+         {id:'V410_010',both:64,minErrors:1}];
+        const ordered=rows=>rows.slice().sort((a,b)=>a.id<b.id?-1:a.id>b.id?1:0);
+        if(result.selected!==2||actualPasses!==13||falseRejects||summaries[2].K!==K||
+           summaries[2].qualifying!==3||summaries[2].maskSha256!==expected)
+         throw Error('increment entry frozen selection');
+        // Independent fixed bounded triple test, no fitted threshold.
+        const is345=(a,b,c,d)=>[Math.abs(b-a),Math.abs(c-b),Math.abs(d-c)].sort((x,y)=>x-y).join(',')==='3,4,5';
+        const target=new Uint8Array(N/8);let count=0,memberChecks=0;
+        for(let n=0;n<N;n++){
+         const [a,b,c,d,e]=Array.from(String(n).padStart(5,'0'),Number);
+         const keep=is345(b,c,d,e)&&!is345(a,b,c,d);
+         if(keep!==(labels[n]===2)||Number(keep)!==bit(masks[2],n))throw Error('increment entry member parity');
+         if(keep){target[n>>3]|=1<<(n&7);count++;}memberChecks++;
+        }
+        if(count!==K||digest(target)!==expected||memberChecks!==N)throw Error('increment entry fingerprint');
+        const expanded=cycle23Audit(refs,{mask:target,K}),c=conditionalNovelty(refs,target,N,cap);
+        const positive=c.qualifying.filter(r=>r.minErrors>0).map(({id,both,minErrors})=>({id,both,minErrors}));
+        if(expanded.referenceCount!==103||expanded.atoms!==99619||expanded.splitAtoms!==6||
+           expanded.minErrors!==6||expanded.aliases.length||expanded.complements.length||
+           c.targetMinErrors!==6||c.strictNew!==3||c.qualified!==expanded.nonemptyAtMost100.length||
+           JSON.stringify(ordered(positive))!==JSON.stringify(ordered(fixed)))throw Error('increment entry structural parity');
+        const scratch=createRegistry(N),registered=scratch.register(id,target);
+        if(registered.K!==K||registered.degenerate||registered.matches.length)throw Error('increment entry identity');
+        const comparisons=expanded.pairs.map((p,i)=>{
+         const l=result.rows[i][2],x=scratch.compare(scratch.get(id),optInRegistry.get(p.id));
+         if(!l||p.id!==prior[i].id||p.id!==l.id||x.equal||x.complement||
+            x.both!==p.both||x.onlyA!==p.onlyTarget||x.onlyB!==p.onlyReference||x.neither!==p.neither||
+            p.both+p.onlyTarget+p.onlyReference+p.neither!==N||
+            l.both!==p.both||l.onlyTarget!==p.onlyTarget||l.onlyReference!==p.onlyReference||l.neither!==p.neither)
+          throw Error('increment entry registry parity');
+         const q=c.qualifying.find(r=>r.id===p.id),H=rg.reduce((s,g)=>s+(bit(refs[i].mask,g[0])?Math.floor(g.length/2):0),0);
+         const envelope=conditionalEnvelopeV410(N,p.both+p.onlyReference,K,H,cap);
+         const eligible=p.both>0&&p.both<=cap&&p.onlyTarget>0&&p.onlyReference>0;
+         if(Boolean(q)!==eligible||l.minErrors>H||(q&&(!envelope.feasible||p.both<envelope.lo||p.both>envelope.hi||
+            q.minErrors!==l.minErrors||q.minErrors>envelope.maxErrors))||l.pass!==Boolean(q&&q.minErrors>0))
+          throw Error('increment entry envelope');
+         return {...p,eligible,conditionalMinErrors:l.minErrors,capacity:H,envelope,
+          disposition:eligible?(l.pass?'structural_pass':'zero_conditional_difference'):
+           (p.both===0?'empty_intersection':p.both>cap?'over_cap':'non_strict_marginal')};
+        });
+        const replacement=boundedReplacement(refs,{id,mask:target},N);
+        if(replacement.K!==K||replacement.referenceCount!==103||replacement.pairs!==5253||
+           replacement.two.loss<expanded.minErrors||replacement.one.loss<replacement.two.loss||replacement.zero.loss!==K)
+         throw Error('increment entry bounded replacement');
+        const detached=scratch.get(id);detached[0]^=255;
+        let duplicateRejected=false;try{scratch.register(id,target)}catch{duplicateRejected=true}
+        if(!duplicateRejected||digest(scratch.get(id))!==expected||
+           prior.some((r,i)=>r.id!==refs[i].id||r.sha!==digest(refs[i].mask)||r.sha!==digest(optInRegistry.get(r.id)))||
+           comparisons.length!==103||refs.length!==103||hardRules.length!==87||scoreActual.namedRules!==87)
+         throw Error('increment entry isolation');
+        console.log(JSON.stringify({classification:'INTERNAL/AI_AUTHORED',task:'adjacent three-increment label 2 remaining entry audit',
+         K,maskSha256:expected,referenceCount:103,defaultCount:87,atoms:expanded.atoms,splitAtoms:expanded.splitAtoms,
+         minErrors:expanded.minErrors,aliases:expanded.aliases,complements:expanded.complements,
+         qualifying:fixed,strictNew:c.strictNew,independentMemberChecks:memberChecks,replacement,comparisons,
+         registryPairChecks:comparisons.length,duplicateRejected,priorFingerprintsUnchanged:true,
+         negativeDiscoveryRows:399,decision:'research-only; entry audit CI pending; no registration'}));
+        /* STATE / 初心符合性审查: 符合. PL5-R1/R2 fixed remaining entry only.
+         * Dec 1/5 calibration reused; earliest charter, exhaustive dedup and
+         * complete failure census incomplete. N1 inherited; source E3,
+         * independent isolated member check E1. Integrated entry CI pending.
+         * No historical coverage or cost evidence, no mathematical priority.
+         * No main, frozen data, registry, defaults, cap or workflow changes.
+         * Next sole task: verify full dual-platform entry reports and all CI;
+         * package only on complete pass, otherwise preserve failure.
+         */
+       }
        /* STATE / 初心符合性审查: 符合. R1/R2 new local increment structure,
         * isolated independent census verified; integrated gate pending.
         * Reuse Dec 1/5 calibration; earliest charter and complete cross-area
