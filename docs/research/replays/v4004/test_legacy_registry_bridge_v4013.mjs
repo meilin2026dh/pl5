@@ -1,3 +1,4 @@
+import {incrementWindowAsset,incrementWindowKeep,compileIncrementWindowMask,testIncrementWindowAsset} from './local_increment_label_two_asset_v410_045.mjs';
 import {harmonicWindowAsset,harmonicWindowKeep,compileHarmonicWindowMask,testHarmonicWindowAsset} from './local_harmonic_window_label_two_asset_v410_044.mjs';
 import {binaryProductAsset,binaryProductKeep,compileBinaryProductMask,testBinaryProductAsset} from './binary_polynomial_adjacent_product_asset_v410_043.mjs';
 import {positionalEightAsset,positionalEightKeep,compilePositionalEightMask,testPositionalEightAsset} from './positional_order_count_eight_asset_v410_042.mjs';
@@ -525,7 +526,7 @@ const assetTest=testCentralMatrixAsset(centralMatrixKeep,compileCentralMatrixMas
 const assetMask=compileCentralMatrixMask();
 const currentAssetManifest=catalog.researchAssetExtensions;
 const assetManifest=currentAssetManifest.slice(0,14); // historical frozen roster
-if(currentAssetManifest.length!==16||new Set(currentAssetManifest.map(x=>x.id)).size!==16||catalog.knownStaticConfigurations!==103||catalog.staticScope.researchAssetExtensions!==16||!Array.isArray(assetManifest)||assetManifest.length!==14||Object.entries(centralMatrixAsset).some(([k,v])=>assetManifest[0][k]!==v)||assetManifest[0].module!=="central_matrix_word_asset_v4041.mjs"||assetManifest[0].acceptance!=="REGISTERED_RESEARCH_CI_PENDING")throw Error("asset manifest drift");
+if(currentAssetManifest.length!==17||new Set(currentAssetManifest.map(x=>x.id)).size!==17||catalog.knownStaticConfigurations!==104||catalog.staticScope.researchAssetExtensions!==17||!Array.isArray(assetManifest)||assetManifest.length!==14||Object.entries(centralMatrixAsset).some(([k,v])=>assetManifest[0][k]!==v)||assetManifest[0].module!=="central_matrix_word_asset_v4041.mjs"||assetManifest[0].acceptance!=="REGISTERED_RESEARCH_CI_PENDING")throw Error("asset manifest drift");
 if(assetTest.checks!==100000||assetTest.rejected!==9||assetTest.K!==centralMatrixAsset.K||digest(assetMask)!==centralMatrixAsset.maskSha256||!assetMask.every((v,i)=>v===centralVerified.mask[i]))throw Error("asset frozen parity");
 const frozenBefore=hardRules.map(r=>({id:r.id,sha:digest(r.mask)}));
 const assetRegistry=createRegistry(100000);
@@ -8375,6 +8376,54 @@ function prefixCapacityV410(w,refs,groups,cap){
          qualifying:fixed,strictNew:c.strictNew,independentMemberChecks:memberChecks,replacement,comparisons,
          registryPairChecks:comparisons.length,duplicateRejected,priorFingerprintsUnchanged:true,
          negativeDiscoveryRows:399,decision:'research-only; entry audit CI pending; no registration'}));
+        // V410_045: only the frozen label is packaged in a separate opt-in registry.
+        {
+         const entry=currentAssetManifest[16],tested=testIncrementWindowAsset(incrementWindowKeep,compileIncrementWindowMask);
+         const compiled=compileIncrementWindowMask(),assetId=incrementWindowAsset.id;
+         if(!entry||Object.entries(incrementWindowAsset).some(([k,v])=>entry[k]!==v)||
+            entry.module!=='local_increment_label_two_asset_v410_045.mjs'||entry.acceptance!=='REGISTERED_RESEARCH_CI_PENDING'||
+            tested.K!==K||tested.checks!==N||tested.reversalChecks!==N||tested.reverseK!==K||tested.tuples!==104||
+            tested.fixedIntersections.join()!=='93,75'||tested.rejected!==9||tested.byteChecks!==N/8||!tested.freshMask||
+            digest(compiled)!==expected||!compiled.every((v,i)=>v===target[i])||
+            result.selected!==2||actualPasses!==13||c.strictNew!==3)
+          throw Error('increment packaged asset parity');
+         const registry104=createRegistry(N);
+         for(const r of refs)registry104.register(r.id,r.mask);
+         const row=registry104.register(assetId,compiled);
+         if(row.K!==K||row.degenerate||row.matches.length)throw Error('increment packaged identity');
+         const pairs=refs.map(r=>registry104.pair(assetId,r.id));
+         for(let i=0;i<pairs.length;i++){
+          const x=pairs[i],y=comparisons[i];
+          if(refs[i].id!==y.id||x.both!==y.both||x.onlyA!==y.onlyTarget||x.onlyB!==y.onlyReference||
+             x.neither!==y.neither||x.both+x.onlyA+x.onlyB+x.neither!==N)
+           throw Error('increment packaged pair parity');
+         }
+         for(const f of fixed){
+          const i=refs.findIndex(r=>r.id===f.id);
+          if(i<0||pairs[i].both!==f.both)throw Error('increment packaged fixed pair');
+         }
+         const optIn104=[...refs,{id:assetId,mask:compiled,family:incrementWindowAsset.family}];
+         const copy=registry104.get(assetId);copy[0]^=255;
+         let duplicate=false;try{registry104.register(assetId,compiled)}catch{duplicate=true}
+         if(!duplicate||digest(registry104.get(assetId))!==expected||
+            optIn104.length!==104||new Set(optIn104.map(r=>r.id)).size!==104||
+            prior.some((x,i)=>x.id!==refs[i].id||x.sha!==digest(refs[i].mask)||
+             x.sha!==digest(registry104.get(x.id))||x.sha!==digest(optInRegistry.get(x.id)))||
+            refs.length!==103||hardRules.length!==87||scoreActual.namedRules!==87)
+          throw Error('increment packaged isolation');
+         console.log(JSON.stringify({classification:'INTERNAL/AI_AUTHORED',task:'adjacent three-increment label 2 research asset packaging',
+          asset:incrementWindowAsset,tested,defaultCount:87,frozenReferenceCount:103,optInCount:104,
+          registryPairChecks:pairs.length,qualifying:fixed,negativeDiscoveryRows:399,
+          priorFingerprintsUnchanged:true,duplicateRejected:duplicate,decision:'research-only; package CI pending'}));
+        }
+        /* STATE / 初心符合性审查: 符合. PL5-R1/R2 static entry passed at
+         * c732ea306ec512eafab833cb3588b012a2fee2e8; R5 package CI pending.
+         * 103 frozen references, 87 defaults, 399 negatives preserved.
+         * Dec 1/5 calibration reused; earliest charter, exhaustive dedup
+         * and complete failure census incomplete. R3/R4 unmeasured.
+         * N1 inherited; classical relation, no mathematical priority.
+         * Next sole task: verify all new CI and full dual-platform package reports.
+         */
         /* STATE / 初心符合性审查: 符合. PL5-R1/R2 fixed remaining entry only.
          * Dec 1/5 calibration reused; earliest charter, exhaustive dedup and
          * complete failure census incomplete. N1 inherited; source E3,

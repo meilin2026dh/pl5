@@ -736,7 +736,7 @@
       "status": "INFRASTRUCTURE_CONTRACT"
     }
   ],
-  "knownStaticConfigurations": 103,
+  "knownStaticConfigurations": 104,
   "contextualConfigurations": {
     "pattern": 6,
     "fixedBudget": 6,
@@ -756,7 +756,7 @@
   "staticScope": {
     "baseConfigurations": 82,
     "nineSpacePredefined": 5,
-    "researchAssetExtensions": 16
+    "researchAssetExtensions": 17
   },
   "reversibleHardExecution": {
     "configurations": 87,
@@ -1019,6 +1019,22 @@
       "maskSha256": "9f22238bb0ecaff54a05cd3d97c0dea1e197fce27046e9940d5b729cb775da93",
       "decisionCommit": "06b41232bccb20b1ed569c88f7740da2747eb4da",
       "module": "local_harmonic_window_label_two_asset_v410_044.mjs",
+      "acceptance": "REGISTERED_RESEARCH_CI_PENDING",
+      "executionScope": "opt-in only; frozen 87-configuration execution and score baseline unchanged"
+    },
+    {
+      "id": "V410_045",
+      "version": "1.0.0",
+      "classification": "INTERNAL/AI_AUTHORED",
+      "family": "research_candidate",
+      "scope": "RESEARCH_ONLY",
+      "domain": 100000,
+      "encoding": "little-endian-bit-index",
+      "definition": "Keep iff the last four digits have three absolute adjacent increments forming a nonzero Pythagorean triple, and the first four do not.",
+      "K": 912,
+      "maskSha256": "f87147e0f5e0824d36b1b63b1b83340d2ee8e34e32fa096e4dfda7632e3d0506",
+      "decisionCommit": "c732ea306ec512eafab833cb3588b012a2fee2e8",
+      "module": "local_increment_label_two_asset_v410_045.mjs",
       "acceptance": "REGISTERED_RESEARCH_CI_PENDING",
       "executionScope": "opt-in only; frozen 87-configuration execution and score baseline unchanged"
     }
