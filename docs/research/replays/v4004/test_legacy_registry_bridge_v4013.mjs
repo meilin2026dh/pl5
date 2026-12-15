@@ -8970,6 +8970,188 @@ function testMatchingRestricted(){
                aliases:glob.aliases,complements:glob.complements,strictNew,negativeRows:105-strictNew,rows,priorFingerprintsUnchanged:true,
                decision:pass?"research-only; remaining entry tests required":"archive negative after CI"}));
              }
+
+             /* PL5-R1/R2 | 2026-12-16 | INTERNAL/AI_AUTHORED.
+              * Sole task: exact single-feature-fiber feasibility, rather than another
+              * arbitrary fixed predicate. Predeclared feature is the sorted multiset
+              * of five cyclic adjacent absolute gaps, including the closing gap.
+              * A fiber is all identities with the same multiset. No labels or unions
+              * selected. For any pair in one residual Boolean atom inside R, a single
+              * fiber F can separate the pair iff exactly one member belongs to F;
+              * strict 1..100 intersection and F outside R require
+              * 1 <= |F intersect R| <= 100 and |F intersect R| < |F|.
+              * The excluded same-atom member automatically witnesses R outside F.
+              * Thus aggregate feasibility is exact for single-fiber equality rules,
+              * not for unions, and does not imply admission or historical coverage.
+              * Earlier orbit-witness audit (12-05) considered arbitrary orbit unions
+              * for reversal/reflection at 95 masks; this restricts to one fixed feature
+              * fiber at 105 masks and does not construct any new filter.
+              * Existing neighbor-gap and cyclic coprime-gap rules are different
+              * scoped predicates; full cross-area dedup remains incomplete. No
+              * mathematical priority claim, no threshold search, no label/member
+              * identities emitted. Prior 8/8 CI verified. No additional CI jobs.
+              */
+             {
+
+function gapFeaturePartition(N){
+ if(N!==100000)throw Error("gap feature domain");
+ const labels=new Uint32Array(N),by=new Map(),inverse=new Map(),sizes=[];
+ for(let n=0;n<N;n++){
+  const d=Array.from(String(n).padStart(5,"0"),Number);
+  const g=d.map((x,i)=>Math.abs(x-d[(i+1)%5])).sort((a,b)=>a-b);
+  const k=g.join("");
+  // Independent digit extraction and base-6 histogram encoding, no sorting.
+  let v=n;const e=[];for(let i=0;i<5;i++){e.push(v%10);v=Math.floor(v/10);}
+  const h=Array(10).fill(0);
+  for(let i=0;i<5;i++)h[Math.abs(e[i]-e[(i+4)%5])]++;
+  const z=h.reduce((s,x)=>6*s+x,0);
+  if(!by.has(k)){if(inverse.has(z))throw Error("gap feature inverse");by.set(k,{id:by.size,z});inverse.set(z,k);sizes.push(0);}
+  const t=by.get(k);
+  if(t.z!==z||inverse.get(z)!==k)throw Error("gap feature oracle");
+  labels[n]=t.id;sizes[t.id]++;
+ }
+ if(sizes.reduce((s,x)=>s+x,0)!==N||inverse.size!==by.size)throw Error("gap feature conservation");
+ return {labels,sizes,featureChecks:N};
+}
+function gapFiberAudit(ref,N,labels,sizes,groups,cap){
+ const bit=(m,n)=>(m[n>>3]>>(n&7))&1;
+ if(labels.length!==N||sizes.reduce((a,b)=>a+b,0)!==N||!Number.isInteger(cap)||cap<1)throw Error("fiber scope");
+ const members=Array.from(sizes,()=>[]),active=new Set(),packed=[];
+ for(let n=0;n<N;n++){if(!members[labels[n]])throw Error("fiber label");members[labels[n]].push(n);}
+ if(members.some((g,i)=>g.length!==sizes[i]))throw Error("fiber sizes");
+ const seen=new Set();
+ for(const g of groups){
+  if(g.length<2||g.some(n=>n<0||n>=N||seen.has(n)))throw Error("fiber groups");
+  const h=new Map();for(const n of g){seen.add(n);h.set(labels[n],(h.get(labels[n])??0)+1);}
+  if(h.size>1){for(const k of h.keys())active.add(k);packed.push({g,cells:[...h]});}
+ }
+ const rows=[];
+ for(const r of ref){
+  if(r.mask.length!==Math.ceil(N/8))throw Error("fiber reference");
+  const primary=new Map();
+  for(const k of active){let n=0;for(const x of members[k])n+=bit(r.mask,x);primary.set(k,n);}
+  const oracle=new Uint32Array(sizes.length);let S=0;
+  for(let n=0;n<N;n++)if(bit(r.mask,n)){oracle[labels[n]]++;S++;}
+  for(const [k,n] of primary)if(n!==oracle[k])throw Error("fiber reference count oracle");
+  const ok=k=>{const x=primary.get(k);return x>0&&x<=cap&&x<sizes[k];};
+  const eligibleFibers=new Set(),oracleFibers=new Set();
+  let atoms=0,splitAtoms=0,separatedPairs=0,eligibleAtoms=0,eligiblePairs=0,oa=0,op=0,os=0;
+  for(const g of groups){const b=bit(r.mask,g[0]);if(g.some(n=>bit(r.mask,n)!==b))throw Error("fiber reference varies");atoms+=b;}
+  for(const {g,cells} of packed){
+   if(!bit(r.mask,g[0]))continue;
+   splitAtoms++;let a=false,b=false;
+   for(const [k,x] of cells)if(ok(k)){a=true;eligibleFibers.add(k);}
+   for(let i=0;i<cells.length;i++)for(let j=i+1;j<cells.length;j++){
+    const [k,x]=cells[i],[l,y]=cells[j];separatedPairs+=x*y;
+    if(ok(k)||ok(l))eligiblePairs+=x*y;
+   }
+   // Direct member-pair oracle, with both strict margins checked explicitly.
+   for(let i=0;i<g.length;i++)for(let j=i+1;j<g.length;j++){
+    const k=labels[g[i]],l=labels[g[j]];if(k===l)continue;os++;
+    const pass=t=>oracle[t]>0&&oracle[t]<=cap&&oracle[t]<S&&oracle[t]<sizes[t];
+    const p=pass(k),q=pass(l);if(p)oracleFibers.add(k);if(q)oracleFibers.add(l);
+    if(p||q){op++;b=true;}
+   }
+   eligibleAtoms+=Number(a);oa+=Number(b);
+  }
+  if(oa!==eligibleAtoms||op!==eligiblePairs||os!==separatedPairs||
+   eligibleFibers.size!==oracleFibers.size||[...eligibleFibers].some(k=>!oracleFibers.has(k))||
+   eligibleAtoms>splitAtoms||splitAtoms>atoms||eligiblePairs>separatedPairs)throw Error("fiber pair oracle");
+  rows.push({id:r.id,S,atoms,splitAtoms,separatedPairs,eligibleAtoms,eligiblePairs,eligibleFibers:eligibleFibers.size});
+ }
+ return {featureClasses:sizes.length,activeFibers:active.size,featureSplitAtoms:packed.length,
+  positiveReferences:rows.filter(r=>r.eligibleFibers>0).length,rows};
+}
+function gapFiberToy(){
+ let checks=0,configs=0;
+ const partitions=[];
+ function make(a){if(a.length===4){partitions.push(a);return;}for(let k=0;k<=1+Math.max(-1,...a);k++)make([...a,k]);}
+ make([]);
+ const pop=x=>{let s=0;for(;x;x>>>=1)s+=x&1;return s;};
+ for(const labels of partitions)for(let a=0;a<16;a++)for(let b=0;b<16;b++){
+  const sizes=Array(1+Math.max(...labels)).fill(0),fibers=sizes.map(()=>0);for(let n=0;n<4;n++){sizes[labels[n]]++;fibers[labels[n]]|=1<<n;}
+  const by=new Map();for(let n=0;n<4;n++){const s=((a>>n)&1)+2*((b>>n)&1);if(!by.has(s))by.set(s,[]);by.get(s).push(n);}
+  const groups=[...by.values()].filter(g=>g.length>1),ref=[a,b].map((m,i)=>({id:String(i),mask:Uint8Array.of(m)}));
+  configs++;
+  for(let cap=1;cap<=4;cap++){
+   const q=gapFiberAudit(ref,4,labels,sizes,groups,cap);
+   for(const [i,m] of [a,b].entries()){
+    let atoms=0,pairs=0;const eligible=new Set();
+    for(const g of groups){
+     if(!((m>>g[0])&1))continue;let any=false;
+     for(let x=0;x<g.length;x++)for(let y=x+1;y<g.length;y++){
+      if(labels[g[x]]===labels[g[y]])continue;let good=false;
+      for(let k=0;k<fibers.length;k++){
+       const t=fibers[k],j=pop(t&m);if(j<1||j>cap||j===pop(m)||j===pop(t))continue;
+       if(((t>>g[x])&1)!==((t>>g[y])&1)){eligible.add(k);good=true;}
+      }
+      if(good){pairs++;any=true;}
+     }
+     atoms+=Number(any);
+    }
+    const z=q.rows[i];if(z.eligiblePairs!==pairs||z.eligibleAtoms!==atoms||z.eligibleFibers!==eligible.size)throw Error("fiber exhaustive subset oracle");
+    checks++;
+   }
+  }
+ }
+ return {partitions:partitions.length,configs,checks};
+}
+
+              const t=gapFiberToy(),p=gapFeaturePartition(100000);
+              if(t.partitions!==15||t.configs!==3840||t.checks!==30720||
+               p.sizes.length!==494||Math.max(...p.sizes)!==1280||
+               Math.min(...p.sizes)!==10||p.featureChecks!==100000)
+               throw Error("gap fiber isolated census");
+              const bit=(m,n)=>(m[n>>3]>>(n&7))&1;
+              const before=optIn105.map(r=>({id:r.id,sha:digest(r.mask)}));
+              if(N!==100000||before.length!==105||hardRules.length!==87||
+               beforeNew.length!==100||beforeNew.some(r=>!before.some(x=>x.id===r.id&&x.sha===r.sha)))
+               throw Error("gap fiber frozen roster");
+              const groups=[],seen=new Set(),sigSeen=new Set();let atoms=part.atoms;
+              for(const g of part.groups){
+               const q=new Map();for(const n of g){
+                if(seen.has(n))throw Error("gap fiber repeated member");seen.add(n);
+                const s=optIn105.map(r=>bit(r.mask,n)).join("");
+                if(!q.has(s))q.set(s,[]);q.get(s).push(n);
+               }
+               atoms+=q.size-1;
+               for(const [s,h] of q){if(sigSeen.has(s))throw Error("gap fiber refinement collision");sigSeen.add(s);if(h.length>1)groups.push(h);}
+              }
+              const residualMembers=groups.reduce((s,g)=>s+g.length,0);
+              if(atoms!==99638||groups.length!==306||residualMembers!==668||seen.size!==part.members||
+               residualMembers-groups.length!==N-atoms)throw Error("gap fiber residual accounting");
+              const q=gapFiberAudit(optIn105,N,p.labels,p.sizes,groups,100);
+              if(before.some((x,i)=>x.id!==optIn105[i].id||x.sha!==digest(optIn105[i].mask)||
+                x.sha!==digest(registry105.get(x.id))))throw Error("gap fiber fingerprint isolation");
+              console.log(JSON.stringify({classification:"INTERNAL/AI_AUTHORED",
+               task:"fixed cyclic absolute-gap multiset single-fiber conditional feasibility",
+               sourceHead:"e8f84d3a3ca9fd38b666d6366b967ffb026bff82",referenceCount:105,defaultCount:87,cap:100,
+               atoms,residualMembers,residualAtoms:groups.length,toy:t,featureChecks:p.featureChecks,
+               maxClass:Math.max(...p.sizes),minClass:Math.min(...p.sizes),...q,
+               priorFingerprintsUnchanged:true,decision:q.positiveReferences?
+                "feature family feasible; freeze a separately justified predicate before further tests":
+                "negative single-fiber family; archive after CI"}));
+             }
+             /* STATE / 初心符合性审查: 符合. R1/R2: exact conditional feasibility
+              * before additional filter discovery, unchanged gate. Recovered dated
+              * user statements 2026-11-01 11:48 UTC "每一刀下去就是一个过滤算法"
+              * and 11:52 UTC "基于多约束迭代雕塑的候选空间压缩算法", 11-30
+              * independent contribution/minimal sufficient constraints; current
+              * authorization and 12-01/05 calibration reused. Earliest complete
+              * charter still not obtained; two charter paths returned 404.
+              * Cross-area scoped gap-multiset search found no verified identical
+              * feature audit; nonexhaustive. V2 elementary proof, V1 isolated
+              * exhaustive oracle and full feature label checks, N0, E1 static.
+              * Main, both named refs, PR11/13/34 and Issue12 checked; previous
+              * eight CI passed. Earlier negative receipts and failure lineage
+              * retained. No changes to main, history, registry, defaults, cap
+              * or workflows. No local full-repository test, cross-platform CI
+              * pending. R3/R4 historical coverage, deletion and cost unmeasured.
+              * Next sole task: compare the two full aggregate reports and all CI;
+              * only after a feasible family is verified, freeze a separately
+              * interpretable predicate without selecting residual member IDs.
+              */
+
              /* PL5-R1/R2 | 2026-12-15 | INTERNAL/AI_AUTHORED.
               * Fixed cyclic pair-sum majorization incomparability filter:
               * A_i=d_i+d_(i+1), B_i=d_i+d_(i+2) (indices mod 5).
