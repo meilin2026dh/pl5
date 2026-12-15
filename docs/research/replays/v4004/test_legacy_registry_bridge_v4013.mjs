@@ -8970,6 +8970,85 @@ function testMatchingRestricted(){
                aliases:glob.aliases,complements:glob.complements,strictNew,negativeRows:105-strictNew,rows,priorFingerprintsUnchanged:true,
                decision:pass?"research-only; remaining entry tests required":"archive negative after CI"}));
              }
+             /* PL5-R1/R2 | 2026-12-15 | INTERNAL/AI_AUTHORED.
+              * Fixed alternating endpoint elimination: D(i,j)=max(
+              * d[i]-D(i+1,j),d[j]-D(i,j-1)); empty D=0. Keep iff D=0.
+              * Exact interval DP vs exhaustive signed alternating tree.
+              * Classical recurrence: https://oeis.org/A276163 (2016);
+              * no new mathematical priority claim, no threshold sweep.
+              * Frozen gate identical to preceding 105-rule screening.
+              */
+             {
+              function endpointBalanceAudit(){
+               const N=100000,mask=new Uint8Array(N/8),hist=Array(46).fill(0);
+               function primary(d){let a=d.slice();for(let k=2;k<=5;k++){let b=[];for(let i=0;i+k<=5;i++)b.push(Math.max(d[i]-a[i+1],d[i+k-1]-a[i]));a=b;}return a[0];}
+               function oracle(d,t=0,s=0){if(!d.length)return s;const q=t?-1:1;const l=oracle(d.slice(1),1-t,s+q*d[0]),r=oracle(d.slice(0,-1),1-t,s+q*d[d.length-1]);return t?Math.min(l,r):Math.max(l,r);}
+               let K=0,checks=0;for(let n=0;n<N;n++){
+                const d=Array.from(String(n).padStart(5,"0"),Number),v=primary(d);
+                if(v!==oracle(d)||v!==primary(d.slice().reverse())||(d.reduce((a,b)=>a+b,0)-v)%2!==0||v< -18||v>27)throw Error("endpoint balance member "+n);
+                hist[v+18]++;if(v===0){K++;mask[n>>3]|=1<<(n&7);}checks++;
+               }
+               if(primary([0,0,0,0,0])!==0||primary([9,9,9,9,9])!==9||primary([0,9,0,9,0])!==-18||hist[18]!==K||hist.reduce((a,b)=>a+b,0)!==N)throw Error("endpoint balance controls");
+               return {mask,K,hist,memberChecks:checks,reversalChecks:checks,parityChecks:checks};
+              }
+              const ep=endpointBalanceAudit(),{mask:em,...ec}=ep;
+              if(ep.K!==7921||ec.memberChecks!==N||ec.reversalChecks!==N||ec.parityChecks!==N||
+                digest(em)!=="0ccaa5a49c5e2d14eca416da99542e58efa79d4be3728520a4093874c4918e87")
+                throw Error("endpoint balance frozen census drift");
+              const before=optIn105.map(r=>({id:r.id,sha:digest(r.mask)}));
+              const glob=cycle23Audit(optIn105,ep),cond=conditionalNovelty(optIn105,em,N,100);
+              // Independently compute quotient atoms via a BigInt signature.
+              const groups=new Map();
+              for(let n=0;n<N;n++){
+               let sig=0n;for(const r of optIn105)sig=(sig<<1n)|BigInt((r.mask[n>>3]>>(n&7))&1);
+               let a=groups.get(sig);if(!a){a=[0,0];groups.set(sig,a);}a[(em[n>>3]>>(n&7))&1]++;
+              }
+              let loss=0,split=0;
+              const residual=Array(105).fill(0),splits=Array(105).fill(0);
+              for(const [sig,a] of groups){
+               const m=Math.min(...a);if(!m)continue;loss+=m;split++;
+               for(let i=0;i<105;i++)if((sig>>BigInt(104-i))&1n){residual[i]+=m;splits[i]++;}
+              }
+              const rows=glob.pairs.map((x,i)=>{
+               const eligible=x.both>0&&x.both<=100&&x.onlyTarget>0&&x.onlyReference>0;
+               const q=cond.qualifying.find(y=>y.id===x.id);
+               const z=registry105.compare(em,optIn105[i].mask);
+               if(z.both!==x.both||z.onlyA!==x.onlyTarget||z.onlyB!==x.onlyReference||z.neither!==x.neither||
+                  eligible!==Boolean(q)||q&&(q.both!==x.both||q.onlyTarget!==x.onlyTarget||q.onlyReference!==x.onlyReference||q.minErrors!==residual[i]||q.splitAtoms!==splits[i])||
+                  residual[i]>Math.min(x.both,x.onlyReference)||residual[i]>loss)
+                 throw Error("endpoint balance conditional parity");
+               return {...x,eligible,minErrors:residual[i],splitAtoms:splits[i],
+                disposition:!eligible?(x.both===0?"empty_intersection":x.both>100?"over_cap":"non_strict_marginal"):residual[i]>0?"structural_pass":"zero_conditional_difference"};
+              });
+              const strictNew=rows.filter(x=>x.disposition==="structural_pass").length;
+              if(N!==100000||optIn105.length!==105||hardRules.length!==87||rows.length!==105||
+                 glob.atoms!==groups.size||glob.minErrors!==loss||glob.splitAtoms!==split||
+                 cond.targetMinErrors!==loss||cond.strictNew!==strictNew||
+                 cond.qualified!==rows.filter(x=>x.eligible).length||
+                 before.some((x,i)=>x.id!==optIn105[i].id||x.sha!==digest(optIn105[i].mask)||x.sha!==digest(registry105.get(x.id))))
+                throw Error("endpoint balance gate isolation");
+              const pass=glob.aliases.length===0&&glob.complements.length===0&&loss>0&&strictNew>0;
+              console.log(JSON.stringify({classification:"INTERNAL/AI_AUTHORED",task:"fixed alternating endpoint elimination balance filtering screen",sourceHead:"ebb3f6d5756dc05cb615ad390d583b08fb640bda",
+               ...ec,maskSha256:digest(em),referenceCount:105,defaultCount:87,atoms:groups.size,minErrors:loss,splitAtoms:split,
+               aliases:glob.aliases,complements:glob.complements,strictNew,negativeRows:105-strictNew,rows,priorFingerprintsUnchanged:true,
+               decision:pass?"research-only; remaining entry tests required":"archive negative after CI"}));
+             }
+             /* STATE / 初心符合性审查: 符合. PL5-R1/R2.
+              * Reuse Dec 1/5 calibration and Nov 1 partial original trace;
+              * earliest full charter remains unresolved. Scoped bridge and
+              * PR34 discussion scan plus cross-area retrieval: no verified
+              * identical predicate; exhaustive dedup not established.
+              * Isolated JS 100000 exact tree and reversal comparisons;
+              * Python memoized independent recurrence agrees K and SHA.
+              * V3/N1/E1 static only; eight parent CI successes verified.
+              * Prior negative receipts and failure lineage retained;
+              * PR11/13 drafts, Issue12 open, main latest c0e38040 checked.
+              * R3/R4 unmeasured, R5 unchanged. No main, frozen data,
+              * default, registry, threshold or workflow changes.
+              * Integrated CI pending. Next sole task: compare both full
+              * 105-row gate reports and head-specific CI; archive negative
+              * or apply unchanged remaining entry tests. Remain draft.
+              */
              /* STATE / 初心符合性审查: 符合. PL5-R1/R2 fixed new filter.
               * 2026-11-01 11:48 UTC partial user wording recovered:
               * 每一刀下去就是一个过滤算法; 11:52 UTC ESSE compression
