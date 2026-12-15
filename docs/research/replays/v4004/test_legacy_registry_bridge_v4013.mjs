@@ -8693,6 +8693,125 @@ function verifyLocalizedMatchingFilter(N=100000){
            const passed=rows.filter(r=>r.disposition==="structural_pass").length;
            if(N!==100000||optIn104.length!==104||hardRules.length!==87||groups.size!==99625||global.atoms!==groups.size||global.minErrors!==loss||global.splitAtoms!==split||joint.targetMinErrors!==loss||joint.strictNew!==passed||joint.qualified!==rows.filter(r=>r.eligible).length||snapshot.some((r,i)=>r.id!==optIn104[i].id||r.sha!==digest(optIn104[i].mask)||r.sha!==digest(registry104.get(r.id))))throw Error("localized matching scope or joint parity");
            console.log(JSON.stringify({classification:"INTERNAL/AI_AUTHORED",task:"localized matching joint structural gate",...vc,maskSha256:digest(vm),referenceCount:104,defaultCount:87,atoms:groups.size,minErrors:loss,splitAtoms:split,aliases:global.aliases,complements:global.complements,qualified:joint.qualified,strictNew:passed,rows,priorFingerprintsUnchanged:true,decision:v.K===0||v.K===N||global.aliases.length||global.complements.length||loss===0||passed===0?"archive negative after CI":"research-only; bounded and remaining entry checks pending"}));
+
+           /* 2026-12-15 / PL5-R1/R2 / INTERNAL/AI_AUTHORED.
+            * Fixed positive anchor only, from 40ba3655 and dual-platform run 49457596748.
+            * No threshold search. Bounded Boolean replacement and remaining static entry
+            * checks; all other 103 dispositions retained, no registration.
+            */
+           {
+
+function auditMatchingRestricted(refs,target,anchorId,N){
+ const bit=(m,n)=>(m[n>>3]>>(n&7))&1;
+ const anchor=refs.find(r=>r.id===anchorId);
+ if(!anchor)throw Error("matching anchor absent");
+ const support=[];for(let n=0;n<N;n++)if(bit(anchor.mask,n))support.push(n);
+ const S=support.length;if(!S)throw Error("matching empty anchor");
+ const project=m=>{const b=new Uint8Array(Math.ceil(S/8));for(let i=0;i<S;i++)if(bit(m,support[i]))b[i>>3]|=1<<(i&7);return b;};
+ const base=refs.map(r=>({id:r.id,mask:project(r.mask)})),t={id:target.id,mask:project(target.mask)};
+ const group=new Map(),labels=Uint8Array.from(support,n=>bit(target.mask,n));
+ let K=0,capacity=0,loss=0,split=0;
+ for(let i=0;i<S;i++){
+  const n=support[i],key=refs.map((r,j)=>{
+   const b=bit(r.mask,n);if(b!==bit(base[j].mask,i))throw Error("matching projection parity");return b;
+  }).join("");
+  const b=labels[i];if(b!==bit(t.mask,i))throw Error("matching target projection");
+  K+=b;let g=group.get(key);if(!g){g=[0,0];group.set(key,g);}g[b]++;
+ }
+ for(const g of group.values()){capacity+=Math.floor((g[0]+g[1])/2);loss+=Math.min(...g);split+=Number(g[0]>0&&g[1]>0);}
+ const bounded=boundedReplacement(base,t,S);
+ // Independent direct contingency counts on original support, no packed word operations.
+ const raw=refs.map(r=>Uint8Array.from(support,n=>bit(r.mask,n)));
+ const fit=(a,b)=>{
+  const c=Array.from({length:b?4:a?2:1},()=>[0,0]);
+  for(let i=0;i<S;i++)c[(a?a[i]:0)+(b?2*b[i]:0)][labels[i]]++;
+  let loss=0,table=0;for(let k=0;k<c.length;k++){loss+=Math.min(...c[k]);if(c[k][1]>c[k][0])table|=1<<k;}
+  return {loss,table};
+ };
+ const zero=fit(null,null);let one=null,two=null,pairs=0;
+ for(let i=0;i<refs.length;i++){const q={ids:[refs[i].id],...fit(raw[i],null)};if(!one||q.loss<one.loss)one=q;}
+ for(let i=0;i<refs.length;i++)for(let j=i+1;j<refs.length;j++){
+  const q={ids:[refs[i].id,refs[j].id],...fit(raw[i],raw[j])};if(!two||q.loss<two.loss)two=q;pairs++;
+ }
+ if(JSON.stringify([zero,one,two])!==JSON.stringify([bounded.zero,bounded.one,bounded.two])||
+    bounded.K!==K||bounded.pairs!==pairs||bounded.two.loss<loss||loss>capacity||
+    bounded.one.loss<bounded.two.loss||bounded.zero.loss!==Math.min(K,S-K))
+  throw Error("matching restricted independent bounded parity");
+ return {S,K,capacity,loss,split,bounded,independentPairs:pairs};
+}
+function testMatchingRestricted(){
+ let cases=0,truthTables=0;
+ for(let a=1;a<16;a++)for(let b=0;b<16;b++)for(let t=0;t<16;t++){
+  const refs=[{id:"a",mask:Uint8Array.of(a)},{id:"b",mask:Uint8Array.of(b)}];
+  const out=auditMatchingRestricted(refs,{id:"target",mask:Uint8Array.of(t)},"a",4);
+  let best=5;for(let f=0;f<16;f++){
+   let e=0;for(let n=0;n<4;n++)if((a>>n)&1)e+=Number(((f>>(((a>>n)&1)+2*((b>>n)&1)))&1)!==((t>>n)&1));
+   best=Math.min(best,e);truthTables++;
+  }
+  if(out.bounded.two.loss!==best||out.loss!==best)throw Error("matching restricted truth table");
+  cases++;
+ }
+ return {cases,truthTables};
+}
+
+            const fixedId="V410_039",targetId="localized-matching:entry";
+            const expectedSha="a7b8acf88e6cd2255f046eb66fcfdcfb318018a5e0a589132e7968a8f7e28ea2";
+            const fixed=rows.filter(r=>r.disposition==="structural_pass"),anchor=optIn104.find(r=>r.id===fixedId);
+            if(N!==100000||v.K!==2284||digest(vm)!==expectedSha||global.minErrors!==13||
+               global.splitAtoms!==13||global.aliases.length||global.complements.length||
+               joint.qualified!==13||passed!==1||fixed.length!==1||fixed[0].id!==fixedId||
+               fixed[0].both!==50||fixed[0].onlyTarget!==2234||fixed[0].onlyReference!==2926||
+               fixed[0].neither!==94790||fixed[0].minErrors!==1||fixed[0].splitAtoms!==1||
+               !anchor||digest(anchor.mask)!=="459a7ea872b4a6415ae6421a1934560d3c413fe710ee73ddf8f67a31bb978278")
+             throw Error("matching frozen entry scope");
+            const toy=testMatchingRestricted(),target={id:targetId,mask:vm};
+            if(toy.cases!==3840||toy.truthTables!==61440)throw Error("matching restricted toy census");
+            const restricted=auditMatchingRestricted(optIn104,target,fixedId,N);
+            const envelope=conditionalEnvelopeV410(N,restricted.S,v.K,restricted.capacity,100);
+            if(restricted.S!==2976||restricted.K!==50||restricted.loss!==1||restricted.split!==1||
+               restricted.independentPairs!==5356||!envelope.feasible||restricted.K<envelope.lo||
+               restricted.K>envelope.hi||restricted.loss>envelope.maxErrors)
+             throw Error("matching conditional entry parity");
+            const replacement=boundedReplacement(optIn104,target,N);
+            if(replacement.K!==2284||replacement.referenceCount!==104||replacement.pairs!==5356||
+               replacement.zero.loss!==2284||replacement.two.loss<13||
+               replacement.one.loss<replacement.two.loss||replacement.zero.loss<replacement.one.loss)
+             throw Error("matching global entry parity");
+            const scratch=createRegistry(N),registered=scratch.register(targetId,vm);
+            if(registered.K!==2284||registered.degenerate||registered.matches.length)
+             throw Error("matching scratch registry identity");
+            const comparisons=rows.map((p,i)=>{
+             const x=scratch.compare(scratch.get(targetId),registry104.get(p.id));
+             if(p.id!==optIn104[i].id||x.equal||x.complement||x.both!==p.both||
+                x.onlyA!==p.onlyTarget||x.onlyB!==p.onlyReference||x.neither!==p.neither||
+                p.both+p.onlyTarget+p.onlyReference+p.neither!==N)
+              throw Error("matching scratch registry comparison");
+             return p;
+            });
+            const detached=scratch.get(targetId);detached[0]^=255;
+            let duplicateRejected=false;try{scratch.register(targetId,vm)}catch{duplicateRejected=true}
+            if(!duplicateRejected||digest(scratch.get(targetId))!==expectedSha||comparisons.length!==104||
+               optIn104.length!==104||hardRules.length!==87||scoreActual.namedRules!==87||
+               snapshot.some((r,i)=>r.id!==optIn104[i].id||r.sha!==digest(optIn104[i].mask)||
+                 r.sha!==digest(registry104.get(r.id))))
+             throw Error("matching entry isolation");
+            console.log(JSON.stringify({classification:"INTERNAL/AI_AUTHORED",
+             task:"localized matching fixed positive anchor remaining entry audit",
+             source:"40ba3655c68c764ec55ddce98f01641d5f748aa1",K:v.K,maskSha256:expectedSha,
+             referenceCount:104,defaultCount:87,globalMinErrors:13,fixed:fixed[0],toy,restricted,envelope,
+             replacement,registryPairChecks:comparisons.length,negativeRows:103,comparisons,
+             duplicateRejected,priorFingerprintsUnchanged:true,
+             decision:"research-only; remaining entry audit CI pending; no registration"}));
+           }
+           /* 初心符合性审查: 符合. PL5-R1/R2 fixed anchor entry audit, no new
+            * operator or fitted parameters. Existing calibration reused; original
+            * complete charter wording, exhaustive failure lineage and cross-area
+            * dedup incomplete. R3/R4 unmeasured. V3/N1/E1 isolated validation,
+            * actual 104-mask bounded report pending. No main, frozen data,
+            * defaults, registry, workflow or threshold changes.
+            * Next sole task: inspect both complete head-specific CI reports.
+            */
+
           }
           /* 初心符合性审查: 符合. PL5-R1/R2 joint discovery; R3/R4 unmeasured.
            * 2026-11-01/23/26/30 historical confirmations (summary-level)
