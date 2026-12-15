@@ -736,7 +736,7 @@
       "status": "INFRASTRUCTURE_CONTRACT"
     }
   ],
-  "knownStaticConfigurations": 104,
+  "knownStaticConfigurations": 105,
   "contextualConfigurations": {
     "pattern": 6,
     "fixedBudget": 6,
@@ -756,7 +756,7 @@
   "staticScope": {
     "baseConfigurations": 82,
     "nineSpacePredefined": 5,
-    "researchAssetExtensions": 17
+    "researchAssetExtensions": 18
   },
   "reversibleHardExecution": {
     "configurations": 87,
@@ -1035,6 +1035,22 @@
       "maskSha256": "f87147e0f5e0824d36b1b63b1b83340d2ee8e34e32fa096e4dfda7632e3d0506",
       "decisionCommit": "c732ea306ec512eafab833cb3588b012a2fee2e8",
       "module": "local_increment_label_two_asset_v410_045.mjs",
+      "acceptance": "REGISTERED_RESEARCH_CI_PENDING",
+      "executionScope": "opt-in only; frozen 87-configuration execution and score baseline unchanged"
+    },
+    {
+      "id": "V410_046",
+      "version": "1.0.0",
+      "classification": "INTERNAL/AI_AUTHORED",
+      "family": "research_candidate",
+      "scope": "RESEARCH_ONLY",
+      "domain": 100000,
+      "encoding": "little-endian-bit-index",
+      "definition": "Keep iff the minimum total squared digit and positional distance of two disjoint edges has multiple optimal matchings, all leaving the same single position unmatched.",
+      "K": 2284,
+      "maskSha256": "a7b8acf88e6cd2255f046eb66fcfdcfb318018a5e0a589132e7968a8f7e28ea2",
+      "decisionCommit": "02a3b7d5f49ef10882c93308f809e8d6dc33e205",
+      "module": "localized_matching_asset_v410_046.mjs",
       "acceptance": "REGISTERED_RESEARCH_CI_PENDING",
       "executionScope": "opt-in only; frozen 87-configuration execution and score baseline unchanged"
     }
