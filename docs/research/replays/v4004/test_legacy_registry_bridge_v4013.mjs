@@ -8971,6 +8971,151 @@ function testMatchingRestricted(){
                decision:pass?"research-only; remaining entry tests required":"archive negative after CI"}));
              }
              /* PL5-R1/R2 | 2026-12-15 | INTERNAL/AI_AUTHORED.
+              * Fixed cyclic pair-sum majorization incomparability filter:
+              * A_i=d_i+d_(i+1), B_i=d_i+d_(i+2) (indices mod 5).
+              * Equal totals; keep iff descending prefix differences have
+              * both signs. Independent convex hinge-sum criterion at integer
+              * breakpoints 0..18. Classical majorization, no priority claim:
+              * https://academic.oup.com/jrsssb/article/87/5/1422/8151400
+              * Standalone JS 100000 primary/oracle, rotation, cycle-step-swap,
+              * complement comparisons; Python independent full-domain SHA.
+              * No parameter sweep. Use the earlier exact 100-mask partition
+              * and refine nonsingletons only; a zero conditional loss cannot
+              * pass any frozen strict pair gate. Keep every disposition.
+              */
+             {
+              function cyclicPairMajorizationKeep(d){
+               const a=d.map((v,i)=>v+d[(i+1)%5]).sort((x,y)=>y-x);
+               const b=d.map((v,i)=>v+d[(i+2)%5]).sort((x,y)=>y-x);
+               let s=0,lo=0,hi=0;
+               for(let i=0;i<4;i++){s+=a[i]-b[i];lo=Math.min(lo,s);hi=Math.max(hi,s);}
+               return lo<0&&hi>0;
+              }
+              function cyclicPairMajorizationOracle(d){
+               let lo=0,hi=0;
+               for(let t=0;t<=18;t++){
+                let h=0;
+                for(let i=0;i<5;i++)h+=Math.max(0,d[i]+d[(i+1)%5]-t)-Math.max(0,d[i]+d[(i+2)%5]-t);
+                lo=Math.min(lo,h);hi=Math.max(hi,h);
+               }
+               return lo<0&&hi>0;
+              }
+              const bit=(m,n)=>(m[n>>3]>>(n&7))&1;
+              const digits=n=>Array.from(String(n).padStart(5,"0"),Number);
+              const frozenK=23240,expected="304414cfb4b9ab728cfdf62f7df7a2226b7ff947110acfcaae09b83368106f83";
+              const before=optIn105.map(r=>({id:r.id,sha:digest(r.mask)}));
+              // Prove the base partition is a coarsening of the current one:
+              // all original 100 masks must still exist byte-identically.
+              if(N!==100000||optIn105.length!==105||hardRules.length!==87||
+                 research101.length!==101||beforeNew.length!==100||
+                 beforeNew.some(r=>!before.some(x=>x.id===r.id&&x.sha===r.sha))||
+                 part.members-part.groups.length!==N-part.atoms)
+               throw Error("majorization base partition scope");
+              let atoms=part.atoms,residualAtoms=0,residualMembers=0,loss=0,split=0,checks=0;
+              const minErrors=Array(105).fill(0),splitCounts=Array(105).fill(0);
+              const seen=new Set(),sigSeen=new Set();
+              for(const g of part.groups){
+               const refine=new Map();
+               for(const n of g){
+                if(seen.has(n))throw Error("majorization duplicate base member");
+                seen.add(n);
+                const sig=optIn105.map(r=>bit(r.mask,n)).join("");
+                if(!refine.has(sig))refine.set(sig,[]);
+                refine.get(sig).push(n);
+               }
+               atoms+=refine.size-1;
+               for(const [sig,h] of refine){
+                if(sigSeen.has(sig))throw Error("majorization refinement collision");
+                sigSeen.add(sig);
+                if(h.length<2)continue;
+                residualAtoms++;residualMembers+=h.length;
+                let yes=0;
+                for(const n of h){
+                 const d=digits(n),t=cyclicPairMajorizationKeep(d);
+                 if(t!==cyclicPairMajorizationOracle(d))throw Error("majorization residual oracle");
+                 yes+=Number(t);checks++;
+                }
+                const m=Math.min(yes,h.length-yes);
+                if(!m)continue;
+                loss+=m;split++;
+                for(let i=0;i<105;i++)if(sig[i]==="1"){minErrors[i]+=m;splitCounts[i]++;}
+               }
+              }
+              if(seen.size!==part.members||atoms!==99638||residualMembers-residualAtoms!==N-atoms||
+                 checks!==residualMembers||minErrors.some(m=>m>loss))
+               throw Error("majorization residual accounting");
+              // If no current reference contains a split atom, no candidate
+              // can satisfy the existing conditional novelty gate. Do not
+              // repeat a costly whole-inventory scan solely to reject it.
+              let rows=optIn105.map((r,i)=>({id:r.id,minErrors:minErrors[i],splitAtoms:splitCounts[i],
+               disposition:"zero_conditional_difference",both:null,onlyTarget:null,onlyReference:null,neither:null}));
+              let integratedK=null,memberChecks=0,strictNew=0,aliases=null,complements=null;
+              if(minErrors.some(m=>m>0)){
+               const candidate=new Uint8Array(N/8);
+               let K=0;
+               for(let n=0;n<N;n++){
+                const d=digits(n),t=cyclicPairMajorizationKeep(d);
+                if(t!==cyclicPairMajorizationOracle(d))throw Error("majorization full oracle");
+                if(t){candidate[n>>3]|=1<<(n&7);K++;}
+                memberChecks++;
+               }
+               if(K!==frozenK||digest(candidate)!==expected)throw Error("majorization frozen census");
+               integratedK=K;
+               rows=optIn105.map((r,i)=>{
+                const p=registry105.compare(candidate,r.mask);
+                const both=p.both,onlyTarget=p.onlyA,onlyReference=p.onlyB,neither=p.neither;
+                const eligible=both>0&&both<=100&&onlyTarget>0&&onlyReference>0;
+                if(both+onlyTarget!==K||both+onlyTarget+onlyReference+neither!==N||
+                   minErrors[i]>Math.min(both,onlyReference))
+                 throw Error("majorization pair accounting");
+                return {id:r.id,both,onlyTarget,onlyReference,neither,eligible,
+                 minErrors:minErrors[i],splitAtoms:splitCounts[i],
+                 disposition:!eligible?(both===0?"empty_intersection":both>100?"over_cap":"non_strict_marginal"):
+                  minErrors[i]>0?"structural_pass":"zero_conditional_difference"};
+               });
+               strictNew=rows.filter(r=>r.disposition==="structural_pass").length;
+               aliases=rows.filter(r=>r.onlyTarget+r.onlyReference===0).map(r=>r.id);
+               complements=rows.filter(r=>r.both+r.neither===0).map(r=>r.id);
+               // A promising prescreen is not sufficient: repeat the unchanged
+               // full conditional oracle before considering further entry tests.
+               if(strictNew>0){
+                const full=conditionalNovelty(optIn105,candidate,N,100);
+                if(full.targetMinErrors!==loss||full.strictNew!==strictNew||
+                   full.qualified!==rows.filter(r=>r.eligible).length||
+                   full.qualifying.some(q=>!rows.some(r=>r.id===q.id&&r.eligible&&r.both===q.both&&
+                    r.onlyTarget===q.onlyTarget&&r.onlyReference===q.onlyReference&&
+                    r.minErrors===q.minErrors&&r.splitAtoms===q.splitAtoms)))
+                 throw Error("majorization full gate disagreement");
+               }
+              }
+              if(rows.length!==105||before.some((x,i)=>x.id!==optIn105[i].id||
+                 x.sha!==digest(optIn105[i].mask)||x.sha!==digest(registry105.get(x.id))))
+               throw Error("majorization fingerprint isolation");
+              const pass=strictNew>0&&aliases.length===0&&complements.length===0&&loss>0;
+              console.log(JSON.stringify({classification:"INTERNAL/AI_AUTHORED",
+               task:"fixed cyclic pair-sum majorization incomparability residual-first filter",
+               sourceHead:"256c7b5dd210aa79b917b5bc4ee0c40c1932c9d9",referenceCount:105,defaultCount:87,cap:100,
+               isolatedK:frozenK,isolatedMaskSha256:expected,integratedK,memberChecks,atoms,residualAtoms,residualMembers,
+               residualChecks:checks,minErrors:loss,splitAtoms:split,aliases,complements,strictNew,
+               negativeRows:105-strictNew,rows,priorFingerprintsUnchanged:true,
+               decision:pass?"research-only; remaining entry checks after CI":"archive negative after CI"}));
+             }
+             /* STATE / 初心符合性审查: 符合. PL5-R1/R2 new fixed mathematical
+              * filter plus loss-first screening on existing partition; not a
+              * change to the frozen gate. Scoped bridge and cross-discussion
+              * check found no verified identical predicate; exhaustive dedup
+              * and earliest full original wording remain incomplete. Reuse
+              * 11-01 trace, 12-01/05 calibration and current charter. V3/N1/E1
+              * isolated static only. R3/R4 unmeasured, R5 unchanged. Source
+              * eight CI successes; main, specified refs, PR11/13/34 and
+              * Issue12 checked. No main, frozen data, registry, default,
+              * threshold or workflow changes. No local full checkout test.
+              * Integrated CI pending; next sole task: verify complete
+              * dual-platform reports and CI, retain negative or apply
+              * unchanged remaining entry checks. Remain draft.
+              */
+
+             /* PL5-R1/R2 | 2026-12-15 | INTERNAL/AI_AUTHORED.
               * Fixed alternating endpoint elimination: D(i,j)=max(
               * d[i]-D(i+1,j),d[j]-D(i,j-1)); empty D=0. Keep iff D=0.
               * Exact interval DP vs exhaustive signed alternating tree.
