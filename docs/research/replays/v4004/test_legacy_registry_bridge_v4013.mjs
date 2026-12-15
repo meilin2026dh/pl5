@@ -1,3 +1,4 @@
+import {editSortAudit} from './edit_sort_alignment_screen_20261215.mjs';
 import {localizedMatchingAsset,localizedMatchingKeep,compileLocalizedMatchingMask,testLocalizedMatchingAsset} from './localized_matching_asset_v410_046.mjs';
 import {incrementWindowAsset,incrementWindowKeep,compileIncrementWindowMask,testIncrementWindowAsset} from './local_increment_label_two_asset_v410_045.mjs';
 import {harmonicWindowAsset,harmonicWindowKeep,compileHarmonicWindowMask,testHarmonicWindowAsset} from './local_harmonic_window_label_two_asset_v410_044.mjs';
@@ -8841,6 +8842,73 @@ function testMatchingRestricted(){
               referenceCount:104,optInCount:105,defaultCount:87,registryPairChecks:pairs.length,
               fixedPair:{id:fixedId,K:50,conditionalLoss:1},negativeRows:103,duplicateRejected:duplicate,
               priorFingerprintsUnchanged:true,decision:'research-only package; integrated CI pending'}));
+             /* PL5-R1/R2, 2026-12-15: one fixed edit-sort structural filter.
+              * Freeze 105 opt-in masks and the existing <=100 strict gate.
+              * Reject exact aliases, complements, zero global residual or
+              * no positive eligible conditional residual. Preserve all rows.
+              */
+             {
+              const edit=editSortAudit(),{mask:em,...ec}=edit;
+              if(edit.K!==36264||ec.memberChecks!==N||ec.dualChecks!==N||
+                 ec.alignmentCount!==252||ec.hist.join()!=="63736,30804,4956,504,0,0"||
+                 digest(em)!=="800dde1be7c69b466246105bcd1d73ca0216b7d8142f46d4e46dfacec9aa2d24")
+                throw Error("edit-sort frozen census drift");
+              const before=optIn105.map(r=>({id:r.id,sha:digest(r.mask)}));
+              const glob=cycle23Audit(optIn105,edit),cond=conditionalNovelty(optIn105,em,N,100);
+              // Independently compute quotient atoms via a BigInt signature.
+              const groups=new Map();
+              for(let n=0;n<N;n++){
+               let sig=0n;for(const r of optIn105)sig=(sig<<1n)|BigInt((r.mask[n>>3]>>(n&7))&1);
+               let a=groups.get(sig);if(!a){a=[0,0];groups.set(sig,a);}a[(em[n>>3]>>(n&7))&1]++;
+              }
+              let loss=0,split=0;
+              const residual=Array(105).fill(0),splits=Array(105).fill(0);
+              for(const [sig,a] of groups){
+               const m=Math.min(...a);if(!m)continue;loss+=m;split++;
+               for(let i=0;i<105;i++)if((sig>>BigInt(104-i))&1n){residual[i]+=m;splits[i]++;}
+              }
+              const rows=glob.pairs.map((x,i)=>{
+               const eligible=x.both>0&&x.both<=100&&x.onlyTarget>0&&x.onlyReference>0;
+               const q=cond.qualifying.find(y=>y.id===x.id);
+               const z=registry105.compare(em,optIn105[i].mask);
+               if(z.both!==x.both||z.onlyA!==x.onlyTarget||z.onlyB!==x.onlyReference||z.neither!==x.neither||
+                  eligible!==Boolean(q)||q&&(q.both!==x.both||q.onlyTarget!==x.onlyTarget||q.onlyReference!==x.onlyReference||q.minErrors!==residual[i]||q.splitAtoms!==splits[i])||
+                  residual[i]>Math.min(x.both,x.onlyReference)||residual[i]>loss)
+                 throw Error("edit-sort conditional parity");
+               return {...x,eligible,minErrors:residual[i],splitAtoms:splits[i],
+                disposition:!eligible?(x.both===0?"empty_intersection":x.both>100?"over_cap":"non_strict_marginal"):residual[i]>0?"structural_pass":"zero_conditional_difference"};
+              });
+              const strictNew=rows.filter(x=>x.disposition==="structural_pass").length;
+              if(N!==100000||optIn105.length!==105||hardRules.length!==87||rows.length!==105||
+                 glob.atoms!==groups.size||glob.minErrors!==loss||glob.splitAtoms!==split||
+                 cond.targetMinErrors!==loss||cond.strictNew!==strictNew||
+                 cond.qualified!==rows.filter(x=>x.eligible).length||
+                 before.some((x,i)=>x.id!==optIn105[i].id||x.sha!==digest(optIn105[i].mask)||x.sha!==digest(registry105.get(x.id))))
+                throw Error("edit-sort gate isolation");
+              const pass=glob.aliases.length===0&&glob.complements.length===0&&loss>0&&strictNew>0;
+              console.log(JSON.stringify({classification:"INTERNAL/AI_AUTHORED",task:"fixed edit-sort alignment filtering screen",sourceHead:"0fb0eecf1c1cdd88b879ead59ca0c3b1da362cfd",
+               ...ec,maskSha256:digest(em),referenceCount:105,defaultCount:87,atoms:groups.size,minErrors:loss,splitAtoms:split,
+               aliases:glob.aliases,complements:glob.complements,strictNew,negativeRows:105-strictNew,rows,priorFingerprintsUnchanged:true,
+               decision:pass?"research-only; remaining entry tests required":"archive negative after CI"}));
+             }
+             /* STATE / 初心符合性审查: 符合. Original candidate-space sculpting
+              * preference traced to 2026-11-01; 11-23/26/30 authorization
+              * summaries and 12-01/05 calibration align with current explicit
+              * instruction. Earliest full wording and exhaustive cross-area
+              * dedup remain incomplete. R1/R2: one fixed edit alignment
+              * screen with standalone local 100000-member and dual symmetry
+              * checks; full 105-mask evidence pending CI. R3/R4 unmeasured,
+              * R5 unchanged. V3 isolated, N1 scoped text and original abstract,
+              * E1 static; no mathematical priority or external review claim.
+              * Main, specified branches, draft PR11/13/34 and Issue12 rechecked;
+              * prior head 9/9 CI and failure runs 45358260089/45386515677/
+              * 45416765482/47980785928 checked. No changes to main, frozen
+              * data, default scope, gate, workflow or registry. Local full
+              * repo checkout unavailable; no full-suite or cost claim.
+              * Next sole task: inspect exact dual-platform 105-row evidence
+              * and all CI, archive negative or run unchanged entry tests.
+              */
+
             }
            }
            /* 初心符合性审查: 符合. PL5-R1/R2 fixed anchor entry audit, no new
