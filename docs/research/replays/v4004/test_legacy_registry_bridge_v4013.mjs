@@ -9131,6 +9131,150 @@ function gapFiberToy(){
                priorFingerprintsUnchanged:true,decision:q.positiveReferences?
                 "feature family feasible; freeze a separately justified predicate before further tests":
                 "negative single-fiber family; archive after CI"}));
+
+              /* PL5-R1/R2 | 2026-12-16 | INTERNAL/AI_AUTHORED.
+               * Single fixed fiber, not chosen from residual labels: a closed walk
+               * on integer digits has even total absolute variation. Five strictly
+               * positive gaps have sum at least five, hence at least six. Keep
+               * exactly the minimum feasible total six; equivalently [1,1,1,1,2].
+               * No label sweep or historical input. Independent signed-walk
+               * construction and exhaustive Boolean toy oracle; classical integer
+               * arithmetic only, no mathematical priority claim. Use the already
+               * verified partition and unchanged pair gate; no new workflow.
+               */
+function buildMinimumPositiveGapCycle(){
+ const N=100000,mask=new Uint8Array(N/8),oracle=new Uint8Array(N/8),members=[];
+ const bit=(m,n)=>(m[n>>3]>>(n&7))&1;
+ const add=(m,n)=>{m[n>>3]|=1<<(n&7);};
+ for(let n=0;n<N;n++){
+  let v=n;const d=Array(5);for(let i=4;i>=0;i--){d[i]=v%10;v=Math.floor(v/10);}
+  let s=0,nonzero=true;
+  for(let i=0;i<5;i++){const g=Math.abs(d[i]-d[(i+1)%5]);s+=g;nonzero=nonzero&&g>0;}
+  if(nonzero&&s===6){add(mask,n);members.push(n);}
+ }
+ // Independent signed-walk construction: one step has magnitude two;
+ // exactly one of the four unit steps has its sign, the others oppose it.
+ let sequences=0,constructed=0;
+ for(let p=0;p<5;p++)for(const sign of [-1,1])for(let q=0;q<5;q++){
+  if(q===p)continue;sequences++;
+  const steps=Array.from({length:5},(_,i)=>i===p?2*sign:i===q?sign:-sign);
+  for(let x=0;x<10;x++){
+   let v=x,n=x,valid=true;
+   for(let i=0;i<4;i++){v+=steps[i];if(v<0||v>9){valid=false;break;}n=10*n+v;}
+   if(!valid)continue;
+   if(v+steps[4]!==x||bit(oracle,n))throw Error("minimum gap walk construction");
+   add(oracle,n);constructed++;
+  }
+ }
+ for(let n=0;n<N;n++)if(bit(mask,n)!==bit(oracle,n))throw Error("minimum gap full-domain oracle");
+ if(sequences!==40||constructed!==300||members.length!==300)throw Error("minimum gap census");
+ return {mask,members,sequences,constructed,memberChecks:N};
+}
+function minimumGapResidualStats(ref,mask,members,N,groups,cap){
+ const bit=(m,n)=>(m[n>>3]>>(n&7))&1;
+ if(mask.length!==Math.ceil(N/8)||members.length!==new Set(members).size||members.some(n=>!bit(mask,n)))throw Error("minimum gap mask");
+ let loss=0,split=0;const errors=ref.map(()=>0),splits=ref.map(()=>0);
+ for(const g of groups){
+  const yes=g.reduce((s,n)=>s+bit(mask,n),0),m=Math.min(yes,g.length-yes);
+  if(!m)continue;loss+=m;split++;
+  for(let i=0;i<ref.length;i++){
+   const b=bit(ref[i].mask,g[0]);
+   if(g.some(n=>bit(ref[i].mask,n)!==b))throw Error("minimum gap non-atom");
+   if(b){errors[i]+=m;splits[i]++;}
+  }
+ }
+ const rows=ref.map((r,i)=>{
+  if(!Number.isInteger(r.S)||r.S<0||r.S>N)throw Error("minimum gap reference count");
+  const both=members.reduce((s,n)=>s+bit(r.mask,n),0),onlyTarget=members.length-both,onlyReference=r.S-both,neither=N-members.length-onlyReference;
+  if(Math.min(both,onlyTarget,onlyReference,neither)<0||errors[i]>Math.min(both,onlyReference))throw Error("minimum gap pair accounting");
+  const eligible=both>0&&both<=cap&&onlyTarget>0&&onlyReference>0;
+  return {id:r.id,both,onlyTarget,onlyReference,neither,eligible,minErrors:errors[i],splitAtoms:splits[i],
+   disposition:!eligible?(both===0?"empty_intersection":both>cap?"over_cap":"non_strict_marginal"):errors[i]>0?"structural_pass":"zero_conditional_difference"};
+ });
+ return {minErrors:loss,splitAtoms:split,strictNew:rows.filter(r=>r.disposition==="structural_pass").length,
+  aliases:rows.filter(r=>r.onlyTarget+r.onlyReference===0).map(r=>r.id),complements:rows.filter(r=>r.both+r.neither===0).map(r=>r.id),rows};
+}
+function minimumGapToy(){
+ let checks=0;
+ for(let a=0;a<16;a++)for(let b=0;b<16;b++)for(let t=0;t<16;t++){
+  const bit=(m,n)=>(m>>n)&1,pop=m=>[0,1,2,3].reduce((s,n)=>s+bit(m,n),0);
+  const ref=[a,b].map((m,i)=>({id:String(i),mask:Uint8Array.of(m),S:pop(m)}));
+  const by=new Map();for(let n=0;n<4;n++){const s=bit(a,n)+2*bit(b,n);if(!by.has(s))by.set(s,[]);by.get(s).push(n);}
+  const groups=[...by.values()].filter(g=>g.length>1),members=[0,1,2,3].filter(n=>bit(t,n));
+  const z=minimumGapResidualStats(ref,Uint8Array.of(t),members,4,groups,2);
+  for(let i=0;i<2;i++){
+   const r=[a,b][i],row=z.rows[i],both=pop(r&t);
+   // Brute-force reconstruction by all Boolean functions of two reference bits.
+   let loss=4;
+   for(let f=0;f<16;f++){
+    let e=0;
+    for(let n=0;n<4;n++)if(bit(r,n))e+=Number(bit(t,n)!==bit(f,bit(a,n)+2*bit(b,n)));
+    loss=Math.min(loss,e);
+   }
+   const eligible=both>0&&both<=2&&both<pop(r)&&both<pop(t);
+   if(row.both!==both||row.onlyTarget!==pop(t&(~r))||row.onlyReference!==pop(r&(~t))||
+      row.neither!==4-pop(r|t)||row.minErrors!==loss||row.eligible!==eligible||
+      (row.disposition==="structural_pass")!==(eligible&&loss>0))throw Error("minimum gap toy oracle");
+   checks++;
+  }
+ }
+ return checks;
+}
+              const mg=buildMinimumPositiveGapCycle(),mgToy=minimumGapToy();
+              const mgSha=digest(mg.mask);
+              if(mgToy!==8192||mgSha!=="c1644d15409ef2c66ac6603a64f93dd1d335e063a0371550eb471a79b726f4b9")
+               throw Error("minimum gap frozen census");
+              // Confirm the fixed rule is one whole fiber, without selecting
+              // a fiber from the residual feasibility report.
+              const label=p.labels[mg.members[0]];
+              if(p.sizes[label]!==mg.members.length||mg.members.some(n=>p.labels[n]!==label))
+               throw Error("minimum gap fiber equivalence");
+              const mgRef=optIn105.map((r,i)=>{
+               if(q.rows[i].id!==r.id)throw Error("minimum gap roster");
+               return {id:r.id,mask:r.mask,S:q.rows[i].S};
+              });
+              const mgAudit=minimumGapResidualStats(mgRef,mg.mask,mg.members,N,groups,100);
+              for(let i=0;i<mgAudit.rows.length;i++){
+               const r=mgAudit.rows[i],z=registry105.compare(mg.mask,optIn105[i].mask);
+               if(r.both!==z.both||r.onlyTarget!==z.onlyA||r.onlyReference!==z.onlyB||r.neither!==z.neither)
+                throw Error("minimum gap registry comparison");
+              }
+              if(mgAudit.strictNew>0){
+               const c=conditionalNovelty(optIn105,mg.mask,N,100);
+               if(c.targetMinErrors!==mgAudit.minErrors||c.strictNew!==mgAudit.strictNew||
+                c.qualified!==mgAudit.rows.filter(r=>r.eligible).length||
+                c.qualifying.some(x=>!mgAudit.rows.some(r=>r.id===x.id&&r.eligible&&
+                 r.both===x.both&&r.onlyTarget===x.onlyTarget&&r.onlyReference===x.onlyReference&&
+                 r.minErrors===x.minErrors&&r.splitAtoms===x.splitAtoms)))
+                throw Error("minimum gap unchanged conditional gate");
+              }
+              if(before.some((x,i)=>x.id!==optIn105[i].id||x.sha!==digest(optIn105[i].mask)||
+                x.sha!==digest(registry105.get(x.id))))throw Error("minimum gap fingerprint isolation");
+              const mgPass=mgAudit.minErrors>0&&mgAudit.strictNew>0&&
+                mgAudit.aliases.length===0&&mgAudit.complements.length===0;
+              console.log(JSON.stringify({classification:"INTERNAL/AI_AUTHORED",
+               task:"fixed minimum positive cyclic absolute-gap perimeter filter",sourceHead:"5ea46349fa5198eb89fc3535af0e0a286b516c4c",
+               referenceCount:105,defaultCount:87,cap:100,K:mg.members.length,maskSha256:mgSha,
+               memberChecks:mg.memberChecks,constructiveSequences:mg.sequences,constructed:mg.constructed,
+               toyChecks:mgToy,atoms,residualMembers,residualAtoms:groups.length,
+               ...mgAudit,negativeRows:105-mgAudit.strictNew,priorFingerprintsUnchanged:true,
+               decision:mgPass?"research-only; remaining entry checks after CI":"archive negative after CI"}));
+              /* STATE / 初心符合性审查: 符合. R1/R2 fixed mathematically
+               * motivated filter, not selected by residual membership. Previous
+               * calibration Dec 1/5 and Nov 1 dated trace reused; earliest full
+               * original wording still missing. Scoped cross-area search did not
+               * identify an equivalent verified rule; nonexhaustive. N0 (elementary
+               * arithmetic, no mathematical priority), V3 isolated exact oracle
+               * and Python independent full-domain mask hash, E1 static.
+               * Source 9/9 PR CI success; main and named PR11/13 refs unchanged,
+               * Issue12 open, earlier failure lineage retained. R3/R4 historical
+               * coverage, deletion and comparative cost unmeasured; no default,
+               * registry, frozen data, cap, main or workflow changes. No local
+               * full-repository run. Next sole task: compare both platform reports
+               * and all head-specific CI, archive negatives or continue only on
+               * an unchanged structural gate pass.
+               */
+
              }
              /* STATE / 初心符合性审查: 符合. R1/R2: exact conditional feasibility
               * before additional filter discovery, unchanged gate. Recovered dated
