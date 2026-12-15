@@ -8615,6 +8615,95 @@ function verifyUniqueThreeColorFilter(N=100000){
             ...out,negativeRows:104-out.strictNew,priorFingerprintsUnchanged:true,
             decision:out.strictNew===0?"archive negative after CI":"research-only; remaining entry CI pending; no registration"}));
           }
+
+          /* 2026-12-15 / PL5-R1/R2 / INTERNAL/AI_AUTHORED.
+           * Localized optimum multiplicity filter. Classical weighted matching:
+           * Edmonds, Maximum Matching and a Polyhedron With 0,1-Vertices (1965).
+           * Unlike cyclic coprime-gap matching: complete graph, squared
+           * positional/digit distances, optimality ties and unmatched support.
+           * Fixed definition, no threshold sweep; no mathematical priority claim.
+           * Joint initial screen: exact global and conditional loss, strict
+           * nonempty intersection <=100, no equal/complement masks.
+           * Zero eligible conditional loss archives negative; no registration.
+           */
+          {
+function verifyLocalizedMatchingFilter(N=100000){
+ if(N!==100000)throw Error("matching domain");
+ // Minimum total squared distance; two disjoint edges; exactly one unmatched vertex.
+ // Retain if more than one optimum exists but all optima leave the same vertex unmatched.
+ const edges=[];for(let i=0;i<5;i++)for(let j=i+1;j<5;j++)edges.push([i,j,(1<<i)|(1<<j)]);
+ const pairs=[];for(let i=0;i<edges.length;i++)for(let j=i+1;j<edges.length;j++)if(!(edges[i][2]&edges[j][2]))pairs.push([i,j,31^(edges[i][2]|edges[j][2])]);
+ if(pairs.length!==15)throw Error("matching census");
+ function primary(d){
+  const w=edges.map(([i,j])=>(d[i]-d[j])**2+(i-j)**2);
+  let best=Infinity,count=0,free=0;
+  for(const [i,j,m] of pairs){const x=w[i]+w[j];if(x<best){best=x;count=1;free=m;}else if(x===best){count++;free|=m;}}
+  return [best,count,free];
+ }
+ function oracle(d){
+  const dist=(a,b)=>{const dx=Math.abs(a-b),dy=Math.abs(d[a]-d[b]);return dx*dx+dy*dy;};
+  let best=Infinity,count=0,free=0;
+  for(let i=0;i<5;i++){
+   const [a,b,c,e]=[0,1,2,3,4].filter(x=>x!==i);
+   for(const v of [dist(a,b)+dist(c,e),dist(a,c)+dist(b,e),dist(a,e)+dist(b,c)]){
+    if(v<best){best=v;count=1;free=2**i;}else if(v===best){count++;free|=2**i;}
+   }
+  }
+  return [best,count,free];
+ }
+ const keep=([_,count,free])=>count>1&&(free&(free-1))===0;
+ const reverseBits=x=>{let y=0;for(let i=0;i<5;i++)if(x&(1<<i))y|=1<<(4-i);return y;};
+ const same=(a,b)=>a.every((v,i)=>v===b[i]);
+ const mask=new Uint8Array(N/8),hist={};let K=0;
+ for(let n=0;n<N;n++){
+  const d=String(n).padStart(5,"0").split("").map(Number),a=primary(d),b=oracle(d),r=primary([...d].reverse()),c=primary(d.map(x=>9-x));
+  if(!same(a,b)||!same(a,c)||a[0]!==r[0]||a[1]!==r[1]||reverseBits(a[2])!==r[2])throw Error("matching parity "+n);
+  const k=String(a[1])+":"+String(a[2].toString(2).replace(/0/g,"").length);hist[k]=(hist[k]||0)+1;
+  if(keep(a)){mask[n>>3]|=1<<(n&7);K++;}
+ }
+ return {mask,K,matchingCount:pairs.length,memberChecks:N,reversalChecks:N,complementChecks:N,hist};
+}
+           const v=verifyLocalizedMatchingFilter(N);
+           const {mask:vm,...vc}=v;
+           const expected={"K":2284,"matchingCount":15,"memberChecks":100000,"reversalChecks":100000,"complementChecks":100000,"hist":{"3:3":1096,"1:1":84070,"2:2":12112,"4:3":176,"2:1":2284,"3:2":224,"4:2":26,"8:4":12}};
+           if(JSON.stringify(vc)!==JSON.stringify(expected))throw Error("localized matching census drift");
+           const snapshot=optIn104.map(r=>({id:r.id,sha:digest(r.mask)}));
+           const global=cycle23Audit(optIn104,v),joint=conditionalNovelty(optIn104,vm,N,100);
+           // Independently sum minority counts on each anchor support via compact signature.
+           const groups=new Map();
+           for(let n=0;n<N;n++){
+            let sig=0n;
+            for(const r of optIn104)sig=(sig<<1n)|BigInt((r.mask[n>>3]>>(n&7))&1);
+            let g=groups.get(sig);if(!g){g=[0,0];groups.set(sig,g);}
+            g[(vm[n>>3]>>(n&7))&1]++;
+           }
+           let loss=0,split=0;
+           const conditional=Array(optIn104.length).fill(0),conditionalSplits=Array(optIn104.length).fill(0);
+           for(const [sig,g] of groups){
+            const m=Math.min(...g);if(!m)continue;loss+=m;split++;
+            for(let i=0;i<optIn104.length;i++)if((sig>>BigInt(optIn104.length-1-i))&1n){conditional[i]+=m;conditionalSplits[i]++;}
+           }
+           const rows=global.pairs.map((p,i)=>{
+            const q=joint.qualifying.find(a=>a.id===p.id);
+            const eligible=p.both>0&&p.both<=100&&p.onlyTarget>0&&p.onlyReference>0;
+            if(eligible!==Boolean(q)||q&&(q.both!==p.both||q.onlyTarget!==p.onlyTarget||q.onlyReference!==p.onlyReference||q.minErrors!==conditional[i]||q.splitAtoms!==conditionalSplits[i]))throw Error("localized matching conditional parity");
+            if(conditional[i]>Math.min(p.both,p.onlyReference)||conditional[i]>loss)throw Error("localized matching bound");
+            return {...p,eligible,minErrors:conditional[i],splitAtoms:conditionalSplits[i],disposition:!eligible?(p.both===0?"empty_intersection":p.both>100?"over_cap":"non_strict_marginal"):conditional[i]>0?"structural_pass":"zero_conditional_difference"};
+           });
+           const passed=rows.filter(r=>r.disposition==="structural_pass").length;
+           if(N!==100000||optIn104.length!==104||hardRules.length!==87||groups.size!==99625||global.atoms!==groups.size||global.minErrors!==loss||global.splitAtoms!==split||joint.targetMinErrors!==loss||joint.strictNew!==passed||joint.qualified!==rows.filter(r=>r.eligible).length||snapshot.some((r,i)=>r.id!==optIn104[i].id||r.sha!==digest(optIn104[i].mask)||r.sha!==digest(registry104.get(r.id))))throw Error("localized matching scope or joint parity");
+           console.log(JSON.stringify({classification:"INTERNAL/AI_AUTHORED",task:"localized matching joint structural gate",...vc,maskSha256:digest(vm),referenceCount:104,defaultCount:87,atoms:groups.size,minErrors:loss,splitAtoms:split,aliases:global.aliases,complements:global.complements,qualified:joint.qualified,strictNew:passed,rows,priorFingerprintsUnchanged:true,decision:v.K===0||v.K===N||global.aliases.length||global.complements.length||loss===0||passed===0?"archive negative after CI":"research-only; bounded and remaining entry checks pending"}));
+          }
+          /* 初心符合性审查: 符合. PL5-R1/R2 joint discovery; R3/R4 unmeasured.
+           * 2026-11-01/23/26/30 historical confirmations (summary-level)
+           * and 12-01/05 calibration reused; earliest complete wording missing.
+           * Scoped inventory check only; previous cyclic matching distinct.
+           * Isolated exhaustive 100000 identity/cost/multiplicity and symmetry
+           * checks executed; full integrated run pending. Preserve negatives.
+           * No registry, default, threshold, workflow, main or data changes.
+           * Next sole task: verify both joint gate reports and CI; archive zero
+           * contribution or proceed to existing bounded/remaining checks.
+           */
           /* STATE / mission alignment: conforms. PL5-R1/R2 fixed conditional
            * contribution gate; R3/R4 unmeasured, R5 unchanged. Reuse previous
            * calibration and 12-05 index; earliest full wording and exhaustive
