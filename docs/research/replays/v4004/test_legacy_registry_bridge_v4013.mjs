@@ -8411,6 +8411,73 @@ function prefixCapacityV410(w,refs,groups,cap){
              x.sha!==digest(registry104.get(x.id))||x.sha!==digest(optInRegistry.get(x.id)))||
             refs.length!==103||hardRules.length!==87||scoreActual.namedRules!==87)
           throw Error('increment packaged isolation');
+         // Shared exact conditional evaluator; unchanged from prior fixed gate.
+           function circularConditionalBounded(ref,target,N,cap){
+            const read=(m,n)=>(m[n>>3]>>(n&7))&1;
+            const audit=conditionalNovelty(ref,target,N,cap);
+            const rows=[];
+            for(const [j,r] of ref.entries()){
+             const selected=[];let both=0,total=0;
+             for(let n=0;n<N;n++){
+              const t=read(target,n);total+=t;
+              if(read(r.mask,n)){selected.push(n);both+=t;}
+             }
+             const S=selected.length,onlyTarget=total-both,onlyReference=S-both;
+             const eligible=both>0&&both<=cap&&onlyTarget>0&&onlyReference>0;
+             const q=audit.qualifying.find(p=>p.id===r.id);
+             if(eligible!==Boolean(q))throw Error('circular conditional eligibility parity');
+             if(!eligible){
+              rows.push({id:r.id,both,onlyTarget,onlyReference,disposition:both===0?'empty_intersection':both>cap?'over_cap':'non_strict_marginal'});
+              continue;
+             }
+             if(q.both!==both||q.onlyTarget!==onlyTarget||q.onlyReference!==onlyReference)throw Error('circular conditional pair parity');
+             // Restrict to reference support; retain all old masks as Boolean inputs.
+             const bytes=Math.ceil(S/8),tmask=new Uint8Array(bytes),base=ref.map(a=>({id:a.id,mask:new Uint8Array(bytes)})),groups=new Map();
+             for(let i=0;i<S;i++){
+              const n=selected[i],t=read(target,n);let sig=0n;
+              if(t)tmask[i>>3]|=1<<(i&7);
+              for(let k=0;k<ref.length;k++){
+               const v=read(ref[k].mask,n);sig=(sig<<1n)|BigInt(v);
+               if(v)base[k].mask[i>>3]|=1<<(i&7);
+              }
+              let g=groups.get(sig);if(!g){g=[0,0];groups.set(sig,g);}g[t]++;
+             }
+             let loss=0,split=0,H=0;
+             for(const g of groups.values()){loss+=Math.min(...g);split+=Number(g[0]>0&&g[1]>0);H+=Math.floor((g[0]+g[1])/2);}
+             if(loss!==q.minErrors||split!==q.splitAtoms||loss>H)throw Error('circular independent conditional loss');
+             let id='circular:conditional:target';while(base.some(a=>a.id===id))id+=':';
+             const bounded=boundedReplacement(base,{id,mask:tmask},S);
+             if(bounded.K!==both||bounded.referenceCount!==ref.length||bounded.pairs!==ref.length*(ref.length-1)/2||
+                bounded.zero.loss!==Math.min(both,onlyReference)||bounded.two.loss<loss||
+                bounded.one.loss<bounded.two.loss||bounded.zero.loss<bounded.one.loss)
+              throw Error('circular conditional bounded parity');
+             rows.push({id:r.id,both,onlyTarget,onlyReference,minErrors:loss,splitAtoms:split,capacity:H,bounded,
+               disposition:loss>0?'structural_pass':'zero_conditional_difference'});
+            }
+            if(rows.filter(r=>r.disposition==='structural_pass').length!==audit.strictNew||
+               rows.filter(r=>r.bounded).length!==audit.qualified)throw Error('circular conditional census');
+            return {targetMinErrors:audit.targetMinErrors,qualified:audit.qualified,strictNew:audit.strictNew,rows};
+           }
+           function testCircularConditionalBounded(){
+            let cases=0,eligible=0,truthTables=0;
+            for(let a=0;a<16;a++)for(let b=0;b<16;b++)for(let t=0;t<16;t++){
+             const refs=[{id:'a',mask:Uint8Array.of(a)},{id:'b',mask:Uint8Array.of(b)}];
+             const out=circularConditionalBounded(refs,Uint8Array.of(t),4,4);
+             for(let j=0;j<2;j++){
+              const r=j===0?a:b,q=out.rows[j];if(!q.bounded)continue;eligible++;
+              let best=5;
+              for(let f=0;f<16;f++){
+               let e=0;for(let n=0;n<4;n++)if((r>>n)&1){
+                const sig=((a>>n)&1)+2*((b>>n)&1);
+                e+=Number(((f>>sig)&1)!==((t>>n)&1));
+               }best=Math.min(best,e);truthTables++;
+              }
+              if(q.minErrors!==best||q.bounded.two.loss!==best)throw Error('circular conditional truth table oracle');
+             }cases++;
+            }
+            return {cases,eligible,truthTables};
+           }
+           
          /* 2026-12-15 / PL5-R1/R2 / INTERNAL/AI_AUTHORED.
           * Sole task: unique three-color partition filtering operator.
           * Frozen definition: on five labeled positions join i<j iff
@@ -8495,6 +8562,69 @@ function verifyUniqueThreeColorFilter(N=100000){
             ...counts,defaultCount:87,maskSha256:digest(uniqueColorMask),independentSignatureChecks:N,...ev,
             priorFingerprintsUnchanged:true,decision:ev.minErrors===0||ev.aliases.length||ev.complements.length?
             "reject redundant":"research-only; conditional gate pending"}));
+          /* 2026-12-15 / PL5-R1/R2 / INTERNAL/AI_AUTHORED.
+           * Conditional contribution only. Frozen source 67cf9dada and
+           * dual-platform run 49421314050, 17 strict nonempty pairs.
+           * Reuse the previously tested exact conditional/bounded evaluator;
+           * no new parameter search or registration. All negative rows retained.
+           */
+          {
+           const fixed=[["V410_007",70],["V410_011",96],["V410_012",2],
+            ["V410_014",23],["V410_016",10],["V410_020",25],["V410_021",11],
+            ["V410_022",3],["V410_024",1],["V410_026",45],["V410_037",44],
+            ["V410_038",17],["V410_039",4],["V410_040",41],["V410_041",42],
+            ["V410_044",24],["V410_045",28]];
+           const sortPairs=a=>a.slice().sort((x,y)=>x[0]<y[0]?-1:x[0]>y[0]?1:0);
+           const expectedPairs=JSON.stringify(sortPairs(fixed));
+           const sha="83e88fd48c3ecc255d977cd66003ba44b6b4146976f35fbfbff15116d59a4782";
+           if(N!==100000||u.K!==5138||digest(u.mask)!==sha||
+              ev.referenceCount!==104||ev.atoms!==99625||ev.minErrors!==28||
+              ev.splitAtoms!==28||ev.aliases.length||ev.complements.length||
+              JSON.stringify(sortPairs(ev.nonemptyAtMost100.map(r=>[r.id,r.K])))!==expectedPairs)
+             throw Error("unique color conditional frozen input");
+           const out=circularConditionalBounded(optIn104,u.mask,N,100);
+           const qualified=out.rows.filter(r=>r.bounded);
+           if(out.targetMinErrors!==28||out.qualified!==17||out.rows.length!==104||
+              JSON.stringify(sortPairs(qualified.map(r=>[r.id,r.both])))!==expectedPairs)
+             throw Error("unique color conditional frozen pairs");
+           for(const [i,r] of out.rows.entries()){
+            const p=ev.pairs[i],S=r.both+r.onlyReference;
+            if(r.id!==p.id||r.both!==p.both||r.onlyTarget!==p.onlyTarget||r.onlyReference!==p.onlyReference||
+               r.both+r.onlyTarget+r.onlyReference+p.neither!==N)
+             throw Error("unique color conditional four-cell parity");
+            if(r.bounded){
+             const envelope=conditionalEnvelopeV410(N,S,u.K,r.capacity,100);
+             if(!envelope.feasible||r.both<envelope.lo||r.both>envelope.hi||
+                r.minErrors>envelope.maxErrors||r.bounded.pairs!==5356)
+              throw Error("unique color conditional capacity parity");
+            }
+           }
+           const globalReplacement=boundedReplacement(optIn104,{id:"unique-color:entry",mask:u.mask},N);
+           if(globalReplacement.K!==u.K||globalReplacement.referenceCount!==104||
+              globalReplacement.pairs!==5356||globalReplacement.two.loss<28||
+              globalReplacement.one.loss<globalReplacement.two.loss||
+              globalReplacement.zero.loss!==u.K||hardRules.length!==87||scoreActual.namedRules!==87||
+              before.some((r,i)=>r.id!==optIn104[i].id||r.sha!==digest(optIn104[i].mask)||
+                r.sha!==digest(registry104.get(r.id))))
+             throw Error("unique color conditional isolation");
+           console.log(JSON.stringify({classification:"INTERNAL/AI_AUTHORED",
+            task:"unique three-color partition conditional contribution gate",
+            source:"67cf9dada0072e2e8561456390176db74c90f2e2",K:u.K,maskSha256:sha,
+            referenceCount:104,defaultCount:87,globalReplacement,
+            conditionalBoundedPairChecks:qualified.reduce((s,r)=>s+r.bounded.pairs,0),
+            ...out,negativeRows:104-out.strictNew,priorFingerprintsUnchanged:true,
+            decision:out.strictNew===0?"archive negative after CI":"research-only; remaining entry CI pending; no registration"}));
+          }
+          /* STATE / mission alignment: conforms. PL5-R1/R2 fixed conditional
+           * contribution gate; R3/R4 unmeasured, R5 unchanged. Reuse previous
+           * calibration and 12-05 index; earliest full wording and exhaustive
+           * cross-area dedup unresolved. No new mathematical priority claim.
+           * Existing evaluator independently retested on 4096 toy configurations.
+           * Source E3, new integrated gate pending; no local full repository run.
+           * No main, frozen data, defaults, registry, cap or workflow changes.
+           * Next sole task: verify complete dual-platform conditional reports and
+           * all CI, reject zero conditional contribution under unchanged gate.
+           */
          }
          /* STATE / 初心符合性审查: 符合.
           * R1/R2 static discovery, R3/R4 unmeasured, R5 unchanged.
@@ -8569,72 +8699,6 @@ function verifyUniqueThreeColorFilter(N=100000){
            * Origin PROJECT_ORIGIN_CALIBRATION_20261201.md; no registration in this change.
            */
           {
-           
-           function circularConditionalBounded(ref,target,N,cap){
-            const read=(m,n)=>(m[n>>3]>>(n&7))&1;
-            const audit=conditionalNovelty(ref,target,N,cap);
-            const rows=[];
-            for(const [j,r] of ref.entries()){
-             const selected=[];let both=0,total=0;
-             for(let n=0;n<N;n++){
-              const t=read(target,n);total+=t;
-              if(read(r.mask,n)){selected.push(n);both+=t;}
-             }
-             const S=selected.length,onlyTarget=total-both,onlyReference=S-both;
-             const eligible=both>0&&both<=cap&&onlyTarget>0&&onlyReference>0;
-             const q=audit.qualifying.find(p=>p.id===r.id);
-             if(eligible!==Boolean(q))throw Error('circular conditional eligibility parity');
-             if(!eligible){
-              rows.push({id:r.id,both,onlyTarget,onlyReference,disposition:both===0?'empty_intersection':both>cap?'over_cap':'non_strict_marginal'});
-              continue;
-             }
-             if(q.both!==both||q.onlyTarget!==onlyTarget||q.onlyReference!==onlyReference)throw Error('circular conditional pair parity');
-             // Restrict to reference support; retain all old masks as Boolean inputs.
-             const bytes=Math.ceil(S/8),tmask=new Uint8Array(bytes),base=ref.map(a=>({id:a.id,mask:new Uint8Array(bytes)})),groups=new Map();
-             for(let i=0;i<S;i++){
-              const n=selected[i],t=read(target,n);let sig=0n;
-              if(t)tmask[i>>3]|=1<<(i&7);
-              for(let k=0;k<ref.length;k++){
-               const v=read(ref[k].mask,n);sig=(sig<<1n)|BigInt(v);
-               if(v)base[k].mask[i>>3]|=1<<(i&7);
-              }
-              let g=groups.get(sig);if(!g){g=[0,0];groups.set(sig,g);}g[t]++;
-             }
-             let loss=0,split=0,H=0;
-             for(const g of groups.values()){loss+=Math.min(...g);split+=Number(g[0]>0&&g[1]>0);H+=Math.floor((g[0]+g[1])/2);}
-             if(loss!==q.minErrors||split!==q.splitAtoms||loss>H)throw Error('circular independent conditional loss');
-             let id='circular:conditional:target';while(base.some(a=>a.id===id))id+=':';
-             const bounded=boundedReplacement(base,{id,mask:tmask},S);
-             if(bounded.K!==both||bounded.referenceCount!==ref.length||bounded.pairs!==ref.length*(ref.length-1)/2||
-                bounded.zero.loss!==Math.min(both,onlyReference)||bounded.two.loss<loss||
-                bounded.one.loss<bounded.two.loss||bounded.zero.loss<bounded.one.loss)
-              throw Error('circular conditional bounded parity');
-             rows.push({id:r.id,both,onlyTarget,onlyReference,minErrors:loss,splitAtoms:split,capacity:H,bounded,
-               disposition:loss>0?'structural_pass':'zero_conditional_difference'});
-            }
-            if(rows.filter(r=>r.disposition==='structural_pass').length!==audit.strictNew||
-               rows.filter(r=>r.bounded).length!==audit.qualified)throw Error('circular conditional census');
-            return {targetMinErrors:audit.targetMinErrors,qualified:audit.qualified,strictNew:audit.strictNew,rows};
-           }
-           function testCircularConditionalBounded(){
-            let cases=0,eligible=0,truthTables=0;
-            for(let a=0;a<16;a++)for(let b=0;b<16;b++)for(let t=0;t<16;t++){
-             const refs=[{id:'a',mask:Uint8Array.of(a)},{id:'b',mask:Uint8Array.of(b)}];
-             const out=circularConditionalBounded(refs,Uint8Array.of(t),4,4);
-             for(let j=0;j<2;j++){
-              const r=j===0?a:b,q=out.rows[j];if(!q.bounded)continue;eligible++;
-              let best=5;
-              for(let f=0;f<16;f++){
-               let e=0;for(let n=0;n<4;n++)if((r>>n)&1){
-                const sig=((a>>n)&1)+2*((b>>n)&1);
-                e+=Number(((f>>sig)&1)!==((t>>n)&1));
-               }best=Math.min(best,e);truthTables++;
-              }
-              if(q.minErrors!==best||q.bounded.two.loss!==best)throw Error('circular conditional truth table oracle');
-             }cases++;
-            }
-            return {cases,eligible,truthTables};
-           }
            
            const roster=optIn104.map(r=>({id:r.id,sha:digest(r.mask)}));
            const frozenPairs=[['V410_007',80],['V410_012',20],['V410_018',20],['V410_020',29],
