@@ -8891,6 +8891,105 @@ function testMatchingRestricted(){
                aliases:glob.aliases,complements:glob.complements,strictNew,negativeRows:105-strictNew,rows,priorFingerprintsUnchanged:true,
                decision:pass?"research-only; remaining entry tests required":"archive negative after CI"}));
              }
+
+             /* PL5-R1/R2 | 2026-12-15 | INTERNAL/AI_AUTHORED.
+              * Fixed horizontal visibility: i<j adjacent iff each intervening
+              * digit is strictly less than both endpoints. Retain iff minimum
+              * vertex cover exceeds maximum matching. Adjacent positions form
+              * a path, hence matching=2; equivalently no independent triple.
+              * Luque et al., PRE 80 (2009), 046103,
+              * https://doi.org/10.1103/PhysRevE.80.046103; classical cover
+              * and matching inequalities, not a mathematical priority claim.
+              * Distinct from archived natural-visibility induced four-cycle
+              * filter (all labels degenerate). No threshold or parameter sweep.
+              * Frozen gate: no alias/complement, positive global loss and
+              * nonempty <=100 strict pair with positive conditional loss.
+              */
+             {
+              function hvgCoverAudit(){
+               const N=100000,mask=new Uint8Array(N/8),hist=[0,0,0,0,0,0];
+               const pop=Array.from({length:32},(_,n)=>n.toString(2).replace(/0/g,'').length);
+               function primary(d){
+                const adj=Array(5).fill(0);for(let i=0;i<5;i++){let high=-1;for(let j=i+1;j<5;j++){if(high<Math.min(d[i],d[j])){adj[i]|=1<<j;adj[j]|=1<<i;}high=Math.max(high,d[j]);}}
+                const I=[0],M=[0];for(let S=1;S<32;S++){const b=S&-S,i=31-Math.clz32(b),T=S^b;I[S]=Math.max(I[T],1+I[T&~adj[i]]);M[S]=M[T];for(let q=T&adj[i];q;q&=q-1)M[S]=Math.max(M[S],1+M[T^(q&-q)]);}
+                return [5-I[31],M[31]];
+               }
+               function oracle(d){
+                const E=[];for(let i=0;i<5;i++)for(let j=i+1;j<5;j++){let ok=true;for(let k=i+1;k<j;k++)if(d[k]>=d[i]||d[k]>=d[j])ok=false;if(ok)E.push((1<<i)|(1<<j));}
+                let tau=5,nu=0;for(let s=0;s<32;s++)if(pop[s]<tau&&E.every(e=>(s&e)!==0))tau=pop[s];for(let i=0;i<E.length;i++){nu=Math.max(nu,1);for(let j=i+1;j<E.length;j++)if(!(E[i]&E[j]))nu=2;}return [tau,nu];
+               }
+               let K=0,checks=0;for(let n=0;n<N;n++){
+                const d=Array.from(String(n).padStart(5,'0'),Number),p=primary(d),q=oracle(d),r=primary(d.slice().reverse());
+                if(p[0]!==q[0]||p[1]!==q[1]||p[0]!==r[0]||p[1]!==r[1]||p[1]!==2||p[0]<p[1])throw Error('HVG parity '+n);
+                hist[p[0]-p[1]]++;if(p[0]>p[1]){K++;mask[n>>3]|=1<<(n&7);}checks++;
+               }
+               for(const [d,tau] of [[[0,0,0,0,0],2],[[9,1,8,1,9],3]])if(primary(d).join()!==[tau,2].join()||oracle(d).join()!==[tau,2].join())throw Error('HVG control');
+               if(K<=0||K>=N||K!==N-hist[0])throw Error('HVG degenerate');
+               return {mask,K,hist,memberChecks:checks,reversalChecks:checks};
+              }
+              const hvg=hvgCoverAudit(),{mask:hm,...hc}=hvg;
+              if(hvg.K!==50016||hc.memberChecks!==N||hc.reversalChecks!==N||
+                 hc.hist.join()!=="49984,50016,0,0,0,0"||
+                 digest(hm)!=="096c6d1e2466522bcdc2d8b07c80eabe4d11f3004b5676a27f248a2825866d41")
+               throw Error("HVG frozen census drift");
+              const before=optIn105.map(r=>({id:r.id,sha:digest(r.mask)}));
+              const glob=cycle23Audit(optIn105,hvg),cond=conditionalNovelty(optIn105,hm,N,100);
+              // Independently compute quotient atoms via a BigInt signature.
+              const groups=new Map();
+              for(let n=0;n<N;n++){
+               let sig=0n;for(const r of optIn105)sig=(sig<<1n)|BigInt((r.mask[n>>3]>>(n&7))&1);
+               let a=groups.get(sig);if(!a){a=[0,0];groups.set(sig,a);}a[(hm[n>>3]>>(n&7))&1]++;
+              }
+              let loss=0,split=0;
+              const residual=Array(105).fill(0),splits=Array(105).fill(0);
+              for(const [sig,a] of groups){
+               const m=Math.min(...a);if(!m)continue;loss+=m;split++;
+               for(let i=0;i<105;i++)if((sig>>BigInt(104-i))&1n){residual[i]+=m;splits[i]++;}
+              }
+              const rows=glob.pairs.map((x,i)=>{
+               const eligible=x.both>0&&x.both<=100&&x.onlyTarget>0&&x.onlyReference>0;
+               const q=cond.qualifying.find(y=>y.id===x.id);
+               const z=registry105.compare(hm,optIn105[i].mask);
+               if(z.both!==x.both||z.onlyA!==x.onlyTarget||z.onlyB!==x.onlyReference||z.neither!==x.neither||
+                  eligible!==Boolean(q)||q&&(q.both!==x.both||q.onlyTarget!==x.onlyTarget||q.onlyReference!==x.onlyReference||q.minErrors!==residual[i]||q.splitAtoms!==splits[i])||
+                  residual[i]>Math.min(x.both,x.onlyReference)||residual[i]>loss)
+                 throw Error("HVG conditional parity");
+               return {...x,eligible,minErrors:residual[i],splitAtoms:splits[i],
+                disposition:!eligible?(x.both===0?"empty_intersection":x.both>100?"over_cap":"non_strict_marginal"):residual[i]>0?"structural_pass":"zero_conditional_difference"};
+              });
+              const strictNew=rows.filter(x=>x.disposition==="structural_pass").length;
+              if(N!==100000||optIn105.length!==105||hardRules.length!==87||rows.length!==105||
+                 glob.atoms!==groups.size||glob.minErrors!==loss||glob.splitAtoms!==split||
+                 cond.targetMinErrors!==loss||cond.strictNew!==strictNew||
+                 cond.qualified!==rows.filter(x=>x.eligible).length||
+                 before.some((x,i)=>x.id!==optIn105[i].id||x.sha!==digest(optIn105[i].mask)||x.sha!==digest(registry105.get(x.id))))
+                throw Error("HVG gate isolation");
+              const pass=glob.aliases.length===0&&glob.complements.length===0&&loss>0&&strictNew>0;
+              console.log(JSON.stringify({classification:"INTERNAL/AI_AUTHORED",task:"fixed horizontal visibility cover matching gap filtering screen",sourceHead:"d641cfd24d0489cd85adcfe164bc05eacaa86b9b",
+               ...hc,maskSha256:digest(hm),referenceCount:105,defaultCount:87,atoms:groups.size,minErrors:loss,splitAtoms:split,
+               aliases:glob.aliases,complements:glob.complements,strictNew,negativeRows:105-strictNew,rows,priorFingerprintsUnchanged:true,
+               decision:pass?"research-only; remaining entry tests required":"archive negative after CI"}));
+             }
+             /* STATE / 初心符合性审查: 符合. PL5-R1/R2 fixed new filter.
+              * 2026-11-01 11:48 UTC partial user wording recovered:
+              * 每一刀下去就是一个过滤算法; 11:52 UTC ESSE compression
+              * and independent rule checks; 11-30/12-01/05 calibration and
+              * current explicit charter control. Earliest complete original
+              * statement missing; cross-area dedup nonexhaustive.
+              * Scoped prior natural-visibility negative checked; no identical
+              * predicate located. Classical graph definitions; V3/N1/E1.
+              * Isolated JS: 100000 oracle and 100000 reversal checks.
+              * Python independent-triple full enumeration agrees K and hash.
+              * Source 8/8 CI success; prior edit-sort negative preserved.
+              * Main and specified refs, draft PR11/13/34 and Issue12 checked;
+              * runs 45358260089/45386515677/45416765482 failed application
+              * test step; 47980785928 Ubuntu registry reconciliation failed.
+              * R3/R4 unmeasured; R5 unchanged. No main, default, registry,
+              * frozen data, workflow or gate changes. Full local repository
+              * execution unavailable; integrated CI pending. Next sole task:
+              * compare complete dual-platform 105-row gate and all CI;
+              * retain negative or apply unchanged remaining entry tests.
+              */
              /* STATE / 初心符合性审查: 符合. Original candidate-space sculpting
               * preference traced to 2026-11-01; 11-23/26/30 authorization
               * summaries and 12-01/05 calibration align with current explicit
