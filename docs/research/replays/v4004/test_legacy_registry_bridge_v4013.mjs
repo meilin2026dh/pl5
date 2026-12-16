@@ -47,6 +47,60 @@ import crypto from 'node:crypto';
 import {spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import {createRegistry,crossingPartition,additiveCollision,compilePredicate} from './static_rule_registry_v4012.mjs';
+// Shared exact restricted Boolean replacement audit (unchanged helper).
+function auditMatchingRestricted(refs,target,anchorId,N){
+ const bit=(m,n)=>(m[n>>3]>>(n&7))&1;
+ const anchor=refs.find(r=>r.id===anchorId);
+ if(!anchor)throw Error("matching anchor absent");
+ const support=[];for(let n=0;n<N;n++)if(bit(anchor.mask,n))support.push(n);
+ const S=support.length;if(!S)throw Error("matching empty anchor");
+ const project=m=>{const b=new Uint8Array(Math.ceil(S/8));for(let i=0;i<S;i++)if(bit(m,support[i]))b[i>>3]|=1<<(i&7);return b;};
+ const base=refs.map(r=>({id:r.id,mask:project(r.mask)})),t={id:target.id,mask:project(target.mask)};
+ const group=new Map(),labels=Uint8Array.from(support,n=>bit(target.mask,n));
+ let K=0,capacity=0,loss=0,split=0;
+ for(let i=0;i<S;i++){
+  const n=support[i],key=refs.map((r,j)=>{
+   const b=bit(r.mask,n);if(b!==bit(base[j].mask,i))throw Error("matching projection parity");return b;
+  }).join("");
+  const b=labels[i];if(b!==bit(t.mask,i))throw Error("matching target projection");
+  K+=b;let g=group.get(key);if(!g){g=[0,0];group.set(key,g);}g[b]++;
+ }
+ for(const g of group.values()){capacity+=Math.floor((g[0]+g[1])/2);loss+=Math.min(...g);split+=Number(g[0]>0&&g[1]>0);}
+ const bounded=boundedReplacement(base,t,S);
+ // Independent direct contingency counts on original support, no packed word operations.
+ const raw=refs.map(r=>Uint8Array.from(support,n=>bit(r.mask,n)));
+ const fit=(a,b)=>{
+  const c=Array.from({length:b?4:a?2:1},()=>[0,0]);
+  for(let i=0;i<S;i++)c[(a?a[i]:0)+(b?2*b[i]:0)][labels[i]]++;
+  let loss=0,table=0;for(let k=0;k<c.length;k++){loss+=Math.min(...c[k]);if(c[k][1]>c[k][0])table|=1<<k;}
+  return {loss,table};
+ };
+ const zero=fit(null,null);let one=null,two=null,pairs=0;
+ for(let i=0;i<refs.length;i++){const q={ids:[refs[i].id],...fit(raw[i],null)};if(!one||q.loss<one.loss)one=q;}
+ for(let i=0;i<refs.length;i++)for(let j=i+1;j<refs.length;j++){
+  const q={ids:[refs[i].id,refs[j].id],...fit(raw[i],raw[j])};if(!two||q.loss<two.loss)two=q;pairs++;
+ }
+ if(JSON.stringify([zero,one,two])!==JSON.stringify([bounded.zero,bounded.one,bounded.two])||
+    bounded.K!==K||bounded.pairs!==pairs||bounded.two.loss<loss||loss>capacity||
+    bounded.one.loss<bounded.two.loss||bounded.zero.loss!==Math.min(K,S-K))
+  throw Error("matching restricted independent bounded parity");
+ return {S,K,capacity,loss,split,bounded,independentPairs:pairs};
+}
+function testMatchingRestricted(){
+ let cases=0,truthTables=0;
+ for(let a=1;a<16;a++)for(let b=0;b<16;b++)for(let t=0;t<16;t++){
+  const refs=[{id:"a",mask:Uint8Array.of(a)},{id:"b",mask:Uint8Array.of(b)}];
+  const out=auditMatchingRestricted(refs,{id:"target",mask:Uint8Array.of(t)},"a",4);
+  let best=5;for(let f=0;f<16;f++){
+   let e=0;for(let n=0;n<4;n++)if((a>>n)&1)e+=Number(((f>>(((a>>n)&1)+2*((b>>n)&1)))&1)!==((t>>n)&1));
+   best=Math.min(best,e);truthTables++;
+  }
+  if(out.bounded.two.loss!==best||out.loss!==best)throw Error("matching restricted truth table");
+  cases++;
+ }
+ return {cases,truthTables};
+}
+
 function reconcile(reference,legacy,createRegistry,domain){
  const check=(ok,msg)=>{if(!ok)throw Error(msg)};
  const registry=createRegistry(domain),rows=[],legacyRows=[],aliases=[],complements=[],crossConflicts=[];
@@ -8703,59 +8757,6 @@ function verifyLocalizedMatchingFilter(N=100000){
             */
            {
 
-function auditMatchingRestricted(refs,target,anchorId,N){
- const bit=(m,n)=>(m[n>>3]>>(n&7))&1;
- const anchor=refs.find(r=>r.id===anchorId);
- if(!anchor)throw Error("matching anchor absent");
- const support=[];for(let n=0;n<N;n++)if(bit(anchor.mask,n))support.push(n);
- const S=support.length;if(!S)throw Error("matching empty anchor");
- const project=m=>{const b=new Uint8Array(Math.ceil(S/8));for(let i=0;i<S;i++)if(bit(m,support[i]))b[i>>3]|=1<<(i&7);return b;};
- const base=refs.map(r=>({id:r.id,mask:project(r.mask)})),t={id:target.id,mask:project(target.mask)};
- const group=new Map(),labels=Uint8Array.from(support,n=>bit(target.mask,n));
- let K=0,capacity=0,loss=0,split=0;
- for(let i=0;i<S;i++){
-  const n=support[i],key=refs.map((r,j)=>{
-   const b=bit(r.mask,n);if(b!==bit(base[j].mask,i))throw Error("matching projection parity");return b;
-  }).join("");
-  const b=labels[i];if(b!==bit(t.mask,i))throw Error("matching target projection");
-  K+=b;let g=group.get(key);if(!g){g=[0,0];group.set(key,g);}g[b]++;
- }
- for(const g of group.values()){capacity+=Math.floor((g[0]+g[1])/2);loss+=Math.min(...g);split+=Number(g[0]>0&&g[1]>0);}
- const bounded=boundedReplacement(base,t,S);
- // Independent direct contingency counts on original support, no packed word operations.
- const raw=refs.map(r=>Uint8Array.from(support,n=>bit(r.mask,n)));
- const fit=(a,b)=>{
-  const c=Array.from({length:b?4:a?2:1},()=>[0,0]);
-  for(let i=0;i<S;i++)c[(a?a[i]:0)+(b?2*b[i]:0)][labels[i]]++;
-  let loss=0,table=0;for(let k=0;k<c.length;k++){loss+=Math.min(...c[k]);if(c[k][1]>c[k][0])table|=1<<k;}
-  return {loss,table};
- };
- const zero=fit(null,null);let one=null,two=null,pairs=0;
- for(let i=0;i<refs.length;i++){const q={ids:[refs[i].id],...fit(raw[i],null)};if(!one||q.loss<one.loss)one=q;}
- for(let i=0;i<refs.length;i++)for(let j=i+1;j<refs.length;j++){
-  const q={ids:[refs[i].id,refs[j].id],...fit(raw[i],raw[j])};if(!two||q.loss<two.loss)two=q;pairs++;
- }
- if(JSON.stringify([zero,one,two])!==JSON.stringify([bounded.zero,bounded.one,bounded.two])||
-    bounded.K!==K||bounded.pairs!==pairs||bounded.two.loss<loss||loss>capacity||
-    bounded.one.loss<bounded.two.loss||bounded.zero.loss!==Math.min(K,S-K))
-  throw Error("matching restricted independent bounded parity");
- return {S,K,capacity,loss,split,bounded,independentPairs:pairs};
-}
-function testMatchingRestricted(){
- let cases=0,truthTables=0;
- for(let a=1;a<16;a++)for(let b=0;b<16;b++)for(let t=0;t<16;t++){
-  const refs=[{id:"a",mask:Uint8Array.of(a)},{id:"b",mask:Uint8Array.of(b)}];
-  const out=auditMatchingRestricted(refs,{id:"target",mask:Uint8Array.of(t)},"a",4);
-  let best=5;for(let f=0;f<16;f++){
-   let e=0;for(let n=0;n<4;n++)if((a>>n)&1)e+=Number(((f>>(((a>>n)&1)+2*((b>>n)&1)))&1)!==((t>>n)&1));
-   best=Math.min(best,e);truthTables++;
-  }
-  if(out.bounded.two.loss!==best||out.loss!==best)throw Error("matching restricted truth table");
-  cases++;
- }
- return {cases,truthTables};
-}
-
             const fixedId="V410_039",targetId="localized-matching:entry";
             const expectedSha="a7b8acf88e6cd2255f046eb66fcfdcfb318018a5e0a589132e7968a8f7e28ea2";
             const fixed=rows.filter(r=>r.disposition==="structural_pass"),anchor=optIn104.find(r=>r.id===fixedId);
@@ -9441,6 +9442,72 @@ function buildMinimumDistinctPositiveGapCycle(){
                signChecks:dg.signChecks,reusedGateToyChecks:mgToy,atoms,residualMembers,residualAtoms:groups.length,
                ...dgAudit,negativeRows:105-dgAudit.strictNew,priorFingerprintsUnchanged:true,
                decision:dgPass?"research-only; remaining entry checks after CI":"archive negative after CI"}));
+              /* PL5-R1/R2 | 2026-12-16 | INTERNAL/AI_AUTHORED.
+               * Remaining static entry audit, fixed anchor from a01648c5.
+               * Reuse the previously tested restricted Boolean replacement
+               * helper; no new thresholds, no label selection, no registration.
+               */
+              {
+               const fixedId="legacy:modular_recurrence.recurrence_d4_eq_d2_plus_d3_mod10";
+               const targetId="minimum-distinct-gap:entry";
+               const fixed=dgAudit.rows.filter(r=>r.disposition==="structural_pass");
+               if(!dgPass||N!==100000||dg.members.length!==680||dgAudit.minErrors!==2||
+                  dgAudit.splitAtoms!==2||dgAudit.strictNew!==1||fixed.length!==1||
+                  fixed[0].id!==fixedId||fixed[0].both!==70||fixed[0].onlyTarget!==610||
+                  fixed[0].onlyReference!==9930||fixed[0].neither!==89390||
+                  fixed[0].minErrors!==1||fixed[0].splitAtoms!==1)
+                throw Error("distinct gap frozen positive anchor");
+               const target={id:targetId,mask:dg.mask};
+               const restricted=auditMatchingRestricted(optIn105,target,fixedId,N);
+               const envelope=conditionalEnvelopeV410(N,restricted.S,dg.members.length,restricted.capacity,100);
+               if(restricted.S!==10000||restricted.K!==70||restricted.loss!==1||restricted.split!==1||
+                  restricted.independentPairs!==5460||!envelope.feasible||restricted.K<envelope.lo||
+                  restricted.K>envelope.hi||restricted.loss>envelope.maxErrors||
+                  restricted.bounded.two.loss<restricted.loss)
+                throw Error("distinct gap remaining restricted entry");
+               const replacement=boundedReplacement(optIn105,target,N);
+               if(replacement.K!==680||replacement.referenceCount!==105||replacement.pairs!==5460||
+                  replacement.zero.loss!==680||replacement.two.loss<dgAudit.minErrors||
+                  replacement.one.loss<replacement.two.loss||replacement.zero.loss<replacement.one.loss)
+                throw Error("distinct gap remaining global entry");
+               const scratch=createRegistry(N);
+               for(const r of optIn105)scratch.register(r.id,r.mask);
+               const row=scratch.register(targetId,dg.mask);
+               if(row.K!==680||row.degenerate||row.matches.length)throw Error("distinct gap scratch identity");
+               const comparisons=optIn105.map((r,i)=>{
+                const x=scratch.pair(targetId,r.id),y=dgAudit.rows[i];
+                if(r.id!==y.id||x.both!==y.both||x.onlyA!==y.onlyTarget||
+                   x.onlyB!==y.onlyReference||x.neither!==y.neither||
+                   x.both+x.onlyA+x.onlyB+x.neither!==N)
+                 throw Error("distinct gap scratch pair parity");
+                return y;
+               });
+               const copy=scratch.get(targetId);copy[0]^=255;
+               let duplicate=false;try{scratch.register(targetId,dg.mask)}catch{duplicate=true;}
+               if(!duplicate||digest(scratch.get(targetId))!==dgSha||
+                  before.some((x,i)=>x.id!==optIn105[i].id||x.sha!==digest(optIn105[i].mask)||
+                   x.sha!==digest(scratch.get(x.id))||x.sha!==digest(registry105.get(x.id)))||
+                  optIn105.length!==105||hardRules.length!==87||scoreActual.namedRules!==87)
+                throw Error("distinct gap remaining entry isolation");
+               console.log(JSON.stringify({classification:"INTERNAL/AI_AUTHORED",
+                task:"minimum distinct positive cyclic absolute-gap perimeter remaining entry audit",
+                source:"a01648c5d738072bb4987ee8810e95378d9d7c1c",K:dg.members.length,maskSha256:dgSha,
+                referenceCount:105,defaultCount:87,globalMinErrors:dgAudit.minErrors,fixed:fixed[0],
+                restricted,envelope,replacement,registryPairChecks:comparisons.length,negativeRows:104,
+                comparisons,duplicateRejected:duplicate,priorFingerprintsUnchanged:true,
+                decision:"research-only; remaining entry audit CI pending; no registration"}));
+              }
+              /* STATE / 初心符合性审查: 符合. PL5-R1/R2: remaining entry audit
+               * for a fixed rule with prior cross-platform structural evidence.
+               * Dec 1/5 calibration reused; earliest full charter and exhaustive
+               * cross-area dedup missing. Classical Boolean reconstruction,
+               * no mathematical priority claim. Historical coverage, deletion
+               * and controlled cost unmeasured. No main, frozen data, registry,
+               * defaults, workflow, budget or admission threshold change.
+               * Next: verify the remaining entry report and all CI before
+               * separately packaging the fixed rule; retain negative evidence.
+               */
+
               /* STATE / 初心符合性审查: 符合. PL5-R1/R2: fixed fine-grained
                * equality-case filter after seven coarse negative classes.
                * November 1 partial charter and December 1/5 calibration reused;
