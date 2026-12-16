@@ -9655,6 +9655,100 @@ function verifySubdividedClawPrufer(){
                   atoms:pfAtoms,residualAtoms:pfGroups.length,residualMembers:pfResidualMembers,
                   ...pfAudit,negativeRows:106-pfAudit.strictNew,priorFingerprintsUnchanged:true,
                   decision:pfPass?"research-only; remaining entry checks after CI":"archive negative after CI"}));
+                 /* PL5-R1/R2 | 2026-12-16 | INTERNAL/AI_AUTHORED.
+                  * Fixed minimal zero-sum sequence in C10: sum is zero
+                  * modulo ten, but no nonempty proper subsequence sums
+                  * to zero. The five digits are the five group elements.
+                  * Classical definition: Gao and Geroldinger (2005),
+                  * https://doi.org/10.1112/S0024609305004315
+                  * No mathematical priority, threshold search or selection
+                  * using residual labels. Fixed 106-reference gate, cap 100,
+                  * strict bidirectional marginal and positive conditional loss.
+                  * No registration unless the unchanged entry gate passes.
+                  */
+                 {
+function verifyMinimalZeroSumC10(){
+ const N=100000,mask=new Uint8Array(N/8),members=[];
+ let memberChecks=0,properSubsetChecks=0;
+ // Complement symmetry: under total sum 0 mod 10, a proper zero-sum
+ // subsequence of five terms has a zero-sum complement. It suffices
+ // to test subsequences of length one or two.
+ function keep(d){
+  if(d.reduce((s,v)=>s+v,0)%10!==0||d.includes(0))return false;
+  for(let i=0;i<5;i++)for(let j=i+1;j<5;j++)if((d[i]+d[j])%10===0)return false;
+  return true;
+ }
+ // Exhaustive independent subset oracle, with no complement reduction.
+ function oracle(d){
+  if(d.reduce((s,v)=>s+v,0)%10!==0)return false;
+  let ok=true;
+  for(let m=1;m<31;m++){
+   let sum=0;
+   for(let j=0;j<5;j++)if((m>>j)&1)sum+=d[j];
+   properSubsetChecks++;
+   if(sum%10===0)ok=false;
+  }
+  return ok;
+ }
+ for(let n=0;n<N;n++){
+  const d=Array.from(String(n).padStart(5,"0"),Number);
+  const k=keep(d);
+  if(k!==oracle(d))throw Error("minimal zero-sum subset oracle");
+  if(k){mask[n>>3]|=1<<(n&7);members.push(n);}
+  memberChecks++;
+ }
+ if(members.length!==1344||memberChecks!==N||properSubsetChecks!==300000)
+  throw Error("minimal zero-sum frozen census");
+ return {mask,members,K:members.length,memberChecks,properSubsetChecks};
+}
+                  const zs=verifyMinimalZeroSumC10(),zsSha=digest(zs.mask);
+                  if(zsSha!=="2990418b19d6a4581a758b13c73222621a55156154f588fc51e67c6d9f3f246f"||
+                     optIn106.length!==106||hardRules.length!==87||scoreActual.namedRules!==87||
+                     new Set(optIn106.map(r=>r.id)).size!==106)
+                   throw Error("minimal zero-sum frozen scope");
+                  const zsBefore=optIn106.map(r=>({id:r.id,sha:digest(r.mask)}));
+                  // Reuse the exact residual classes of the unchanged
+                  // 106 references. The previously rejected tree is not
+                  // included in the reference inventory.
+                  const zsAudit=minimumGapResidualStats(pfRef,zs.mask,zs.members,N,pfGroups,100);
+                  for(let i=0;i<zsAudit.rows.length;i++){
+                   const x=zsAudit.rows[i],y=registry106.compare(zs.mask,optIn106[i].mask);
+                   if(x.id!==optIn106[i].id||x.both!==y.both||x.onlyTarget!==y.onlyA||
+                      x.onlyReference!==y.onlyB||x.neither!==y.neither)
+                    throw Error("minimal zero-sum pair oracle");
+                  }
+                  if(zsAudit.strictNew>0){
+                   const c=conditionalNovelty(optIn106,zs.mask,N,100);
+                   if(c.targetMinErrors!==zsAudit.minErrors||c.strictNew!==zsAudit.strictNew||
+                      c.qualified!==zsAudit.rows.filter(r=>r.eligible).length||
+                      c.qualifying.some(x=>!zsAudit.rows.some(r=>r.id===x.id&&r.eligible&&
+                       r.both===x.both&&r.onlyTarget===x.onlyTarget&&r.onlyReference===x.onlyReference&&
+                       r.minErrors===x.minErrors&&r.splitAtoms===x.splitAtoms)))
+                    throw Error("minimal zero-sum unchanged conditional gate");
+                  }
+                  if(zsBefore.some((x,i)=>x.id!==optIn106[i].id||x.sha!==digest(optIn106[i].mask)||
+                     x.sha!==digest(registry106.get(x.id))))throw Error("minimal zero-sum registry isolation");
+                  const zsPass=zsAudit.minErrors>0&&zsAudit.strictNew>0&&
+                     zsAudit.aliases.length===0&&zsAudit.complements.length===0;
+                  console.log(JSON.stringify({classification:"INTERNAL/AI_AUTHORED",
+                   task:"fixed C10 minimal zero-sum sequence filtering operator",
+                   sourceHead:"ef1fa07019d32a8c68b18365bfd25a198bf51b47",
+                   referenceCount:106,defaultCount:87,cap:100,K:zs.K,maskSha256:zsSha,
+                   memberChecks:zs.memberChecks,properSubsetChecks:zs.properSubsetChecks,
+                   atoms:pfAtoms,residualAtoms:pfGroups.length,residualMembers:pfResidualMembers,
+                   ...zsAudit,negativeRows:106-zsAudit.strictNew,priorFingerprintsUnchanged:true,
+                   decision:zsPass?"research-only; remaining entry checks after CI":"archive negative after CI"}));
+                 }
+                 /* STATE / mission alignment: conforms. R1/R2 fixed group
+                  * structure, isolated V3/N1/E1; no new mathematical theorem.
+                  * Earliest full charter and cross-area exhaustive dedup missing.
+                  * R3/R4 historical coverage and cost unmeasured; R5 current
+                  * integrated CI and full local repository run pending.
+                  * No main, frozen data, default, registry, budget, threshold
+                  * or workflow change. Preserve all negative rows.
+                  * Next sole task: compare exact dual-platform reports and all CI.
+                  */
+
                 }
                 /* STATE / mission alignment: conforms. R1/R2 new fixed tree
                  * structure, prior CI E3, new isolated V3/N1/E1. Earliest
