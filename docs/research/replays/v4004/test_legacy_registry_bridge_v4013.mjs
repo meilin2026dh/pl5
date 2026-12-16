@@ -1,3 +1,4 @@
+import {distinctGapAsset,distinctGapKeep,compileDistinctGapMask,testDistinctGapAsset} from './minimum_distinct_gap_asset_v410_047.mjs';
 import {editSortAudit} from './edit_sort_alignment_screen_20261215.mjs';
 import {localizedMatchingAsset,localizedMatchingKeep,compileLocalizedMatchingMask,testLocalizedMatchingAsset} from './localized_matching_asset_v410_046.mjs';
 import {incrementWindowAsset,incrementWindowKeep,compileIncrementWindowMask,testIncrementWindowAsset} from './local_increment_label_two_asset_v410_045.mjs';
@@ -582,7 +583,7 @@ const assetTest=testCentralMatrixAsset(centralMatrixKeep,compileCentralMatrixMas
 const assetMask=compileCentralMatrixMask();
 const currentAssetManifest=catalog.researchAssetExtensions;
 const assetManifest=currentAssetManifest.slice(0,14); // historical frozen roster
-if(currentAssetManifest.length!==18||new Set(currentAssetManifest.map(x=>x.id)).size!==18||catalog.knownStaticConfigurations!==105||catalog.staticScope.researchAssetExtensions!==18||!Array.isArray(assetManifest)||assetManifest.length!==14||Object.entries(centralMatrixAsset).some(([k,v])=>assetManifest[0][k]!==v)||assetManifest[0].module!=="central_matrix_word_asset_v4041.mjs"||assetManifest[0].acceptance!=="REGISTERED_RESEARCH_CI_PENDING")throw Error("asset manifest drift");
+if(currentAssetManifest.length!==19||new Set(currentAssetManifest.map(x=>x.id)).size!==19||catalog.knownStaticConfigurations!==106||catalog.staticScope.researchAssetExtensions!==19||!Array.isArray(assetManifest)||assetManifest.length!==14||Object.entries(centralMatrixAsset).some(([k,v])=>assetManifest[0][k]!==v)||assetManifest[0].module!=="central_matrix_word_asset_v4041.mjs"||assetManifest[0].acceptance!=="REGISTERED_RESEARCH_CI_PENDING")throw Error("asset manifest drift");
 if(assetTest.checks!==100000||assetTest.rejected!==9||assetTest.K!==centralMatrixAsset.K||digest(assetMask)!==centralMatrixAsset.maskSha256||!assetMask.every((v,i)=>v===centralVerified.mask[i]))throw Error("asset frozen parity");
 const frozenBefore=hardRules.map(r=>({id:r.id,sha:digest(r.mask)}));
 const assetRegistry=createRegistry(100000);
@@ -9496,6 +9497,46 @@ function buildMinimumDistinctPositiveGapCycle(){
                 restricted,envelope,replacement,registryPairChecks:comparisons.length,negativeRows:104,
                 comparisons,duplicateRejected:duplicate,priorFingerprintsUnchanged:true,
                 decision:"research-only; remaining entry audit CI pending; no registration"}));
+               // V410_047: separate opt-in asset, based on accepted frozen entry evidence.
+               {
+                const entry=currentAssetManifest[18],tested=testDistinctGapAsset(distinctGapKeep,compileDistinctGapMask);
+                const compiled=compileDistinctGapMask(),assetId=distinctGapAsset.id;
+                if(!entry||Object.entries(distinctGapAsset).some(([k,v])=>entry[k]!==v)||
+                   entry.module!=='minimum_distinct_gap_asset_v410_047.mjs'||entry.acceptance!=='REGISTERED_RESEARCH_CI_PENDING'||
+                   tested.K!==680||tested.checks!==N||tested.rotationChecks!==N||tested.reversalChecks!==N||
+                   tested.complementChecks!==N||tested.sequences!==240||tested.signChecks!==3840||
+                   tested.rejected!==9||tested.byteChecks!==N/8||!tested.freshMask||
+                   digest(compiled)!==dgSha||!compiled.every((v,i)=>v===dg.mask[i])||
+                   restricted.loss!==1||restricted.bounded.two.loss!==66||replacement.two.loss!==680)
+                 throw Error("distinct gap packaged asset parity");
+                const registry106=createRegistry(N);
+                for(const r of optIn105)registry106.register(r.id,r.mask);
+                const registered=registry106.register(assetId,compiled);
+                if(registered.K!==680||registered.degenerate||registered.matches.length)throw Error("distinct gap packaged identity");
+                const pairs=optIn105.map(r=>registry106.pair(assetId,r.id));
+                for(let i=0;i<pairs.length;i++){
+                 const x=pairs[i],y=comparisons[i];
+                 if(optIn105[i].id!==y.id||x.both!==y.both||x.onlyA!==y.onlyTarget||
+                    x.onlyB!==y.onlyReference||x.neither!==y.neither||x.both+x.onlyA+x.onlyB+x.neither!==N)
+                  throw Error("distinct gap packaged pair parity");
+                }
+                const ai=optIn105.findIndex(r=>r.id===fixedId);
+                if(ai<0||pairs[ai].both!==70)throw Error("distinct gap packaged fixed pair");
+                const optIn106=[...optIn105,{id:assetId,mask:compiled,family:distinctGapAsset.family}];
+                const detached=registry106.get(assetId);detached[0]^=255;
+                let duplicateRejected=false;try{registry106.register(assetId,compiled)}catch{duplicateRejected=true;}
+                if(!duplicateRejected||digest(registry106.get(assetId))!==dgSha||
+                   optIn106.length!==106||new Set(optIn106.map(r=>r.id)).size!==106||
+                   before.some((x,i)=>x.id!==optIn105[i].id||x.sha!==digest(optIn105[i].mask)||
+                    x.sha!==digest(registry106.get(x.id))||x.sha!==digest(registry105.get(x.id)))||
+                   optIn105.length!==105||hardRules.length!==87||scoreActual.namedRules!==87)
+                 throw Error("distinct gap packaged isolation");
+                console.log(JSON.stringify({classification:"INTERNAL/AI_AUTHORED",task:"V410_047 distinct gap research asset package",
+                 decisionCommit:distinctGapAsset.decisionCommit,assetId,...tested,maskSha256:dgSha,
+                 referenceCount:105,optInCount:106,defaultCount:87,registryPairChecks:pairs.length,
+                 fixedPair:{id:fixedId,K:70,conditionalLoss:1},negativeRows:104,duplicateRejected,
+                 priorFingerprintsUnchanged:true,decision:"research-only package; integrated CI pending"}));
+               }
               }
               /* STATE / 初心符合性审查: 符合. PL5-R1/R2: remaining entry audit
                * for a fixed rule with prior cross-platform structural evidence.
