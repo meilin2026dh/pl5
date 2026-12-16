@@ -9364,6 +9364,99 @@ function gapShapeToy(){
                featureChecks:shapeP.featureChecks,baseClasses:shapeP.baseClasses,toyChecks:shapeToy,
                intersectionBitChecks:shapeAudit.checks,shapeRows,feasiblePairs:shapeAudit.rows,
                priorFingerprintsUnchanged:true,decision:"preflight only; retain every shape result; no registration"}));
+
+              /* PL5-R1/R2 | 2026-12-16 | INTERNAL/AI_AUTHORED.
+               * Fixed fine-grained filter, not selected from residual labels.
+               * Five distinct positive integer gaps have sum >=15. Closed
+               * integer walks have even total variation, so the lower bound
+               * is 16, uniquely realized in magnitudes by [1,2,3,4,6].
+               * Closure is attainable (2+6=1+3+4). Freeze the equality
+               * case, no threshold search, no use of historical input.
+               * Reject if the frozen full-domain oracle, fingerprint,
+               * nonredundancy, or unchanged 1..100 pair gate fails.
+               * Classical arithmetic, no mathematical priority claim.
+               */
+function buildMinimumDistinctPositiveGapCycle(){
+ const N=100000,mask=new Uint8Array(N/8),oracle=new Uint8Array(N/8),members=[];
+ const bit=(m,n)=>(m[n>>3]>>(n&7))&1;
+ const add=(m,n)=>{m[n>>3]|=1<<(n&7);};
+ for(let n=0;n<N;n++){
+  const d=Array.from(String(n).padStart(5,"0"),Number);
+  const g=d.map((x,i)=>Math.abs(x-d[(i+1)%5]));
+  if(g.every(x=>x>0)&&new Set(g).size===5&&g.reduce((a,b)=>a+b,0)===16){add(mask,n);members.push(n);}
+ }
+ // Independently enumerate all permutations of the unique feasible
+ // magnitude multiset and all sign assignments satisfying closure.
+ const mags=[1,2,3,4,6];let sequences=0,constructed=0,signChecks=0;
+ function visit(p,left){
+  if(left.length){for(let i=0;i<left.length;i++)visit([...p,left[i]],left.filter((_,j)=>j!==i));return;}
+  for(let b=0;b<32;b++){
+   signChecks++;
+   const steps=p.map((x,i)=>(b&(1<<i))?x:-x);
+   if(steps.reduce((a,b)=>a+b,0)!==0)continue;
+   sequences++;
+   for(let x=0;x<10;x++){
+    let v=x,n=x,valid=true;
+    for(let i=0;i<4;i++){v+=steps[i];if(v<0||v>9){valid=false;break;}n=10*n+v;}
+    if(!valid)continue;
+    if(v+steps[4]!==x||bit(oracle,n))throw Error("distinct gap closure construction");
+    add(oracle,n);constructed++;
+   }
+  }
+ }
+ visit([],mags);
+ for(let n=0;n<N;n++)if(bit(mask,n)!==bit(oracle,n))throw Error("distinct gap full-domain oracle");
+ if(sequences!==240||signChecks!==3840||constructed!==680||members.length!==680)throw Error("distinct gap census");
+ return {mask,members,sequences,constructed,signChecks,memberChecks:N};
+}
+              const dg=buildMinimumDistinctPositiveGapCycle(),dgSha=digest(dg.mask);
+              if(dgSha!=="a0eff4dbb2f37da15cbfba0bac1be02fcbb510f807982c5feb158705f3ec9ffa")
+               throw Error("distinct gap frozen fingerprint");
+              const dgLabel=p.labels[dg.members[0]];
+              if(p.sizes[dgLabel]!==dg.members.length||dg.members.some(n=>p.labels[n]!==dgLabel))
+               throw Error("distinct gap fiber equivalence");
+              const dgAudit=minimumGapResidualStats(mgRef,dg.mask,dg.members,N,groups,100);
+              for(let i=0;i<dgAudit.rows.length;i++){
+               const r=dgAudit.rows[i],z=registry105.compare(dg.mask,optIn105[i].mask);
+               if(r.both!==z.both||r.onlyTarget!==z.onlyA||r.onlyReference!==z.onlyB||r.neither!==z.neither)
+                throw Error("distinct gap registry comparison");
+              }
+              if(dgAudit.strictNew>0){
+               const c=conditionalNovelty(optIn105,dg.mask,N,100);
+               if(c.targetMinErrors!==dgAudit.minErrors||c.strictNew!==dgAudit.strictNew||
+                c.qualified!==dgAudit.rows.filter(r=>r.eligible).length||
+                c.qualifying.some(x=>!dgAudit.rows.some(r=>r.id===x.id&&r.eligible&&
+                 r.both===x.both&&r.onlyTarget===x.onlyTarget&&r.onlyReference===x.onlyReference&&
+                 r.minErrors===x.minErrors&&r.splitAtoms===x.splitAtoms)))
+                throw Error("distinct gap unchanged conditional gate");
+              }
+              if(before.some((x,i)=>x.id!==optIn105[i].id||x.sha!==digest(optIn105[i].mask)||
+                x.sha!==digest(registry105.get(x.id))))throw Error("distinct gap fingerprint isolation");
+              const dgPass=dgAudit.minErrors>0&&dgAudit.strictNew>0&&
+                dgAudit.aliases.length===0&&dgAudit.complements.length===0;
+              console.log(JSON.stringify({classification:"INTERNAL/AI_AUTHORED",
+               task:"minimum distinct positive cyclic absolute-gap perimeter filter",sourceHead:"75c85a57fea5edf63a9bf95b5ebb9f57f3677a52",
+               referenceCount:105,defaultCount:87,cap:100,K:dg.members.length,maskSha256:dgSha,
+               memberChecks:dg.memberChecks,constructiveSequences:dg.sequences,constructed:dg.constructed,
+               signChecks:dg.signChecks,reusedGateToyChecks:mgToy,atoms,residualMembers,residualAtoms:groups.length,
+               ...dgAudit,negativeRows:105-dgAudit.strictNew,priorFingerprintsUnchanged:true,
+               decision:dgPass?"research-only; remaining entry checks after CI":"archive negative after CI"}));
+              /* STATE / 初心符合性审查: 符合. PL5-R1/R2: fixed fine-grained
+               * equality-case filter after seven coarse negative classes.
+               * November 1 partial charter and December 1/5 calibration reused;
+               * earliest full charter and cross-area exhaustive dedup missing.
+               * Scoped bridge check found no identical fixed perimeter case;
+               * V3 isolated constructive JS and independent Python checks,
+               * N0 elementary arithmetic, E1 static; no priority claim.
+               * Parent 9 PR workflows and push check successful; main and named
+               * branches unchanged, PR11/13/34 drafts, Issue12 open.
+               * R3/R4 historical coverage, deletion and comparative cost
+               * unmeasured; R5 unchanged. Full repo and current CI pending.
+               * No main, frozen data, registry, defaults, workflow, budget,
+               * or admission gate changes. Next sole task: compare full
+               * dual-platform 105-row report and all current CI; package
+               * only after unchanged admission tests, otherwise keep negative.
+               */
               /* STATE / 初心符合性审查: 符合。 R1/R2: seven predeclared mathematical
                * feature classes and exact residual-first screening, no fitted rule.
                * Nov 1 partial charter and Dec 1/5 calibration reused; earliest
