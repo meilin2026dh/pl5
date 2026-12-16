@@ -9259,6 +9259,125 @@ function minimumGapToy(){
                toyChecks:mgToy,atoms,residualMembers,residualAtoms:groups.length,
                ...mgAudit,negativeRows:105-mgAudit.strictNew,priorFingerprintsUnchanged:true,
                decision:mgPass?"research-only; remaining entry checks after CI":"archive negative after CI"}));
+
+              /* PL5-R1/R2 | 2026-12-16 | INTERNAL/AI_AUTHORED.
+               * Sole task: preflight a complete finite feature subfamily, not
+               * select a new filter. The seven integer partitions of five are
+               * precisely the possible multiplicity shapes of five cyclic gaps.
+               * Values and order are forgotten, but frequency structure remains.
+               * Freeze all seven shapes before consulting residual counts.
+               * For shape H, sum min(|A intersect H|, |A minus H|) over
+               * nonsingleton Boolean atoms A: singleton loss is zero.
+               * For reference R restrict to atoms inside R. Positive conditional
+               * loss is necessary and sufficient for a conditional split.
+               * Only those pairs need intersection counting, stopping at cap+1.
+               * A shape is feasible only with positive loss, 1..100 intersection
+               * and both strict margins. No selection, threshold scan, registry
+               * insertion or full gate execution here. All seven dispositions
+               * retained. Prior complete multiset census is not evidence for
+               * any particular coarsening. Elementary partition arithmetic.
+               */
+function gapShapePartition(N,baseLabels){
+ const shapes=["5","41","32","311","221","2111","11111"], labels=new Uint8Array(N),sizes=shapes.map(()=>0),base=new Map();
+ for(let n=0;n<N;n++){
+  let v=n;const d=[];for(let i=0;i<5;i++){d.push(v%10);v=Math.floor(v/10);}
+  const f=Array(10).fill(0);for(let i=0;i<5;i++)f[Math.abs(d[i]-d[(i+1)%5])]++;
+  const key=f.filter(x=>x).sort((a,b)=>b-a).join("");
+  const e=Array.from(String(n).padStart(5,"0"),Number);
+  const g=e.map((x,i)=>Math.abs(x-e[(i+1)%5])).sort((a,b)=>a-b),runs=[];
+  for(let i=0;i<g.length;){let j=i+1;while(j<g.length&&g[j]===g[i])j++;runs.push(j-i);i=j;}
+  const k=shapes.indexOf(key);
+  if(k<0||runs.sort((a,b)=>b-a).join("")!==key)throw Error("gap shape independent feature check");
+  if(baseLabels){const b=baseLabels[n];if(base.has(b)&&base.get(b)!==k)throw Error("gap shape coarsening");base.set(b,k);}
+  labels[n]=k;sizes[k]++;
+ }
+ return {shapes,labels,sizes,featureChecks:N,baseClasses:base.size};
+}
+function gapShapePreflight(ref,N,labels,sizes,groups,cap){
+ const bit=(m,n)=>(m[n>>3]>>(n&7))&1;
+ if(labels.length!==N||sizes.reduce((a,b)=>a+b,0)!==N||!Number.isInteger(cap)||cap<1)throw Error("shape scope");
+ const members=sizes.map(()=>[]),seen=new Set(),packed=[],globalLoss=sizes.map(()=>0),globalSplit=sizes.map(()=>0);
+ for(let n=0;n<N;n++){if(!members[labels[n]])throw Error("shape label");members[labels[n]].push(n);}
+ if(members.some((g,k)=>g.length!==sizes[k]))throw Error("shape sizes");
+ for(const g of groups){
+  if(g.length<2||g.some(n=>n<0||n>=N||seen.has(n)))throw Error("shape groups");
+  const count=sizes.map(()=>0);for(const n of g){seen.add(n);count[labels[n]]++;}
+  const split=count.map(x=>Math.min(x,g.length-x));
+  if(split.some(x=>x)){packed.push({g,split});for(let k=0;k<sizes.length;k++)if(split[k]){globalLoss[k]+=split[k];globalSplit[k]++;}}
+ }
+ let checks=0;const eligible=sizes.map(()=>0), conditional=sizes.map(()=>0),overCap=sizes.map(()=>0),marginFail=sizes.map(()=>0),rows=[];
+ for(const r of ref){
+  if(r.mask.length!==Math.ceil(N/8)||!Number.isInteger(r.S)||r.S<0||r.S>N)throw Error("shape reference");
+  const loss=sizes.map(()=>0);
+  for(const {g,split} of packed){const b=bit(r.mask,g[0]);if(g.some(n=>bit(r.mask,n)!==b))throw Error("shape atom");if(b)for(let k=0;k<sizes.length;k++)loss[k]+=split[k];}
+  for(let k=0;k<sizes.length;k++){
+   if(!loss[k])continue;conditional[k]++;
+   let both=0;
+   for(const n of members[k]){checks++;both+=bit(r.mask,n);if(both>cap)break;}
+   if(both>cap){overCap[k]++;continue;}
+   if(both<1||both>=r.S||both>=sizes[k]){marginFail[k]++;continue;}
+   if(loss[k]>Math.min(both,r.S-both))throw Error("shape conditional loss bounds");
+   eligible[k]++;rows.push({id:r.id,k,both,minErrors:loss[k]});
+  }
+ }
+ if(conditional.some((x,k)=>x!==eligible[k]+overCap[k]+marginFail[k]))throw Error("shape dispositions");
+ return {globalLoss,globalSplit,conditional,eligible,overCap,marginFail,checks,rows};
+}
+function gapShapeToy(){
+ let checks=0;const parts=[];function make(a){if(a.length===4){parts.push(a);return;}for(let k=0;k<=1+Math.max(-1,...a);k++)make([...a,k]);}make([]);
+ const bit=(m,n)=>(m>>n)&1,pop=m=>[0,1,2,3].reduce((s,n)=>s+bit(m,n),0);
+ for(const labels of parts)for(let a=0;a<16;a++)for(let b=0;b<16;b++){
+  const sizes=Array(1+Math.max(...labels)).fill(0);for(const k of labels)sizes[k]++;
+  const by=new Map();for(let n=0;n<4;n++){const s=bit(a,n)+2*bit(b,n);if(!by.has(s))by.set(s,[]);by.get(s).push(n);}
+  const groups=[...by.values()].filter(g=>g.length>1),ref=[a,b].map((m,i)=>({id:String(i),mask:Uint8Array.of(m),S:pop(m)}));
+  for(let cap=1;cap<=4;cap++){
+   const z=gapShapePreflight(ref,4,labels,sizes,groups,cap);
+   for(let k=0;k<sizes.length;k++){
+    const t=labels.reduce((m,x,n)=>x===k?m|(1<<n):m,0);
+    let global=4;for(let f=0;f<16;f++){let e=0;for(let n=0;n<4;n++)e+=Number(bit(t,n)!==bit(f,bit(a,n)+2*bit(b,n)));global=Math.min(global,e);}
+    if(z.globalLoss[k]!==global)throw Error("shape global oracle");
+    for(const [i,m] of [a,b].entries()){
+     let loss=4;for(let f=0;f<16;f++){let e=0;for(let n=0;n<4;n++)if(bit(m,n))e+=Number(bit(t,n)!==bit(f,bit(a,n)+2*bit(b,n)));loss=Math.min(loss,e);}
+     const both=pop(m&t),pass=loss>0&&both>0&&both<=cap&&both<pop(m)&&both<sizes[k],row=z.rows.find(r=>r.id===String(i)&&r.k===k);
+     if(Boolean(row)!==pass||row&&(row.both!==both||row.minErrors!==loss))throw Error("shape conditional oracle");checks++;
+    }
+   }
+  }
+ }
+ return checks;
+}
+              const shapeP=gapShapePartition(N,p.labels),shapeToy=gapShapeToy();
+              if(shapeP.sizes.join()!=="10,1570,1700,11520,17440,46240,21520"||
+                 shapeP.baseClasses!==494||shapeToy!==75776||shapeP.featureChecks!==N)
+               throw Error("gap multiplicity frozen census");
+              const shapeAudit=gapShapePreflight(mgRef,N,shapeP.labels,shapeP.sizes,groups,100);
+              if(shapeAudit.checks>N*mgRef.length||
+                 before.some((x,i)=>x.id!==optIn105[i].id||x.sha!==digest(optIn105[i].mask)||
+                   x.sha!==digest(registry105.get(x.id))))throw Error("gap multiplicity isolation");
+              const shapeRows=shapeP.shapes.map((shape,k)=>({shape,K:shapeP.sizes[k],
+               minErrors:shapeAudit.globalLoss[k],splitAtoms:shapeAudit.globalSplit[k],
+               conditionalReferences:shapeAudit.conditional[k],overCap:shapeAudit.overCap[k],
+               strictMarginFailure:shapeAudit.marginFail[k],feasibleReferences:shapeAudit.eligible[k]}));
+              console.log(JSON.stringify({classification:"INTERNAL/AI_AUTHORED",
+               task:"cyclic gap multiplicity shape preflight",sourceHead:"0f584fae58e922bfe7698562921dc3349ad30027",
+               referenceCount:105,defaultCount:87,cap:100,atoms,residualMembers,residualAtoms:groups.length,
+               featureChecks:shapeP.featureChecks,baseClasses:shapeP.baseClasses,toyChecks:shapeToy,
+               intersectionBitChecks:shapeAudit.checks,shapeRows,feasiblePairs:shapeAudit.rows,
+               priorFingerprintsUnchanged:true,decision:"preflight only; retain every shape result; no registration"}));
+              /* STATE / 初心符合性审查: 符合。 R1/R2: seven predeclared mathematical
+               * feature classes and exact residual-first screening, no fitted rule.
+               * Nov 1 partial charter and Dec 1/5 calibration reused; earliest
+               * complete wording and cross-area exhaustive dedup remain missing.
+               * Scoped bridge search found no identical gap multiplicity-shape
+               * family. V3 isolated oracle; N0 classical partitions; E1 static.
+               * Full actual 105-reference results, integrated CLI and CI pending.
+               * R3/R4 historical coverage, deletion and controlled cost unmeasured.
+               * Parent nine PR CI successful, named branch heads unchanged,
+               * PR11/13/34 drafts, Issue12 open. No main, frozen data, defaults,
+               * registry, workflow, budget or cap changes. Next sole task:
+               * inspect both platform reports and all CI, archive negative
+               * subfamilies; no new rule without separately justified full gate.
+               */
               /* STATE / 初心符合性审查: 符合. R1/R2 fixed mathematically
                * motivated filter, not selected by residual membership. Previous
                * calibration Dec 1/5 and Nov 1 dated trace reused; earliest full
