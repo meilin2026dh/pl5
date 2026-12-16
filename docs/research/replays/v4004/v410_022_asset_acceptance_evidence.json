@@ -1,0 +1,193 @@
+{
+  "classification": "INTERNAL/AI_AUTHORED",
+  "date": "2026-12-04",
+  "mission": "PL5-R5",
+  "task": "022冻结资产增量注册验收证据闭环",
+  "testedSha": "11a2708be7f8f3d74be0a0c67d581c7f95678f5d",
+  "pr": 34,
+  "command": "node docs/research/replays/v4004/test_legacy_registry_bridge_v4013.mjs",
+  "runs": [
+    {
+      "id": 47328341119,
+      "name": "PL5 V4.0.05 frozen replay ledger acceptance",
+      "conclusion": "success"
+    },
+    {
+      "id": 47328340957,
+      "name": "PL5 V4.1 static rule discovery",
+      "conclusion": "success"
+    },
+    {
+      "id": 47328340938,
+      "name": "PL5 V3.7.66 bitmap performance audit",
+      "conclusion": "success"
+    },
+    {
+      "id": 47328340880,
+      "name": "Application checks",
+      "conclusion": "success"
+    }
+  ],
+  "rawRecords": [
+    {
+      "platform": "ubuntu-latest",
+      "job": 145025226442,
+      "record": {
+        "classification": "INTERNAL/AI_AUTHORED",
+        "assetId": "V410_022",
+        "version": "1.0.0",
+        "fractionAssetTest": {
+          "K": 121,
+          "checks": 100000,
+          "rejected": 9,
+          "freshMask": true,
+          "controls": 7,
+          "multisets": [
+            [
+              "26999",
+              20
+            ],
+            [
+              "28888",
+              5
+            ],
+            [
+              "33999",
+              10
+            ],
+            [
+              "34688",
+              60
+            ],
+            [
+              "36666",
+              5
+            ],
+            [
+              "44488",
+              10
+            ],
+            [
+              "44666",
+              10
+            ],
+            [
+              "55555",
+              1
+            ]
+          ]
+        },
+        "maskSha256": "da757852084d1e93133994e0c2d40d74f0b6c887a98fd87af268b2e2090b8155",
+        "baselineConfigurations": 87,
+        "priorResearchConfigurations": 92,
+        "registeredResearchConfigurations": 93,
+        "deltaPairs": 92,
+        "priorFingerprintsUnchanged": true,
+        "fractionDuplicateRejected": true,
+        "scope": "research-only; no default execution or scoring change"
+      }
+    },
+    {
+      "platform": "windows-latest",
+      "job": 145025226793,
+      "record": {
+        "classification": "INTERNAL/AI_AUTHORED",
+        "assetId": "V410_022",
+        "version": "1.0.0",
+        "fractionAssetTest": {
+          "K": 121,
+          "checks": 100000,
+          "rejected": 9,
+          "freshMask": true,
+          "controls": 7,
+          "multisets": [
+            [
+              "26999",
+              20
+            ],
+            [
+              "28888",
+              5
+            ],
+            [
+              "33999",
+              10
+            ],
+            [
+              "34688",
+              60
+            ],
+            [
+              "36666",
+              5
+            ],
+            [
+              "44488",
+              10
+            ],
+            [
+              "44666",
+              10
+            ],
+            [
+              "55555",
+              1
+            ]
+          ]
+        },
+        "maskSha256": "da757852084d1e93133994e0c2d40d74f0b6c887a98fd87af268b2e2090b8155",
+        "baselineConfigurations": 87,
+        "priorResearchConfigurations": 92,
+        "registeredResearchConfigurations": 93,
+        "deltaPairs": 92,
+        "priorFingerprintsUnchanged": true,
+        "fractionDuplicateRejected": true,
+        "scope": "research-only; no default execution or scoring change"
+      }
+    }
+  ],
+  "comparison": {
+    "oneRecordPerPlatform": true,
+    "exactParsedJSONEquality": true,
+    "registryStepSuccess": true
+  },
+  "acceptance": {
+    "scope": "research-only",
+    "status": "ACCEPTED_AT_TESTED_SHA",
+    "researchConfigurations": 93,
+    "defaultConfigurations": 87,
+    "staticCompressionRate": 0.99879
+  },
+  "limitations": [
+    "本轮实际读取CI与冻结资产目录和台账，未本地重跑完整测试。验收仅针对所列测试SHA，新提交CI独立核验。",
+    "目录保留注册时状态，验收由独立证据台账确认；未修改规则代码、目录、执行、评分或历史数据。",
+    "022此前新增3个签名原子区分，42项目标区间交集中26项条件贡献正、16项零，另10项冲突；不将条件正结果重复计为独立贡献。",
+    "无新增过滤规则、历史回溯覆盖、历史误删率或计算代价改善证据，不主张数学原创性或外部评阅。"
+  ],
+  "evidence": "V3/N0/E3（既有冻结合成有限域跨平台注册证据，本轮复核与归档）",
+  "sourceChecks": {
+    "main": "c0e38040ec5f389d6444e64b90e7adc42adfca62",
+    "pr11": {
+      "head": "b5687f5e848d1fab567fcd15d8b1eb51d9e3b651",
+      "draft": true
+    },
+    "pr13": {
+      "head": "53425be6a80533c219f097e023209776b3330f24",
+      "draft": true
+    },
+    "issue12": "open",
+    "priorState": "EXACT_UNIT_FRACTION_V410_022_ASSET_STATE.md",
+    "charter": "MCAR2_PL5_CHARTER_STATE_20261202.md",
+    "calibration": "PROJECT_ORIGIN_CALIBRATION_20261201.md",
+    "earliestOriginal": "最早完整立项原文仍缺口；2026-11-01及后续历史确认摘要B，当前直接授权A。"
+  },
+  "missionAudit": {
+    "originalGoal": "持续增长的可解释过滤算法库、组合优化、候选集压缩及严格冻结历史回溯覆盖。",
+    "increment": "完成022研究级资产证据闭环，无第二项算法任务。",
+    "novelty": "复用经典单位分数结构，不主张数学原创性或跨项目贡献。",
+    "alignment": "符合（必要交付闭环，不再重复归档）",
+    "correction": "结束022封装支线，保留013/015/017/019未晋级、016负对照修正、020/021微小贡献、022条件负结果及历史CI间歇超时与取消谱系。",
+    "delivery": "R5局部完成；R1/R2冻结贡献不变，R3/R4本轮未测；总体部分完成。"
+  },
+  "next": "回归新数学空间的单一可解释过滤规则发现；核对93研究配置，冻结数学定义及独立实现、语义去重、双边边际和目标区间条件贡献门槛；失败不晋级。"
+}

@@ -1,0 +1,171 @@
+{
+  "date": "2026-12-07",
+  "classification": "INTERNAL/AI_AUTHORED",
+  "requirements": [
+    "PL5-R1",
+    "PL5-R2",
+    "PL5-R5"
+  ],
+  "soleTask": "Verify frozen research-only filter asset V410_039 against all existing acceptance checks.",
+  "sourceCommit": "cdab0c38495990f340423a59d0a586c379d56a73",
+  "branch": "research/audit-bitmap-performance-v3766",
+  "command": "node docs/research/replays/v4004/test_legacy_registry_bridge_v4013.mjs",
+  "runs": [
+    {
+      "id": 47844788086,
+      "name": "Application checks",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 47844803939,
+      "name": "PL5 V4.0.05 frozen replay ledger acceptance",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 47844803566,
+      "name": "PL5 V3.7.44 exact conflict certificates",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 47844803434,
+      "name": "PL5 V3.7.43 longitudinal fair-filter ledger",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 47844803467,
+      "name": "Application checks",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 47844803622,
+      "name": "PL5 V3.7.66 bitmap performance audit",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 47844803564,
+      "name": "PL5 V4.1 static rule discovery",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 47844803443,
+      "name": "PL5 V3.7.40 complete method census and filter matrix",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 47844803546,
+      "name": "PL5 V3.7.28 clean-machine Python acceptance",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "platformEvidence": {
+    "run": 47844803564,
+    "jobs": [
+      146717632550,
+      146717633284
+    ],
+    "fullEntryAndPackageOutputsIdentical": true,
+    "independentLedgerArithmeticChecks": 97
+  },
+  "packageAcceptance": {
+    "classification": "INTERNAL/AI_AUTHORED",
+    "assetId": "V410_039",
+    "version": "1.0.0",
+    "pathAssetTest": {
+      "K": 2976,
+      "checks": 100000,
+      "census": [
+        18832,
+        12216,
+        13456,
+        13636,
+        12776,
+        11000,
+        8536,
+        5716,
+        2976,
+        856
+      ],
+      "controls": 8,
+      "rejected": 9,
+      "freshMask": true
+    },
+    "maskSha256": "459a7ea872b4a6415ae6421a1934560d3c413fe710ee73ddf8f67a31bb978278",
+    "baselineConfigurations": 87,
+    "priorResearchConfigurations": 97,
+    "registeredResearchConfigurations": 98,
+    "deltaPairs": 97,
+    "priorFingerprintsUnchanged": true,
+    "duplicateRejected": true,
+    "scope": "research-only; no default execution or scoring change"
+  },
+  "entrySummary": {
+    "referenceCount": 97,
+    "defaultCount": 87,
+    "splitAtoms": 9,
+    "minErrors": 9,
+    "aliases": [],
+    "complements": [],
+    "replacement": {
+      "domain": 100000,
+      "referenceCount": 97,
+      "targetId": "digit-path-lifetime-8-audit",
+      "K": 2976,
+      "pairs": 4656,
+      "zero": {
+        "loss": 2976,
+        "table": 0
+      },
+      "one": {
+        "ids": [
+          "reference:mod2_zero"
+        ],
+        "loss": 2976,
+        "table": 0
+      },
+      "two": {
+        "ids": [
+          "reference:mod2_zero",
+          "reference:mod3_zero"
+        ],
+        "loss": 2976,
+        "table": 0
+      }
+    },
+    "qualifying": [
+      {
+        "id": "nine.step_ge7",
+        "both": 90,
+        "onlyTarget": 2886,
+        "onlyReference": 62858,
+        "minErrors": 2
+      }
+    ],
+    "strictNew": 1
+  },
+  "decision": "ACCEPTED_RESEARCH_ONLY_AT_SOURCE_SHA",
+  "missionAudit": {
+    "originalGoal": "不断增长的可解释过滤算法库、多约束组合优化、候选集压缩及冻结规则的可复核验证。",
+    "baseline": "沿用2026-12-05跨讨论区校准及现行授权；最早完整立项原文仍有缺口。",
+    "increment": "独立封装的第98项研究配置完成9项CI及双平台一致性验收。",
+    "novelty": "经典离散连通结构的过滤工程应用；不主张数学原创性；跨讨论区非穷尽核对沿用既有记录。",
+    "alignment": "符合",
+    "decision": "不变更已测试的目录状态字段，单独保存绑定源SHA的验收证据。",
+    "nextSoleTask": "回归不同数学空间的新过滤算子发现；预先冻结规则族，全域独立实现与语义去重，核验剩余布尔等价类分割。"
+  },
+  "evidence": {
+    "V": "V3",
+    "N": "N1",
+    "E": "E1",
+    "limits": "静态结构及跨平台验证；未在本轮本地执行完整仓库，无新增历史回溯覆盖或计算代价优势证据；无外部评审。"
+  },
+  "delivery": "源提交验收完成；研究98，默认87。无main、历史数据、准入标准、执行机制或规则注册表改动。归档提交自身CI待查。"
+}

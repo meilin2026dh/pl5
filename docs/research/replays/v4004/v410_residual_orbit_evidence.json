@@ -1,0 +1,3157 @@
+{
+  "classification": "INTERNAL/AI_AUTHORED",
+  "date": "2026-12-05 UTC",
+  "requirement": "PL5-R1/R2",
+  "task": "Validate frozen residual orbit feasibility results",
+  "sourceSha": "ca6eab02edabd86e826002305a61af63dca0be29",
+  "workflowRun": 47544059541,
+  "jobs": [
+    145748572159,
+    145748572416
+  ],
+  "command": "node docs/research/replays/v4004/test_legacy_registry_bridge_v4013.mjs",
+  "crossPlatformExactParsedEquality": true,
+  "referenceInvariantChecks": 95,
+  "totals": [
+    {
+      "mode": "identity",
+      "orbitCount": 100000,
+      "positiveReferences": 83,
+      "pairs": 39625,
+      "separated": 39625,
+      "eligible": 38995
+    },
+    {
+      "mode": "reverse",
+      "orbitCount": 50500,
+      "positiveReferences": 83,
+      "pairs": 39625,
+      "separated": 38354,
+      "eligible": 37744
+    },
+    {
+      "mode": "reflect",
+      "orbitCount": 50000,
+      "positiveReferences": 83,
+      "pairs": 39625,
+      "separated": 39625,
+      "eligible": 38995
+    },
+    {
+      "mode": "reverse_reflect",
+      "orbitCount": 25250,
+      "positiveReferences": 83,
+      "pairs": 39625,
+      "separated": 37653,
+      "eligible": 37054
+    }
+  ],
+  "fullResult": {
+    "classification": "INTERNAL/AI_AUTHORED",
+    "task": "residual orbit witness feasibility",
+    "N": 100000,
+    "cap": 100,
+    "checks": 8192,
+    "atoms": 99495,
+    "residualMembers": 927,
+    "residualPairs": 630,
+    "profiles": [
+      {
+        "mode": "identity",
+        "orbitCount": 100000,
+        "maxOrbitSize": 1,
+        "positiveReferences": 83,
+        "rows": [
+          {
+            "id": "reference:mod2_zero",
+            "S": 50000,
+            "minority": 223,
+            "pairs": 303,
+            "separated": 303,
+            "eligible": 303
+          },
+          {
+            "id": "reference:mod3_zero",
+            "S": 33334,
+            "minority": 101,
+            "pairs": 133,
+            "separated": 133,
+            "eligible": 133
+          },
+          {
+            "id": "reference:mod5_zero",
+            "S": 20000,
+            "minority": 56,
+            "pairs": 72,
+            "separated": 72,
+            "eligible": 72
+          },
+          {
+            "id": "reference:mod7_zero",
+            "S": 14286,
+            "minority": 19,
+            "pairs": 25,
+            "separated": 25,
+            "eligible": 25
+          },
+          {
+            "id": "reference:mod11_zero",
+            "S": 9091,
+            "minority": 10,
+            "pairs": 10,
+            "separated": 10,
+            "eligible": 10
+          },
+          {
+            "id": "reference:mod13_zero",
+            "S": 7693,
+            "minority": 7,
+            "pairs": 9,
+            "separated": 9,
+            "eligible": 9
+          },
+          {
+            "id": "reference:omega_ge3",
+            "S": 56540,
+            "minority": 185,
+            "pairs": 239,
+            "separated": 239,
+            "eligible": 239
+          },
+          {
+            "id": "reference:bigomega_ge3",
+            "S": 67028,
+            "minority": 228,
+            "pairs": 304,
+            "separated": 304,
+            "eligible": 304
+          },
+          {
+            "id": "reference:squarefree_one",
+            "S": 60794,
+            "minority": 286,
+            "pairs": 420,
+            "separated": 420,
+            "eligible": 420
+          },
+          {
+            "id": "reference:spectral_C1_gt_C2",
+            "S": 49330,
+            "minority": 202,
+            "pairs": 272,
+            "separated": 272,
+            "eligible": 272
+          },
+          {
+            "id": "reference:det_H_gt_0",
+            "S": 15053,
+            "minority": 35,
+            "pairs": 41,
+            "separated": 41,
+            "eligible": 41
+          },
+          {
+            "id": "reference:F3_squarefactor",
+            "S": 34488,
+            "minority": 125,
+            "pairs": 159,
+            "separated": 159,
+            "eligible": 159
+          },
+          {
+            "id": "legacy:legacy.adjacent_consecutive",
+            "S": 97862,
+            "minority": 439,
+            "pairs": 629,
+            "separated": 629,
+            "eligible": 629
+          },
+          {
+            "id": "legacy:legacy.adjacent_down",
+            "S": 97746,
+            "minority": 437,
+            "pairs": 627,
+            "separated": 627,
+            "eligible": 627
+          },
+          {
+            "id": "legacy:legacy.adjacent_equal",
+            "S": 94770,
+            "minority": 430,
+            "pairs": 620,
+            "separated": 620,
+            "eligible": 620
+          },
+          {
+            "id": "legacy:legacy.adjacent_up",
+            "S": 97746,
+            "minority": 439,
+            "pairs": 629,
+            "separated": 629,
+            "eligible": 629
+          },
+          {
+            "id": "legacy:legacy.digit_1",
+            "S": 80000,
+            "minority": 403,
+            "pairs": 587,
+            "separated": 587,
+            "eligible": 587
+          },
+          {
+            "id": "legacy:legacy.digit_2",
+            "S": 80000,
+            "minority": 402,
+            "pairs": 588,
+            "separated": 588,
+            "eligible": 588
+          },
+          {
+            "id": "legacy:legacy.digit_3",
+            "S": 80000,
+            "minority": 387,
+            "pairs": 551,
+            "separated": 551,
+            "eligible": 551
+          },
+          {
+            "id": "legacy:legacy.digit_4",
+            "S": 80000,
+            "minority": 401,
+            "pairs": 587,
+            "separated": 587,
+            "eligible": 587
+          },
+          {
+            "id": "legacy:legacy.digit_5",
+            "S": 80000,
+            "minority": 374,
+            "pairs": 556,
+            "separated": 556,
+            "eligible": 556
+          },
+          {
+            "id": "legacy:legacy.even_position_sum",
+            "S": 80000,
+            "minority": 411,
+            "pairs": 601,
+            "separated": 601,
+            "eligible": 601
+          },
+          {
+            "id": "legacy:legacy.first_last_gap",
+            "S": 84000,
+            "minority": 413,
+            "pairs": 601,
+            "separated": 601,
+            "eligible": 601
+          },
+          {
+            "id": "legacy:legacy.head_sum",
+            "S": 80000,
+            "minority": 407,
+            "pairs": 593,
+            "separated": 593,
+            "eligible": 593
+          },
+          {
+            "id": "legacy:legacy.high_count",
+            "S": 93750,
+            "minority": 436,
+            "pairs": 626,
+            "separated": 626,
+            "eligible": 626
+          },
+          {
+            "id": "legacy:legacy.inner_span",
+            "S": 88200,
+            "minority": 420,
+            "pairs": 610,
+            "separated": 610,
+            "eligible": 610
+          },
+          {
+            "id": "legacy:legacy.max_frequency",
+            "S": 91440,
+            "minority": 419,
+            "pairs": 601,
+            "separated": 601,
+            "eligible": 601
+          },
+          {
+            "id": "legacy:legacy.middle_sum",
+            "S": 83200,
+            "minority": 420,
+            "pairs": 610,
+            "separated": 610,
+            "eligible": 610
+          },
+          {
+            "id": "legacy:legacy.mirror_pairs",
+            "S": 99000,
+            "minority": 440,
+            "pairs": 630,
+            "separated": 630,
+            "eligible": 630
+          },
+          {
+            "id": "legacy:legacy.odd_count",
+            "S": 93750,
+            "minority": 433,
+            "pairs": 621,
+            "separated": 621,
+            "eligible": 621
+          },
+          {
+            "id": "legacy:legacy.odd_position_sum",
+            "S": 83200,
+            "minority": 408,
+            "pairs": 596,
+            "separated": 596,
+            "eligible": 596
+          },
+          {
+            "id": "legacy:legacy.pick23_6__consecutive_pairs",
+            "S": 91117,
+            "minority": 440,
+            "pairs": 630,
+            "separated": 630,
+            "eligible": 630
+          },
+          {
+            "id": "legacy:legacy.pick23_6__first",
+            "S": 92101,
+            "minority": 439,
+            "pairs": 629,
+            "separated": 629,
+            "eligible": 629
+          },
+          {
+            "id": "legacy:legacy.pick23_6__last",
+            "S": 92006,
+            "minority": 440,
+            "pairs": 630,
+            "separated": 630,
+            "eligible": 630
+          },
+          {
+            "id": "legacy:legacy.pick23_6__lower_half_count",
+            "S": 84535,
+            "minority": 438,
+            "pairs": 628,
+            "separated": 628,
+            "eligible": 628
+          },
+          {
+            "id": "legacy:legacy.pick23_6__max_gap",
+            "S": 88426,
+            "minority": 438,
+            "pairs": 628,
+            "separated": 628,
+            "eligible": 628
+          },
+          {
+            "id": "legacy:legacy.pick23_6__min_gap",
+            "S": 98304,
+            "minority": 440,
+            "pairs": 630,
+            "separated": 630,
+            "eligible": 630
+          },
+          {
+            "id": "legacy:legacy.pick23_6__odd_count",
+            "S": 84507,
+            "minority": 420,
+            "pairs": 608,
+            "separated": 608,
+            "eligible": 608
+          },
+          {
+            "id": "legacy:legacy.pick23_6__span",
+            "S": 84568,
+            "minority": 437,
+            "pairs": 627,
+            "separated": 627,
+            "eligible": 627
+          },
+          {
+            "id": "legacy:legacy.pick23_6__sum",
+            "S": 81159,
+            "minority": 436,
+            "pairs": 624,
+            "separated": 624,
+            "eligible": 624
+          },
+          {
+            "id": "legacy:legacy.pick41_4__consecutive_pairs",
+            "S": 97871,
+            "minority": 439,
+            "pairs": 629,
+            "separated": 629,
+            "eligible": 629
+          },
+          {
+            "id": "legacy:legacy.pick41_4__first",
+            "S": 81544,
+            "minority": 431,
+            "pairs": 621,
+            "separated": 621,
+            "eligible": 621
+          },
+          {
+            "id": "legacy:legacy.pick41_4__last",
+            "S": 81546,
+            "minority": 438,
+            "pairs": 628,
+            "separated": 628,
+            "eligible": 628
+          },
+          {
+            "id": "legacy:legacy.pick41_4__lower_half_count",
+            "S": 89312,
+            "minority": 438,
+            "pairs": 628,
+            "separated": 628,
+            "eligible": 628
+          },
+          {
+            "id": "legacy:legacy.pick41_4__max_gap",
+            "S": 81104,
+            "minority": 430,
+            "pairs": 616,
+            "separated": 616,
+            "eligible": 616
+          },
+          {
+            "id": "legacy:legacy.pick41_4__min_gap",
+            "S": 91318,
+            "minority": 431,
+            "pairs": 619,
+            "separated": 619,
+            "eligible": 619
+          },
+          {
+            "id": "legacy:legacy.pick41_4__odd_count",
+            "S": 89291,
+            "minority": 427,
+            "pairs": 615,
+            "separated": 615,
+            "eligible": 615
+          },
+          {
+            "id": "legacy:legacy.pick41_4__span",
+            "S": 81929,
+            "minority": 438,
+            "pairs": 628,
+            "separated": 628,
+            "eligible": 628
+          },
+          {
+            "id": "legacy:legacy.pick41_4__sum",
+            "S": 81274,
+            "minority": 431,
+            "pairs": 619,
+            "separated": 619,
+            "eligible": 619
+          },
+          {
+            "id": "legacy:legacy.span",
+            "S": 94290,
+            "minority": 431,
+            "pairs": 621,
+            "separated": 621,
+            "eligible": 621
+          },
+          {
+            "id": "legacy:legacy.sum",
+            "S": 83424,
+            "minority": 426,
+            "pairs": 614,
+            "separated": 614,
+            "eligible": 614
+          },
+          {
+            "id": "legacy:legacy.tail_sum",
+            "S": 80000,
+            "minority": 411,
+            "pairs": 597,
+            "separated": 597,
+            "eligible": 597
+          },
+          {
+            "id": "legacy:legacy.ternary11__first_last_same",
+            "S": 100000,
+            "minority": 440,
+            "pairs": 630,
+            "separated": 630,
+            "eligible": 0
+          },
+          {
+            "id": "legacy:legacy.ternary11__longest_run",
+            "S": 92139,
+            "minority": 439,
+            "pairs": 629,
+            "separated": 629,
+            "eligible": 629
+          },
+          {
+            "id": "legacy:legacy.ternary11__one_count",
+            "S": 88636,
+            "minority": 435,
+            "pairs": 623,
+            "separated": 623,
+            "eligible": 623
+          },
+          {
+            "id": "legacy:legacy.ternary11__same_adjacent",
+            "S": 90645,
+            "minority": 438,
+            "pairs": 628,
+            "separated": 628,
+            "eligible": 628
+          },
+          {
+            "id": "legacy:legacy.ternary11__switch_count",
+            "S": 90645,
+            "minority": 438,
+            "pairs": 628,
+            "separated": 628,
+            "eligible": 628
+          },
+          {
+            "id": "legacy:legacy.ternary11__three_count",
+            "S": 88725,
+            "minority": 438,
+            "pairs": 628,
+            "separated": 628,
+            "eligible": 628
+          },
+          {
+            "id": "legacy:legacy.ternary11__three_first_half",
+            "S": 95589,
+            "minority": 440,
+            "pairs": 630,
+            "separated": 630,
+            "eligible": 630
+          },
+          {
+            "id": "legacy:legacy.ternary11__weighted_sum",
+            "S": 85277,
+            "minority": 435,
+            "pairs": 625,
+            "separated": 625,
+            "eligible": 625
+          },
+          {
+            "id": "legacy:legacy.ternary11__zero_count",
+            "S": 88610,
+            "minority": 437,
+            "pairs": 627,
+            "separated": 627,
+            "eligible": 627
+          },
+          {
+            "id": "legacy:legacy.unique_count",
+            "S": 98640,
+            "minority": 440,
+            "pairs": 630,
+            "separated": 630,
+            "eligible": 630
+          },
+          {
+            "id": "legacy:dsc.exclude_mod10_arithmetic",
+            "S": 99900,
+            "minority": 440,
+            "pairs": 630,
+            "separated": 630,
+            "eligible": 630
+          },
+          {
+            "id": "legacy:dsc.exclude_exact_period2",
+            "S": 99900,
+            "minority": 440,
+            "pairs": 630,
+            "separated": 630,
+            "eligible": 630
+          },
+          {
+            "id": "legacy:dsc.exclude_low_delta_diversity",
+            "S": 93600,
+            "minority": 438,
+            "pairs": 628,
+            "separated": 628,
+            "eligible": 628
+          },
+          {
+            "id": "legacy:dsc.exclude_near_period2",
+            "S": 97200,
+            "minority": 437,
+            "pairs": 627,
+            "separated": 627,
+            "eligible": 627
+          },
+          {
+            "id": "legacy:dsc.exclude_mod10_arithmetic_duplicate",
+            "S": 99900,
+            "minority": 440,
+            "pairs": 630,
+            "separated": 630,
+            "eligible": 630
+          },
+          {
+            "id": "legacy:modular_recurrence.recurrence_d2_eq_d0_plus_d1_mod10",
+            "S": 10000,
+            "minority": 15,
+            "pairs": 25,
+            "separated": 25,
+            "eligible": 25
+          },
+          {
+            "id": "legacy:modular_recurrence.recurrence_d3_eq_d1_plus_d2_mod10",
+            "S": 10000,
+            "minority": 14,
+            "pairs": 16,
+            "separated": 16,
+            "eligible": 16
+          },
+          {
+            "id": "legacy:modular_recurrence.recurrence_d4_eq_d2_plus_d3_mod10",
+            "S": 10000,
+            "minority": 14,
+            "pairs": 16,
+            "separated": 16,
+            "eligible": 16
+          },
+          {
+            "id": "V410_001",
+            "S": 4050,
+            "minority": 6,
+            "pairs": 6,
+            "separated": 6,
+            "eligible": 6
+          },
+          {
+            "id": "V410_002",
+            "S": 37440,
+            "minority": 128,
+            "pairs": 148,
+            "separated": 148,
+            "eligible": 148
+          },
+          {
+            "id": "V410_003",
+            "S": 19540,
+            "minority": 30,
+            "pairs": 30,
+            "separated": 30,
+            "eligible": 30
+          },
+          {
+            "id": "V410_004",
+            "S": 7560,
+            "minority": 19,
+            "pairs": 21,
+            "separated": 21,
+            "eligible": 21
+          },
+          {
+            "id": "V410_005",
+            "S": 17280,
+            "minority": 65,
+            "pairs": 77,
+            "separated": 77,
+            "eligible": 77
+          },
+          {
+            "id": "V410_006",
+            "S": 45272,
+            "minority": 186,
+            "pairs": 258,
+            "separated": 258,
+            "eligible": 258
+          },
+          {
+            "id": "V410_007",
+            "S": 760,
+            "minority": 0,
+            "pairs": 0,
+            "separated": 0,
+            "eligible": 0
+          },
+          {
+            "id": "V410_008",
+            "S": 28800,
+            "minority": 76,
+            "pairs": 82,
+            "separated": 82,
+            "eligible": 82
+          },
+          {
+            "id": "V410_009",
+            "S": 14299,
+            "minority": 21,
+            "pairs": 23,
+            "separated": 23,
+            "eligible": 23
+          },
+          {
+            "id": "V410_010",
+            "S": 5760,
+            "minority": 7,
+            "pairs": 7,
+            "separated": 7,
+            "eligible": 7
+          },
+          {
+            "id": "V410_011",
+            "S": 880,
+            "minority": 0,
+            "pairs": 0,
+            "separated": 0,
+            "eligible": 0
+          },
+          {
+            "id": "V410_012",
+            "S": 640,
+            "minority": 0,
+            "pairs": 0,
+            "separated": 0,
+            "eligible": 0
+          },
+          {
+            "id": "nine.step_ge7",
+            "S": 62948,
+            "minority": 345,
+            "pairs": 501,
+            "separated": 501,
+            "eligible": 501
+          },
+          {
+            "id": "nine.all_012_same",
+            "S": 98490,
+            "minority": 439,
+            "pairs": 629,
+            "separated": 629,
+            "eligible": 629
+          },
+          {
+            "id": "nine.zero_road_absent",
+            "S": 92224,
+            "minority": 410,
+            "pairs": 594,
+            "separated": 594,
+            "eligible": 594
+          },
+          {
+            "id": "nine.all_odd_or_even",
+            "S": 93750,
+            "minority": 433,
+            "pairs": 621,
+            "separated": 621,
+            "eligible": 621
+          },
+          {
+            "id": "nine.sum_tail_and_low_span",
+            "S": 99590,
+            "minority": 439,
+            "pairs": 629,
+            "separated": 629,
+            "eligible": 629
+          },
+          {
+            "id": "V410_014",
+            "S": 832,
+            "minority": 0,
+            "pairs": 0,
+            "separated": 0,
+            "eligible": 0
+          },
+          {
+            "id": "V410_016",
+            "S": 448,
+            "minority": 0,
+            "pairs": 0,
+            "separated": 0,
+            "eligible": 0
+          },
+          {
+            "id": "V410_018",
+            "S": 120,
+            "minority": 0,
+            "pairs": 0,
+            "separated": 0,
+            "eligible": 0
+          },
+          {
+            "id": "V410_020",
+            "S": 286,
+            "minority": 0,
+            "pairs": 0,
+            "separated": 0,
+            "eligible": 0
+          },
+          {
+            "id": "V410_021",
+            "S": 126,
+            "minority": 0,
+            "pairs": 0,
+            "separated": 0,
+            "eligible": 0
+          },
+          {
+            "id": "V410_022",
+            "S": 121,
+            "minority": 0,
+            "pairs": 0,
+            "separated": 0,
+            "eligible": 0
+          },
+          {
+            "id": "V410_024",
+            "S": 68,
+            "minority": 0,
+            "pairs": 0,
+            "separated": 0,
+            "eligible": 0
+          },
+          {
+            "id": "V410_026",
+            "S": 755,
+            "minority": 0,
+            "pairs": 0,
+            "separated": 0,
+            "eligible": 0
+          }
+        ]
+      },
+      {
+        "mode": "reverse",
+        "orbitCount": 50500,
+        "maxOrbitSize": 2,
+        "positiveReferences": 83,
+        "rows": [
+          {
+            "id": "reference:mod2_zero",
+            "S": 50000,
+            "minority": 223,
+            "pairs": 303,
+            "separated": 295,
+            "eligible": 295
+          },
+          {
+            "id": "reference:mod3_zero",
+            "S": 33334,
+            "minority": 101,
+            "pairs": 133,
+            "separated": 126,
+            "eligible": 126
+          },
+          {
+            "id": "reference:mod5_zero",
+            "S": 20000,
+            "minority": 56,
+            "pairs": 72,
+            "separated": 71,
+            "eligible": 71
+          },
+          {
+            "id": "reference:mod7_zero",
+            "S": 14286,
+            "minority": 19,
+            "pairs": 25,
+            "separated": 23,
+            "eligible": 23
+          },
+          {
+            "id": "reference:mod11_zero",
+            "S": 9091,
+            "minority": 10,
+            "pairs": 10,
+            "separated": 7,
+            "eligible": 7
+          },
+          {
+            "id": "reference:mod13_zero",
+            "S": 7693,
+            "minority": 7,
+            "pairs": 9,
+            "separated": 8,
+            "eligible": 8
+          },
+          {
+            "id": "reference:omega_ge3",
+            "S": 56540,
+            "minority": 185,
+            "pairs": 239,
+            "separated": 229,
+            "eligible": 229
+          },
+          {
+            "id": "reference:bigomega_ge3",
+            "S": 67028,
+            "minority": 228,
+            "pairs": 304,
+            "separated": 292,
+            "eligible": 292
+          },
+          {
+            "id": "reference:squarefree_one",
+            "S": 60794,
+            "minority": 286,
+            "pairs": 420,
+            "separated": 407,
+            "eligible": 407
+          },
+          {
+            "id": "reference:spectral_C1_gt_C2",
+            "S": 49330,
+            "minority": 202,
+            "pairs": 272,
+            "separated": 267,
+            "eligible": 267
+          },
+          {
+            "id": "reference:det_H_gt_0",
+            "S": 15053,
+            "minority": 35,
+            "pairs": 41,
+            "separated": 37,
+            "eligible": 37
+          },
+          {
+            "id": "reference:F3_squarefactor",
+            "S": 34488,
+            "minority": 125,
+            "pairs": 159,
+            "separated": 149,
+            "eligible": 149
+          },
+          {
+            "id": "legacy:legacy.adjacent_consecutive",
+            "S": 97862,
+            "minority": 439,
+            "pairs": 629,
+            "separated": 609,
+            "eligible": 609
+          },
+          {
+            "id": "legacy:legacy.adjacent_down",
+            "S": 97746,
+            "minority": 437,
+            "pairs": 627,
+            "separated": 607,
+            "eligible": 607
+          },
+          {
+            "id": "legacy:legacy.adjacent_equal",
+            "S": 94770,
+            "minority": 430,
+            "pairs": 620,
+            "separated": 601,
+            "eligible": 601
+          },
+          {
+            "id": "legacy:legacy.adjacent_up",
+            "S": 97746,
+            "minority": 439,
+            "pairs": 629,
+            "separated": 609,
+            "eligible": 609
+          },
+          {
+            "id": "legacy:legacy.digit_1",
+            "S": 80000,
+            "minority": 403,
+            "pairs": 587,
+            "separated": 567,
+            "eligible": 567
+          },
+          {
+            "id": "legacy:legacy.digit_2",
+            "S": 80000,
+            "minority": 402,
+            "pairs": 588,
+            "separated": 568,
+            "eligible": 568
+          },
+          {
+            "id": "legacy:legacy.digit_3",
+            "S": 80000,
+            "minority": 387,
+            "pairs": 551,
+            "separated": 537,
+            "eligible": 537
+          },
+          {
+            "id": "legacy:legacy.digit_4",
+            "S": 80000,
+            "minority": 401,
+            "pairs": 587,
+            "separated": 567,
+            "eligible": 567
+          },
+          {
+            "id": "legacy:legacy.digit_5",
+            "S": 80000,
+            "minority": 374,
+            "pairs": 556,
+            "separated": 536,
+            "eligible": 536
+          },
+          {
+            "id": "legacy:legacy.even_position_sum",
+            "S": 80000,
+            "minority": 411,
+            "pairs": 601,
+            "separated": 584,
+            "eligible": 584
+          },
+          {
+            "id": "legacy:legacy.first_last_gap",
+            "S": 84000,
+            "minority": 413,
+            "pairs": 601,
+            "separated": 585,
+            "eligible": 585
+          },
+          {
+            "id": "legacy:legacy.head_sum",
+            "S": 80000,
+            "minority": 407,
+            "pairs": 593,
+            "separated": 573,
+            "eligible": 573
+          },
+          {
+            "id": "legacy:legacy.high_count",
+            "S": 93750,
+            "minority": 436,
+            "pairs": 626,
+            "separated": 606,
+            "eligible": 606
+          },
+          {
+            "id": "legacy:legacy.inner_span",
+            "S": 88200,
+            "minority": 420,
+            "pairs": 610,
+            "separated": 593,
+            "eligible": 593
+          },
+          {
+            "id": "legacy:legacy.max_frequency",
+            "S": 91440,
+            "minority": 419,
+            "pairs": 601,
+            "separated": 585,
+            "eligible": 585
+          },
+          {
+            "id": "legacy:legacy.middle_sum",
+            "S": 83200,
+            "minority": 420,
+            "pairs": 610,
+            "separated": 591,
+            "eligible": 591
+          },
+          {
+            "id": "legacy:legacy.mirror_pairs",
+            "S": 99000,
+            "minority": 440,
+            "pairs": 630,
+            "separated": 610,
+            "eligible": 610
+          },
+          {
+            "id": "legacy:legacy.odd_count",
+            "S": 93750,
+            "minority": 433,
+            "pairs": 621,
+            "separated": 604,
+            "eligible": 604
+          },
+          {
+            "id": "legacy:legacy.odd_position_sum",
+            "S": 83200,
+            "minority": 408,
+            "pairs": 596,
+            "separated": 579,
+            "eligible": 579
+          },
+          {
+            "id": "legacy:legacy.pick23_6__consecutive_pairs",
+            "S": 91117,
+            "minority": 440,
+            "pairs": 630,
+            "separated": 610,
+            "eligible": 610
+          },
+          {
+            "id": "legacy:legacy.pick23_6__first",
+            "S": 92101,
+            "minority": 439,
+            "pairs": 629,
+            "separated": 610,
+            "eligible": 610
+          },
+          {
+            "id": "legacy:legacy.pick23_6__last",
+            "S": 92006,
+            "minority": 440,
+            "pairs": 630,
+            "separated": 610,
+            "eligible": 610
+          },
+          {
+            "id": "legacy:legacy.pick23_6__lower_half_count",
+            "S": 84535,
+            "minority": 438,
+            "pairs": 628,
+            "separated": 608,
+            "eligible": 608
+          },
+          {
+            "id": "legacy:legacy.pick23_6__max_gap",
+            "S": 88426,
+            "minority": 438,
+            "pairs": 628,
+            "separated": 608,
+            "eligible": 608
+          },
+          {
+            "id": "legacy:legacy.pick23_6__min_gap",
+            "S": 98304,
+            "minority": 440,
+            "pairs": 630,
+            "separated": 610,
+            "eligible": 610
+          },
+          {
+            "id": "legacy:legacy.pick23_6__odd_count",
+            "S": 84507,
+            "minority": 420,
+            "pairs": 608,
+            "separated": 588,
+            "eligible": 588
+          },
+          {
+            "id": "legacy:legacy.pick23_6__span",
+            "S": 84568,
+            "minority": 437,
+            "pairs": 627,
+            "separated": 608,
+            "eligible": 608
+          },
+          {
+            "id": "legacy:legacy.pick23_6__sum",
+            "S": 81159,
+            "minority": 436,
+            "pairs": 624,
+            "separated": 605,
+            "eligible": 605
+          },
+          {
+            "id": "legacy:legacy.pick41_4__consecutive_pairs",
+            "S": 97871,
+            "minority": 439,
+            "pairs": 629,
+            "separated": 609,
+            "eligible": 609
+          },
+          {
+            "id": "legacy:legacy.pick41_4__first",
+            "S": 81544,
+            "minority": 431,
+            "pairs": 621,
+            "separated": 601,
+            "eligible": 601
+          },
+          {
+            "id": "legacy:legacy.pick41_4__last",
+            "S": 81546,
+            "minority": 438,
+            "pairs": 628,
+            "separated": 608,
+            "eligible": 608
+          },
+          {
+            "id": "legacy:legacy.pick41_4__lower_half_count",
+            "S": 89312,
+            "minority": 438,
+            "pairs": 628,
+            "separated": 608,
+            "eligible": 608
+          },
+          {
+            "id": "legacy:legacy.pick41_4__max_gap",
+            "S": 81104,
+            "minority": 430,
+            "pairs": 616,
+            "separated": 596,
+            "eligible": 596
+          },
+          {
+            "id": "legacy:legacy.pick41_4__min_gap",
+            "S": 91318,
+            "minority": 431,
+            "pairs": 619,
+            "separated": 599,
+            "eligible": 599
+          },
+          {
+            "id": "legacy:legacy.pick41_4__odd_count",
+            "S": 89291,
+            "minority": 427,
+            "pairs": 615,
+            "separated": 595,
+            "eligible": 595
+          },
+          {
+            "id": "legacy:legacy.pick41_4__span",
+            "S": 81929,
+            "minority": 438,
+            "pairs": 628,
+            "separated": 608,
+            "eligible": 608
+          },
+          {
+            "id": "legacy:legacy.pick41_4__sum",
+            "S": 81274,
+            "minority": 431,
+            "pairs": 619,
+            "separated": 599,
+            "eligible": 599
+          },
+          {
+            "id": "legacy:legacy.span",
+            "S": 94290,
+            "minority": 431,
+            "pairs": 621,
+            "separated": 601,
+            "eligible": 601
+          },
+          {
+            "id": "legacy:legacy.sum",
+            "S": 83424,
+            "minority": 426,
+            "pairs": 614,
+            "separated": 597,
+            "eligible": 597
+          },
+          {
+            "id": "legacy:legacy.tail_sum",
+            "S": 80000,
+            "minority": 411,
+            "pairs": 597,
+            "separated": 577,
+            "eligible": 577
+          },
+          {
+            "id": "legacy:legacy.ternary11__first_last_same",
+            "S": 100000,
+            "minority": 440,
+            "pairs": 630,
+            "separated": 610,
+            "eligible": 0
+          },
+          {
+            "id": "legacy:legacy.ternary11__longest_run",
+            "S": 92139,
+            "minority": 439,
+            "pairs": 629,
+            "separated": 609,
+            "eligible": 609
+          },
+          {
+            "id": "legacy:legacy.ternary11__one_count",
+            "S": 88636,
+            "minority": 435,
+            "pairs": 623,
+            "separated": 603,
+            "eligible": 603
+          },
+          {
+            "id": "legacy:legacy.ternary11__same_adjacent",
+            "S": 90645,
+            "minority": 438,
+            "pairs": 628,
+            "separated": 608,
+            "eligible": 608
+          },
+          {
+            "id": "legacy:legacy.ternary11__switch_count",
+            "S": 90645,
+            "minority": 438,
+            "pairs": 628,
+            "separated": 608,
+            "eligible": 608
+          },
+          {
+            "id": "legacy:legacy.ternary11__three_count",
+            "S": 88725,
+            "minority": 438,
+            "pairs": 628,
+            "separated": 608,
+            "eligible": 608
+          },
+          {
+            "id": "legacy:legacy.ternary11__three_first_half",
+            "S": 95589,
+            "minority": 440,
+            "pairs": 630,
+            "separated": 610,
+            "eligible": 610
+          },
+          {
+            "id": "legacy:legacy.ternary11__weighted_sum",
+            "S": 85277,
+            "minority": 435,
+            "pairs": 625,
+            "separated": 605,
+            "eligible": 605
+          },
+          {
+            "id": "legacy:legacy.ternary11__zero_count",
+            "S": 88610,
+            "minority": 437,
+            "pairs": 627,
+            "separated": 607,
+            "eligible": 607
+          },
+          {
+            "id": "legacy:legacy.unique_count",
+            "S": 98640,
+            "minority": 440,
+            "pairs": 630,
+            "separated": 610,
+            "eligible": 610
+          },
+          {
+            "id": "legacy:dsc.exclude_mod10_arithmetic",
+            "S": 99900,
+            "minority": 440,
+            "pairs": 630,
+            "separated": 610,
+            "eligible": 610
+          },
+          {
+            "id": "legacy:dsc.exclude_exact_period2",
+            "S": 99900,
+            "minority": 440,
+            "pairs": 630,
+            "separated": 610,
+            "eligible": 610
+          },
+          {
+            "id": "legacy:dsc.exclude_low_delta_diversity",
+            "S": 93600,
+            "minority": 438,
+            "pairs": 628,
+            "separated": 609,
+            "eligible": 609
+          },
+          {
+            "id": "legacy:dsc.exclude_near_period2",
+            "S": 97200,
+            "minority": 437,
+            "pairs": 627,
+            "separated": 607,
+            "eligible": 607
+          },
+          {
+            "id": "legacy:dsc.exclude_mod10_arithmetic_duplicate",
+            "S": 99900,
+            "minority": 440,
+            "pairs": 630,
+            "separated": 610,
+            "eligible": 610
+          },
+          {
+            "id": "legacy:modular_recurrence.recurrence_d2_eq_d0_plus_d1_mod10",
+            "S": 10000,
+            "minority": 15,
+            "pairs": 25,
+            "separated": 24,
+            "eligible": 24
+          },
+          {
+            "id": "legacy:modular_recurrence.recurrence_d3_eq_d1_plus_d2_mod10",
+            "S": 10000,
+            "minority": 14,
+            "pairs": 16,
+            "separated": 16,
+            "eligible": 16
+          },
+          {
+            "id": "legacy:modular_recurrence.recurrence_d4_eq_d2_plus_d3_mod10",
+            "S": 10000,
+            "minority": 14,
+            "pairs": 16,
+            "separated": 16,
+            "eligible": 16
+          },
+          {
+            "id": "V410_001",
+            "S": 4050,
+            "minority": 6,
+            "pairs": 6,
+            "separated": 5,
+            "eligible": 5
+          },
+          {
+            "id": "V410_002",
+            "S": 37440,
+            "minority": 128,
+            "pairs": 148,
+            "separated": 142,
+            "eligible": 142
+          },
+          {
+            "id": "V410_003",
+            "S": 19540,
+            "minority": 30,
+            "pairs": 30,
+            "separated": 24,
+            "eligible": 24
+          },
+          {
+            "id": "V410_004",
+            "S": 7560,
+            "minority": 19,
+            "pairs": 21,
+            "separated": 19,
+            "eligible": 19
+          },
+          {
+            "id": "V410_005",
+            "S": 17280,
+            "minority": 65,
+            "pairs": 77,
+            "separated": 74,
+            "eligible": 74
+          },
+          {
+            "id": "V410_006",
+            "S": 45272,
+            "minority": 186,
+            "pairs": 258,
+            "separated": 246,
+            "eligible": 246
+          },
+          {
+            "id": "V410_007",
+            "S": 760,
+            "minority": 0,
+            "pairs": 0,
+            "separated": 0,
+            "eligible": 0
+          },
+          {
+            "id": "V410_008",
+            "S": 28800,
+            "minority": 76,
+            "pairs": 82,
+            "separated": 77,
+            "eligible": 77
+          },
+          {
+            "id": "V410_009",
+            "S": 14299,
+            "minority": 21,
+            "pairs": 23,
+            "separated": 21,
+            "eligible": 21
+          },
+          {
+            "id": "V410_010",
+            "S": 5760,
+            "minority": 7,
+            "pairs": 7,
+            "separated": 4,
+            "eligible": 4
+          },
+          {
+            "id": "V410_011",
+            "S": 880,
+            "minority": 0,
+            "pairs": 0,
+            "separated": 0,
+            "eligible": 0
+          },
+          {
+            "id": "V410_012",
+            "S": 640,
+            "minority": 0,
+            "pairs": 0,
+            "separated": 0,
+            "eligible": 0
+          },
+          {
+            "id": "nine.step_ge7",
+            "S": 62948,
+            "minority": 345,
+            "pairs": 501,
+            "separated": 486,
+            "eligible": 486
+          },
+          {
+            "id": "nine.all_012_same",
+            "S": 98490,
+            "minority": 439,
+            "pairs": 629,
+            "separated": 609,
+            "eligible": 609
+          },
+          {
+            "id": "nine.zero_road_absent",
+            "S": 92224,
+            "minority": 410,
+            "pairs": 594,
+            "separated": 577,
+            "eligible": 577
+          },
+          {
+            "id": "nine.all_odd_or_even",
+            "S": 93750,
+            "minority": 433,
+            "pairs": 621,
+            "separated": 604,
+            "eligible": 604
+          },
+          {
+            "id": "nine.sum_tail_and_low_span",
+            "S": 99590,
+            "minority": 439,
+            "pairs": 629,
+            "separated": 609,
+            "eligible": 609
+          },
+          {
+            "id": "V410_014",
+            "S": 832,
+            "minority": 0,
+            "pairs": 0,
+            "separated": 0,
+            "eligible": 0
+          },
+          {
+            "id": "V410_016",
+            "S": 448,
+            "minority": 0,
+            "pairs": 0,
+            "separated": 0,
+            "eligible": 0
+          },
+          {
+            "id": "V410_018",
+            "S": 120,
+            "minority": 0,
+            "pairs": 0,
+            "separated": 0,
+            "eligible": 0
+          },
+          {
+            "id": "V410_020",
+            "S": 286,
+            "minority": 0,
+            "pairs": 0,
+            "separated": 0,
+            "eligible": 0
+          },
+          {
+            "id": "V410_021",
+            "S": 126,
+            "minority": 0,
+            "pairs": 0,
+            "separated": 0,
+            "eligible": 0
+          },
+          {
+            "id": "V410_022",
+            "S": 121,
+            "minority": 0,
+            "pairs": 0,
+            "separated": 0,
+            "eligible": 0
+          },
+          {
+            "id": "V410_024",
+            "S": 68,
+            "minority": 0,
+            "pairs": 0,
+            "separated": 0,
+            "eligible": 0
+          },
+          {
+            "id": "V410_026",
+            "S": 755,
+            "minority": 0,
+            "pairs": 0,
+            "separated": 0,
+            "eligible": 0
+          }
+        ]
+      },
+      {
+        "mode": "reflect",
+        "orbitCount": 50000,
+        "maxOrbitSize": 2,
+        "positiveReferences": 83,
+        "rows": [
+          {
+            "id": "reference:mod2_zero",
+            "S": 50000,
+            "minority": 223,
+            "pairs": 303,
+            "separated": 303,
+            "eligible": 303
+          },
+          {
+            "id": "reference:mod3_zero",
+            "S": 33334,
+            "minority": 101,
+            "pairs": 133,
+            "separated": 133,
+            "eligible": 133
+          },
+          {
+            "id": "reference:mod5_zero",
+            "S": 20000,
+            "minority": 56,
+            "pairs": 72,
+            "separated": 72,
+            "eligible": 72
+          },
+          {
+            "id": "reference:mod7_zero",
+            "S": 14286,
+            "minority": 19,
+            "pairs": 25,
+            "separated": 25,
+            "eligible": 25
+          },
+          {
+            "id": "reference:mod11_zero",
+            "S": 9091,
+            "minority": 10,
+            "pairs": 10,
+            "separated": 10,
+            "eligible": 10
+          },
+          {
+            "id": "reference:mod13_zero",
+            "S": 7693,
+            "minority": 7,
+            "pairs": 9,
+            "separated": 9,
+            "eligible": 9
+          },
+          {
+            "id": "reference:omega_ge3",
+            "S": 56540,
+            "minority": 185,
+            "pairs": 239,
+            "separated": 239,
+            "eligible": 239
+          },
+          {
+            "id": "reference:bigomega_ge3",
+            "S": 67028,
+            "minority": 228,
+            "pairs": 304,
+            "separated": 304,
+            "eligible": 304
+          },
+          {
+            "id": "reference:squarefree_one",
+            "S": 60794,
+            "minority": 286,
+            "pairs": 420,
+            "separated": 420,
+            "eligible": 420
+          },
+          {
+            "id": "reference:spectral_C1_gt_C2",
+            "S": 49330,
+            "minority": 202,
+            "pairs": 272,
+            "separated": 272,
+            "eligible": 272
+          },
+          {
+            "id": "reference:det_H_gt_0",
+            "S": 15053,
+            "minority": 35,
+            "pairs": 41,
+            "separated": 41,
+            "eligible": 41
+          },
+          {
+            "id": "reference:F3_squarefactor",
+            "S": 34488,
+            "minority": 125,
+            "pairs": 159,
+            "separated": 159,
+            "eligible": 159
+          },
+          {
+            "id": "legacy:legacy.adjacent_consecutive",
+            "S": 97862,
+            "minority": 439,
+            "pairs": 629,
+            "separated": 629,
+            "eligible": 629
+          },
+          {
+            "id": "legacy:legacy.adjacent_down",
+            "S": 97746,
+            "minority": 437,
+            "pairs": 627,
+            "separated": 627,
+            "eligible": 627
+          },
+          {
+            "id": "legacy:legacy.adjacent_equal",
+            "S": 94770,
+            "minority": 430,
+            "pairs": 620,
+            "separated": 620,
+            "eligible": 620
+          },
+          {
+            "id": "legacy:legacy.adjacent_up",
+            "S": 97746,
+            "minority": 439,
+            "pairs": 629,
+            "separated": 629,
+            "eligible": 629
+          },
+          {
+            "id": "legacy:legacy.digit_1",
+            "S": 80000,
+            "minority": 403,
+            "pairs": 587,
+            "separated": 587,
+            "eligible": 587
+          },
+          {
+            "id": "legacy:legacy.digit_2",
+            "S": 80000,
+            "minority": 402,
+            "pairs": 588,
+            "separated": 588,
+            "eligible": 588
+          },
+          {
+            "id": "legacy:legacy.digit_3",
+            "S": 80000,
+            "minority": 387,
+            "pairs": 551,
+            "separated": 551,
+            "eligible": 551
+          },
+          {
+            "id": "legacy:legacy.digit_4",
+            "S": 80000,
+            "minority": 401,
+            "pairs": 587,
+            "separated": 587,
+            "eligible": 587
+          },
+          {
+            "id": "legacy:legacy.digit_5",
+            "S": 80000,
+            "minority": 374,
+            "pairs": 556,
+            "separated": 556,
+            "eligible": 556
+          },
+          {
+            "id": "legacy:legacy.even_position_sum",
+            "S": 80000,
+            "minority": 411,
+            "pairs": 601,
+            "separated": 601,
+            "eligible": 601
+          },
+          {
+            "id": "legacy:legacy.first_last_gap",
+            "S": 84000,
+            "minority": 413,
+            "pairs": 601,
+            "separated": 601,
+            "eligible": 601
+          },
+          {
+            "id": "legacy:legacy.head_sum",
+            "S": 80000,
+            "minority": 407,
+            "pairs": 593,
+            "separated": 593,
+            "eligible": 593
+          },
+          {
+            "id": "legacy:legacy.high_count",
+            "S": 93750,
+            "minority": 436,
+            "pairs": 626,
+            "separated": 626,
+            "eligible": 626
+          },
+          {
+            "id": "legacy:legacy.inner_span",
+            "S": 88200,
+            "minority": 420,
+            "pairs": 610,
+            "separated": 610,
+            "eligible": 610
+          },
+          {
+            "id": "legacy:legacy.max_frequency",
+            "S": 91440,
+            "minority": 419,
+            "pairs": 601,
+            "separated": 601,
+            "eligible": 601
+          },
+          {
+            "id": "legacy:legacy.middle_sum",
+            "S": 83200,
+            "minority": 420,
+            "pairs": 610,
+            "separated": 610,
+            "eligible": 610
+          },
+          {
+            "id": "legacy:legacy.mirror_pairs",
+            "S": 99000,
+            "minority": 440,
+            "pairs": 630,
+            "separated": 630,
+            "eligible": 630
+          },
+          {
+            "id": "legacy:legacy.odd_count",
+            "S": 93750,
+            "minority": 433,
+            "pairs": 621,
+            "separated": 621,
+            "eligible": 621
+          },
+          {
+            "id": "legacy:legacy.odd_position_sum",
+            "S": 83200,
+            "minority": 408,
+            "pairs": 596,
+            "separated": 596,
+            "eligible": 596
+          },
+          {
+            "id": "legacy:legacy.pick23_6__consecutive_pairs",
+            "S": 91117,
+            "minority": 440,
+            "pairs": 630,
+            "separated": 630,
+            "eligible": 630
+          },
+          {
+            "id": "legacy:legacy.pick23_6__first",
+            "S": 92101,
+            "minority": 439,
+            "pairs": 629,
+            "separated": 629,
+            "eligible": 629
+          },
+          {
+            "id": "legacy:legacy.pick23_6__last",
+            "S": 92006,
+            "minority": 440,
+            "pairs": 630,
+            "separated": 630,
+            "eligible": 630
+          },
+          {
+            "id": "legacy:legacy.pick23_6__lower_half_count",
+            "S": 84535,
+            "minority": 438,
+            "pairs": 628,
+            "separated": 628,
+            "eligible": 628
+          },
+          {
+            "id": "legacy:legacy.pick23_6__max_gap",
+            "S": 88426,
+            "minority": 438,
+            "pairs": 628,
+            "separated": 628,
+            "eligible": 628
+          },
+          {
+            "id": "legacy:legacy.pick23_6__min_gap",
+            "S": 98304,
+            "minority": 440,
+            "pairs": 630,
+            "separated": 630,
+            "eligible": 630
+          },
+          {
+            "id": "legacy:legacy.pick23_6__odd_count",
+            "S": 84507,
+            "minority": 420,
+            "pairs": 608,
+            "separated": 608,
+            "eligible": 608
+          },
+          {
+            "id": "legacy:legacy.pick23_6__span",
+            "S": 84568,
+            "minority": 437,
+            "pairs": 627,
+            "separated": 627,
+            "eligible": 627
+          },
+          {
+            "id": "legacy:legacy.pick23_6__sum",
+            "S": 81159,
+            "minority": 436,
+            "pairs": 624,
+            "separated": 624,
+            "eligible": 624
+          },
+          {
+            "id": "legacy:legacy.pick41_4__consecutive_pairs",
+            "S": 97871,
+            "minority": 439,
+            "pairs": 629,
+            "separated": 629,
+            "eligible": 629
+          },
+          {
+            "id": "legacy:legacy.pick41_4__first",
+            "S": 81544,
+            "minority": 431,
+            "pairs": 621,
+            "separated": 621,
+            "eligible": 621
+          },
+          {
+            "id": "legacy:legacy.pick41_4__last",
+            "S": 81546,
+            "minority": 438,
+            "pairs": 628,
+            "separated": 628,
+            "eligible": 628
+          },
+          {
+            "id": "legacy:legacy.pick41_4__lower_half_count",
+            "S": 89312,
+            "minority": 438,
+            "pairs": 628,
+            "separated": 628,
+            "eligible": 628
+          },
+          {
+            "id": "legacy:legacy.pick41_4__max_gap",
+            "S": 81104,
+            "minority": 430,
+            "pairs": 616,
+            "separated": 616,
+            "eligible": 616
+          },
+          {
+            "id": "legacy:legacy.pick41_4__min_gap",
+            "S": 91318,
+            "minority": 431,
+            "pairs": 619,
+            "separated": 619,
+            "eligible": 619
+          },
+          {
+            "id": "legacy:legacy.pick41_4__odd_count",
+            "S": 89291,
+            "minority": 427,
+            "pairs": 615,
+            "separated": 615,
+            "eligible": 615
+          },
+          {
+            "id": "legacy:legacy.pick41_4__span",
+            "S": 81929,
+            "minority": 438,
+            "pairs": 628,
+            "separated": 628,
+            "eligible": 628
+          },
+          {
+            "id": "legacy:legacy.pick41_4__sum",
+            "S": 81274,
+            "minority": 431,
+            "pairs": 619,
+            "separated": 619,
+            "eligible": 619
+          },
+          {
+            "id": "legacy:legacy.span",
+            "S": 94290,
+            "minority": 431,
+            "pairs": 621,
+            "separated": 621,
+            "eligible": 621
+          },
+          {
+            "id": "legacy:legacy.sum",
+            "S": 83424,
+            "minority": 426,
+            "pairs": 614,
+            "separated": 614,
+            "eligible": 614
+          },
+          {
+            "id": "legacy:legacy.tail_sum",
+            "S": 80000,
+            "minority": 411,
+            "pairs": 597,
+            "separated": 597,
+            "eligible": 597
+          },
+          {
+            "id": "legacy:legacy.ternary11__first_last_same",
+            "S": 100000,
+            "minority": 440,
+            "pairs": 630,
+            "separated": 630,
+            "eligible": 0
+          },
+          {
+            "id": "legacy:legacy.ternary11__longest_run",
+            "S": 92139,
+            "minority": 439,
+            "pairs": 629,
+            "separated": 629,
+            "eligible": 629
+          },
+          {
+            "id": "legacy:legacy.ternary11__one_count",
+            "S": 88636,
+            "minority": 435,
+            "pairs": 623,
+            "separated": 623,
+            "eligible": 623
+          },
+          {
+            "id": "legacy:legacy.ternary11__same_adjacent",
+            "S": 90645,
+            "minority": 438,
+            "pairs": 628,
+            "separated": 628,
+            "eligible": 628
+          },
+          {
+            "id": "legacy:legacy.ternary11__switch_count",
+            "S": 90645,
+            "minority": 438,
+            "pairs": 628,
+            "separated": 628,
+            "eligible": 628
+          },
+          {
+            "id": "legacy:legacy.ternary11__three_count",
+            "S": 88725,
+            "minority": 438,
+            "pairs": 628,
+            "separated": 628,
+            "eligible": 628
+          },
+          {
+            "id": "legacy:legacy.ternary11__three_first_half",
+            "S": 95589,
+            "minority": 440,
+            "pairs": 630,
+            "separated": 630,
+            "eligible": 630
+          },
+          {
+            "id": "legacy:legacy.ternary11__weighted_sum",
+            "S": 85277,
+            "minority": 435,
+            "pairs": 625,
+            "separated": 625,
+            "eligible": 625
+          },
+          {
+            "id": "legacy:legacy.ternary11__zero_count",
+            "S": 88610,
+            "minority": 437,
+            "pairs": 627,
+            "separated": 627,
+            "eligible": 627
+          },
+          {
+            "id": "legacy:legacy.unique_count",
+            "S": 98640,
+            "minority": 440,
+            "pairs": 630,
+            "separated": 630,
+            "eligible": 630
+          },
+          {
+            "id": "legacy:dsc.exclude_mod10_arithmetic",
+            "S": 99900,
+            "minority": 440,
+            "pairs": 630,
+            "separated": 630,
+            "eligible": 630
+          },
+          {
+            "id": "legacy:dsc.exclude_exact_period2",
+            "S": 99900,
+            "minority": 440,
+            "pairs": 630,
+            "separated": 630,
+            "eligible": 630
+          },
+          {
+            "id": "legacy:dsc.exclude_low_delta_diversity",
+            "S": 93600,
+            "minority": 438,
+            "pairs": 628,
+            "separated": 628,
+            "eligible": 628
+          },
+          {
+            "id": "legacy:dsc.exclude_near_period2",
+            "S": 97200,
+            "minority": 437,
+            "pairs": 627,
+            "separated": 627,
+            "eligible": 627
+          },
+          {
+            "id": "legacy:dsc.exclude_mod10_arithmetic_duplicate",
+            "S": 99900,
+            "minority": 440,
+            "pairs": 630,
+            "separated": 630,
+            "eligible": 630
+          },
+          {
+            "id": "legacy:modular_recurrence.recurrence_d2_eq_d0_plus_d1_mod10",
+            "S": 10000,
+            "minority": 15,
+            "pairs": 25,
+            "separated": 25,
+            "eligible": 25
+          },
+          {
+            "id": "legacy:modular_recurrence.recurrence_d3_eq_d1_plus_d2_mod10",
+            "S": 10000,
+            "minority": 14,
+            "pairs": 16,
+            "separated": 16,
+            "eligible": 16
+          },
+          {
+            "id": "legacy:modular_recurrence.recurrence_d4_eq_d2_plus_d3_mod10",
+            "S": 10000,
+            "minority": 14,
+            "pairs": 16,
+            "separated": 16,
+            "eligible": 16
+          },
+          {
+            "id": "V410_001",
+            "S": 4050,
+            "minority": 6,
+            "pairs": 6,
+            "separated": 6,
+            "eligible": 6
+          },
+          {
+            "id": "V410_002",
+            "S": 37440,
+            "minority": 128,
+            "pairs": 148,
+            "separated": 148,
+            "eligible": 148
+          },
+          {
+            "id": "V410_003",
+            "S": 19540,
+            "minority": 30,
+            "pairs": 30,
+            "separated": 30,
+            "eligible": 30
+          },
+          {
+            "id": "V410_004",
+            "S": 7560,
+            "minority": 19,
+            "pairs": 21,
+            "separated": 21,
+            "eligible": 21
+          },
+          {
+            "id": "V410_005",
+            "S": 17280,
+            "minority": 65,
+            "pairs": 77,
+            "separated": 77,
+            "eligible": 77
+          },
+          {
+            "id": "V410_006",
+            "S": 45272,
+            "minority": 186,
+            "pairs": 258,
+            "separated": 258,
+            "eligible": 258
+          },
+          {
+            "id": "V410_007",
+            "S": 760,
+            "minority": 0,
+            "pairs": 0,
+            "separated": 0,
+            "eligible": 0
+          },
+          {
+            "id": "V410_008",
+            "S": 28800,
+            "minority": 76,
+            "pairs": 82,
+            "separated": 82,
+            "eligible": 82
+          },
+          {
+            "id": "V410_009",
+            "S": 14299,
+            "minority": 21,
+            "pairs": 23,
+            "separated": 23,
+            "eligible": 23
+          },
+          {
+            "id": "V410_010",
+            "S": 5760,
+            "minority": 7,
+            "pairs": 7,
+            "separated": 7,
+            "eligible": 7
+          },
+          {
+            "id": "V410_011",
+            "S": 880,
+            "minority": 0,
+            "pairs": 0,
+            "separated": 0,
+            "eligible": 0
+          },
+          {
+            "id": "V410_012",
+            "S": 640,
+            "minority": 0,
+            "pairs": 0,
+            "separated": 0,
+            "eligible": 0
+          },
+          {
+            "id": "nine.step_ge7",
+            "S": 62948,
+            "minority": 345,
+            "pairs": 501,
+            "separated": 501,
+            "eligible": 501
+          },
+          {
+            "id": "nine.all_012_same",
+            "S": 98490,
+            "minority": 439,
+            "pairs": 629,
+            "separated": 629,
+            "eligible": 629
+          },
+          {
+            "id": "nine.zero_road_absent",
+            "S": 92224,
+            "minority": 410,
+            "pairs": 594,
+            "separated": 594,
+            "eligible": 594
+          },
+          {
+            "id": "nine.all_odd_or_even",
+            "S": 93750,
+            "minority": 433,
+            "pairs": 621,
+            "separated": 621,
+            "eligible": 621
+          },
+          {
+            "id": "nine.sum_tail_and_low_span",
+            "S": 99590,
+            "minority": 439,
+            "pairs": 629,
+            "separated": 629,
+            "eligible": 629
+          },
+          {
+            "id": "V410_014",
+            "S": 832,
+            "minority": 0,
+            "pairs": 0,
+            "separated": 0,
+            "eligible": 0
+          },
+          {
+            "id": "V410_016",
+            "S": 448,
+            "minority": 0,
+            "pairs": 0,
+            "separated": 0,
+            "eligible": 0
+          },
+          {
+            "id": "V410_018",
+            "S": 120,
+            "minority": 0,
+            "pairs": 0,
+            "separated": 0,
+            "eligible": 0
+          },
+          {
+            "id": "V410_020",
+            "S": 286,
+            "minority": 0,
+            "pairs": 0,
+            "separated": 0,
+            "eligible": 0
+          },
+          {
+            "id": "V410_021",
+            "S": 126,
+            "minority": 0,
+            "pairs": 0,
+            "separated": 0,
+            "eligible": 0
+          },
+          {
+            "id": "V410_022",
+            "S": 121,
+            "minority": 0,
+            "pairs": 0,
+            "separated": 0,
+            "eligible": 0
+          },
+          {
+            "id": "V410_024",
+            "S": 68,
+            "minority": 0,
+            "pairs": 0,
+            "separated": 0,
+            "eligible": 0
+          },
+          {
+            "id": "V410_026",
+            "S": 755,
+            "minority": 0,
+            "pairs": 0,
+            "separated": 0,
+            "eligible": 0
+          }
+        ]
+      },
+      {
+        "mode": "reverse_reflect",
+        "orbitCount": 25250,
+        "maxOrbitSize": 4,
+        "positiveReferences": 83,
+        "rows": [
+          {
+            "id": "reference:mod2_zero",
+            "S": 50000,
+            "minority": 223,
+            "pairs": 303,
+            "separated": 289,
+            "eligible": 289
+          },
+          {
+            "id": "reference:mod3_zero",
+            "S": 33334,
+            "minority": 101,
+            "pairs": 133,
+            "separated": 120,
+            "eligible": 120
+          },
+          {
+            "id": "reference:mod5_zero",
+            "S": 20000,
+            "minority": 56,
+            "pairs": 72,
+            "separated": 71,
+            "eligible": 71
+          },
+          {
+            "id": "reference:mod7_zero",
+            "S": 14286,
+            "minority": 19,
+            "pairs": 25,
+            "separated": 23,
+            "eligible": 23
+          },
+          {
+            "id": "reference:mod11_zero",
+            "S": 9091,
+            "minority": 10,
+            "pairs": 10,
+            "separated": 7,
+            "eligible": 7
+          },
+          {
+            "id": "reference:mod13_zero",
+            "S": 7693,
+            "minority": 7,
+            "pairs": 9,
+            "separated": 8,
+            "eligible": 8
+          },
+          {
+            "id": "reference:omega_ge3",
+            "S": 56540,
+            "minority": 185,
+            "pairs": 239,
+            "separated": 225,
+            "eligible": 225
+          },
+          {
+            "id": "reference:bigomega_ge3",
+            "S": 67028,
+            "minority": 228,
+            "pairs": 304,
+            "separated": 286,
+            "eligible": 286
+          },
+          {
+            "id": "reference:squarefree_one",
+            "S": 60794,
+            "minority": 286,
+            "pairs": 420,
+            "separated": 401,
+            "eligible": 401
+          },
+          {
+            "id": "reference:spectral_C1_gt_C2",
+            "S": 49330,
+            "minority": 202,
+            "pairs": 272,
+            "separated": 261,
+            "eligible": 261
+          },
+          {
+            "id": "reference:det_H_gt_0",
+            "S": 15053,
+            "minority": 35,
+            "pairs": 41,
+            "separated": 33,
+            "eligible": 33
+          },
+          {
+            "id": "reference:F3_squarefactor",
+            "S": 34488,
+            "minority": 125,
+            "pairs": 159,
+            "separated": 146,
+            "eligible": 146
+          },
+          {
+            "id": "legacy:legacy.adjacent_consecutive",
+            "S": 97862,
+            "minority": 439,
+            "pairs": 629,
+            "separated": 598,
+            "eligible": 598
+          },
+          {
+            "id": "legacy:legacy.adjacent_down",
+            "S": 97746,
+            "minority": 437,
+            "pairs": 627,
+            "separated": 597,
+            "eligible": 597
+          },
+          {
+            "id": "legacy:legacy.adjacent_equal",
+            "S": 94770,
+            "minority": 430,
+            "pairs": 620,
+            "separated": 592,
+            "eligible": 592
+          },
+          {
+            "id": "legacy:legacy.adjacent_up",
+            "S": 97746,
+            "minority": 439,
+            "pairs": 629,
+            "separated": 598,
+            "eligible": 598
+          },
+          {
+            "id": "legacy:legacy.digit_1",
+            "S": 80000,
+            "minority": 403,
+            "pairs": 587,
+            "separated": 556,
+            "eligible": 556
+          },
+          {
+            "id": "legacy:legacy.digit_2",
+            "S": 80000,
+            "minority": 402,
+            "pairs": 588,
+            "separated": 557,
+            "eligible": 557
+          },
+          {
+            "id": "legacy:legacy.digit_3",
+            "S": 80000,
+            "minority": 387,
+            "pairs": 551,
+            "separated": 528,
+            "eligible": 528
+          },
+          {
+            "id": "legacy:legacy.digit_4",
+            "S": 80000,
+            "minority": 401,
+            "pairs": 587,
+            "separated": 556,
+            "eligible": 556
+          },
+          {
+            "id": "legacy:legacy.digit_5",
+            "S": 80000,
+            "minority": 374,
+            "pairs": 556,
+            "separated": 525,
+            "eligible": 525
+          },
+          {
+            "id": "legacy:legacy.even_position_sum",
+            "S": 80000,
+            "minority": 411,
+            "pairs": 601,
+            "separated": 573,
+            "eligible": 573
+          },
+          {
+            "id": "legacy:legacy.first_last_gap",
+            "S": 84000,
+            "minority": 413,
+            "pairs": 601,
+            "separated": 574,
+            "eligible": 574
+          },
+          {
+            "id": "legacy:legacy.head_sum",
+            "S": 80000,
+            "minority": 407,
+            "pairs": 593,
+            "separated": 562,
+            "eligible": 562
+          },
+          {
+            "id": "legacy:legacy.high_count",
+            "S": 93750,
+            "minority": 436,
+            "pairs": 626,
+            "separated": 595,
+            "eligible": 595
+          },
+          {
+            "id": "legacy:legacy.inner_span",
+            "S": 88200,
+            "minority": 420,
+            "pairs": 610,
+            "separated": 584,
+            "eligible": 584
+          },
+          {
+            "id": "legacy:legacy.max_frequency",
+            "S": 91440,
+            "minority": 419,
+            "pairs": 601,
+            "separated": 575,
+            "eligible": 575
+          },
+          {
+            "id": "legacy:legacy.middle_sum",
+            "S": 83200,
+            "minority": 420,
+            "pairs": 610,
+            "separated": 581,
+            "eligible": 581
+          },
+          {
+            "id": "legacy:legacy.mirror_pairs",
+            "S": 99000,
+            "minority": 440,
+            "pairs": 630,
+            "separated": 599,
+            "eligible": 599
+          },
+          {
+            "id": "legacy:legacy.odd_count",
+            "S": 93750,
+            "minority": 433,
+            "pairs": 621,
+            "separated": 593,
+            "eligible": 593
+          },
+          {
+            "id": "legacy:legacy.odd_position_sum",
+            "S": 83200,
+            "minority": 408,
+            "pairs": 596,
+            "separated": 570,
+            "eligible": 570
+          },
+          {
+            "id": "legacy:legacy.pick23_6__consecutive_pairs",
+            "S": 91117,
+            "minority": 440,
+            "pairs": 630,
+            "separated": 599,
+            "eligible": 599
+          },
+          {
+            "id": "legacy:legacy.pick23_6__first",
+            "S": 92101,
+            "minority": 439,
+            "pairs": 629,
+            "separated": 599,
+            "eligible": 599
+          },
+          {
+            "id": "legacy:legacy.pick23_6__last",
+            "S": 92006,
+            "minority": 440,
+            "pairs": 630,
+            "separated": 599,
+            "eligible": 599
+          },
+          {
+            "id": "legacy:legacy.pick23_6__lower_half_count",
+            "S": 84535,
+            "minority": 438,
+            "pairs": 628,
+            "separated": 597,
+            "eligible": 597
+          },
+          {
+            "id": "legacy:legacy.pick23_6__max_gap",
+            "S": 88426,
+            "minority": 438,
+            "pairs": 628,
+            "separated": 597,
+            "eligible": 597
+          },
+          {
+            "id": "legacy:legacy.pick23_6__min_gap",
+            "S": 98304,
+            "minority": 440,
+            "pairs": 630,
+            "separated": 599,
+            "eligible": 599
+          },
+          {
+            "id": "legacy:legacy.pick23_6__odd_count",
+            "S": 84507,
+            "minority": 420,
+            "pairs": 608,
+            "separated": 577,
+            "eligible": 577
+          },
+          {
+            "id": "legacy:legacy.pick23_6__span",
+            "S": 84568,
+            "minority": 437,
+            "pairs": 627,
+            "separated": 597,
+            "eligible": 597
+          },
+          {
+            "id": "legacy:legacy.pick23_6__sum",
+            "S": 81159,
+            "minority": 436,
+            "pairs": 624,
+            "separated": 594,
+            "eligible": 594
+          },
+          {
+            "id": "legacy:legacy.pick41_4__consecutive_pairs",
+            "S": 97871,
+            "minority": 439,
+            "pairs": 629,
+            "separated": 598,
+            "eligible": 598
+          },
+          {
+            "id": "legacy:legacy.pick41_4__first",
+            "S": 81544,
+            "minority": 431,
+            "pairs": 621,
+            "separated": 591,
+            "eligible": 591
+          },
+          {
+            "id": "legacy:legacy.pick41_4__last",
+            "S": 81546,
+            "minority": 438,
+            "pairs": 628,
+            "separated": 597,
+            "eligible": 597
+          },
+          {
+            "id": "legacy:legacy.pick41_4__lower_half_count",
+            "S": 89312,
+            "minority": 438,
+            "pairs": 628,
+            "separated": 598,
+            "eligible": 598
+          },
+          {
+            "id": "legacy:legacy.pick41_4__max_gap",
+            "S": 81104,
+            "minority": 430,
+            "pairs": 616,
+            "separated": 585,
+            "eligible": 585
+          },
+          {
+            "id": "legacy:legacy.pick41_4__min_gap",
+            "S": 91318,
+            "minority": 431,
+            "pairs": 619,
+            "separated": 588,
+            "eligible": 588
+          },
+          {
+            "id": "legacy:legacy.pick41_4__odd_count",
+            "S": 89291,
+            "minority": 427,
+            "pairs": 615,
+            "separated": 584,
+            "eligible": 584
+          },
+          {
+            "id": "legacy:legacy.pick41_4__span",
+            "S": 81929,
+            "minority": 438,
+            "pairs": 628,
+            "separated": 597,
+            "eligible": 597
+          },
+          {
+            "id": "legacy:legacy.pick41_4__sum",
+            "S": 81274,
+            "minority": 431,
+            "pairs": 619,
+            "separated": 590,
+            "eligible": 590
+          },
+          {
+            "id": "legacy:legacy.span",
+            "S": 94290,
+            "minority": 431,
+            "pairs": 621,
+            "separated": 590,
+            "eligible": 590
+          },
+          {
+            "id": "legacy:legacy.sum",
+            "S": 83424,
+            "minority": 426,
+            "pairs": 614,
+            "separated": 587,
+            "eligible": 587
+          },
+          {
+            "id": "legacy:legacy.tail_sum",
+            "S": 80000,
+            "minority": 411,
+            "pairs": 597,
+            "separated": 566,
+            "eligible": 566
+          },
+          {
+            "id": "legacy:legacy.ternary11__first_last_same",
+            "S": 100000,
+            "minority": 440,
+            "pairs": 630,
+            "separated": 599,
+            "eligible": 0
+          },
+          {
+            "id": "legacy:legacy.ternary11__longest_run",
+            "S": 92139,
+            "minority": 439,
+            "pairs": 629,
+            "separated": 598,
+            "eligible": 598
+          },
+          {
+            "id": "legacy:legacy.ternary11__one_count",
+            "S": 88636,
+            "minority": 435,
+            "pairs": 623,
+            "separated": 592,
+            "eligible": 592
+          },
+          {
+            "id": "legacy:legacy.ternary11__same_adjacent",
+            "S": 90645,
+            "minority": 438,
+            "pairs": 628,
+            "separated": 597,
+            "eligible": 597
+          },
+          {
+            "id": "legacy:legacy.ternary11__switch_count",
+            "S": 90645,
+            "minority": 438,
+            "pairs": 628,
+            "separated": 597,
+            "eligible": 597
+          },
+          {
+            "id": "legacy:legacy.ternary11__three_count",
+            "S": 88725,
+            "minority": 438,
+            "pairs": 628,
+            "separated": 597,
+            "eligible": 597
+          },
+          {
+            "id": "legacy:legacy.ternary11__three_first_half",
+            "S": 95589,
+            "minority": 440,
+            "pairs": 630,
+            "separated": 599,
+            "eligible": 599
+          },
+          {
+            "id": "legacy:legacy.ternary11__weighted_sum",
+            "S": 85277,
+            "minority": 435,
+            "pairs": 625,
+            "separated": 594,
+            "eligible": 594
+          },
+          {
+            "id": "legacy:legacy.ternary11__zero_count",
+            "S": 88610,
+            "minority": 437,
+            "pairs": 627,
+            "separated": 596,
+            "eligible": 596
+          },
+          {
+            "id": "legacy:legacy.unique_count",
+            "S": 98640,
+            "minority": 440,
+            "pairs": 630,
+            "separated": 599,
+            "eligible": 599
+          },
+          {
+            "id": "legacy:dsc.exclude_mod10_arithmetic",
+            "S": 99900,
+            "minority": 440,
+            "pairs": 630,
+            "separated": 599,
+            "eligible": 599
+          },
+          {
+            "id": "legacy:dsc.exclude_exact_period2",
+            "S": 99900,
+            "minority": 440,
+            "pairs": 630,
+            "separated": 599,
+            "eligible": 599
+          },
+          {
+            "id": "legacy:dsc.exclude_low_delta_diversity",
+            "S": 93600,
+            "minority": 438,
+            "pairs": 628,
+            "separated": 598,
+            "eligible": 598
+          },
+          {
+            "id": "legacy:dsc.exclude_near_period2",
+            "S": 97200,
+            "minority": 437,
+            "pairs": 627,
+            "separated": 597,
+            "eligible": 597
+          },
+          {
+            "id": "legacy:dsc.exclude_mod10_arithmetic_duplicate",
+            "S": 99900,
+            "minority": 440,
+            "pairs": 630,
+            "separated": 599,
+            "eligible": 599
+          },
+          {
+            "id": "legacy:modular_recurrence.recurrence_d2_eq_d0_plus_d1_mod10",
+            "S": 10000,
+            "minority": 15,
+            "pairs": 25,
+            "separated": 24,
+            "eligible": 24
+          },
+          {
+            "id": "legacy:modular_recurrence.recurrence_d3_eq_d1_plus_d2_mod10",
+            "S": 10000,
+            "minority": 14,
+            "pairs": 16,
+            "separated": 16,
+            "eligible": 16
+          },
+          {
+            "id": "legacy:modular_recurrence.recurrence_d4_eq_d2_plus_d3_mod10",
+            "S": 10000,
+            "minority": 14,
+            "pairs": 16,
+            "separated": 15,
+            "eligible": 15
+          },
+          {
+            "id": "V410_001",
+            "S": 4050,
+            "minority": 6,
+            "pairs": 6,
+            "separated": 4,
+            "eligible": 4
+          },
+          {
+            "id": "V410_002",
+            "S": 37440,
+            "minority": 128,
+            "pairs": 148,
+            "separated": 137,
+            "eligible": 137
+          },
+          {
+            "id": "V410_003",
+            "S": 19540,
+            "minority": 30,
+            "pairs": 30,
+            "separated": 22,
+            "eligible": 22
+          },
+          {
+            "id": "V410_004",
+            "S": 7560,
+            "minority": 19,
+            "pairs": 21,
+            "separated": 18,
+            "eligible": 18
+          },
+          {
+            "id": "V410_005",
+            "S": 17280,
+            "minority": 65,
+            "pairs": 77,
+            "separated": 71,
+            "eligible": 71
+          },
+          {
+            "id": "V410_006",
+            "S": 45272,
+            "minority": 186,
+            "pairs": 258,
+            "separated": 242,
+            "eligible": 242
+          },
+          {
+            "id": "V410_007",
+            "S": 760,
+            "minority": 0,
+            "pairs": 0,
+            "separated": 0,
+            "eligible": 0
+          },
+          {
+            "id": "V410_008",
+            "S": 28800,
+            "minority": 76,
+            "pairs": 82,
+            "separated": 75,
+            "eligible": 75
+          },
+          {
+            "id": "V410_009",
+            "S": 14299,
+            "minority": 21,
+            "pairs": 23,
+            "separated": 20,
+            "eligible": 20
+          },
+          {
+            "id": "V410_010",
+            "S": 5760,
+            "minority": 7,
+            "pairs": 7,
+            "separated": 4,
+            "eligible": 4
+          },
+          {
+            "id": "V410_011",
+            "S": 880,
+            "minority": 0,
+            "pairs": 0,
+            "separated": 0,
+            "eligible": 0
+          },
+          {
+            "id": "V410_012",
+            "S": 640,
+            "minority": 0,
+            "pairs": 0,
+            "separated": 0,
+            "eligible": 0
+          },
+          {
+            "id": "nine.step_ge7",
+            "S": 62948,
+            "minority": 345,
+            "pairs": 501,
+            "separated": 475,
+            "eligible": 475
+          },
+          {
+            "id": "nine.all_012_same",
+            "S": 98490,
+            "minority": 439,
+            "pairs": 629,
+            "separated": 598,
+            "eligible": 598
+          },
+          {
+            "id": "nine.zero_road_absent",
+            "S": 92224,
+            "minority": 410,
+            "pairs": 594,
+            "separated": 569,
+            "eligible": 569
+          },
+          {
+            "id": "nine.all_odd_or_even",
+            "S": 93750,
+            "minority": 433,
+            "pairs": 621,
+            "separated": 593,
+            "eligible": 593
+          },
+          {
+            "id": "nine.sum_tail_and_low_span",
+            "S": 99590,
+            "minority": 439,
+            "pairs": 629,
+            "separated": 598,
+            "eligible": 598
+          },
+          {
+            "id": "V410_014",
+            "S": 832,
+            "minority": 0,
+            "pairs": 0,
+            "separated": 0,
+            "eligible": 0
+          },
+          {
+            "id": "V410_016",
+            "S": 448,
+            "minority": 0,
+            "pairs": 0,
+            "separated": 0,
+            "eligible": 0
+          },
+          {
+            "id": "V410_018",
+            "S": 120,
+            "minority": 0,
+            "pairs": 0,
+            "separated": 0,
+            "eligible": 0
+          },
+          {
+            "id": "V410_020",
+            "S": 286,
+            "minority": 0,
+            "pairs": 0,
+            "separated": 0,
+            "eligible": 0
+          },
+          {
+            "id": "V410_021",
+            "S": 126,
+            "minority": 0,
+            "pairs": 0,
+            "separated": 0,
+            "eligible": 0
+          },
+          {
+            "id": "V410_022",
+            "S": 121,
+            "minority": 0,
+            "pairs": 0,
+            "separated": 0,
+            "eligible": 0
+          },
+          {
+            "id": "V410_024",
+            "S": 68,
+            "minority": 0,
+            "pairs": 0,
+            "separated": 0,
+            "eligible": 0
+          },
+          {
+            "id": "V410_026",
+            "S": 755,
+            "minority": 0,
+            "pairs": 0,
+            "separated": 0,
+            "eligible": 0
+          }
+        ]
+      }
+    ]
+  },
+  "mission": {
+    "basis": "Prior calibrated 2026-12-01 baseline and MCAR 2.0 charter as cited in source commit and previous PR comment; current explicit authorization; earliest full origin remains missing.",
+    "verdict": "conforms",
+    "increment": "Cross-platform full-library verification of necessary conditions, not a new filter.",
+    "originality": "No new originality claim; no fresh cross-discussion equivalence audit; calibrated baseline reused.",
+    "evidence": "V3 internal proof and independent finite checks, N0, E1; no external review.",
+    "delivery": "R1/R2 partial, R3/R4 unmeasured, R5 unchanged. No registration or default changes.",
+    "limitation": "Counts of reference/pair incidences, not distinct members, simultaneous exclusions, quality, historical coverage or cost. 95 research configurations, not 95 independent rules. Reflection equality here is empirical for frozen references, not general.",
+    "next": "Stop expanding diagnostics. Next sole task: predefine a simple structural family not yet represented, with independent implementation and unchanged admission gate; retain negative result. Do not construct rules from individual residual members."
+  },
+  "repositorySnapshot": {
+    "main": "c0e38040ec5f389d6444e64b90e7adc42adfca62",
+    "pr11": "b5687f5e848d1fab567fcd15d8b1eb51d9e3b651",
+    "pr13": "53425be6a80533c219f097e023209776b3330f24",
+    "issue12": "open",
+    "sourcePrRuns": [
+      47544059621,
+      47544059541,
+      47544059550,
+      47544059563
+    ],
+    "sourcePrRunsStatus": "success",
+    "priorFailureLineage": "027–032 rejected; PR #33 historical timeout lineage retained by reference."
+  }
+}

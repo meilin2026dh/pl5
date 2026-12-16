@@ -1,0 +1,154 @@
+{
+  "classification": "INTERNAL/AI_AUTHORED",
+  "date": "2026-12-09",
+  "assetId": "V410_042",
+  "version": "1.0.0",
+  "decision": "ACCEPTED_RESEARCH_ONLY",
+  "testedCommit": "dcb85f647110c6d56f91f3b9983059bed3e66e15",
+  "entryDecisionCommit": "505e17d85a414d5f8474b819aa4073a97f50eaf1",
+  "testCommand": "node docs/research/replays/v4004/test_legacy_registry_bridge_v4013.mjs",
+  "workflowRuns": [
+    {
+      "id": 48097423998,
+      "conclusion": "success",
+      "url": "https://github.com/meilin2026dh/pl5/actions/runs/48097423998"
+    },
+    {
+      "id": 48097444594,
+      "conclusion": "success",
+      "url": "https://github.com/meilin2026dh/pl5/actions/runs/48097444594"
+    },
+    {
+      "id": 48097444409,
+      "conclusion": "success",
+      "url": "https://github.com/meilin2026dh/pl5/actions/runs/48097444409"
+    },
+    {
+      "id": 48097444756,
+      "conclusion": "success",
+      "url": "https://github.com/meilin2026dh/pl5/actions/runs/48097444756"
+    },
+    {
+      "id": 48097444324,
+      "conclusion": "success",
+      "url": "https://github.com/meilin2026dh/pl5/actions/runs/48097444324"
+    },
+    {
+      "id": 48097444346,
+      "conclusion": "success",
+      "url": "https://github.com/meilin2026dh/pl5/actions/runs/48097444346"
+    },
+    {
+      "id": 48097444561,
+      "conclusion": "success",
+      "url": "https://github.com/meilin2026dh/pl5/actions/runs/48097444561"
+    },
+    {
+      "id": 48097444652,
+      "conclusion": "success",
+      "url": "https://github.com/meilin2026dh/pl5/actions/runs/48097444652"
+    },
+    {
+      "id": 48097444549,
+      "conclusion": "success",
+      "url": "https://github.com/meilin2026dh/pl5/actions/runs/48097444549"
+    }
+  ],
+  "successfulJobs": 16,
+  "staticVerification": {
+    "runId": 48097444652,
+    "ubuntuJob": 147587317196,
+    "windowsJob": 147587316341,
+    "parsedClassificationRecordsPerPlatform": 101,
+    "exactMatches": 100,
+    "platformDependentFields": [
+      "cacheMs",
+      "samples"
+    ],
+    "targetAssetRecordsExactMatch": true,
+    "entryAuditRecordsExactMatch": true,
+    "K": 7920,
+    "fullMemberChecks": 100000,
+    "dualChecks": 100000,
+    "rejectedInvalidInputs": 9,
+    "freshMask": true,
+    "maskSha256": "46ff07c772f089753a232ba89d27ce15c78bddfee51a60a568752b4939ddeb10",
+    "priorResearchConfigurations": 100,
+    "registeredResearchConfigurations": 101,
+    "baselineConfigurations": 87,
+    "deltaPairs": 100,
+    "priorFingerprintsUnchanged": true,
+    "duplicateRejected": true
+  },
+  "frozenCombination": {
+    "referenceCount": 100,
+    "registryPairChecks": 200,
+    "boundedPairChecks": 9900,
+    "negativePairs": 1998,
+    "selected": {
+      "label": 8,
+      "K": 7920,
+      "splitAtoms": 50,
+      "globalMinErrors": 51,
+      "minTwoRuleReplacementDifference": 7200,
+      "qualifying": {
+        "reference": "V410_041",
+        "both": 40,
+        "onlyTarget": 7880,
+        "onlyReference": 590,
+        "conditionalMinErrors": 1
+      }
+    },
+    "alternative": {
+      "label": 4,
+      "K": 7524,
+      "splitAtoms": 40,
+      "globalMinErrors": 41,
+      "minTwoRuleReplacementDifference": 7443,
+      "qualifying": {
+        "reference": "V410_041",
+        "both": 60,
+        "onlyTarget": 7464,
+        "onlyReference": 570,
+        "conditionalMinErrors": 1
+      }
+    },
+    "cross": [
+      {
+        "label": 4,
+        "conditionedOn": 8,
+        "minErrors": 35,
+        "conditionalMinErrors": 0
+      },
+      {
+        "label": 8,
+        "conditionedOn": 4,
+        "minErrors": 45,
+        "conditionalMinErrors": 0
+      }
+    ],
+    "selection": "Larger unconditional Boolean residual loss; alternative retained without registration; no overall dominance claim"
+  },
+  "missionReview": {
+    "goal": "Growing interpretable filtering algorithm library, nonredundant static contribution, repeatable combination optimization",
+    "requirementIds": [
+      "PL5-R1",
+      "PL5-R2",
+      "PL5-R5"
+    ],
+    "singleTask": "Verify pending V410_042 integration against frozen acceptance evidence",
+    "actualIncrement": "Research-only configuration 101 verified; default 87 unchanged",
+    "originality": "Classical partial-order linear extension counting; no mathematical originality claim; cross-discussion deduplication not exhaustive",
+    "alignment": "aligned",
+    "baseline": "Reuse previously calibrated mission and current explicit instructions; earliest full original statement remains unverified",
+    "evidence": "V3/N1/E3 limited to cross-platform static validation; no new historical replay coverage or cost evidence",
+    "nextSingleTask": "Discover one filtering operator in a new mathematical space; independently check full-domain membership and reject semantic aliases and zero Boolean residual contribution before frozen combination checks"
+  },
+  "limitations": [
+    "Receipt records evidence for tested commit only, not receipt commit itself.",
+    "Catalog retains registration-time CI_PENDING marker; receipt records subsequent acceptance without changing execution.",
+    "No full local repository run in this round; evidence read from GitHub Actions.",
+    "No new historical replay coverage or cost advantage established.",
+    "No change to main, frozen data, default execution, admission criteria or workflows."
+  ]
+}

@@ -1,0 +1,8 @@
+# V4.1 exact structural score overlap audit
+
+INTERNAL/AI_AUTHORED. Hypothesis: exact duplicate removal alone does not remove covariance between distinct filter predicates. For each unique nonconstant mask, X_i is the binary structural membership on the uniform finite domain. With K_i and K_ij the counts, N^2 Cov(X_i,X_j)=N K_ij-K_i K_j. Decompose score variance into diagonal and signed off-diagonal contributions. Independently recompute first and second score moments from individual domain members. Report positive, negative and zero pair counts and exact covariance participation ratio (tr C)^2/tr(C^2), with integer rational representation. It measures covariance spectrum concentration, not a number of independent rules, nor an empirical outcome distribution. Complements are retained and can cancel score variance. No change to weights, hard constraints, selection or production. No history read. No candidate identity output.
+
+Actual core executed 4098 synthetic cases, including independent centered-vector products, exact alias, complement cancellation and constant boundaries. Real 87 masks await new CI. Prior SHA 95222818ec18fd0af223718933e0c6918708bf9b: all four workflows success; discovery run 46607192688 jobs 142502860248 and 142502860697 scoreActual identical, 100000 oracle checks and 4099 synthetic cases, 83 nonconstant distinct masks. Reproduce: node docs/research/replays/v4004/test_legacy_registry_bridge_v4013.mjs. Existing five-minute budget unchanged.
+
+## 初心符合性审查
+符合。复用已校准基线（最早完整立项原文缺口不变），本轮实质增量为不同过滤规则在结构评分中的重叠贡献精确量化，不主张数学原创性或跨项目成果。部分重叠不等于语义等价，静态协方差不等于历史回溯覆盖或概率校准。下一轮唯一任务：依据全域重叠证据审查评分解释与规则族的重复贡献，不以额外指标数量作为过滤质量。

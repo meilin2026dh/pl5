@@ -1,0 +1,103 @@
+{
+  "classification": "INTERNAL/AI_AUTHORED",
+  "date": "2026-12-05",
+  "task": "V4.1 cap-aware conditional structural envelope: cross-platform acceptance and failure-mode census",
+  "requirements": [
+    "PL5-R1",
+    "PL5-R2"
+  ],
+  "source": {
+    "repo": "meilin2026dh/pl5",
+    "sha": "01d9440ea08ac4f66e2b364551c31d4653e38448",
+    "pr": 34,
+    "branch": "research/audit-bitmap-performance-v3766",
+    "test": "node docs/research/replays/v4004/test_legacy_registry_bridge_v4013.mjs",
+    "prRuns": [
+      47500528427,
+      47500528454,
+      47500528412,
+      47500528382
+    ],
+    "conclusions": [
+      "success",
+      "success",
+      "success",
+      "success"
+    ],
+    "jobs": [
+      {
+        "id": 145613301716,
+        "os": "ubuntu-latest",
+        "conclusion": "success"
+      },
+      {
+        "id": 145613301911,
+        "os": "windows-latest",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "scope": {
+    "domain": 100000,
+    "researchConfigurations": 95,
+    "defaultConfigurations": 87,
+    "atoms": 99495,
+    "cap": 100
+  },
+  "acceptance": {
+    "rawDiagnosticJsonExactlyEqual": true,
+    "referenceRowsRecomputed": 190,
+    "uniqueReferencesPerRun": 95,
+    "referenceSizesAndMinorityCapacitiesIdentical": true,
+    "toyChecks": 10240,
+    "toyTargets": 1920,
+    "observedBoundsViolated": 0
+  },
+  "census": [
+    {
+      "id": "V410_027",
+      "targetK": 4218,
+      "infeasible": 14,
+      "feasibleZeroCapacity": 11,
+      "feasiblePositiveCapacity": 70,
+      "qualifiedZeroCapacity": 10,
+      "qualifiedPositiveCapacity": 0,
+      "qualifiedPositiveObserved": 0
+    },
+    {
+      "id": "V410_028",
+      "targetK": 9801,
+      "infeasible": 30,
+      "feasibleZeroCapacity": 11,
+      "feasiblePositiveCapacity": 54,
+      "qualifiedZeroCapacity": 9,
+      "qualifiedPositiveCapacity": 0,
+      "qualifiedPositiveObserved": 0
+    }
+  ],
+  "interpretation": {
+    "lostFeasibleReferencesAtLargerFixedCardinality": 16,
+    "proof": "For fixed N,S,H,C, if T increases while T>C then U=min(C,S-1) is fixed and L=max(1,S+T-N) is nondecreasing. Feasibility and capacity cannot expand. The two frozen cardinalities are both above C. This is a direct consequence of the existing identity, not a new filtering rule.",
+    "failureMode": "Both prior candidates satisfy the strict two-rule gate only with references that have zero conditional capacity. Positive capacity is still present in other feasible references but does not imply an attainable interpretable filter. Do not infer value from global atom splitting or cardinality alone.",
+    "decision": "Close capacity diagnostic acceptance; preserve both rejections. Next discovery should use a single frozen low-complexity mathematical predicate from a not-yet-screened family, with aggregate feasibility and conditional contribution assessed against unchanged gate; no individual member identities or parameter search."
+  },
+  "missionReview": {
+    "baseline": "Explainable filtering algorithm library; semantic deduplication, constrained composition, candidate compression and frozen historical replay.",
+    "origin": "Current explicit authorization and prior calibrated baseline in parent commit. Earliest complete founding statement not recovered.",
+    "crossDiscussion": "Retrieved shared index and prior discussion summaries; no verified distinct implementation of the capacity diagnostic. No import. Cross-project originality not independently established.",
+    "alignment": "conforms",
+    "actualIncrement": "Cross-platform evidence confirmed and 190 aggregate rows independently recalculated from returned logs; failure-mode partition and monotonic feasibility check.",
+    "delivery": "R1/R2 partial; R5 unchanged; R3/R4 not measured. No new filtering asset. Existing 95/87 scope unchanged."
+  },
+  "limitations": [
+    "No local rerun of entire repository or independent reconstruction of masks, signatures or H values.",
+    "Workflow summaries queried by frozen SHA; returned summaries do not expose head_sha.",
+    "N0; no claim of mathematical originality. V2 finite-set proof plus row recomputation; E3 for frozen cross-platform diagnostic only.",
+    "No historical replay coverage, historical false-removal or computational cost improvements measured.",
+    "No main, data, scoring, gate or default configuration changes. New ledger commit CI not yet checked."
+  ],
+  "nextTask": {
+    "description": "Freeze one new interpretable filtering predicate from a distinct mathematical family after semantic inventory check; verify full domain and conditional independence without gate changes.",
+    "acceptance": "Independent implementations agree on 100000 domain elements; preserve frozen registry and all negatives; no promotion without unchanged conditional gate and successful CI."
+  }
+}

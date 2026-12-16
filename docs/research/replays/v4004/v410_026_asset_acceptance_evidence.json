@@ -1,0 +1,130 @@
+{
+  "classification": "INTERNAL/AI_AUTHORED",
+  "date": "2026-12-05",
+  "mission": "PL5-R5",
+  "task": "026冻结过滤资产增量注册验收闭环",
+  "testedSha": "a611f6a25320da672752114b80ca184812214ff3",
+  "pr": 34,
+  "command": "node docs/research/replays/v4004/test_legacy_registry_bridge_v4013.mjs",
+  "runs": [
+    {
+      "id": 47462900652,
+      "name": "Application checks",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 47462900674,
+      "name": "PL5 V4.1 static rule discovery",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 47462900644,
+      "name": "PL5 V4.0.05 frozen replay ledger acceptance",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 47462900648,
+      "name": "PL5 V3.7.66 bitmap performance audit",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "rawRecords": [
+    {
+      "platform": "windows-latest",
+      "job": 145492506344,
+      "record": {
+        "classification": "INTERNAL/AI_AUTHORED",
+        "assetId": "V410_026",
+        "version": "1.0.0",
+        "perronAssetTest": {
+          "K": 755,
+          "checks": 100000,
+          "rejected": 9,
+          "freshMask": true,
+          "controls": 12,
+          "constructions": 755
+        },
+        "maskSha256": "14070cb7c3d4bec324d885b7f0b17a2d9f99d45b075eaf6844e8aeed0fbf5b10",
+        "baselineConfigurations": 87,
+        "priorResearchConfigurations": 94,
+        "registeredResearchConfigurations": 95,
+        "deltaPairs": 94,
+        "priorFingerprintsUnchanged": true,
+        "perronDuplicateRejected": true,
+        "scope": "research-only; no default execution or scoring change"
+      }
+    },
+    {
+      "platform": "ubuntu-latest",
+      "job": 145492506674,
+      "record": {
+        "classification": "INTERNAL/AI_AUTHORED",
+        "assetId": "V410_026",
+        "version": "1.0.0",
+        "perronAssetTest": {
+          "K": 755,
+          "checks": 100000,
+          "rejected": 9,
+          "freshMask": true,
+          "controls": 12,
+          "constructions": 755
+        },
+        "maskSha256": "14070cb7c3d4bec324d885b7f0b17a2d9f99d45b075eaf6844e8aeed0fbf5b10",
+        "baselineConfigurations": 87,
+        "priorResearchConfigurations": 94,
+        "registeredResearchConfigurations": 95,
+        "deltaPairs": 94,
+        "priorFingerprintsUnchanged": true,
+        "perronDuplicateRejected": true,
+        "scope": "research-only; no default execution or scoring change"
+      }
+    }
+  ],
+  "checks": {
+    "fourRunsSuccessful": true,
+    "exactParsedJSONEquality": true,
+    "frozenFingerprint": true,
+    "allDomainControls": true,
+    "registry": true,
+    "head": true
+  },
+  "acceptance": {
+    "status": "ACCEPTED_AT_TESTED_SHA",
+    "scope": "research-only",
+    "researchConfigurations": 95,
+    "defaultConfigurations": 87,
+    "staticCompressionRate": 0.99245
+  },
+  "sourceChecks": {
+    "main": "c0e38040ec5f389d6444e64b90e7adc42adfca62",
+    "pr11Head": "b5687f5e848d1fab567fcd15d8b1eb51d9e3b651",
+    "pr13Head": "53425be6a80533c219f097e023209776b3330f24",
+    "issue12": "open",
+    "charter": "MCAR2_PL5_CHARTER_STATE_20261202.md",
+    "calibration": "PROJECT_ORIGIN_CALIBRATION_20261201.md",
+    "priorState": "INTEGRAL_PERRON_ROOT_V410_026_ASSET_STATE.md",
+    "priorScreening": "v410_026_screening_evidence.json",
+    "earliestOriginal": "2026-11-01/11-23/11-30历史确认摘要B；最早完整原文缺口；当前直接授权A",
+    "crossDiscussion": "2026-12-05共用承接索引已读，026同一SHA；跨区检索未取得索引后独有实现的可核验提交或指纹，不认定不存在；不重复接入旧资产。"
+  },
+  "limitations": [
+    "本轮实际比较双平台解析记录与冻结指纹，未本地重跑完整仓库或独立重建全部位图；CI摘要无逐项head_sha字段，按冻结SHA查询；新台账提交CI独立核验。",
+    "沿用独立验收台账，不修改目录注册时状态。无新增历史回溯覆盖、历史误删率、计算代价改善证据。",
+    "026筛查5个新增签名区分，16项合格交集1正15零、3项冲突，保留025等负结果和此前间歇CI取消谱系。",
+    "Node.js 20相关运行器弃用警告已观察，未影响本次成功结果，本轮不更改工作流。"
+  ],
+  "evidence": "V3/N1/E3：冻结合成有限域跨平台注册验证，复用既有查新等级；非本轮新增查新或外部评阅。",
+  "missionAudit": {
+    "originalGoal": "持续增长的可解释过滤算法库、候选集压缩、组合优化及严格冻结历史回溯覆盖。",
+    "increment": "026研究级资产验收闭环，无第二算法任务。",
+    "novelty": "经典矩阵结构；不主张数学原创性，跨项目重叠未独立核查。",
+    "alignment": "符合；R5必要交付闭环，不重复归档。",
+    "correction": "保留013/015/017/019/023/025负结果、016修正、024/026条件负结果及间歇CI取消；结束026封装支线。",
+    "delivery": "R5局部完成，R1/R2既有静态贡献不变，R3/R4本轮未测，总体部分完成。"
+  },
+  "next": "以95项研究配置为参考，选择单一未验证数学结构，冻结定义、全域独立实现、语义去重及条件独立贡献筛查；失败不晋级。"
+}

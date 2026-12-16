@@ -1,0 +1,31 @@
+{
+  "classification": "INTERNAL/AI_AUTHORED",
+  "domain": 100000,
+  "ruleCount": 12,
+  "cap": 100,
+  "subsetCountsChecked": 4096,
+  "submaskVisits": 3859428,
+  "membershipChecks": 1200000,
+  "exactCapSubsets": 7,
+  "nonemptyAtCap": 1780,
+  "emptySubsets": 460,
+  "toyCases": 219,
+  "toyOrders": 2715,
+  "zeroCases": 30,
+  "tiedCases": 44,
+  "goal": 100,
+  "best": 108393,
+  "solutions": [
+    {
+      "mask": 56,
+      "order": [
+        5,
+        4,
+        3
+      ]
+    }
+  ],
+  "nodes": 855410,
+  "pruneSize": 687887,
+  "pruneCost": 2114
+}

@@ -1,0 +1,173 @@
+{
+  "schema": "pl5-v4009-cross-platform-evidence-1",
+  "classification": "INTERNAL/AI_AUTHORED",
+  "tested_commit": "5d65787d5a8bb8cdad1b28916f43db79c76c6b36",
+  "verified_date": "2026-11-30",
+  "command": "node docs/research/replays/v4004/test_weighted_stability_v4009.mjs",
+  "test_blob": "52c23ecb71f049fbdc671478448b3ca231db83fc",
+  "workflow": {
+    "id": 46398813055,
+    "conclusion": "success",
+    "jobs": [
+      {
+        "id": 141779621451,
+        "platform": "ubuntu-latest",
+        "step": 8,
+        "output": {
+          "classification": "INTERNAL/AI_AUTHORED",
+          "domain": 100000,
+          "ruleCount": 12,
+          "goal": 100,
+          "exactCapMasks": [
+            56,
+            793,
+            857,
+            921,
+            985,
+            1576,
+            1704
+          ],
+          "competitorOrders": 6749,
+          "baseline": [
+            5,
+            4,
+            3
+          ],
+          "baselineCounts": [
+            0,
+            0,
+            0,
+            700,
+            7693,
+            100000,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "radiusNumerator": 233,
+          "radiusDenominator": 30536,
+          "boundaryCompetitors": 1,
+          "witness": {
+            "mask": 56,
+            "order": [
+              4,
+              5,
+              3
+            ],
+            "d": [
+              0,
+              0,
+              0,
+              0,
+              92307,
+              -90909,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "lower": {
+            "min": 6641284827,
+            "orig": 6641284827
+          },
+          "boundary": {
+            "min": 3331396179,
+            "orig": 3331396179
+          },
+          "upper": {
+            "min": 3704807011,
+            "orig": 9459971379
+          },
+          "cornerChecks": 1000
+        }
+      },
+      {
+        "id": 141779621949,
+        "platform": "windows-latest",
+        "step": 8,
+        "output": {
+          "classification": "INTERNAL/AI_AUTHORED",
+          "domain": 100000,
+          "ruleCount": 12,
+          "goal": 100,
+          "exactCapMasks": [
+            56,
+            793,
+            857,
+            921,
+            985,
+            1576,
+            1704
+          ],
+          "competitorOrders": 6749,
+          "baseline": [
+            5,
+            4,
+            3
+          ],
+          "baselineCounts": [
+            0,
+            0,
+            0,
+            700,
+            7693,
+            100000,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "radiusNumerator": 233,
+          "radiusDenominator": 30536,
+          "boundaryCompetitors": 1,
+          "witness": {
+            "mask": 56,
+            "order": [
+              4,
+              5,
+              3
+            ],
+            "d": [
+              0,
+              0,
+              0,
+              0,
+              92307,
+              -90909,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "lower": {
+            "min": 6641284827,
+            "orig": 6641284827
+          },
+          "boundary": {
+            "min": 3331396179,
+            "orig": 3331396179
+          },
+          "upper": {
+            "min": 3704807011,
+            "orig": 9459971379
+          },
+          "cornerChecks": 1000
+        }
+      }
+    ]
+  },
+  "application_ci": 46398812932,
+  "bitmap_ci": 46398813083,
+  "scope": "Exact fixed positive conjunction, maximum cardinality <=100 then weighted scalar checks; constant per-rule weights. No measured costs or historical replay improvement."
+}

@@ -1,0 +1,7 @@
+# V4.1 legacy static registry bridge
+
+INTERNAL/AI_AUTHORED. Hypothesis: 58 historical static adapter masks can be reconciled exactly with 14 current reference masks using the same little-endian bitset contract. Invoke only the existing _indicator_rules and _structure_rules functions with an empty demo vector; no history input or replay command. Transfer complete masks privately between processes, verify count and SHA256, then compare exact bytes with the existing registry. Record all equal aliases, complements, degenerate masks and cross-inventory disjoint relations. No mask contents emitted in CI summary. Preserve all aliases and negative evidence. This is not a census of every historical parameter, dynamic filter, or operator module. No production promotion or portfolio selection.
+
+Core executed in JavaScript with exhaustive registry prerequisites, a small fixture testing alias/complement/disjoint/constant distinctions, duplicate ID rejection, and full-domain mock equal/complement transport comparisons against 14 actual reference masks. The original Python static adapter and full 58-mask reconciliation have NOT yet run in this environment; only CI can establish that result. Prior registry SHA 800a229a77da6451254d44380b551da575075e43: all four workflows successful. Existing five-minute discovery job limit unchanged.
+
+Reproduce: `node docs/research/replays/v4004/test_legacy_registry_bridge_v4013.mjs` with existing Python scientific dependencies installed.

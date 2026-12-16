@@ -1,0 +1,124 @@
+{
+  "classification": "INTERNAL/AI_AUTHORED",
+  "date": "2026-12-05",
+  "mission": "PL5-R5",
+  "task": "024冻结过滤资产增量注册验收闭环",
+  "testedSha": "3b08ee9af9e8e69e8049443472354acf95f29333",
+  "pr": 34,
+  "command": "node docs/research/replays/v4004/test_legacy_registry_bridge_v4013.mjs",
+  "runs": [
+    {
+      "id": 47401251399,
+      "name": "PL5 V3.7.66 bitmap performance audit",
+      "conclusion": "success"
+    },
+    {
+      "id": 47401250898,
+      "name": "PL5 V4.1 static rule discovery",
+      "conclusion": "success"
+    },
+    {
+      "id": 47401250943,
+      "name": "PL5 V4.0.05 frozen replay ledger acceptance",
+      "conclusion": "success"
+    },
+    {
+      "id": 47401250893,
+      "name": "Application checks",
+      "conclusion": "success"
+    }
+  ],
+  "rawRecords": [
+    {
+      "platform": "ubuntu-latest",
+      "job": 145279948204,
+      "record": {
+        "classification": "INTERNAL/AI_AUTHORED",
+        "assetId": "V410_024",
+        "version": "1.0.0",
+        "faceAssetTest": {
+          "K": 68,
+          "checks": 100000,
+          "rejected": 9,
+          "freshMask": true,
+          "controls": 9,
+          "families": 7580,
+          "encodable": 68
+        },
+        "maskSha256": "d10d439fe6d5713feb0c21e7f6803b58fea2094c2b08ff3eda27e9f0918baec6",
+        "baselineConfigurations": 87,
+        "priorResearchConfigurations": 93,
+        "registeredResearchConfigurations": 94,
+        "deltaPairs": 93,
+        "priorFingerprintsUnchanged": true,
+        "faceDuplicateRejected": true,
+        "scope": "research-only; no default execution or scoring change"
+      }
+    },
+    {
+      "platform": "windows-latest",
+      "job": 145279948586,
+      "record": {
+        "classification": "INTERNAL/AI_AUTHORED",
+        "assetId": "V410_024",
+        "version": "1.0.0",
+        "faceAssetTest": {
+          "K": 68,
+          "checks": 100000,
+          "rejected": 9,
+          "freshMask": true,
+          "controls": 9,
+          "families": 7580,
+          "encodable": 68
+        },
+        "maskSha256": "d10d439fe6d5713feb0c21e7f6803b58fea2094c2b08ff3eda27e9f0918baec6",
+        "baselineConfigurations": 87,
+        "priorResearchConfigurations": 93,
+        "registeredResearchConfigurations": 94,
+        "deltaPairs": 93,
+        "priorFingerprintsUnchanged": true,
+        "faceDuplicateRejected": true,
+        "scope": "research-only; no default execution or scoring change"
+      }
+    }
+  ],
+  "checks": {
+    "fourRunsSuccessful": true,
+    "exactParsedJSONEquality": true,
+    "frozenFingerprint": true,
+    "allDomainControls": true,
+    "registry": true
+  },
+  "acceptance": {
+    "status": "ACCEPTED_AT_TESTED_SHA",
+    "scope": "research-only",
+    "researchConfigurations": 94,
+    "defaultConfigurations": 87,
+    "staticCompressionRate": 0.99932
+  },
+  "sourceChecks": {
+    "main": "c0e38040ec5f389d6444e64b90e7adc42adfca62",
+    "pr11Head": "b5687f5e848d1fab567fcd15d8b1eb51d9e3b651",
+    "pr13Head": "53425be6a80533c219f097e023209776b3330f24",
+    "issue12": "open",
+    "charter": "MCAR2_PL5_CHARTER_STATE_20261202.md",
+    "calibration": "PROJECT_ORIGIN_CALIBRATION_20261201.md",
+    "priorState": "SIMPLICIAL_FACE_COUNT_V410_024_ASSET_STATE.md",
+    "earliestOriginal": "2026-11-01及11-23、11-30历史确认摘要B；最早完整原文仍缺口；当前直接授权A"
+  },
+  "limitations": [
+    "本轮实际比较双平台解析记录与冻结指纹，未本地重跑完整仓库或独立重建全部位图。仅对测试SHA验收，新台账提交CI独立核验。",
+    "沿用独立验收证据台账，目录注册时状态不改。无新增历史回溯覆盖、历史误删率、计算代价改善证据。",
+    "024此前新增2个签名区分，76项合格交集56正20零，12项冲突；条件正结果不等于独立贡献。保留此前Windows性能CI取消，原因未独立确认。"
+  ],
+  "evidence": "V3/N1/E3：冻结合成有限域跨平台注册验证，复用既有查新等级；本轮未新增查新或外部评阅。",
+  "missionAudit": {
+    "originalGoal": "持续增长的可解释过滤算法库、候选集压缩、组合优化及严格冻结历史回溯覆盖。",
+    "increment": "024研究级资产验收闭环，无第二算法任务。",
+    "novelty": "经典组合结构；不主张数学原创性，跨项目重叠未独立核查。",
+    "alignment": "符合；R5必要交付闭环，不重复归档。",
+    "correction": "保留013/015/017/019/023负结果、016对照修正、024条件负结果、间歇CI取消；结束024封装支线。",
+    "delivery": "R5局部完成，R1/R2冻结贡献不变，R3/R4本轮未测，总体部分完成。"
+  },
+  "next": "新数学空间单一可解释过滤规则发现，以94项研究配置为参考，冻结定义、全域独立实现、语义去重及目标区间条件贡献；失败不晋级。"
+}

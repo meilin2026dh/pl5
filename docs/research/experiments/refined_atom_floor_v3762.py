@@ -2,6 +2,7 @@
 INTERNAL/AI_AUTHORED. The previously exposed historical panel is diagnostic only.
 """
 from collections import Counter
+from itertools import product
 from hashlib import sha256
 import json
 import unittest
@@ -39,11 +40,19 @@ def partition(raw, size):
     return atoms, counts
 
 
+def squarefactor_mask():
+    """Exact residue lookup; evaluate the same predicate on all 3**5 inputs."""
+    residue_table = {c: repeated_factor(c) for c in product(range(3), repeat=5)}
+    return packed_mask(residue_table[tuple(int(d) % 3 for d in f"{n:05d}")]
+                       for n in range(DOMAIN))
+
+
 def freeze():
     raw = tuple(masks())
     assert len(raw) == 10
     h = packed_mask(determinant(n) > 0 for n in range(DOMAIN))
-    p = packed_mask(repeated_factor(tuple(map(int, f"{n:05d}"))) for n in range(DOMAIN))
+    p = squarefactor_mask()
+    assert digest(p) == "add6821f47298fa40d5be931593426c2eceabb87f7959619c002daf64c03b724"
     assert h.bit_count() == 15053 and p.bit_count() == 34488
     raw += (h,p)
     names = RULE_NAMES + ("det_H_gt_0", "F3_squarefactor")
@@ -144,6 +153,11 @@ class Tests(unittest.TestCase):
         # A duplicate rule cannot further split any existing atom.
         _,dup=partition(raw+(raw[0],),8)
         self.assertEqual(sorted(k for k in dup if k),[1]*8)
+
+    def test_squarefactor_residue_lookup_full_domain(self):
+        direct = packed_mask(repeated_factor(tuple(map(int, f"{n:05d}")))
+                             for n in range(DOMAIN))
+        self.assertEqual(squarefactor_mask(), direct)
 
     def test_full_domain_and_fixed_history(self):
         r=audit()

@@ -1,0 +1,126 @@
+{
+  "classification": "INTERNAL/AI_AUTHORED",
+  "date": "2026-12-04",
+  "mission": "PL5-R5",
+  "task": "冻结021版本化封装的跨平台增量注册验收",
+  "testedSha": "cca550571a77bd56349718e934e12b3d599ecf81",
+  "pr": 34,
+  "command": "node docs/research/replays/v4004/test_legacy_registry_bridge_v4013.mjs",
+  "runs": [
+    {
+      "id": 47291627584,
+      "conclusion": "success"
+    },
+    {
+      "id": 47291627681,
+      "conclusion": "success"
+    },
+    {
+      "id": 47291627745,
+      "conclusion": "success"
+    },
+    {
+      "id": 47291627616,
+      "conclusion": "success"
+    },
+    {
+      "id": 47291618516,
+      "conclusion": "success"
+    }
+  ],
+  "rawRecords": [
+    {
+      "platform": "windows-latest",
+      "job": 144901164702,
+      "record": {
+        "classification": "INTERNAL/AI_AUTHORED",
+        "assetId": "V410_021",
+        "version": "1.0.0",
+        "coreAssetTest": {
+          "K": 126,
+          "checks": 100000,
+          "rejected": 9,
+          "freshMask": true,
+          "controls": 5
+        },
+        "maskSha256": "e1c15a8c469d805e6695519acf9b6370395b04a3bee899daaace69347fed675c",
+        "baselineConfigurations": 87,
+        "priorResearchConfigurations": 91,
+        "registeredResearchConfigurations": 92,
+        "deltaPairs": 91,
+        "priorFingerprintsUnchanged": true,
+        "coreDuplicateRejected": true,
+        "scope": "research-only; no default execution or scoring change"
+      }
+    },
+    {
+      "platform": "ubuntu-latest",
+      "job": 144901165147,
+      "record": {
+        "classification": "INTERNAL/AI_AUTHORED",
+        "assetId": "V410_021",
+        "version": "1.0.0",
+        "coreAssetTest": {
+          "K": 126,
+          "checks": 100000,
+          "rejected": 9,
+          "freshMask": true,
+          "controls": 5
+        },
+        "maskSha256": "e1c15a8c469d805e6695519acf9b6370395b04a3bee899daaace69347fed675c",
+        "baselineConfigurations": 87,
+        "priorResearchConfigurations": 91,
+        "registeredResearchConfigurations": 92,
+        "deltaPairs": 91,
+        "priorFingerprintsUnchanged": true,
+        "coreDuplicateRejected": true,
+        "scope": "research-only; no default execution or scoring change"
+      }
+    }
+  ],
+  "comparison": {
+    "oneRecordPerPlatform": true,
+    "exactParsedJSONEquality": true,
+    "registryStepSuccess": true
+  },
+  "acceptance": {
+    "scope": "research-only",
+    "status": "ACCEPTED_AT_TESTED_SHA",
+    "researchConfigurations": 92,
+    "defaultConfigurations": 87,
+    "staticCompressionRate": 0.99874
+  },
+  "limitations": [
+    "本轮读取实际CI日志和冻结测试源码，未本地重跑完整测试；仅验收所列SHA，不继承至新提交。",
+    "目录保留原注册时状态，验收由本独立证据台账确认；未改目录、执行、评分或历史数据。",
+    "021仅拆分一个参考签名原子；48项条件组合中15项最小差异1、33项为0，不能重复计为独立贡献。",
+    "无新增过滤规则、历史回溯覆盖或计算代价证据；不主张数学原创性或外部独立评阅。"
+  ],
+  "evidence": "V3/N0/E3（合成有限域跨平台注册验证）",
+  "sourceChecks": {
+    "main": "c0e38040ec5f389d6444e64b90e7adc42adfca62",
+    "pr11": {
+      "head": "b5687f5e848d1fab567fcd15d8b1eb51d9e3b651",
+      "draft": true,
+      "pullRequestRuns": "5/5 success"
+    },
+    "pr13": {
+      "head": "53425be6a80533c219f097e023209776b3330f24",
+      "draft": true,
+      "pullRequestRuns": "10/10 success"
+    },
+    "issue12": "open",
+    "priorState": "CORE_PARTITION_V410_021_ASSET_STATE.md",
+    "charter": "MCAR2_PL5_CHARTER_STATE_20261202.md",
+    "calibration": "PROJECT_ORIGIN_CALIBRATION_20261201.md"
+  },
+  "missionAudit": {
+    "originalGoal": "持续增长的可解释过滤算法库、组合优化与候选集压缩；当前直接授权A，历史摘要B，最早完整立项原文仍缺口。",
+    "increment": "完成021研究级资产注册验收；没有第二项算法任务。",
+    "novelty": "复用经典结构，非数学原创或跨项目贡献。",
+    "alignment": "符合",
+    "correction": "结束021封装支线，保留013/015/017/019未晋级、016负对照修正、020/021微小贡献及历史CI间歇超时谱系。",
+    "delivery": "R5局部完成；R1/R2冻结微小贡献不变；R3/R4本轮未测；总体部分完成。"
+  },
+  "next": "回归新数学空间的单一可解释过滤规则发现；先核对已有92研究配置，预写冻结结构、独立实现、全域语义去重、双边边际及目标区间条件贡献门槛；失败不晋级。"
+}

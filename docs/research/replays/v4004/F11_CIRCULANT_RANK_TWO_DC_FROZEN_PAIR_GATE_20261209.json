@@ -1,0 +1,1826 @@
+{
+  "classification": "INTERNAL/AI_AUTHORED",
+  "date": "2026-12-09",
+  "requirementIds": [
+    "PL5-R1",
+    "PL5-R2"
+  ],
+  "soleTask": "模11循环矩阵秩二过滤规则冻结组合筛查闭环",
+  "sourceCommit": "6459abb97dcaa2158f4f8044a2e8bd2375f17907",
+  "sourceCI": {
+    "runs": [
+      48315147504,
+      48315147587,
+      48315147635,
+      48315147538,
+      48315147533,
+      48315147719,
+      48315147770,
+      48315147662,
+      48315134603
+    ],
+    "workflowsPassed": 9,
+    "jobsPassed": 16,
+    "staticRun": 48315147770,
+    "windowsJob": 148342439696,
+    "ubuntuJob": 148342440128,
+    "exactTargetRecordMatch": true
+  },
+  "reproduce": "node docs/research/replays/v4004/test_legacy_registry_bridge_v4013.mjs",
+  "audit": {
+    "rowArithmeticAndDecisionChecks": 101,
+    "counts": {
+      "over_cap": 68,
+      "zero_conditional_difference": 17,
+      "empty_intersection": 16
+    },
+    "nonemptyAtMost100": {
+      "count": 17,
+      "min": 4,
+      "max": 80
+    },
+    "retainedWitnessReferences": 63,
+    "method": "独立复核日志集合计数与准入判定，未重新生成位图",
+    "decision": "101组均未通过，不入库，不调阈值"
+  },
+  "scope": {
+    "main": "c0e38040ec5f389d6444e64b90e7adc42adfca62",
+    "independentBranch": "b5687f5e848d1fab567fcd15d8b1eb51d9e3b651",
+    "portfolioBranch": "53425be6a80533c219f097e023209776b3330f24",
+    "draftPRs": [
+      11,
+      13,
+      34
+    ],
+    "issue12": "open",
+    "historicalFailedRuns": [
+      48264101682,
+      47980785928,
+      46452788745,
+      45924172136,
+      45899235175
+    ],
+    "failureReview": "仅核查失败任务步骤，不重诊根因"
+  },
+  "missionReview": {
+    "baseline": "f31fd262f5f47b989a49c40ec4225f1e8c31dba5",
+    "handoff": "2026-12-05",
+    "originalGoal": "持续增长的可解释过滤算法库、独立结构贡献、候选集压缩及组合优化",
+    "increment": "双平台静态证据及101组负结果；唯一拆分见证未能产生符合全部准入条件的组合",
+    "alignment": "符合",
+    "novelty": "无新增数学原创性主张，跨讨论区去重非穷尽，最早完整立项原文仍有缺口",
+    "evidence": "V3/N1/E3（源静态验证）；本轮独立日志计数复核，不等于重新生成位图",
+    "correction": "不再扩展本过滤规则，不重复归档",
+    "nextSoleTask": "探索新数学空间中的可解释过滤算子，优先全域独立成员一致性、独立结构贡献与语义去重",
+    "nextAcceptance": "预固定规则，全域独立实现一致且具有可核验独立贡献，不达标则保留负结果"
+  },
+  "limitations": [
+    "未在本地运行完整仓库",
+    "无新增历史回溯覆盖及计算代价优势证据",
+    "归档提交自身CI未验收",
+    "研究配置101项、默认87项不变",
+    "未修改main、冻结数据、规则库、准入标准及CI工作流"
+  ],
+  "record": {
+    "classification": "INTERNAL/AI_AUTHORED",
+    "task": "F11 circulant rank-two DC frozen combination gate",
+    "source": "0509fcc498ad22130a68cd380afe7842ee4fee06",
+    "K": 220,
+    "maskSha256": "9a6bcf440de483ccde3314591edef03d7c6d5fa53277814bf1ec698569e15d7d",
+    "referenceCount": 101,
+    "defaultCount": 87,
+    "cap": 100,
+    "atoms": 99566,
+    "splitAtoms": 1,
+    "minErrors": 1,
+    "pairChecks": 101,
+    "scalarRowChecks": 101,
+    "qualifying": [],
+    "negativeRows": 101,
+    "witnessSize": 2,
+    "witnessKept": 1,
+    "witnessLoss": 1,
+    "witnessReferenceCount": 63,
+    "ledger": [
+      {
+        "id": "reference:mod2_zero",
+        "both": 116,
+        "onlyTarget": 104,
+        "onlyReference": 49884,
+        "minErrors": 1,
+        "pass": false,
+        "neither": 49896,
+        "capacity": 191,
+        "envelope": {
+          "feasible": true,
+          "lo": 1,
+          "hi": 100,
+          "maxErrors": 100
+        },
+        "disposition": "over_cap"
+      },
+      {
+        "id": "reference:mod3_zero",
+        "both": 80,
+        "onlyTarget": 140,
+        "onlyReference": 33254,
+        "minErrors": 0,
+        "pass": false,
+        "neither": 66526,
+        "capacity": 81,
+        "envelope": {
+          "feasible": true,
+          "lo": 1,
+          "hi": 100,
+          "maxErrors": 81
+        },
+        "disposition": "zero_conditional_difference"
+      },
+      {
+        "id": "reference:mod5_zero",
+        "both": 44,
+        "onlyTarget": 176,
+        "onlyReference": 19956,
+        "minErrors": 0,
+        "pass": false,
+        "neither": 79824,
+        "capacity": 47,
+        "envelope": {
+          "feasible": true,
+          "lo": 1,
+          "hi": 100,
+          "maxErrors": 47
+        },
+        "disposition": "zero_conditional_difference"
+      },
+      {
+        "id": "reference:mod7_zero",
+        "both": 27,
+        "onlyTarget": 193,
+        "onlyReference": 14259,
+        "minErrors": 0,
+        "pass": false,
+        "neither": 85521,
+        "capacity": 16,
+        "envelope": {
+          "feasible": true,
+          "lo": 1,
+          "hi": 100,
+          "maxErrors": 16
+        },
+        "disposition": "zero_conditional_difference"
+      },
+      {
+        "id": "reference:mod11_zero",
+        "both": 22,
+        "onlyTarget": 198,
+        "onlyReference": 9069,
+        "minErrors": 0,
+        "pass": false,
+        "neither": 90711,
+        "capacity": 10,
+        "envelope": {
+          "feasible": true,
+          "lo": 1,
+          "hi": 100,
+          "maxErrors": 10
+        },
+        "disposition": "zero_conditional_difference"
+      },
+      {
+        "id": "reference:mod13_zero",
+        "both": 19,
+        "onlyTarget": 201,
+        "onlyReference": 7674,
+        "minErrors": 0,
+        "pass": false,
+        "neither": 92106,
+        "capacity": 5,
+        "envelope": {
+          "feasible": true,
+          "lo": 1,
+          "hi": 100,
+          "maxErrors": 5
+        },
+        "disposition": "zero_conditional_difference"
+      },
+      {
+        "id": "reference:omega_ge3",
+        "both": 127,
+        "onlyTarget": 93,
+        "onlyReference": 56413,
+        "minErrors": 0,
+        "pass": false,
+        "neither": 43367,
+        "capacity": 152,
+        "envelope": {
+          "feasible": true,
+          "lo": 1,
+          "hi": 100,
+          "maxErrors": 100
+        },
+        "disposition": "over_cap"
+      },
+      {
+        "id": "reference:bigomega_ge3",
+        "both": 157,
+        "onlyTarget": 63,
+        "onlyReference": 66871,
+        "minErrors": 0,
+        "pass": false,
+        "neither": 32909,
+        "capacity": 191,
+        "envelope": {
+          "feasible": true,
+          "lo": 1,
+          "hi": 100,
+          "maxErrors": 100
+        },
+        "disposition": "over_cap"
+      },
+      {
+        "id": "reference:squarefree_one",
+        "both": 113,
+        "onlyTarget": 107,
+        "onlyReference": 60681,
+        "minErrors": 1,
+        "pass": false,
+        "neither": 39099,
+        "capacity": 248,
+        "envelope": {
+          "feasible": true,
+          "lo": 1,
+          "hi": 100,
+          "maxErrors": 100
+        },
+        "disposition": "over_cap"
+      },
+      {
+        "id": "reference:spectral_C1_gt_C2",
+        "both": 110,
+        "onlyTarget": 110,
+        "onlyReference": 49220,
+        "minErrors": 0,
+        "pass": false,
+        "neither": 50560,
+        "capacity": 181,
+        "envelope": {
+          "feasible": true,
+          "lo": 1,
+          "hi": 100,
+          "maxErrors": 100
+        },
+        "disposition": "over_cap"
+      },
+      {
+        "id": "reference:det_H_gt_0",
+        "both": 34,
+        "onlyTarget": 186,
+        "onlyReference": 15019,
+        "minErrors": 0,
+        "pass": false,
+        "neither": 84761,
+        "capacity": 25,
+        "envelope": {
+          "feasible": true,
+          "lo": 1,
+          "hi": 100,
+          "maxErrors": 25
+        },
+        "disposition": "zero_conditional_difference"
+      },
+      {
+        "id": "reference:F3_squarefactor",
+        "both": 54,
+        "onlyTarget": 166,
+        "onlyReference": 34434,
+        "minErrors": 0,
+        "pass": false,
+        "neither": 65346,
+        "capacity": 106,
+        "envelope": {
+          "feasible": true,
+          "lo": 1,
+          "hi": 100,
+          "maxErrors": 100
+        },
+        "disposition": "zero_conditional_difference"
+      },
+      {
+        "id": "legacy:legacy.adjacent_consecutive",
+        "both": 220,
+        "onlyTarget": 0,
+        "onlyReference": 97642,
+        "minErrors": 1,
+        "pass": false,
+        "neither": 2138,
+        "capacity": 377,
+        "envelope": {
+          "feasible": true,
+          "lo": 1,
+          "hi": 100,
+          "maxErrors": 100
+        },
+        "disposition": "over_cap"
+      },
+      {
+        "id": "legacy:legacy.adjacent_down",
+        "both": 220,
+        "onlyTarget": 0,
+        "onlyReference": 97526,
+        "minErrors": 1,
+        "pass": false,
+        "neither": 2254,
+        "capacity": 374,
+        "envelope": {
+          "feasible": true,
+          "lo": 1,
+          "hi": 100,
+          "maxErrors": 100
+        },
+        "disposition": "over_cap"
+      },
+      {
+        "id": "legacy:legacy.adjacent_equal",
+        "both": 220,
+        "onlyTarget": 0,
+        "onlyReference": 94550,
+        "minErrors": 1,
+        "pass": false,
+        "neither": 5230,
+        "capacity": 368,
+        "envelope": {
+          "feasible": true,
+          "lo": 1,
+          "hi": 100,
+          "maxErrors": 100
+        },
+        "disposition": "over_cap"
+      },
+      {
+        "id": "legacy:legacy.adjacent_up",
+        "both": 220,
+        "onlyTarget": 0,
+        "onlyReference": 97526,
+        "minErrors": 1,
+        "pass": false,
+        "neither": 2254,
+        "capacity": 376,
+        "envelope": {
+          "feasible": true,
+          "lo": 1,
+          "hi": 100,
+          "maxErrors": 100
+        },
+        "disposition": "over_cap"
+      },
+      {
+        "id": "legacy:legacy.digit_1",
+        "both": 176,
+        "onlyTarget": 44,
+        "onlyReference": 79824,
+        "minErrors": 1,
+        "pass": false,
+        "neither": 19956,
+        "capacity": 344,
+        "envelope": {
+          "feasible": true,
+          "lo": 1,
+          "hi": 100,
+          "maxErrors": 100
+        },
+        "disposition": "over_cap"
+      },
+      {
+        "id": "legacy:legacy.digit_2",
+        "both": 176,
+        "onlyTarget": 44,
+        "onlyReference": 79824,
+        "minErrors": 1,
+        "pass": false,
+        "neither": 19956,
+        "capacity": 345,
+        "envelope": {
+          "feasible": true,
+          "lo": 1,
+          "hi": 100,
+          "maxErrors": 100
+        },
+        "disposition": "over_cap"
+      },
+      {
+        "id": "legacy:legacy.digit_3",
+        "both": 176,
+        "onlyTarget": 44,
+        "onlyReference": 79824,
+        "minErrors": 1,
+        "pass": false,
+        "neither": 19956,
+        "capacity": 337,
+        "envelope": {
+          "feasible": true,
+          "lo": 1,
+          "hi": 100,
+          "maxErrors": 100
+        },
+        "disposition": "over_cap"
+      },
+      {
+        "id": "legacy:legacy.digit_4",
+        "both": 176,
+        "onlyTarget": 44,
+        "onlyReference": 79824,
+        "minErrors": 1,
+        "pass": false,
+        "neither": 19956,
+        "capacity": 350,
+        "envelope": {
+          "feasible": true,
+          "lo": 1,
+          "hi": 100,
+          "maxErrors": 100
+        },
+        "disposition": "over_cap"
+      },
+      {
+        "id": "legacy:legacy.digit_5",
+        "both": 176,
+        "onlyTarget": 44,
+        "onlyReference": 79824,
+        "minErrors": 1,
+        "pass": false,
+        "neither": 19956,
+        "capacity": 319,
+        "envelope": {
+          "feasible": true,
+          "lo": 1,
+          "hi": 100,
+          "maxErrors": 100
+        },
+        "disposition": "over_cap"
+      },
+      {
+        "id": "legacy:legacy.even_position_sum",
+        "both": 176,
+        "onlyTarget": 44,
+        "onlyReference": 79824,
+        "minErrors": 1,
+        "pass": false,
+        "neither": 19956,
+        "capacity": 358,
+        "envelope": {
+          "feasible": true,
+          "lo": 1,
+          "hi": 100,
+          "maxErrors": 100
+        },
+        "disposition": "over_cap"
+      },
+      {
+        "id": "legacy:legacy.first_last_gap",
+        "both": 206,
+        "onlyTarget": 14,
+        "onlyReference": 83794,
+        "minErrors": 1,
+        "pass": false,
+        "neither": 15986,
+        "capacity": 358,
+        "envelope": {
+          "feasible": true,
+          "lo": 1,
+          "hi": 100,
+          "maxErrors": 100
+        },
+        "disposition": "over_cap"
+      },
+      {
+        "id": "legacy:legacy.head_sum",
+        "both": 176,
+        "onlyTarget": 44,
+        "onlyReference": 79824,
+        "minErrors": 1,
+        "pass": false,
+        "neither": 19956,
+        "capacity": 346,
+        "envelope": {
+          "feasible": true,
+          "lo": 1,
+          "hi": 100,
+          "maxErrors": 100
+        },
+        "disposition": "over_cap"
+      },
+      {
+        "id": "legacy:legacy.high_count",
+        "both": 220,
+        "onlyTarget": 0,
+        "onlyReference": 93530,
+        "minErrors": 1,
+        "pass": false,
+        "neither": 6250,
+        "capacity": 375,
+        "envelope": {
+          "feasible": true,
+          "lo": 1,
+          "hi": 100,
+          "maxErrors": 100
+        },
+        "disposition": "over_cap"
+      },
+      {
+        "id": "legacy:legacy.inner_span",
+        "both": 208,
+        "onlyTarget": 12,
+        "onlyReference": 87992,
+        "minErrors": 1,
+        "pass": false,
+        "neither": 11788,
+        "capacity": 362,
+        "envelope": {
+          "feasible": true,
+          "lo": 1,
+          "hi": 100,
+          "maxErrors": 100
+        },
+        "disposition": "over_cap"
+      },
+      {
+        "id": "legacy:legacy.max_frequency",
+        "both": 220,
+        "onlyTarget": 0,
+        "onlyReference": 91220,
+        "minErrors": 1,
+        "pass": false,
+        "neither": 8560,
+        "capacity": 359,
+        "envelope": {
+          "feasible": true,
+          "lo": 1,
+          "hi": 100,
+          "maxErrors": 100
+        },
+        "disposition": "over_cap"
+      },
+      {
+        "id": "legacy:legacy.middle_sum",
+        "both": 192,
+        "onlyTarget": 28,
+        "onlyReference": 83008,
+        "minErrors": 1,
+        "pass": false,
+        "neither": 16772,
+        "capacity": 365,
+        "envelope": {
+          "feasible": true,
+          "lo": 1,
+          "hi": 100,
+          "maxErrors": 100
+        },
+        "disposition": "over_cap"
+      },
+      {
+        "id": "legacy:legacy.mirror_pairs",
+        "both": 220,
+        "onlyTarget": 0,
+        "onlyReference": 98780,
+        "minErrors": 1,
+        "pass": false,
+        "neither": 1000,
+        "capacity": 377,
+        "envelope": {
+          "feasible": true,
+          "lo": 1,
+          "hi": 100,
+          "maxErrors": 100
+        },
+        "disposition": "over_cap"
+      },
+      {
+        "id": "legacy:legacy.odd_count",
+        "both": 220,
+        "onlyTarget": 0,
+        "onlyReference": 93530,
+        "minErrors": 1,
+        "pass": false,
+        "neither": 6250,
+        "capacity": 372,
+        "envelope": {
+          "feasible": true,
+          "lo": 1,
+          "hi": 100,
+          "maxErrors": 100
+        },
+        "disposition": "over_cap"
+      },
+      {
+        "id": "legacy:legacy.odd_position_sum",
+        "both": 192,
+        "onlyTarget": 28,
+        "onlyReference": 83008,
+        "minErrors": 1,
+        "pass": false,
+        "neither": 16772,
+        "capacity": 355,
+        "envelope": {
+          "feasible": true,
+          "lo": 1,
+          "hi": 100,
+          "maxErrors": 100
+        },
+        "disposition": "over_cap"
+      },
+      {
+        "id": "legacy:legacy.pick23_6__consecutive_pairs",
+        "both": 202,
+        "onlyTarget": 18,
+        "onlyReference": 90915,
+        "minErrors": 1,
+        "pass": false,
+        "neither": 8865,
+        "capacity": 377,
+        "envelope": {
+          "feasible": true,
+          "lo": 1,
+          "hi": 100,
+          "maxErrors": 100
+        },
+        "disposition": "over_cap"
+      },
+      {
+        "id": "legacy:legacy.pick23_6__first",
+        "both": 207,
+        "onlyTarget": 13,
+        "onlyReference": 91894,
+        "minErrors": 1,
+        "pass": false,
+        "neither": 7886,
+        "capacity": 376,
+        "envelope": {
+          "feasible": true,
+          "lo": 1,
+          "hi": 100,
+          "maxErrors": 100
+        },
+        "disposition": "over_cap"
+      },
+      {
+        "id": "legacy:legacy.pick23_6__last",
+        "both": 202,
+        "onlyTarget": 18,
+        "onlyReference": 91804,
+        "minErrors": 1,
+        "pass": false,
+        "neither": 7976,
+        "capacity": 377,
+        "envelope": {
+          "feasible": true,
+          "lo": 1,
+          "hi": 100,
+          "maxErrors": 100
+        },
+        "disposition": "over_cap"
+      },
+      {
+        "id": "legacy:legacy.pick23_6__lower_half_count",
+        "both": 191,
+        "onlyTarget": 29,
+        "onlyReference": 84344,
+        "minErrors": 1,
+        "pass": false,
+        "neither": 15436,
+        "capacity": 376,
+        "envelope": {
+          "feasible": true,
+          "lo": 1,
+          "hi": 100,
+          "maxErrors": 100
+        },
+        "disposition": "over_cap"
+      },
+      {
+        "id": "legacy:legacy.pick23_6__max_gap",
+        "both": 197,
+        "onlyTarget": 23,
+        "onlyReference": 88229,
+        "minErrors": 1,
+        "pass": false,
+        "neither": 11551,
+        "capacity": 375,
+        "envelope": {
+          "feasible": true,
+          "lo": 1,
+          "hi": 100,
+          "maxErrors": 100
+        },
+        "disposition": "over_cap"
+      },
+      {
+        "id": "legacy:legacy.pick23_6__min_gap",
+        "both": 218,
+        "onlyTarget": 2,
+        "onlyReference": 98086,
+        "minErrors": 1,
+        "pass": false,
+        "neither": 1694,
+        "capacity": 377,
+        "envelope": {
+          "feasible": true,
+          "lo": 1,
+          "hi": 100,
+          "maxErrors": 100
+        },
+        "disposition": "over_cap"
+      },
+      {
+        "id": "legacy:legacy.pick23_6__odd_count",
+        "both": 195,
+        "onlyTarget": 25,
+        "onlyReference": 84312,
+        "minErrors": 1,
+        "pass": false,
+        "neither": 15468,
+        "capacity": 359,
+        "envelope": {
+          "feasible": true,
+          "lo": 1,
+          "hi": 100,
+          "maxErrors": 100
+        },
+        "disposition": "over_cap"
+      },
+      {
+        "id": "legacy:legacy.pick23_6__span",
+        "both": 194,
+        "onlyTarget": 26,
+        "onlyReference": 84374,
+        "minErrors": 1,
+        "pass": false,
+        "neither": 15406,
+        "capacity": 374,
+        "envelope": {
+          "feasible": true,
+          "lo": 1,
+          "hi": 100,
+          "maxErrors": 100
+        },
+        "disposition": "over_cap"
+      },
+      {
+        "id": "legacy:legacy.pick23_6__sum",
+        "both": 180,
+        "onlyTarget": 40,
+        "onlyReference": 80979,
+        "minErrors": 1,
+        "pass": false,
+        "neither": 18801,
+        "capacity": 373,
+        "envelope": {
+          "feasible": true,
+          "lo": 1,
+          "hi": 100,
+          "maxErrors": 100
+        },
+        "disposition": "over_cap"
+      },
+      {
+        "id": "legacy:legacy.pick41_4__consecutive_pairs",
+        "both": 216,
+        "onlyTarget": 4,
+        "onlyReference": 97655,
+        "minErrors": 1,
+        "pass": false,
+        "neither": 2125,
+        "capacity": 376,
+        "envelope": {
+          "feasible": true,
+          "lo": 1,
+          "hi": 100,
+          "maxErrors": 100
+        },
+        "disposition": "over_cap"
+      },
+      {
+        "id": "legacy:legacy.pick41_4__first",
+        "both": 185,
+        "onlyTarget": 35,
+        "onlyReference": 81359,
+        "minErrors": 1,
+        "pass": false,
+        "neither": 18421,
+        "capacity": 370,
+        "envelope": {
+          "feasible": true,
+          "lo": 1,
+          "hi": 100,
+          "maxErrors": 100
+        },
+        "disposition": "over_cap"
+      },
+      {
+        "id": "legacy:legacy.pick41_4__last",
+        "both": 172,
+        "onlyTarget": 48,
+        "onlyReference": 81374,
+        "minErrors": 1,
+        "pass": false,
+        "neither": 18406,
+        "capacity": 376,
+        "envelope": {
+          "feasible": true,
+          "lo": 1,
+          "hi": 100,
+          "maxErrors": 100
+        },
+        "disposition": "over_cap"
+      },
+      {
+        "id": "legacy:legacy.pick41_4__lower_half_count",
+        "both": 195,
+        "onlyTarget": 25,
+        "onlyReference": 89117,
+        "minErrors": 1,
+        "pass": false,
+        "neither": 10663,
+        "capacity": 375,
+        "envelope": {
+          "feasible": true,
+          "lo": 1,
+          "hi": 100,
+          "maxErrors": 100
+        },
+        "disposition": "over_cap"
+      },
+      {
+        "id": "legacy:legacy.pick41_4__max_gap",
+        "both": 178,
+        "onlyTarget": 42,
+        "onlyReference": 80926,
+        "minErrors": 1,
+        "pass": false,
+        "neither": 18854,
+        "capacity": 369,
+        "envelope": {
+          "feasible": true,
+          "lo": 1,
+          "hi": 100,
+          "maxErrors": 100
+        },
+        "disposition": "over_cap"
+      },
+      {
+        "id": "legacy:legacy.pick41_4__min_gap",
+        "both": 194,
+        "onlyTarget": 26,
+        "onlyReference": 91124,
+        "minErrors": 1,
+        "pass": false,
+        "neither": 8656,
+        "capacity": 370,
+        "envelope": {
+          "feasible": true,
+          "lo": 1,
+          "hi": 100,
+          "maxErrors": 100
+        },
+        "disposition": "over_cap"
+      },
+      {
+        "id": "legacy:legacy.pick41_4__odd_count",
+        "both": 201,
+        "onlyTarget": 19,
+        "onlyReference": 89090,
+        "minErrors": 1,
+        "pass": false,
+        "neither": 10690,
+        "capacity": 366,
+        "envelope": {
+          "feasible": true,
+          "lo": 1,
+          "hi": 100,
+          "maxErrors": 100
+        },
+        "disposition": "over_cap"
+      },
+      {
+        "id": "legacy:legacy.pick41_4__span",
+        "both": 176,
+        "onlyTarget": 44,
+        "onlyReference": 81753,
+        "minErrors": 1,
+        "pass": false,
+        "neither": 18027,
+        "capacity": 376,
+        "envelope": {
+          "feasible": true,
+          "lo": 1,
+          "hi": 100,
+          "maxErrors": 100
+        },
+        "disposition": "over_cap"
+      },
+      {
+        "id": "legacy:legacy.pick41_4__sum",
+        "both": 179,
+        "onlyTarget": 41,
+        "onlyReference": 81095,
+        "minErrors": 1,
+        "pass": false,
+        "neither": 18685,
+        "capacity": 370,
+        "envelope": {
+          "feasible": true,
+          "lo": 1,
+          "hi": 100,
+          "maxErrors": 100
+        },
+        "disposition": "over_cap"
+      },
+      {
+        "id": "legacy:legacy.span",
+        "both": 220,
+        "onlyTarget": 0,
+        "onlyReference": 94070,
+        "minErrors": 1,
+        "pass": false,
+        "neither": 5710,
+        "capacity": 371,
+        "envelope": {
+          "feasible": true,
+          "lo": 1,
+          "hi": 100,
+          "maxErrors": 100
+        },
+        "disposition": "over_cap"
+      },
+      {
+        "id": "legacy:legacy.sum",
+        "both": 220,
+        "onlyTarget": 0,
+        "onlyReference": 83204,
+        "minErrors": 1,
+        "pass": false,
+        "neither": 16576,
+        "capacity": 367,
+        "envelope": {
+          "feasible": true,
+          "lo": 1,
+          "hi": 100,
+          "maxErrors": 100
+        },
+        "disposition": "over_cap"
+      },
+      {
+        "id": "legacy:legacy.tail_sum",
+        "both": 176,
+        "onlyTarget": 44,
+        "onlyReference": 79824,
+        "minErrors": 1,
+        "pass": false,
+        "neither": 19956,
+        "capacity": 349,
+        "envelope": {
+          "feasible": true,
+          "lo": 1,
+          "hi": 100,
+          "maxErrors": 100
+        },
+        "disposition": "over_cap"
+      },
+      {
+        "id": "legacy:legacy.ternary11__first_last_same",
+        "both": 220,
+        "onlyTarget": 0,
+        "onlyReference": 99780,
+        "minErrors": 1,
+        "pass": false,
+        "neither": 0,
+        "capacity": 377,
+        "envelope": {
+          "feasible": false,
+          "lo": 220,
+          "hi": 100,
+          "maxErrors": 0
+        },
+        "disposition": "over_cap"
+      },
+      {
+        "id": "legacy:legacy.ternary11__longest_run",
+        "both": 200,
+        "onlyTarget": 20,
+        "onlyReference": 91939,
+        "minErrors": 1,
+        "pass": false,
+        "neither": 7841,
+        "capacity": 376,
+        "envelope": {
+          "feasible": true,
+          "lo": 1,
+          "hi": 100,
+          "maxErrors": 100
+        },
+        "disposition": "over_cap"
+      },
+      {
+        "id": "legacy:legacy.ternary11__one_count",
+        "both": 197,
+        "onlyTarget": 23,
+        "onlyReference": 88439,
+        "minErrors": 1,
+        "pass": false,
+        "neither": 11341,
+        "capacity": 374,
+        "envelope": {
+          "feasible": true,
+          "lo": 1,
+          "hi": 100,
+          "maxErrors": 100
+        },
+        "disposition": "over_cap"
+      },
+      {
+        "id": "legacy:legacy.ternary11__same_adjacent",
+        "both": 204,
+        "onlyTarget": 16,
+        "onlyReference": 90441,
+        "minErrors": 1,
+        "pass": false,
+        "neither": 9339,
+        "capacity": 375,
+        "envelope": {
+          "feasible": true,
+          "lo": 1,
+          "hi": 100,
+          "maxErrors": 100
+        },
+        "disposition": "over_cap"
+      },
+      {
+        "id": "legacy:legacy.ternary11__switch_count",
+        "both": 204,
+        "onlyTarget": 16,
+        "onlyReference": 90441,
+        "minErrors": 1,
+        "pass": false,
+        "neither": 9339,
+        "capacity": 375,
+        "envelope": {
+          "feasible": true,
+          "lo": 1,
+          "hi": 100,
+          "maxErrors": 100
+        },
+        "disposition": "over_cap"
+      },
+      {
+        "id": "legacy:legacy.ternary11__three_count",
+        "both": 198,
+        "onlyTarget": 22,
+        "onlyReference": 88527,
+        "minErrors": 1,
+        "pass": false,
+        "neither": 11253,
+        "capacity": 375,
+        "envelope": {
+          "feasible": true,
+          "lo": 1,
+          "hi": 100,
+          "maxErrors": 100
+        },
+        "disposition": "over_cap"
+      },
+      {
+        "id": "legacy:legacy.ternary11__three_first_half",
+        "both": 205,
+        "onlyTarget": 15,
+        "onlyReference": 95384,
+        "minErrors": 1,
+        "pass": false,
+        "neither": 4396,
+        "capacity": 377,
+        "envelope": {
+          "feasible": true,
+          "lo": 1,
+          "hi": 100,
+          "maxErrors": 100
+        },
+        "disposition": "over_cap"
+      },
+      {
+        "id": "legacy:legacy.ternary11__weighted_sum",
+        "both": 185,
+        "onlyTarget": 35,
+        "onlyReference": 85092,
+        "minErrors": 1,
+        "pass": false,
+        "neither": 14688,
+        "capacity": 373,
+        "envelope": {
+          "feasible": true,
+          "lo": 1,
+          "hi": 100,
+          "maxErrors": 100
+        },
+        "disposition": "over_cap"
+      },
+      {
+        "id": "legacy:legacy.ternary11__zero_count",
+        "both": 194,
+        "onlyTarget": 26,
+        "onlyReference": 88416,
+        "minErrors": 1,
+        "pass": false,
+        "neither": 11364,
+        "capacity": 374,
+        "envelope": {
+          "feasible": true,
+          "lo": 1,
+          "hi": 100,
+          "maxErrors": 100
+        },
+        "disposition": "over_cap"
+      },
+      {
+        "id": "legacy:legacy.unique_count",
+        "both": 220,
+        "onlyTarget": 0,
+        "onlyReference": 98420,
+        "minErrors": 1,
+        "pass": false,
+        "neither": 1360,
+        "capacity": 377,
+        "envelope": {
+          "feasible": true,
+          "lo": 1,
+          "hi": 100,
+          "maxErrors": 100
+        },
+        "disposition": "over_cap"
+      },
+      {
+        "id": "legacy:dsc.exclude_mod10_arithmetic",
+        "both": 220,
+        "onlyTarget": 0,
+        "onlyReference": 99680,
+        "minErrors": 1,
+        "pass": false,
+        "neither": 100,
+        "capacity": 377,
+        "envelope": {
+          "feasible": false,
+          "lo": 120,
+          "hi": 100,
+          "maxErrors": 0
+        },
+        "disposition": "over_cap"
+      },
+      {
+        "id": "legacy:dsc.exclude_exact_period2",
+        "both": 220,
+        "onlyTarget": 0,
+        "onlyReference": 99680,
+        "minErrors": 1,
+        "pass": false,
+        "neither": 100,
+        "capacity": 377,
+        "envelope": {
+          "feasible": false,
+          "lo": 120,
+          "hi": 100,
+          "maxErrors": 0
+        },
+        "disposition": "over_cap"
+      },
+      {
+        "id": "legacy:dsc.exclude_low_delta_diversity",
+        "both": 220,
+        "onlyTarget": 0,
+        "onlyReference": 93380,
+        "minErrors": 1,
+        "pass": false,
+        "neither": 6400,
+        "capacity": 375,
+        "envelope": {
+          "feasible": true,
+          "lo": 1,
+          "hi": 100,
+          "maxErrors": 100
+        },
+        "disposition": "over_cap"
+      },
+      {
+        "id": "legacy:dsc.exclude_near_period2",
+        "both": 220,
+        "onlyTarget": 0,
+        "onlyReference": 96980,
+        "minErrors": 1,
+        "pass": false,
+        "neither": 2800,
+        "capacity": 376,
+        "envelope": {
+          "feasible": true,
+          "lo": 1,
+          "hi": 100,
+          "maxErrors": 100
+        },
+        "disposition": "over_cap"
+      },
+      {
+        "id": "legacy:dsc.exclude_mod10_arithmetic_duplicate",
+        "both": 220,
+        "onlyTarget": 0,
+        "onlyReference": 99680,
+        "minErrors": 1,
+        "pass": false,
+        "neither": 100,
+        "capacity": 377,
+        "envelope": {
+          "feasible": false,
+          "lo": 120,
+          "hi": 100,
+          "maxErrors": 0
+        },
+        "disposition": "over_cap"
+      },
+      {
+        "id": "legacy:modular_recurrence.recurrence_d2_eq_d0_plus_d1_mod10",
+        "both": 18,
+        "onlyTarget": 202,
+        "onlyReference": 9982,
+        "minErrors": 0,
+        "pass": false,
+        "neither": 89798,
+        "capacity": 14,
+        "envelope": {
+          "feasible": true,
+          "lo": 1,
+          "hi": 100,
+          "maxErrors": 14
+        },
+        "disposition": "zero_conditional_difference"
+      },
+      {
+        "id": "legacy:modular_recurrence.recurrence_d3_eq_d1_plus_d2_mod10",
+        "both": 18,
+        "onlyTarget": 202,
+        "onlyReference": 9982,
+        "minErrors": 0,
+        "pass": false,
+        "neither": 89798,
+        "capacity": 12,
+        "envelope": {
+          "feasible": true,
+          "lo": 1,
+          "hi": 100,
+          "maxErrors": 12
+        },
+        "disposition": "zero_conditional_difference"
+      },
+      {
+        "id": "legacy:modular_recurrence.recurrence_d4_eq_d2_plus_d3_mod10",
+        "both": 18,
+        "onlyTarget": 202,
+        "onlyReference": 9982,
+        "minErrors": 0,
+        "pass": false,
+        "neither": 89798,
+        "capacity": 13,
+        "envelope": {
+          "feasible": true,
+          "lo": 1,
+          "hi": 100,
+          "maxErrors": 13
+        },
+        "disposition": "zero_conditional_difference"
+      },
+      {
+        "id": "V410_001",
+        "both": 0,
+        "onlyTarget": 220,
+        "onlyReference": 4050,
+        "minErrors": 0,
+        "pass": false,
+        "neither": 95730,
+        "capacity": 3,
+        "envelope": {
+          "feasible": true,
+          "lo": 1,
+          "hi": 100,
+          "maxErrors": 3
+        },
+        "disposition": "empty_intersection"
+      },
+      {
+        "id": "V410_002",
+        "both": 0,
+        "onlyTarget": 220,
+        "onlyReference": 37440,
+        "minErrors": 0,
+        "pass": false,
+        "neither": 62340,
+        "capacity": 110,
+        "envelope": {
+          "feasible": true,
+          "lo": 1,
+          "hi": 100,
+          "maxErrors": 100
+        },
+        "disposition": "empty_intersection"
+      },
+      {
+        "id": "V410_003",
+        "both": 110,
+        "onlyTarget": 110,
+        "onlyReference": 19430,
+        "minErrors": 0,
+        "pass": false,
+        "neither": 80350,
+        "capacity": 23,
+        "envelope": {
+          "feasible": true,
+          "lo": 1,
+          "hi": 100,
+          "maxErrors": 23
+        },
+        "disposition": "over_cap"
+      },
+      {
+        "id": "V410_004",
+        "both": 44,
+        "onlyTarget": 176,
+        "onlyReference": 7516,
+        "minErrors": 0,
+        "pass": false,
+        "neither": 92264,
+        "capacity": 18,
+        "envelope": {
+          "feasible": true,
+          "lo": 1,
+          "hi": 100,
+          "maxErrors": 18
+        },
+        "disposition": "zero_conditional_difference"
+      },
+      {
+        "id": "V410_005",
+        "both": 40,
+        "onlyTarget": 180,
+        "onlyReference": 17240,
+        "minErrors": 0,
+        "pass": false,
+        "neither": 82540,
+        "capacity": 57,
+        "envelope": {
+          "feasible": true,
+          "lo": 1,
+          "hi": 100,
+          "maxErrors": 57
+        },
+        "disposition": "zero_conditional_difference"
+      },
+      {
+        "id": "V410_006",
+        "both": 124,
+        "onlyTarget": 96,
+        "onlyReference": 45148,
+        "minErrors": 1,
+        "pass": false,
+        "neither": 54632,
+        "capacity": 157,
+        "envelope": {
+          "feasible": true,
+          "lo": 1,
+          "hi": 100,
+          "maxErrors": 100
+        },
+        "disposition": "over_cap"
+      },
+      {
+        "id": "V410_007",
+        "both": 0,
+        "onlyTarget": 220,
+        "onlyReference": 760,
+        "minErrors": 0,
+        "pass": false,
+        "neither": 99020,
+        "capacity": 0,
+        "envelope": {
+          "feasible": true,
+          "lo": 1,
+          "hi": 100,
+          "maxErrors": 0
+        },
+        "disposition": "empty_intersection"
+      },
+      {
+        "id": "V410_008",
+        "both": 140,
+        "onlyTarget": 80,
+        "onlyReference": 28660,
+        "minErrors": 1,
+        "pass": false,
+        "neither": 71120,
+        "capacity": 58,
+        "envelope": {
+          "feasible": true,
+          "lo": 1,
+          "hi": 100,
+          "maxErrors": 58
+        },
+        "disposition": "over_cap"
+      },
+      {
+        "id": "V410_009",
+        "both": 30,
+        "onlyTarget": 190,
+        "onlyReference": 14269,
+        "minErrors": 0,
+        "pass": false,
+        "neither": 85511,
+        "capacity": 18,
+        "envelope": {
+          "feasible": true,
+          "lo": 1,
+          "hi": 100,
+          "maxErrors": 18
+        },
+        "disposition": "zero_conditional_difference"
+      },
+      {
+        "id": "V410_010",
+        "both": 14,
+        "onlyTarget": 206,
+        "onlyReference": 5746,
+        "minErrors": 0,
+        "pass": false,
+        "neither": 94034,
+        "capacity": 4,
+        "envelope": {
+          "feasible": true,
+          "lo": 1,
+          "hi": 100,
+          "maxErrors": 4
+        },
+        "disposition": "zero_conditional_difference"
+      },
+      {
+        "id": "V410_011",
+        "both": 0,
+        "onlyTarget": 220,
+        "onlyReference": 880,
+        "minErrors": 0,
+        "pass": false,
+        "neither": 98900,
+        "capacity": 0,
+        "envelope": {
+          "feasible": true,
+          "lo": 1,
+          "hi": 100,
+          "maxErrors": 0
+        },
+        "disposition": "empty_intersection"
+      },
+      {
+        "id": "V410_012",
+        "both": 0,
+        "onlyTarget": 220,
+        "onlyReference": 640,
+        "minErrors": 0,
+        "pass": false,
+        "neither": 99140,
+        "capacity": 0,
+        "envelope": {
+          "feasible": true,
+          "lo": 1,
+          "hi": 100,
+          "maxErrors": 0
+        },
+        "disposition": "empty_intersection"
+      },
+      {
+        "id": "nine.step_ge7",
+        "both": 112,
+        "onlyTarget": 108,
+        "onlyReference": 62836,
+        "minErrors": 0,
+        "pass": false,
+        "neither": 36944,
+        "capacity": 303,
+        "envelope": {
+          "feasible": true,
+          "lo": 1,
+          "hi": 100,
+          "maxErrors": 100
+        },
+        "disposition": "over_cap"
+      },
+      {
+        "id": "nine.all_012_same",
+        "both": 220,
+        "onlyTarget": 0,
+        "onlyReference": 98270,
+        "minErrors": 1,
+        "pass": false,
+        "neither": 1510,
+        "capacity": 376,
+        "envelope": {
+          "feasible": true,
+          "lo": 1,
+          "hi": 100,
+          "maxErrors": 100
+        },
+        "disposition": "over_cap"
+      },
+      {
+        "id": "nine.zero_road_absent",
+        "both": 220,
+        "onlyTarget": 0,
+        "onlyReference": 92004,
+        "minErrors": 1,
+        "pass": false,
+        "neither": 7776,
+        "capacity": 358,
+        "envelope": {
+          "feasible": true,
+          "lo": 1,
+          "hi": 100,
+          "maxErrors": 100
+        },
+        "disposition": "over_cap"
+      },
+      {
+        "id": "nine.all_odd_or_even",
+        "both": 220,
+        "onlyTarget": 0,
+        "onlyReference": 93530,
+        "minErrors": 1,
+        "pass": false,
+        "neither": 6250,
+        "capacity": 372,
+        "envelope": {
+          "feasible": true,
+          "lo": 1,
+          "hi": 100,
+          "maxErrors": 100
+        },
+        "disposition": "over_cap"
+      },
+      {
+        "id": "nine.sum_tail_and_low_span",
+        "both": 220,
+        "onlyTarget": 0,
+        "onlyReference": 99370,
+        "minErrors": 1,
+        "pass": false,
+        "neither": 410,
+        "capacity": 376,
+        "envelope": {
+          "feasible": true,
+          "lo": 1,
+          "hi": 100,
+          "maxErrors": 100
+        },
+        "disposition": "over_cap"
+      },
+      {
+        "id": "V410_014",
+        "both": 0,
+        "onlyTarget": 220,
+        "onlyReference": 832,
+        "minErrors": 0,
+        "pass": false,
+        "neither": 98948,
+        "capacity": 0,
+        "envelope": {
+          "feasible": true,
+          "lo": 1,
+          "hi": 100,
+          "maxErrors": 0
+        },
+        "disposition": "empty_intersection"
+      },
+      {
+        "id": "V410_016",
+        "both": 0,
+        "onlyTarget": 220,
+        "onlyReference": 448,
+        "minErrors": 0,
+        "pass": false,
+        "neither": 99332,
+        "capacity": 0,
+        "envelope": {
+          "feasible": true,
+          "lo": 1,
+          "hi": 100,
+          "maxErrors": 0
+        },
+        "disposition": "empty_intersection"
+      },
+      {
+        "id": "V410_018",
+        "both": 0,
+        "onlyTarget": 220,
+        "onlyReference": 120,
+        "minErrors": 0,
+        "pass": false,
+        "neither": 99660,
+        "capacity": 0,
+        "envelope": {
+          "feasible": true,
+          "lo": 1,
+          "hi": 100,
+          "maxErrors": 0
+        },
+        "disposition": "empty_intersection"
+      },
+      {
+        "id": "V410_020",
+        "both": 0,
+        "onlyTarget": 220,
+        "onlyReference": 286,
+        "minErrors": 0,
+        "pass": false,
+        "neither": 99494,
+        "capacity": 0,
+        "envelope": {
+          "feasible": true,
+          "lo": 1,
+          "hi": 100,
+          "maxErrors": 0
+        },
+        "disposition": "empty_intersection"
+      },
+      {
+        "id": "V410_021",
+        "both": 0,
+        "onlyTarget": 220,
+        "onlyReference": 126,
+        "minErrors": 0,
+        "pass": false,
+        "neither": 99654,
+        "capacity": 0,
+        "envelope": {
+          "feasible": true,
+          "lo": 1,
+          "hi": 100,
+          "maxErrors": 0
+        },
+        "disposition": "empty_intersection"
+      },
+      {
+        "id": "V410_022",
+        "both": 0,
+        "onlyTarget": 220,
+        "onlyReference": 121,
+        "minErrors": 0,
+        "pass": false,
+        "neither": 99659,
+        "capacity": 0,
+        "envelope": {
+          "feasible": true,
+          "lo": 1,
+          "hi": 100,
+          "maxErrors": 0
+        },
+        "disposition": "empty_intersection"
+      },
+      {
+        "id": "V410_024",
+        "both": 0,
+        "onlyTarget": 220,
+        "onlyReference": 68,
+        "minErrors": 0,
+        "pass": false,
+        "neither": 99712,
+        "capacity": 0,
+        "envelope": {
+          "feasible": true,
+          "lo": 1,
+          "hi": 67,
+          "maxErrors": 0
+        },
+        "disposition": "empty_intersection"
+      },
+      {
+        "id": "V410_026",
+        "both": 0,
+        "onlyTarget": 220,
+        "onlyReference": 755,
+        "minErrors": 0,
+        "pass": false,
+        "neither": 99025,
+        "capacity": 0,
+        "envelope": {
+          "feasible": true,
+          "lo": 1,
+          "hi": 100,
+          "maxErrors": 0
+        },
+        "disposition": "empty_intersection"
+      },
+      {
+        "id": "V410_037",
+        "both": 4,
+        "onlyTarget": 216,
+        "onlyReference": 546,
+        "minErrors": 0,
+        "pass": false,
+        "neither": 99234,
+        "capacity": 0,
+        "envelope": {
+          "feasible": true,
+          "lo": 1,
+          "hi": 100,
+          "maxErrors": 0
+        },
+        "disposition": "zero_conditional_difference"
+      },
+      {
+        "id": "V410_038",
+        "both": 0,
+        "onlyTarget": 220,
+        "onlyReference": 222,
+        "minErrors": 0,
+        "pass": false,
+        "neither": 99558,
+        "capacity": 0,
+        "envelope": {
+          "feasible": true,
+          "lo": 1,
+          "hi": 100,
+          "maxErrors": 0
+        },
+        "disposition": "empty_intersection"
+      },
+      {
+        "id": "V410_039",
+        "both": 8,
+        "onlyTarget": 212,
+        "onlyReference": 2968,
+        "minErrors": 0,
+        "pass": false,
+        "neither": 96812,
+        "capacity": 4,
+        "envelope": {
+          "feasible": true,
+          "lo": 1,
+          "hi": 100,
+          "maxErrors": 4
+        },
+        "disposition": "zero_conditional_difference"
+      },
+      {
+        "id": "V410_040",
+        "both": 0,
+        "onlyTarget": 220,
+        "onlyReference": 480,
+        "minErrors": 0,
+        "pass": false,
+        "neither": 99300,
+        "capacity": 0,
+        "envelope": {
+          "feasible": true,
+          "lo": 1,
+          "hi": 100,
+          "maxErrors": 0
+        },
+        "disposition": "empty_intersection"
+      },
+      {
+        "id": "V410_041",
+        "both": 0,
+        "onlyTarget": 220,
+        "onlyReference": 630,
+        "minErrors": 0,
+        "pass": false,
+        "neither": 99150,
+        "capacity": 0,
+        "envelope": {
+          "feasible": true,
+          "lo": 1,
+          "hi": 100,
+          "maxErrors": 0
+        },
+        "disposition": "empty_intersection"
+      },
+      {
+        "id": "V410_042",
+        "both": 19,
+        "onlyTarget": 201,
+        "onlyReference": 7901,
+        "minErrors": 0,
+        "pass": false,
+        "neither": 91879,
+        "capacity": 8,
+        "envelope": {
+          "feasible": true,
+          "lo": 1,
+          "hi": 100,
+          "maxErrors": 8
+        },
+        "disposition": "zero_conditional_difference"
+      }
+    ],
+    "priorFingerprintsUnchanged": true,
+    "decision": "archive negative; no registration"
+  }
+}

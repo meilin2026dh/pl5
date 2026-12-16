@@ -1,0 +1,98 @@
+{
+  "schema": "pl5-v4008-cross-platform-evidence-1",
+  "classification": "INTERNAL/AI_AUTHORED",
+  "tested_commit": "c9eab1223019f6433caf23fb2363489289bd0d3d",
+  "verified_date": "2026-11-30",
+  "command": "node docs/research/replays/v4004/test_rule_generator_v4008.mjs",
+  "test_blob": "3f9c876c30e39a0378a3306734771c4ccfaf2c2d",
+  "acceptance_blob": "27989942259b7e40b5eaa1a392c3ee23113befce",
+  "workflow": {
+    "id": 46387650501,
+    "conclusion": "success",
+    "jobs": [
+      {
+        "id": 141741919003,
+        "platform": "windows-latest",
+        "step": 7,
+        "commandLog": "2026-11-30T09:08:14.4053319Z ##[group]Run node docs/research/replays/v4004/test_rule_generator_v4008.mjs",
+        "outputLog": "2026-11-30T09:08:15.3445227Z {\"classification\":\"INTERNAL/AI_AUTHORED\",\"domain\":100000,\"ruleCount\":12,\"membershipChecks\":1200000,\"signatureChecks\":100000,\"polynomialClasses\":243,\"polynomialProducts\":96,\"repeatedPolynomialClasses\":78,\"counts\":[50000,33334,20000,14286,9091,7693,56540,67028,60794,49330,15053,34488]}",
+        "output": {
+          "classification": "INTERNAL/AI_AUTHORED",
+          "domain": 100000,
+          "ruleCount": 12,
+          "membershipChecks": 1200000,
+          "signatureChecks": 100000,
+          "polynomialClasses": 243,
+          "polynomialProducts": 96,
+          "repeatedPolynomialClasses": 78,
+          "counts": [
+            50000,
+            33334,
+            20000,
+            14286,
+            9091,
+            7693,
+            56540,
+            67028,
+            60794,
+            49330,
+            15053,
+            34488
+          ]
+        }
+      },
+      {
+        "id": 141741919412,
+        "platform": "ubuntu-latest",
+        "step": 7,
+        "commandLog": "2026-11-30T09:08:00.2625998Z ##[group]Run node docs/research/replays/v4004/test_rule_generator_v4008.mjs",
+        "outputLog": "2026-11-30T09:08:00.8126843Z {\"classification\":\"INTERNAL/AI_AUTHORED\",\"domain\":100000,\"ruleCount\":12,\"membershipChecks\":1200000,\"signatureChecks\":100000,\"polynomialClasses\":243,\"polynomialProducts\":96,\"repeatedPolynomialClasses\":78,\"counts\":[50000,33334,20000,14286,9091,7693,56540,67028,60794,49330,15053,34488]}",
+        "output": {
+          "classification": "INTERNAL/AI_AUTHORED",
+          "domain": 100000,
+          "ruleCount": 12,
+          "membershipChecks": 1200000,
+          "signatureChecks": 100000,
+          "polynomialClasses": 243,
+          "polynomialProducts": 96,
+          "repeatedPolynomialClasses": 78,
+          "counts": [
+            50000,
+            33334,
+            20000,
+            14286,
+            9091,
+            7693,
+            56540,
+            67028,
+            60794,
+            49330,
+            15053,
+            34488
+          ]
+        }
+      }
+    ]
+  },
+  "other_workflows": [
+    {
+      "id": 46387650502,
+      "conclusion": "success"
+    },
+    {
+      "id": 46387650549,
+      "conclusion": "success"
+    }
+  ],
+  "prior_pr_checks": {
+    "11": {
+      "total": 5,
+      "success": 5
+    },
+    "13": {
+      "total": 10,
+      "success": 10
+    }
+  },
+  "limitations": "Frozen mathematical rule equivalence only; no new rules, measured cost or historical replay coverage claims. Historical records not accessed."
+}
