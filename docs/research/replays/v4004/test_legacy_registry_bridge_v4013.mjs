@@ -9739,6 +9739,103 @@ function verifyMinimalZeroSumC10(){
                    ...zsAudit,negativeRows:106-zsAudit.strictNew,priorFingerprintsUnchanged:true,
                    decision:zsPass?"research-only; remaining entry checks after CI":"archive negative after CI"}));
                  }
+
+                 /* PL5-R1/R2 | 2026-12-16 | INTERNAL/AI_AUTHORED.
+                  * Fixed induced pentagon N5 on five distinct digit masks.
+                  * The order is binary subset inclusion, restricted to the
+                  * selected five elements. This is not an ambient Boolean
+                  * sublattice assertion. N5 has a least and greatest element,
+                  * and exactly one comparable pair among its three middle
+                  * elements. Classical poset shape, no priority claim;
+                  * nearby definition/implementation: Sage lattices.py,
+                  * https://sources.debian.org/src/sagemath/10.10-3/src/sage/combinat/posets/lattices.py
+                  * Definition frozen without residual labels or parameter tuning.
+                  * Unchanged 106-reference gate: nonzero unconditional and
+                  * conditional reconstruction loss, strict bidirectional
+                  * marginals, 1..100 retained, no alias/complement.
+                  */
+                 {
+function verifyInducedPentagonN5(){
+ const N=100000, mask=new Uint8Array(N/8),members=[];
+ const lt=(a,b)=>a!==b&&(a&b)===a;
+ const inc=(a,b)=>a!==b&&!lt(a,b)&&!lt(b,a);
+ const key=d=>d.slice().sort((a,b)=>a-b).join('');
+ // Construct the bottom, chain pair, incomparable middle, top roles.
+ const patterns=new Set();let roleChecks=0, embeddings=0;
+ for(let l=0;l<10;l++)for(let a=0;a<10;a++)for(let b=0;b<10;b++)for(let c=0;c<10;c++)for(let h=0;h<10;h++){
+  roleChecks++;
+  if(lt(l,a)&&lt(a,b)&&lt(b,h)&&lt(l,c)&&lt(c,h)&&inc(a,c)&&inc(b,c)){
+   embeddings++;patterns.add(key([l,a,b,c,h]));
+  }
+ }
+ // Degree pair characterization on the induced order; no role search.
+ // Digits represent subsets of four bit positions; use explicit inclusion.
+ const bits=Array.from({length:10},(_,d)=>Array.from({length:4},(_,i)=>i).filter(i=>Math.floor(d/2**i)%2===1));
+ const proper=(a,b)=>a.length<b.length&&a.every(x=>b.includes(x));
+ function oracle(d){
+  if(new Set(d).size!==5)return false;
+  const s=d.map(x=>bits[x]);
+  const degrees=s.map(x=>10*s.filter(y=>proper(y,x)).length+s.filter(y=>proper(x,y)).length).sort((a,b)=>a-b);
+  return degrees.join(',')==='4,11,12,21,40';
+ }
+ let memberChecks=0;
+ for(let n=0;n<N;n++){
+  const d=Array.from(String(n).padStart(5,'0'),Number), k=patterns.has(key(d));
+  if(k!==oracle(d))throw Error('N5 induced order oracle');
+  if(k){mask[n>>3]|=1<<(n&7);members.push(n);}
+  memberChecks++;
+ }
+ if(patterns.size!==12||embeddings!==12||members.length!==1440||memberChecks!==N||roleChecks!==N)throw Error('N5 frozen census');
+ return {mask,members,K:members.length,memberChecks,roleChecks,embeddings,patterns:patterns.size};
+}
+                  const n5=verifyInducedPentagonN5(),n5Sha=digest(n5.mask);
+                  if(n5Sha!=="2f1e1ba64771ffa8fee0f17d17bf19d5d7dc0abe03f5b1564dc0408ac3ddbe7c"||
+                     optIn106.length!==106||hardRules.length!==87||scoreActual.namedRules!==87||
+                     new Set(optIn106.map(r=>r.id)).size!==106)
+                   throw Error("N5 frozen scope");
+                  const n5Before=optIn106.map(r=>({id:r.id,sha:digest(r.mask)}));
+                  const n5Audit=minimumGapResidualStats(pfRef,n5.mask,n5.members,N,pfGroups,100);
+                  for(let i=0;i<n5Audit.rows.length;i++){
+                   const x=n5Audit.rows[i],y=registry106.compare(n5.mask,optIn106[i].mask);
+                   if(x.id!==optIn106[i].id||x.both!==y.both||x.onlyTarget!==y.onlyA||
+                      x.onlyReference!==y.onlyB||x.neither!==y.neither)
+                    throw Error("N5 pair oracle");
+                  }
+                  if(n5Audit.strictNew>0){
+                   const q=conditionalNovelty(optIn106,n5.mask,N,100);
+                   if(q.targetMinErrors!==n5Audit.minErrors||q.strictNew!==n5Audit.strictNew||
+                      q.qualified!==n5Audit.rows.filter(r=>r.eligible).length||
+                      q.qualifying.some(x=>!n5Audit.rows.some(r=>r.id===x.id&&r.eligible&&
+                       r.both===x.both&&r.onlyTarget===x.onlyTarget&&r.onlyReference===x.onlyReference&&
+                       r.minErrors===x.minErrors&&r.splitAtoms===x.splitAtoms)))
+                    throw Error("N5 unchanged conditional gate");
+                  }
+                  if(n5Before.some((x,i)=>x.id!==optIn106[i].id||x.sha!==digest(optIn106[i].mask)||
+                     x.sha!==digest(registry106.get(x.id))))throw Error("N5 registry isolation");
+                  const n5Pass=n5Audit.minErrors>0&&n5Audit.strictNew>0&&
+                     n5Audit.aliases.length===0&&n5Audit.complements.length===0;
+                  console.log(JSON.stringify({classification:"INTERNAL/AI_AUTHORED",
+                   task:"fixed induced N5 pentagon order filtering operator",
+                   sourceHead:"037d36e15aa768f71410363814ff2ecc91e78449",
+                   referenceCount:106,defaultCount:87,cap:100,K:n5.K,maskSha256:n5Sha,
+                   memberChecks:n5.memberChecks,roleChecks:n5.roleChecks,embeddings:n5.embeddings,
+                   patterns:n5.patterns,atoms:pfAtoms,residualAtoms:pfGroups.length,
+                   residualMembers:pfResidualMembers,...n5Audit,
+                   negativeRows:106-n5Audit.strictNew,priorFingerprintsUnchanged:true,
+                   decision:n5Pass?"research-only; remaining entry checks after CI":"archive negative after CI"}));
+                 }
+                 /* STATE / mission alignment: conforms. R1/R2 fixed induced
+                  * order operator; independent JS and Python full-domain
+                  * verification V3/N1/E1; classical poset, no priority claim.
+                  * Reuse calibrated November 2/23/26/30 and December 5 sources;
+                  * earliest complete charter missing, cross-area dedup partial.
+                  * R3/R4 historical coverage and cost unmeasured; R5 new
+                  * integrated CI and full local repository run pending.
+                  * Preserve all negative rows; no main, frozen data, registry,
+                  * defaults, threshold, budget or workflow change.
+                  * Next sole task: compare actual dual-platform reports and CI;
+                  * proceed to remaining entry gate only if frozen criteria pass.
+                  */
                  /* STATE / mission alignment: conforms. R1/R2 fixed group
                   * structure, isolated V3/N1/E1; no new mathematical theorem.
                   * Earliest full charter and cross-area exhaustive dedup missing.
