@@ -9536,6 +9536,136 @@ function buildMinimumDistinctPositiveGapCycle(){
                  referenceCount:105,optInCount:106,defaultCount:87,registryPairChecks:pairs.length,
                  fixedPair:{id:fixedId,K:70,conditionalLoss:1},negativeRows:104,duplicateRejected,
                  priorFingerprintsUnchanged:true,decision:"research-only package; integrated CI pending"}));
+                /* PL5-R1/R2 | 2026-12-16 | INTERNAL/AI_AUTHORED.
+                 * One fixed tree-shape operator: map the five decimal digits
+                 * modulo seven to a Pruefer word on seven labeled vertices.
+                 * Keep iff the decoded tree is the subdivision of the
+                 * three-edge star, with three arms of length two.
+                 * No selection from residual labels, no threshold tuning.
+                 * Classical Pruefer bijection; no mathematical priority claim.
+                 * Reference: https://math.mit.edu/~apost/courses/18.212_2021/lectures/18212_lecture19.pdf
+                 * Reject if independent full-domain oracles or frozen 106-rule
+                 * structural gate fail. No registration or historical input.
+                 */
+                {
+function verifySubdividedClawPrufer(){
+ const N=100000,mask=new Uint8Array(N/8),members=[],valid=new Set();
+ // Direct decoding, then fixed unlabeled tree test.
+ function keep(w){
+  const degree=Array(7).fill(1),adj=Array.from({length:7},()=>[]);
+  for(const x of w)degree[x]++;
+  const link=(a,b)=>{adj[a].push(b);adj[b].push(a);};
+  for(const x of w){
+   const leaf=degree.indexOf(1);
+   if(leaf<0||leaf===x)throw Error("Pruefer decoder invariant");
+   link(leaf,x);degree[leaf]=0;degree[x]--;
+  }
+  const left=degree.map((v,i)=>v===1?i:-1).filter(i=>i>=0);
+  if(left.length!==2)throw Error("Pruefer final edge");
+  link(...left);
+  const center=adj.findIndex(a=>a.length===3);
+  return center>=0&&adj.filter(a=>a.length===3).length===1&&
+   adj[center].every(j=>adj[j].length===2)&&
+   adj.filter(a=>a.length===1).length===3;
+ }
+ // Independent labeled tree construction and leaf deletion encoding.
+ function encode(center,middle,leaf){
+  const a=Array.from({length:7},()=>new Set());
+  for(let i=0;i<3;i++)for(const [u,v] of [[center,middle[i]],[middle[i],leaf[i]]]){
+   a[u].add(v);a[v].add(u);
+  }
+  const code=[];
+  for(let j=0;j<5;j++){
+   const u=a.findIndex(s=>s.size===1),v=a[u].values().next().value;
+   code.push(v);a[u].delete(v);a[v].delete(u);
+  }
+  return code.join("");
+ }
+ for(let center=0;center<7;center++){
+  const rest=Array.from({length:7},(_,i)=>i).filter(i=>i!==center);
+  function perm(p,r){
+   if(r.length){for(let i=0;i<r.length;i++)perm([...p,r[i]],r.filter((_,j)=>j!==i));return;}
+   if(!(p[0]<p[1]&&p[1]<p[2]))return;
+   const code=encode(center,p.slice(0,3),p.slice(3));
+   if(valid.has(code))throw Error("Pruefer oracle duplicate");
+   valid.add(code);
+  }
+  perm([],rest);
+ }
+ let residueChecks=0;
+ for(let i=0;i<7**5;i++){
+  let v=i;const w=Array(5);
+  for(let j=4;j>=0;j--){w[j]=v%7;v=Math.floor(v/7);}
+  if(keep(w)!==valid.has(w.join("")))throw Error("Pruefer residue oracle");
+  residueChecks++;
+ }
+ for(let n=0;n<N;n++){
+  const w=Array.from(String(n).padStart(5,"0"),x=>Number(x)%7);
+  const k=keep(w);
+  if(k!==valid.has(w.join("")))throw Error("Pruefer full-domain oracle");
+  if(k){mask[n>>3]|=1<<(n&7);members.push(n);}
+ }
+ if(valid.size!==840||residueChecks!==16807||members.length!==4680)throw Error("Pruefer frozen census");
+ return {mask,members,labeledTrees:valid.size,residueChecks,memberChecks:N,K:members.length};
+}
+                 const pf=verifySubdividedClawPrufer(),pfSha=digest(pf.mask);
+                 if(pfSha!=="f19f7f77331d51fc6133c08779dff54e3b94a179797e94a180f1688ef6039d24"||
+                    optIn106.length!==106||hardRules.length!==87||scoreActual.namedRules!==87||
+                    new Set(optIn106.map(r=>r.id)).size!==106)
+                  throw Error("Pruefer frozen scope");
+                 const pfBefore=optIn106.map(r=>({id:r.id,sha:digest(r.mask)}));
+                 // Refine the exact 105-reference residual classes by the
+                 // newly accepted mask, not by the candidate being assessed.
+                 const pfGroups=[];let pfAtoms=atoms;
+                 for(const g of groups){
+                  const zero=[],one=[];
+                  for(const n of g)(((compiled[n>>3]>>(n&7))&1)?one:zero).push(n);
+                  if(zero.length&&one.length)pfAtoms++;
+                  for(const h of [zero,one])if(h.length>1)pfGroups.push(h);
+                 }
+                 const pfResidualMembers=pfGroups.reduce((s,g)=>s+g.length,0);
+                 if(pfAtoms!==atoms+dgAudit.splitAtoms||
+                    pfResidualMembers-pfGroups.length!==N-pfAtoms)
+                  throw Error("Pruefer residual refinement");
+                 const pfRef=optIn106.map((r,i)=>({id:r.id,mask:r.mask,S:i<105?mgRef[i].S:680}));
+                 const pfAudit=minimumGapResidualStats(pfRef,pf.mask,pf.members,N,pfGroups,100);
+                 for(let i=0;i<pfAudit.rows.length;i++){
+                  const x=pfAudit.rows[i],y=registry106.compare(pf.mask,optIn106[i].mask);
+                  if(x.both!==y.both||x.onlyTarget!==y.onlyA||x.onlyReference!==y.onlyB||x.neither!==y.neither)
+                   throw Error("Pruefer pair oracle");
+                 }
+                 if(pfAudit.strictNew>0){
+                  const c=conditionalNovelty(optIn106,pf.mask,N,100);
+                  if(c.targetMinErrors!==pfAudit.minErrors||c.strictNew!==pfAudit.strictNew||
+                     c.qualified!==pfAudit.rows.filter(r=>r.eligible).length||
+                     c.qualifying.some(x=>!pfAudit.rows.some(r=>r.id===x.id&&r.eligible&&
+                      r.both===x.both&&r.onlyTarget===x.onlyTarget&&r.onlyReference===x.onlyReference&&
+                      r.minErrors===x.minErrors&&r.splitAtoms===x.splitAtoms)))
+                   throw Error("Pruefer unchanged conditional gate");
+                 }
+                 if(pfBefore.some((x,i)=>x.id!==optIn106[i].id||x.sha!==digest(optIn106[i].mask)||
+                    x.sha!==digest(registry106.get(x.id))))throw Error("Pruefer registry isolation");
+                 const pfPass=pfAudit.minErrors>0&&pfAudit.strictNew>0&&
+                    pfAudit.aliases.length===0&&pfAudit.complements.length===0;
+                 console.log(JSON.stringify({classification:"INTERNAL/AI_AUTHORED",
+                  task:"fixed Pruefer subdivided-claw tree filtering operator",
+                  sourceHead:"fa44594a7e211f564464cd8dd4a25c7fb4416aed",
+                  referenceCount:106,defaultCount:87,cap:100,K:pf.K,maskSha256:pfSha,
+                  memberChecks:pf.memberChecks,residueChecks:pf.residueChecks,labeledTrees:pf.labeledTrees,
+                  atoms:pfAtoms,residualAtoms:pfGroups.length,residualMembers:pfResidualMembers,
+                  ...pfAudit,negativeRows:106-pfAudit.strictNew,priorFingerprintsUnchanged:true,
+                  decision:pfPass?"research-only; remaining entry checks after CI":"archive negative after CI"}));
+                }
+                /* STATE / mission alignment: conforms. R1/R2 new fixed tree
+                 * structure, prior CI E3, new isolated V3/N1/E1. Earliest
+                 * full charter and exhaustive cross-area dedup incomplete.
+                 * R3/R4 historical coverage and cost unmeasured; R5 full
+                 * local repository run unavailable. No default, registry,
+                 * workflow, main, budget or threshold change.
+                 * Next sole task: compare both actual integrated CI reports
+                 * and retain all negative rows; no registration before entry.
+                 */
+
                }
               }
               /* STATE / 初心符合性审查: 符合. PL5-R1/R2: remaining entry audit
